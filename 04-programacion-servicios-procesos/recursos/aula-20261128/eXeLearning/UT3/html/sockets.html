@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-page-mpydf1hh-nmctq0ne2">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v4.0.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<title>Sockets | UT3</title>
+<link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<script src="../idevices/text/text.js"></script><link rel="stylesheet" href="../idevices/text/text.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script><link rel="stylesheet" href="../theme/style.css">
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#page-mpydf1hh-nmctq0ne2" id="skipNav">Skip to content</a> <nav id="siteNav">
+<ul>
+<li> <a href="../index.html" class="main-node daddy">UT3</a>
+<ul class="other-section">
+<li> <a href="../html/tcpip.html" class="daddy">TCP/IP</a>
+<ul class="other-section">
+<li> <a href="../html/modelo-tcpip.html" class="no-ch">Modelo TCP/IP</a>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li> <a href="../html/conexiones-tcp-y-udp.html" class="no-ch">Conexiones TCP y UDP</a>
+</li>
+<li> <a href="../html/puertos.html" class="no-ch">Puertos</a>
+</li>
+<li> <a href="../html/dns.html" class="no-ch">DNS</a>
+</li>
+<li> <a href="../html/modelos-de-comunicacion.html" class="no-ch">Modelos de comunicación</a>
+</li>
+<li class="active"> <a href="../html/sockets.html" class="active daddy">Sockets</a>
+<ul class="other-section">
+<li> <a href="../html/socket-tcp.html" class="daddy">Socket TCP</a>
+<ul class="other-section">
+<li> <a href="../html/servidorsockettcp.html" class="no-ch">ServidorSocketTCP</a>
+</li>
+<li> <a href="../html/clientesockettcp.html" class="no-ch">ClienteSocketTCP</a>
+</li>
+<li> <a href="../html/flujos-de-entrada-y-salida.html" class="no-ch">Flujos de entrada y salida</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/socketsudp.html" class="daddy">SocketsUDP</a>
+<ul class="other-section">
+<li> <a href="../html/servidorsocketudp.html" class="no-ch">ServidorSocketUDP</a>
+</li>
+<li> <a href="../html/clientesocketudp.html" class="no-ch">ClienteSocketUDP</a>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav><main id="page-mpydf1hh-nmctq0ne2" class="page"> 
+<header class="main-header">
+<div class="package-header"><p class="package-title">UT3</p></div>
+<div class="page-header"><h1 class="page-title">Sockets</h1></div>
+</header><div id="page-content-page-mpydf1hh-nmctq0ne2" class="page-content">
+<article id="block-1779983850272-wgg3t7lu9" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/book.png" alt="">
+</div>
+<h1 class="box-title">Definición</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-1779983850269-3mg4q7mt4" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1779983850269-3mg4q7mt4&quot;}">
+<div class="exe-text-template">
+    <p>Los sockets permiten la comunicación entre procesos de diferentes equipos de una red. Un socket, es un punto de información por el cual un proceso puede recibir o enviar información.</p>
+</div>
+</div>
+</div>
+</article><article id="block-1779983882110-4zaval0r2" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/book.png" alt="">
+</div>
+<h1 class="box-title">Tipos de sockets</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-1779983882108-ac258g2i5" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1779983882108-ac258g2i5&quot;}">
+<div class="exe-text-template">
+    <p>Existen dos tipos de protocolos de comunicación: TCP o UDP. En el protocolo TCP es un protocolo orientado a la conexión que permite que un flujo de bytes originado en una máquina se entregue sin errores en cualquier máquina destino Por otro lado, el protocolo UDP, no orientado a conexión, se utiliza para comunicaciones donde se prioriza la velocidad sobre la pérdida de paquetes.</p>
+<p>Por tanto es necesario saber que tipo de socket se va a utilizar (TCP o UDP).</p>
+</div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<a href="../html/modelos-de-comunicacion.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
+<a href="../html/socket-tcp.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-sa"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-sa/4.0/" class="license">Creative Commons: Reconocimiento - compartir igual 4.0</a></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(nueva ventana)</span></span></a></p>
+</body>
+</html>

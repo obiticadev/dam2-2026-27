@@ -1,0 +1,1673 @@
+{
+ "snapshot_date": "2026-11-28",
+ "authenticated_download": true,
+ "course_id": 783,
+ "note": "SHA-256 de todos los archivos de aula-20261128 tras la integración; sin cookies ni credenciales.",
+ "files": [
+  {
+   "path": "Avisos - Fechas de exámenes.md",
+   "bytes": 1092,
+   "sha256": "8d24d3a5446d9efaee9dff8ea4127e5aadb45b0d9328fa2adace81a7c94e7a17"
+  },
+  {
+   "path": "UT1-inventario.json",
+   "bytes": 22416,
+   "sha256": "190180b01bb81714e4579aee21c1aec57d759de96d125b52856a0225bdcca740"
+  },
+  {
+   "path": "UT2-inventario.json",
+   "bytes": 21563,
+   "sha256": "934a5c9e11f429060645a390e5829f08961aea60374281b4828f945ccacb6c1b"
+  },
+  {
+   "path": "UT3-inventario.json",
+   "bytes": 13922,
+   "sha256": "41b207f8686be05cac0a0bfbe1d82ef588db6bca59b0adb16bb2aca6c8394a38"
+  },
+  {
+   "path": "comparacion-actividades.json",
+   "bytes": 14473,
+   "sha256": "99186e18c722eb4315945108b1bac0b842293ad942cb631291b9b7d8d0a61943"
+  },
+  {
+   "path": "comparacion-con-octubre.json",
+   "bytes": 17713,
+   "sha256": "265f44b38f4cc61c52bf93ed12e2562697002ed11d948b4d63b04c95cb3f6f3d"
+  },
+  {
+   "path": "eXeLearning/UT1/content/css/base.css",
+   "bytes": 13032,
+   "sha256": "5aa174d9816666e562ae9fb861e65be5d2e287c9b5216ef1ec0cf81b2ddd1cce"
+  },
+  {
+   "path": "eXeLearning/UT1/content/img/exe_powered_logo.png",
+   "bytes": 1996,
+   "sha256": "1851550bc5f459142bfb132fbb150e6b3fa77036f4692e4b955d2e12d95e859c"
+  },
+  {
+   "path": "eXeLearning/UT1/content/resources/20260521133409935V33/Concurrencia.png",
+   "bytes": 14553,
+   "sha256": "e598a6ad3af2a78fad7c7a184e7474cb45908435a705c47444b138dd33fd0f78"
+  },
+  {
+   "path": "eXeLearning/UT1/content/resources/20260521134100555MQ7/mceclip0.png",
+   "bytes": 28064,
+   "sha256": "eee546a8af4e4e88f7b1a448c0a74b9a75ff301712773a83e6ee71782c025b81"
+  },
+  {
+   "path": "eXeLearning/UT1/content/resources/20260521134149733CO9/mceclip1.png",
+   "bytes": 39375,
+   "sha256": "69f02275cd696febc6e299d23434c3c177125df30be579a876a2b8794625001e"
+  },
+  {
+   "path": "eXeLearning/UT1/content/resources/20260521134249979VNA/mceclip2.png",
+   "bytes": 78859,
+   "sha256": "bdf67f5799014f67ab49855b0268b648669563a96d765c53fd2c739ad1f3048b"
+  },
+  {
+   "path": "eXeLearning/UT1/content/resources/20260521134355511QLR/mceclip13.png",
+   "bytes": 252502,
+   "sha256": "de13562b85370307d5e2279858acbd5f1c1659cdaf283e795d087ed4710351cd"
+  },
+  {
+   "path": "eXeLearning/UT1/content/resources/20260521134930485G0M/mceclip3.png",
+   "bytes": 123606,
+   "sha256": "c0d44d02b1c3b28f9865c198def34de7fda3ca375a4d67b4f5a38de38f891f2e"
+  },
+  {
+   "path": "eXeLearning/UT1/content/resources/202605211351309339U2/mceclip4.png",
+   "bytes": 103980,
+   "sha256": "59b85a875b2cf34513627dc745872493c3073c2584615f24adc64eb436d0559e"
+  },
+  {
+   "path": "eXeLearning/UT1/content/resources/20260521135332923GTR/mceclip5.png",
+   "bytes": 91497,
+   "sha256": "ea3d7b48184009cdf00e66ef4cdfb8b3c3b692ee11e59c2da0dca81acf885075"
+  },
+  {
+   "path": "eXeLearning/UT1/content/resources/20260521135423234LOX/mceclip6.png",
+   "bytes": 180988,
+   "sha256": "edd5b95a56cb44e413350da45ddea6b38265ee86f98c9b368eb2ff1af4a3a49a"
+  },
+  {
+   "path": "eXeLearning/UT1/content/resources/20260521135634727NQM/mceclip7.png",
+   "bytes": 124789,
+   "sha256": "193a66b99f5f1eda529d3633472fa5e1ceb757243a1db8a76d350e3a6f923be1"
+  },
+  {
+   "path": "eXeLearning/UT1/content/resources/202605211358542178UT/mceclip8.png",
+   "bytes": 118830,
+   "sha256": "cc73611cabf76532e393139650ed334aac70946327cde461b20bfcef5592a458"
+  },
+  {
+   "path": "eXeLearning/UT1/content/resources/202605211400213435CZ/mceclip11.png",
+   "bytes": 152335,
+   "sha256": "6c91e40427e5df9b8b0d8d724530671e42784d1aca6154bf64c87f6f0a7e641f"
+  },
+  {
+   "path": "eXeLearning/UT1/content/resources/202605211400213435CZ/mceclip9.png",
+   "bytes": 105657,
+   "sha256": "377d6c0a753f5c2612023d8f509426a7e38e4ca633ab2b38191ce1f14e2cfcc0"
+  },
+  {
+   "path": "eXeLearning/UT1/content/resources/20260521140235094EOY/mceclip12.png",
+   "bytes": 125992,
+   "sha256": "bedec1f34c9a20ba13cb854f543dacc58caae82ff598d508784842950171fe9e"
+  },
+  {
+   "path": "eXeLearning/UT1/html/algoritmos-de-planificacion.html",
+   "bytes": 9847,
+   "sha256": "5e2a4f98215d83d0e27ffae48d973e65748e9d6cc5218b1107662e70f5fa509d"
+  },
+  {
+   "path": "eXeLearning/UT1/html/codigo-ejemplo.html",
+   "bytes": 13686,
+   "sha256": "41601fb68ea744106ccc48ec3b8db3717629741519491a6b6d3f4fbb8c3c2b35"
+  },
+  {
+   "path": "eXeLearning/UT1/html/definiciones.html",
+   "bytes": 9709,
+   "sha256": "a7ca7b74908aa25f65cbe15612f41dcb3e69c2be0e4a0e0072aaccd01ee456a4"
+  },
+  {
+   "path": "eXeLearning/UT1/html/estados-de-un-proceso.html",
+   "bytes": 11622,
+   "sha256": "b03e0e0eb1b5b278c2689920409f33612258d8cf723393e2dc0880938f087cb6"
+  },
+  {
+   "path": "eXeLearning/UT1/html/estados-del-ciclo-de-vida-de-un-proceso.html",
+   "bytes": 4726,
+   "sha256": "57db90f90844da6d11e7012bc66ca161f4a790240ca088cc2f6402e3ad5d0af4"
+  },
+  {
+   "path": "eXeLearning/UT1/html/planificador-de-procesos.html",
+   "bytes": 7845,
+   "sha256": "32bd2de844f8e2e674349217616b4e747be91a9dbc453a74f548186aa86124c0"
+  },
+  {
+   "path": "eXeLearning/UT1/html/preguntas.html",
+   "bytes": 4733,
+   "sha256": "3538aee09ddcd52d6b9b24abcb935da951e829855ba444054f8d20bfe797fecf"
+  },
+  {
+   "path": "eXeLearning/UT1/html/procesos-y-bcp.html",
+   "bytes": 6430,
+   "sha256": "5167602689c4bf21c92f1bc81b03c808fbaa4a63bd0c6ebd5c22d2dd9ada292b"
+  },
+  {
+   "path": "eXeLearning/UT1/html/tiempos-en-la-planificacion-de-procesos.html",
+   "bytes": 5350,
+   "sha256": "3eb2ea9ec075d06e7d9cfa4c78fbe8e485ea80dac10a74ffe3273376b2d998dc"
+  },
+  {
+   "path": "eXeLearning/UT1/idevices/text/text.css",
+   "bytes": 342,
+   "sha256": "403c3d882ea8b2c71600ebd5c543a8a77bd32d241b9075ee0abe229df68e76c2"
+  },
+  {
+   "path": "eXeLearning/UT1/idevices/text/text.js",
+   "bytes": 8211,
+   "sha256": "180adc1036ea89419c33088f1ec9d3c2d3341125753de1a24b235ae9b3263f86"
+  },
+  {
+   "path": "eXeLearning/UT1/index.html",
+   "bytes": 5427,
+   "sha256": "5edc70b6f72b90c7b7c422de9a10a8ee0095a498a98cdd42b9c8dfae6bc8c5e1"
+  },
+  {
+   "path": "eXeLearning/UT1/libs/bootstrap/bootstrap.bundle.min.js",
+   "bytes": 80743,
+   "sha256": "cb789b7cec81aa580177e1b3c0561011539974d243d3a1de0d78a1a278015cab"
+  },
+  {
+   "path": "eXeLearning/UT1/libs/bootstrap/bootstrap.min.css",
+   "bytes": 232018,
+   "sha256": "a31a97d0b41c95bbebb09b7c2329a4c672129f8369d96cb6ad8f638e84250c48"
+  },
+  {
+   "path": "eXeLearning/UT1/libs/common.js",
+   "bytes": 115416,
+   "sha256": "63f0a652e009f31210028ad0ed6e4b4ca50c04e2bf5575a6e166e0a36374bdb5"
+  },
+  {
+   "path": "eXeLearning/UT1/libs/common_i18n.js",
+   "bytes": 3377,
+   "sha256": "b324b4146dfc138a3e8a293549c8eec0fb0f35aa7a26a9868dd4a5e610a19d8f"
+  },
+  {
+   "path": "eXeLearning/UT1/libs/exe_effects/exe_effects.css",
+   "bytes": 7768,
+   "sha256": "830ae6818e7823a4fb3f9b67483509fb21d9b9b83ea990ec835ef7fb552dfe95"
+  },
+  {
+   "path": "eXeLearning/UT1/libs/exe_effects/exe_effects.js",
+   "bytes": 29690,
+   "sha256": "32ab3ae24285105b86326cbfc0bbc1e905f669eefd8bea96280da49a54b234bf"
+  },
+  {
+   "path": "eXeLearning/UT1/libs/exe_export.js",
+   "bytes": 33609,
+   "sha256": "9ae98cbfaaccb77a20f1fae346634ec6b038f09b0ecb939d482436a3a2fd7f40"
+  },
+  {
+   "path": "eXeLearning/UT1/libs/favicon.ico",
+   "bytes": 2889,
+   "sha256": "bee8c9fbb84fcb45bf0382a4b35e00d8724b05f5a6f23fdef6d4292549f24107"
+  },
+  {
+   "path": "eXeLearning/UT1/libs/jquery/jquery.min.js",
+   "bytes": 87533,
+   "sha256": "fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a"
+  },
+  {
+   "path": "eXeLearning/UT1/search_index.js",
+   "bytes": 63185,
+   "sha256": "86390c3f8d660cd5147dfea21610427c19de1109c5d9557b3dc1c81ed0e68fae"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/fonts/Inter-Bold.woff",
+   "bytes": 143100,
+   "sha256": "57027b1c72507c75cf9fc21dcbbbd4366f01901b598764cb8703dfa4988a60ca"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/fonts/Inter-Bold.woff2",
+   "bytes": 114840,
+   "sha256": "fa888127b6da015b65569f0351f3b5c391ad928904951f1c20e9f8462a8d95ea"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/fonts/Inter-BoldItalic.woff",
+   "bytes": 149808,
+   "sha256": "133ac2ded104fcb51673192344d2717cfb28dfaee043e1b61a6af5469549a99c"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/fonts/Inter-BoldItalic.woff2",
+   "bytes": 121500,
+   "sha256": "4a10532d76c90c4597c0ad4bfc9284600e597d3012dd1ec16c1d44e0ad0058ab"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/fonts/Inter-Italic.woff",
+   "bytes": 181100,
+   "sha256": "223eb91a8ca9e71aaaf6f55c76ae3c66802a08eb606f74ea8262f8ac080b434d"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/fonts/Inter-Italic.woff2",
+   "bytes": 117700,
+   "sha256": "2d078cb3bc8f934740d53b39dd23b0678f2f97477e49ec785dd9d8acd8b96bfc"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/fonts/Inter-Regular.woff",
+   "bytes": 172268,
+   "sha256": "6970c68c9faa14c21cfe44f5bdc6567118f65840931ab50caa405e210fe73bc7"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/fonts/Inter-Regular.woff2",
+   "bytes": 111268,
+   "sha256": "e06f6b1bc553aaea4e4668023ed0ab0a147129c3107f511bc7d03d361b0ae085"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/icons/activity.svg",
+   "bytes": 554,
+   "sha256": "bf7cdf20f4ff74f76f591a38f66f85bc3a6ce57d10019d33d81a2c94d58152e5"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/icons/alert.svg",
+   "bytes": 822,
+   "sha256": "5e324c76997696f9a69461abb4617d068f4d28c55648ab63ee48227be77da031"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/icons/ask.svg",
+   "bytes": 807,
+   "sha256": "2e812240e5ae7e2140cb360abcb731743cd05a8b694618d0115c12f3e03dd699"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/icons/book.svg",
+   "bytes": 1082,
+   "sha256": "725d6e3069f9f7e15c95bc1873febd58b7a40757855f132970f39402d016d09f"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/icons/explore.svg",
+   "bytes": 982,
+   "sha256": "29a6aac8f5a519dc7e9dbc8b888d59da8b0346cb27d34ab357982910a39688dd"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/icons/file.svg",
+   "bytes": 725,
+   "sha256": "1bd185e08bcaf8455366ba60a91ffe19d66cbfb8b537dd94fceadbb81f947e0c"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/icons/info.svg",
+   "bytes": 775,
+   "sha256": "bfe272bdb6ad70ad43678447b531507b3001b1c411d64d85d7b831432ef20764"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/icons/observe.svg",
+   "bytes": 961,
+   "sha256": "fe61320b8b2d592fd7ff454d46284e79dbeda784b661ea1d1116ad41c88d50d9"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/icons/think.svg",
+   "bytes": 832,
+   "sha256": "f496e534ac5996f2ff7f90dfe9a92c71d91813b9b6ffab345dfe9e3c91651255"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/img/arrow.svg",
+   "bytes": 309,
+   "sha256": "6b1e5d1f5ebab9600deb13fd0f8fd39dc56f287ccff25d20758e93c90d8904a2"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/img/arrow_back.svg",
+   "bytes": 440,
+   "sha256": "3bf7fce0ebb07b54b084c2c1ba8e3ddc93de37f8816999a6f745cfc1e574080c"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/img/arrow_down.svg",
+   "bytes": 206,
+   "sha256": "93955f84e267198bd887154fb876cd43fec31b387047432363680a023fe897c3"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/img/arrow_down_white.svg",
+   "bytes": 203,
+   "sha256": "4102f3f96a832dd388ae3eea19f4eeb7c98b6eb3b52d34d46389303d6ef94c94"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/img/arrow_forward.svg",
+   "bytes": 453,
+   "sha256": "de94c9e4322d82d5fe0b57b89302e2b225a512ca06eab46f0fac5b44c2d3b7bf"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/img/arrow_up_white.svg",
+   "bytes": 306,
+   "sha256": "d53eec31378a945f7d5475115faa73eeaaefa186eab7eb2019c6b37ee232886e"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/img/book.svg",
+   "bytes": 913,
+   "sha256": "8e91bfd692ed543d0a4924b61148d0ec033b18d03ee9b4395d1ad0bb48401b9c"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/img/book_color.svg",
+   "bytes": 910,
+   "sha256": "605cb89251ea52cdedc1b5b1f34df4b740ffd8a05848b53b9f210d4a208959b2"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/img/icons.png",
+   "bytes": 2997,
+   "sha256": "5047f7dd1844ade9a0c7801a82b4d2bc1fd05fef9b43956d8782958f3871c86f"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/img/licenses.gif",
+   "bytes": 1916,
+   "sha256": "0ec5267ecf464c437ac59afd6d27efde9ec0977c938563d3f69f65473a7cbc28"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/img/menu_closed.svg",
+   "bytes": 647,
+   "sha256": "f8e3818b6ed75d795881f7ba587d440ec46da4fb9e317e694a11e1c8bea4707e"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/img/menu_open.svg",
+   "bytes": 498,
+   "sha256": "fd2c1d72e0579fa3f4fbea5fde37c65d52d0dcc5979876f9d31a372bd5117e7d"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/img/search.svg",
+   "bytes": 606,
+   "sha256": "aba1bda6bfa0a8bcf858837e0a4a5960e425377580be4a1e6b121794fbba5421"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/img/switch.svg",
+   "bytes": 149,
+   "sha256": "a33bdacf7685f4492fef300f139f0fe966ee5a992e06ccf94dd77dff6e45d7c3"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/img/switch_white.svg",
+   "bytes": 149,
+   "sha256": "2834088def1431225ae751e1ce6924963b6b21ed1c0e59d16e5ae98c044f6c9b"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/img/teacher_hat.svg",
+   "bytes": 778,
+   "sha256": "66788fbb3a57a12f5be7cf2f0efc93387dc15c80822970e9fe0ce08e94d02764"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/style.css",
+   "bytes": 28495,
+   "sha256": "d533f15806d443870a2443be9f31b925b6b4711238c1d8005a08a314a079e79c"
+  },
+  {
+   "path": "eXeLearning/UT1/theme/style.js",
+   "bytes": 5431,
+   "sha256": "81181711d122ce11fca36f6b4da12d7a490c5db7f0cea4991b13895107d6ab34"
+  },
+  {
+   "path": "eXeLearning/UT2/content/css/base.css",
+   "bytes": 13032,
+   "sha256": "5aa174d9816666e562ae9fb861e65be5d2e287c9b5216ef1ec0cf81b2ddd1cce"
+  },
+  {
+   "path": "eXeLearning/UT2/content/img/exe_powered_logo.png",
+   "bytes": 1996,
+   "sha256": "1851550bc5f459142bfb132fbb150e6b3fa77036f4692e4b955d2e12d95e859c"
+  },
+  {
+   "path": "eXeLearning/UT2/content/resources/mceclip0_1.png",
+   "bytes": 78713,
+   "sha256": "5f0618cb02b88fdf1437c4fb23f003c61d5fcd33925bc58bb8ff8f1de9b3cd7b"
+  },
+  {
+   "path": "eXeLearning/UT2/content/resources/mceclip1.png",
+   "bytes": 82396,
+   "sha256": "0b7083769701f7ad0304b3b6da5ab6d45de66a12148478af0012ac44db38c425"
+  },
+  {
+   "path": "eXeLearning/UT2/content/resources/mceclip10.png",
+   "bytes": 121740,
+   "sha256": "546b1c61101ce61cd1e7ea2e0ccb9501bd4a9e6848d512489e5198baa7ea34a8"
+  },
+  {
+   "path": "eXeLearning/UT2/content/resources/mceclip11.png",
+   "bytes": 30555,
+   "sha256": "6ee4900971d5f94499d899c9d008d5d4d9c57db3af4a52d2bc0a066a3ea4ea22"
+  },
+  {
+   "path": "eXeLearning/UT2/content/resources/mceclip12.png",
+   "bytes": 11809,
+   "sha256": "6c1347c8218da065f616f416a6c77297cbb12d8bcbd874b88b0b138b96dd9d0f"
+  },
+  {
+   "path": "eXeLearning/UT2/content/resources/mceclip14.png",
+   "bytes": 76592,
+   "sha256": "da579e144091688998917ac1cb9f77809908cab9bf72e41965e5db5a237bbf16"
+  },
+  {
+   "path": "eXeLearning/UT2/content/resources/mceclip15.png",
+   "bytes": 30282,
+   "sha256": "c46f56ac0427f22990bbe8b5e304ccabbb33e74d82f58f1624352a52267c7f75"
+  },
+  {
+   "path": "eXeLearning/UT2/content/resources/mceclip16.png",
+   "bytes": 51604,
+   "sha256": "e3d18667ae3227745dfdd573a8ba8889027bd8df09539b8eb5aaac9c193dcb40"
+  },
+  {
+   "path": "eXeLearning/UT2/content/resources/mceclip1_1.png",
+   "bytes": 68109,
+   "sha256": "8e90788a10b92162ffc69f4c26c17353da444628319b75b45916a5419c27c39c"
+  },
+  {
+   "path": "eXeLearning/UT2/content/resources/mceclip2_1.png",
+   "bytes": 13696,
+   "sha256": "d5312fde850cb64fd2b666d76661b5977c7082765a6792c9d04fd71bd515337a"
+  },
+  {
+   "path": "eXeLearning/UT2/content/resources/mceclip3.png",
+   "bytes": 69159,
+   "sha256": "abf472e5668040b73a25c913b8f0ac47463a1b11bf3db7d4633604017511d115"
+  },
+  {
+   "path": "eXeLearning/UT2/content/resources/mceclip3_1.png",
+   "bytes": 13384,
+   "sha256": "88fced56681be7fcd797d983cf359c981ca31195e8174f896148fdfcf5c346b7"
+  },
+  {
+   "path": "eXeLearning/UT2/content/resources/mceclip4.png",
+   "bytes": 181677,
+   "sha256": "9038c49b8e6a0627adb7eafdfc6dd9165568490841f4df633c09d162515cdbb9"
+  },
+  {
+   "path": "eXeLearning/UT2/content/resources/mceclip5.png",
+   "bytes": 17001,
+   "sha256": "453182756e47e5a3b19d6b78b9c17a7925ac3b31c1f7731005b9a944b51743b4"
+  },
+  {
+   "path": "eXeLearning/UT2/content/resources/mceclip6.png",
+   "bytes": 15965,
+   "sha256": "72ade0d217bf4680110ce437d4cf875a5108981871ecf3db45c0972da789704e"
+  },
+  {
+   "path": "eXeLearning/UT2/content/resources/mceclip7.png",
+   "bytes": 76722,
+   "sha256": "671dbda13e25c8df8ae2f108a61fb14c4b685d3edf87b6f902af9c4dd233a42b"
+  },
+  {
+   "path": "eXeLearning/UT2/content/resources/mceclip8.png",
+   "bytes": 60519,
+   "sha256": "9b951e8ceee203a2736d109d4d3b4592590987bfaf5efc3e600547ff03ae66a1"
+  },
+  {
+   "path": "eXeLearning/UT2/content/resources/mceclip9.png",
+   "bytes": 145939,
+   "sha256": "6dbae2cecc23ed369266351d491e9d665877f85f76c40715c20629b1de729041"
+  },
+  {
+   "path": "eXeLearning/UT2/html/codigo.html",
+   "bytes": 25351,
+   "sha256": "27e99177f918bc8b5098c6c9c966d7511c7acc130e0e35852ebef22eff5345f4"
+  },
+  {
+   "path": "eXeLearning/UT2/html/estados-de-un-hilo.html",
+   "bytes": 5849,
+   "sha256": "c1fbcb7707606454b4b806cd7af50c2492030851c00235682c4cb6c897c66e99"
+  },
+  {
+   "path": "eXeLearning/UT2/html/flujos-de-ejecucion.html",
+   "bytes": 6721,
+   "sha256": "a2d3d69dba82fbd66d87d563c8265c526f99c148fcaa542080f71da3ba544916"
+  },
+  {
+   "path": "eXeLearning/UT2/html/hilo.html",
+   "bytes": 9596,
+   "sha256": "80a19b63269eee67a2229a57935e3127bbab35f7cc51eff354e8d947ad78e4e3"
+  },
+  {
+   "path": "eXeLearning/UT2/idevices/text/text.css",
+   "bytes": 342,
+   "sha256": "403c3d882ea8b2c71600ebd5c543a8a77bd32d241b9075ee0abe229df68e76c2"
+  },
+  {
+   "path": "eXeLearning/UT2/idevices/text/text.js",
+   "bytes": 8211,
+   "sha256": "180adc1036ea89419c33088f1ec9d3c2d3341125753de1a24b235ae9b3263f86"
+  },
+  {
+   "path": "eXeLearning/UT2/index.html",
+   "bytes": 4387,
+   "sha256": "b84beebd143f5116083a65fb0b0a6c2e35c6b112a3ec99e2bea3e0cb913cb471"
+  },
+  {
+   "path": "eXeLearning/UT2/libs/bootstrap/bootstrap.bundle.min.js",
+   "bytes": 80743,
+   "sha256": "cb789b7cec81aa580177e1b3c0561011539974d243d3a1de0d78a1a278015cab"
+  },
+  {
+   "path": "eXeLearning/UT2/libs/bootstrap/bootstrap.min.css",
+   "bytes": 232018,
+   "sha256": "a31a97d0b41c95bbebb09b7c2329a4c672129f8369d96cb6ad8f638e84250c48"
+  },
+  {
+   "path": "eXeLearning/UT2/libs/common.js",
+   "bytes": 115416,
+   "sha256": "63f0a652e009f31210028ad0ed6e4b4ca50c04e2bf5575a6e166e0a36374bdb5"
+  },
+  {
+   "path": "eXeLearning/UT2/libs/common_i18n.js",
+   "bytes": 3377,
+   "sha256": "b324b4146dfc138a3e8a293549c8eec0fb0f35aa7a26a9868dd4a5e610a19d8f"
+  },
+  {
+   "path": "eXeLearning/UT2/libs/exe_effects/exe_effects.css",
+   "bytes": 7768,
+   "sha256": "830ae6818e7823a4fb3f9b67483509fb21d9b9b83ea990ec835ef7fb552dfe95"
+  },
+  {
+   "path": "eXeLearning/UT2/libs/exe_effects/exe_effects.js",
+   "bytes": 29690,
+   "sha256": "32ab3ae24285105b86326cbfc0bbc1e905f669eefd8bea96280da49a54b234bf"
+  },
+  {
+   "path": "eXeLearning/UT2/libs/exe_export.js",
+   "bytes": 33609,
+   "sha256": "9ae98cbfaaccb77a20f1fae346634ec6b038f09b0ecb939d482436a3a2fd7f40"
+  },
+  {
+   "path": "eXeLearning/UT2/libs/exe_tooltips/exe_tooltips.js",
+   "bytes": 7904,
+   "sha256": "f325c2e631500c26eaed4979c458e3b21f1c0763abe5988a09c92e3f9b0af4b1"
+  },
+  {
+   "path": "eXeLearning/UT2/libs/exe_tooltips/imagesloaded.pkg.min.js",
+   "bytes": 7022,
+   "sha256": "b84955de59cef43ef5a3fb7c9a3796e2869927c855e3eb40cd510009335f7f79"
+  },
+  {
+   "path": "eXeLearning/UT2/libs/exe_tooltips/jquery.qtip.min.css",
+   "bytes": 12681,
+   "sha256": "d8fac3f7f3e2943abfd00bfd8a3de1d7709d5cfd69c426a8cf2c85cd1211aa9d"
+  },
+  {
+   "path": "eXeLearning/UT2/libs/exe_tooltips/jquery.qtip.min.js",
+   "bytes": 155473,
+   "sha256": "6c7dcde0becd51a993e935cbbb9d510d505d57f6bd32edac285e3459c4e2b1d5"
+  },
+  {
+   "path": "eXeLearning/UT2/libs/favicon.ico",
+   "bytes": 2889,
+   "sha256": "bee8c9fbb84fcb45bf0382a4b35e00d8724b05f5a6f23fdef6d4292549f24107"
+  },
+  {
+   "path": "eXeLearning/UT2/libs/jquery/jquery.min.js",
+   "bytes": 87533,
+   "sha256": "fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/fonts/Inter-Bold.woff",
+   "bytes": 143100,
+   "sha256": "57027b1c72507c75cf9fc21dcbbbd4366f01901b598764cb8703dfa4988a60ca"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/fonts/Inter-Bold.woff2",
+   "bytes": 114840,
+   "sha256": "fa888127b6da015b65569f0351f3b5c391ad928904951f1c20e9f8462a8d95ea"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/fonts/Inter-BoldItalic.woff",
+   "bytes": 149808,
+   "sha256": "133ac2ded104fcb51673192344d2717cfb28dfaee043e1b61a6af5469549a99c"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/fonts/Inter-BoldItalic.woff2",
+   "bytes": 121500,
+   "sha256": "4a10532d76c90c4597c0ad4bfc9284600e597d3012dd1ec16c1d44e0ad0058ab"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/fonts/Inter-Italic.woff",
+   "bytes": 181100,
+   "sha256": "223eb91a8ca9e71aaaf6f55c76ae3c66802a08eb606f74ea8262f8ac080b434d"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/fonts/Inter-Italic.woff2",
+   "bytes": 117700,
+   "sha256": "2d078cb3bc8f934740d53b39dd23b0678f2f97477e49ec785dd9d8acd8b96bfc"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/fonts/Inter-Regular.woff",
+   "bytes": 172268,
+   "sha256": "6970c68c9faa14c21cfe44f5bdc6567118f65840931ab50caa405e210fe73bc7"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/fonts/Inter-Regular.woff2",
+   "bytes": 111268,
+   "sha256": "e06f6b1bc553aaea4e4668023ed0ab0a147129c3107f511bc7d03d361b0ae085"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/icons/activity.svg",
+   "bytes": 554,
+   "sha256": "bf7cdf20f4ff74f76f591a38f66f85bc3a6ce57d10019d33d81a2c94d58152e5"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/icons/alert.svg",
+   "bytes": 822,
+   "sha256": "5e324c76997696f9a69461abb4617d068f4d28c55648ab63ee48227be77da031"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/icons/ask.svg",
+   "bytes": 807,
+   "sha256": "2e812240e5ae7e2140cb360abcb731743cd05a8b694618d0115c12f3e03dd699"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/icons/book.svg",
+   "bytes": 1082,
+   "sha256": "725d6e3069f9f7e15c95bc1873febd58b7a40757855f132970f39402d016d09f"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/icons/info.svg",
+   "bytes": 775,
+   "sha256": "bfe272bdb6ad70ad43678447b531507b3001b1c411d64d85d7b831432ef20764"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/icons/think.svg",
+   "bytes": 832,
+   "sha256": "f496e534ac5996f2ff7f90dfe9a92c71d91813b9b6ffab345dfe9e3c91651255"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/img/arrow.svg",
+   "bytes": 309,
+   "sha256": "6b1e5d1f5ebab9600deb13fd0f8fd39dc56f287ccff25d20758e93c90d8904a2"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/img/arrow_back.svg",
+   "bytes": 440,
+   "sha256": "3bf7fce0ebb07b54b084c2c1ba8e3ddc93de37f8816999a6f745cfc1e574080c"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/img/arrow_down.svg",
+   "bytes": 206,
+   "sha256": "93955f84e267198bd887154fb876cd43fec31b387047432363680a023fe897c3"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/img/arrow_down_white.svg",
+   "bytes": 203,
+   "sha256": "4102f3f96a832dd388ae3eea19f4eeb7c98b6eb3b52d34d46389303d6ef94c94"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/img/arrow_forward.svg",
+   "bytes": 453,
+   "sha256": "de94c9e4322d82d5fe0b57b89302e2b225a512ca06eab46f0fac5b44c2d3b7bf"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/img/arrow_up_white.svg",
+   "bytes": 306,
+   "sha256": "d53eec31378a945f7d5475115faa73eeaaefa186eab7eb2019c6b37ee232886e"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/img/book.svg",
+   "bytes": 913,
+   "sha256": "8e91bfd692ed543d0a4924b61148d0ec033b18d03ee9b4395d1ad0bb48401b9c"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/img/book_color.svg",
+   "bytes": 910,
+   "sha256": "605cb89251ea52cdedc1b5b1f34df4b740ffd8a05848b53b9f210d4a208959b2"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/img/icons.png",
+   "bytes": 2997,
+   "sha256": "5047f7dd1844ade9a0c7801a82b4d2bc1fd05fef9b43956d8782958f3871c86f"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/img/licenses.gif",
+   "bytes": 1916,
+   "sha256": "0ec5267ecf464c437ac59afd6d27efde9ec0977c938563d3f69f65473a7cbc28"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/img/menu_closed.svg",
+   "bytes": 647,
+   "sha256": "f8e3818b6ed75d795881f7ba587d440ec46da4fb9e317e694a11e1c8bea4707e"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/img/menu_open.svg",
+   "bytes": 498,
+   "sha256": "fd2c1d72e0579fa3f4fbea5fde37c65d52d0dcc5979876f9d31a372bd5117e7d"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/img/search.svg",
+   "bytes": 606,
+   "sha256": "aba1bda6bfa0a8bcf858837e0a4a5960e425377580be4a1e6b121794fbba5421"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/img/switch.svg",
+   "bytes": 149,
+   "sha256": "a33bdacf7685f4492fef300f139f0fe966ee5a992e06ccf94dd77dff6e45d7c3"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/img/switch_white.svg",
+   "bytes": 149,
+   "sha256": "2834088def1431225ae751e1ce6924963b6b21ed1c0e59d16e5ae98c044f6c9b"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/img/teacher_hat.svg",
+   "bytes": 778,
+   "sha256": "66788fbb3a57a12f5be7cf2f0efc93387dc15c80822970e9fe0ce08e94d02764"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/style.css",
+   "bytes": 28495,
+   "sha256": "d533f15806d443870a2443be9f31b925b6b4711238c1d8005a08a314a079e79c"
+  },
+  {
+   "path": "eXeLearning/UT2/theme/style.js",
+   "bytes": 5431,
+   "sha256": "81181711d122ce11fca36f6b4da12d7a490c5db7f0cea4991b13895107d6ab34"
+  },
+  {
+   "path": "eXeLearning/UT3/content/css/base.css",
+   "bytes": 13032,
+   "sha256": "5aa174d9816666e562ae9fb861e65be5d2e287c9b5216ef1ec0cf81b2ddd1cce"
+  },
+  {
+   "path": "eXeLearning/UT3/content/img/exe_powered_logo.png",
+   "bytes": 1996,
+   "sha256": "1851550bc5f459142bfb132fbb150e6b3fa77036f4692e4b955d2e12d95e859c"
+  },
+  {
+   "path": "eXeLearning/UT3/content/resources/mceclip0.png",
+   "bytes": 41704,
+   "sha256": "149184d327dff7a1989cdea4a9457fcd0a69fbf98c5acd392b6ec07717968447"
+  },
+  {
+   "path": "eXeLearning/UT3/content/resources/mceclip2.png",
+   "bytes": 142954,
+   "sha256": "1cd17d04f38d147d6fc69e247bbe4b923a0420eef98ea496975db25c379a90a3"
+  },
+  {
+   "path": "eXeLearning/UT3/content/resources/mceclip3.png",
+   "bytes": 159585,
+   "sha256": "1220b6afa78490fc17a067895a3f9e5791b488d3606f8dc31252de2500538e49"
+  },
+  {
+   "path": "eXeLearning/UT3/content/resources/mceclip4.png",
+   "bytes": 39509,
+   "sha256": "d4bac6e8223e08c513b937dfa4d64522f6c8807046922f17510f187407d01f87"
+  },
+  {
+   "path": "eXeLearning/UT3/content/resources/mceclip5.png",
+   "bytes": 47422,
+   "sha256": "6f781af30b00884c7c00428396a29ae4f2e51c15a19fe81573c3751b018b6cf6"
+  },
+  {
+   "path": "eXeLearning/UT3/html/clientesockettcp.html",
+   "bytes": 6910,
+   "sha256": "5775e7f24e711c866497a6064d6308c0885f77be7ee554f86111e739819951fa"
+  },
+  {
+   "path": "eXeLearning/UT3/html/clientesocketudp.html",
+   "bytes": 5330,
+   "sha256": "81a05fac61492f80298b2dce64d17cfd2d7695703e4193e495671c2e3b22ccbb"
+  },
+  {
+   "path": "eXeLearning/UT3/html/conexiones-tcp-y-udp.html",
+   "bytes": 5828,
+   "sha256": "b52907bd7feff79669bac8d35c7925cf6ee357a1ddb257f89391f94829d9058b"
+  },
+  {
+   "path": "eXeLearning/UT3/html/dns.html",
+   "bytes": 5929,
+   "sha256": "f7f798dbfacdb5041461aa6bcf4f06e0ec47d8e28336c5fb85329da7860c8a4d"
+  },
+  {
+   "path": "eXeLearning/UT3/html/flujos-de-entrada-y-salida.html",
+   "bytes": 5907,
+   "sha256": "d91c5d9b3ecd660849d9a9e87a4e5112da99393d4b53020dd1e0d023494690b3"
+  },
+  {
+   "path": "eXeLearning/UT3/html/modelo-tcpip.html",
+   "bytes": 6915,
+   "sha256": "642e1d1e6b3c3e2f392f540fd7cc5c4f9f2fcef3054b8a07eb782e6440937fb2"
+  },
+  {
+   "path": "eXeLearning/UT3/html/modelos-de-comunicacion.html",
+   "bytes": 5412,
+   "sha256": "03ec9dd59e7477872cece74b00275144c91f3c568cc7d317c926237fc7fb054a"
+  },
+  {
+   "path": "eXeLearning/UT3/html/puertos.html",
+   "bytes": 5910,
+   "sha256": "abc679d2cd20eaac8a6326b5321a70a563aee60303e007cf03770b3c235a894b"
+  },
+  {
+   "path": "eXeLearning/UT3/html/servidorsockettcp.html",
+   "bytes": 7499,
+   "sha256": "182a7cbc1394033fd5d51c611d266587ccadc294d09fd8e9e041eb5d1e90e72c"
+  },
+  {
+   "path": "eXeLearning/UT3/html/servidorsocketudp.html",
+   "bytes": 5310,
+   "sha256": "0570f39a786e1f6b4e53f76d00fc72928916e338e7b9450893a7310d386aa359"
+  },
+  {
+   "path": "eXeLearning/UT3/html/socket-tcp.html",
+   "bytes": 5610,
+   "sha256": "ce51b32800fdb0722e5daefdd476ac6fa185da8efd04bad6b4555aa708f88a6e"
+  },
+  {
+   "path": "eXeLearning/UT3/html/sockets.html",
+   "bytes": 5780,
+   "sha256": "b0d3f471516c9fbd7b0a66c75f92e6a757276e5f1f232c6255a2b52eb4541876"
+  },
+  {
+   "path": "eXeLearning/UT3/html/socketsudp.html",
+   "bytes": 5074,
+   "sha256": "ec77b84bb497e1ed098fc56352f29bdb9fbc27dcae8bedec6b4cabedd3df2ee7"
+  },
+  {
+   "path": "eXeLearning/UT3/html/tcpip.html",
+   "bytes": 6092,
+   "sha256": "0fba86057003143aeea7ec5cea6d6c6cd4a07ce594341b5711063145b53b65ab"
+  },
+  {
+   "path": "eXeLearning/UT3/idevices/text/text.css",
+   "bytes": 342,
+   "sha256": "403c3d882ea8b2c71600ebd5c543a8a77bd32d241b9075ee0abe229df68e76c2"
+  },
+  {
+   "path": "eXeLearning/UT3/idevices/text/text.js",
+   "bytes": 8211,
+   "sha256": "180adc1036ea89419c33088f1ec9d3c2d3341125753de1a24b235ae9b3263f86"
+  },
+  {
+   "path": "eXeLearning/UT3/index.html",
+   "bytes": 4965,
+   "sha256": "531ba58926826ec027d61df57bd6e6ce8abf6982242b203ceafd64b80268d291"
+  },
+  {
+   "path": "eXeLearning/UT3/libs/bootstrap/bootstrap.bundle.min.js",
+   "bytes": 80743,
+   "sha256": "cb789b7cec81aa580177e1b3c0561011539974d243d3a1de0d78a1a278015cab"
+  },
+  {
+   "path": "eXeLearning/UT3/libs/bootstrap/bootstrap.min.css",
+   "bytes": 232018,
+   "sha256": "a31a97d0b41c95bbebb09b7c2329a4c672129f8369d96cb6ad8f638e84250c48"
+  },
+  {
+   "path": "eXeLearning/UT3/libs/common.js",
+   "bytes": 115416,
+   "sha256": "63f0a652e009f31210028ad0ed6e4b4ca50c04e2bf5575a6e166e0a36374bdb5"
+  },
+  {
+   "path": "eXeLearning/UT3/libs/common_i18n.js",
+   "bytes": 3377,
+   "sha256": "b324b4146dfc138a3e8a293549c8eec0fb0f35aa7a26a9868dd4a5e610a19d8f"
+  },
+  {
+   "path": "eXeLearning/UT3/libs/exe_effects/exe_effects.css",
+   "bytes": 7768,
+   "sha256": "830ae6818e7823a4fb3f9b67483509fb21d9b9b83ea990ec835ef7fb552dfe95"
+  },
+  {
+   "path": "eXeLearning/UT3/libs/exe_effects/exe_effects.js",
+   "bytes": 29690,
+   "sha256": "32ab3ae24285105b86326cbfc0bbc1e905f669eefd8bea96280da49a54b234bf"
+  },
+  {
+   "path": "eXeLearning/UT3/libs/exe_export.js",
+   "bytes": 33609,
+   "sha256": "9ae98cbfaaccb77a20f1fae346634ec6b038f09b0ecb939d482436a3a2fd7f40"
+  },
+  {
+   "path": "eXeLearning/UT3/libs/exe_tooltips/exe_tooltips.js",
+   "bytes": 7904,
+   "sha256": "f325c2e631500c26eaed4979c458e3b21f1c0763abe5988a09c92e3f9b0af4b1"
+  },
+  {
+   "path": "eXeLearning/UT3/libs/exe_tooltips/imagesloaded.pkg.min.js",
+   "bytes": 7022,
+   "sha256": "b84955de59cef43ef5a3fb7c9a3796e2869927c855e3eb40cd510009335f7f79"
+  },
+  {
+   "path": "eXeLearning/UT3/libs/exe_tooltips/jquery.qtip.min.css",
+   "bytes": 12681,
+   "sha256": "d8fac3f7f3e2943abfd00bfd8a3de1d7709d5cfd69c426a8cf2c85cd1211aa9d"
+  },
+  {
+   "path": "eXeLearning/UT3/libs/exe_tooltips/jquery.qtip.min.js",
+   "bytes": 155473,
+   "sha256": "6c7dcde0becd51a993e935cbbb9d510d505d57f6bd32edac285e3459c4e2b1d5"
+  },
+  {
+   "path": "eXeLearning/UT3/libs/favicon.ico",
+   "bytes": 2889,
+   "sha256": "bee8c9fbb84fcb45bf0382a4b35e00d8724b05f5a6f23fdef6d4292549f24107"
+  },
+  {
+   "path": "eXeLearning/UT3/libs/jquery/jquery.min.js",
+   "bytes": 87533,
+   "sha256": "fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a"
+  },
+  {
+   "path": "eXeLearning/UT3/theme/icons/activity.png",
+   "bytes": 1880,
+   "sha256": "270fa5c945f2de6b02b72e834b9f662b1b3af27d41de453f5d44385b22bda6a7"
+  },
+  {
+   "path": "eXeLearning/UT3/theme/icons/ask.png",
+   "bytes": 2275,
+   "sha256": "519785dcce1b9b873fb31c497dba65a0c7f2b208680c6215f30fe942227c4fdc"
+  },
+  {
+   "path": "eXeLearning/UT3/theme/icons/book.png",
+   "bytes": 3135,
+   "sha256": "7baa5f56bae4c2eebcf391c24099486d85f641603ff1683dfb35524de1c8ce2c"
+  },
+  {
+   "path": "eXeLearning/UT3/theme/icons/draw.png",
+   "bytes": 2175,
+   "sha256": "9716dc21a6287238df3932bd0b379efd6c5e2ad2b2dddc89d1ebd61d5271622a"
+  },
+  {
+   "path": "eXeLearning/UT3/theme/icons/geography.png",
+   "bytes": 2578,
+   "sha256": "9796f4412e244323c19d654863eb104b10afffe8b9731ccbc703a0351f587694"
+  },
+  {
+   "path": "eXeLearning/UT3/theme/icons/think.png",
+   "bytes": 2070,
+   "sha256": "22f4232d69717c7188a093937bd73a265ba4fb3a02e1cc9b6e13adc29476195c"
+  },
+  {
+   "path": "eXeLearning/UT3/theme/img/icons.png",
+   "bytes": 2997,
+   "sha256": "5047f7dd1844ade9a0c7801a82b4d2bc1fd05fef9b43956d8782958f3871c86f"
+  },
+  {
+   "path": "eXeLearning/UT3/theme/img/licenses.gif",
+   "bytes": 1916,
+   "sha256": "0ec5267ecf464c437ac59afd6d27efde9ec0977c938563d3f69f65473a7cbc28"
+  },
+  {
+   "path": "eXeLearning/UT3/theme/style.css",
+   "bytes": 13759,
+   "sha256": "5244d5b1da40866c6fc20cbd6a19f99c52e7bbedb3cba83bf18be2ff59e6925d"
+  },
+  {
+   "path": "eXeLearning/UT3/theme/style.js",
+   "bytes": 4307,
+   "sha256": "793a3ab9fb8dadb78e7c08b78f96db93e3f5e3e14d8d2babf9dd3a0977e43be0"
+  },
+  {
+   "path": "estudio/Herreria.png",
+   "bytes": 61262,
+   "sha256": "3bb59dd69c96850197e472be2a084322ab2ac99e741b5507120c6dee42dc0260"
+  },
+  {
+   "path": "estudio/Herrería - Enunciado.md",
+   "bytes": 1542,
+   "sha256": "8d8dddbdf1a8ce88abab3a7d37747fd5f975ed95cb7dc2c8fda018c9b66046c0"
+  },
+  {
+   "path": "estudio/Imagenes-programacion/image1.png",
+   "bytes": 14092,
+   "sha256": "e8508f4a8a3e7da6c3c88fb9b91e17bb3c1ae5fc5e734bf5eff09c6d56207097"
+  },
+  {
+   "path": "estudio/Imagenes-programacion/image2.png",
+   "bytes": 2039,
+   "sha256": "eac18394918f53ec5f6780b8fb17cf2291debf248e50cbc01552a7fae00cb966"
+  },
+  {
+   "path": "estudio/Imagenes-programacion/image20.png",
+   "bytes": 2039,
+   "sha256": "eac18394918f53ec5f6780b8fb17cf2291debf248e50cbc01552a7fae00cb966"
+  },
+  {
+   "path": "estudio/Imagenes-programacion/image3.png",
+   "bytes": 21869,
+   "sha256": "552a96d912dacd2da4fff62b33a1feba8901331291c88f062eff882680a42fe1"
+  },
+  {
+   "path": "estudio/Imagenes-programacion/image30.png",
+   "bytes": 21869,
+   "sha256": "552a96d912dacd2da4fff62b33a1feba8901331291c88f062eff882680a42fe1"
+  },
+  {
+   "path": "estudio/Imagenes-programacion/image4.png",
+   "bytes": 5501,
+   "sha256": "2982a57c8a4d8bfc4299441d170fc4f50ea57ec1f9882416860ae9407512d1eb"
+  },
+  {
+   "path": "estudio/Imagenes-programacion/image40.png",
+   "bytes": 5501,
+   "sha256": "2982a57c8a4d8bfc4299441d170fc4f50ea57ec1f9882416860ae9407512d1eb"
+  },
+  {
+   "path": "estudio/Imagenes-programacion/image5.png",
+   "bytes": 8288,
+   "sha256": "63f29328291c386022eb09a32f93dc9f8cfbdf7132cf819c0bd1e5602e3f19c3"
+  },
+  {
+   "path": "estudio/Imagenes-programacion/image50.png",
+   "bytes": 8288,
+   "sha256": "63f29328291c386022eb09a32f93dc9f8cfbdf7132cf819c0bd1e5602e3f19c3"
+  },
+  {
+   "path": "estudio/Pizzeria.png",
+   "bytes": 94869,
+   "sha256": "fd539a6bbf2542b8b71b7f3f33a29fe23cf1a61fa4f082283a21796dd8b7ce99"
+  },
+  {
+   "path": "estudio/Pizzería - Enunciado.md",
+   "bytes": 1495,
+   "sha256": "5883bf7b0dc21236e43be2b5c372a2683b3f9eb1fb4cb72041fae75c3e274d72"
+  },
+  {
+   "path": "estudio/Programación didáctica.md",
+   "bytes": 43371,
+   "sha256": "7044edd10429502d62265bf6abe845791625372a908d1ca0c43794c99e33b2ee"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/02fbdb516e2e-bootstrap.min.css",
+   "bytes": 232018,
+   "sha256": "a31a97d0b41c95bbebb09b7c2329a4c672129f8369d96cb6ad8f638e84250c48"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/04d95ab1bef7-Inter-BoldItalic.woff2",
+   "bytes": 121500,
+   "sha256": "4a10532d76c90c4597c0ad4bfc9284600e597d3012dd1ec16c1d44e0ad0058ab"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/0c59c98bde66-menu_closed.svg",
+   "bytes": 647,
+   "sha256": "f8e3818b6ed75d795881f7ba587d440ec46da4fb9e317e694a11e1c8bea4707e"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/1da9a0a67e5b-menu_open.svg",
+   "bytes": 498,
+   "sha256": "fd2c1d72e0579fa3f4fbea5fde37c65d52d0dcc5979876f9d31a372bd5117e7d"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/25f15e2ba2cf-switch_white.svg",
+   "bytes": 149,
+   "sha256": "2834088def1431225ae751e1ce6924963b6b21ed1c0e59d16e5ae98c044f6c9b"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/279578e229ea-licenses.gif",
+   "bytes": 1916,
+   "sha256": "0ec5267ecf464c437ac59afd6d27efde9ec0977c938563d3f69f65473a7cbc28"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/2b63294f5bec-Inter-Italic.woff",
+   "bytes": 181100,
+   "sha256": "223eb91a8ca9e71aaaf6f55c76ae3c66802a08eb606f74ea8262f8ac080b434d"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/43e202ffcfcb-Inter-Italic.woff2",
+   "bytes": 117700,
+   "sha256": "2d078cb3bc8f934740d53b39dd23b0678f2f97477e49ec785dd9d8acd8b96bfc"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/4a519202ab4d-teacher_hat.svg",
+   "bytes": 778,
+   "sha256": "66788fbb3a57a12f5be7cf2f0efc93387dc15c80822970e9fe0ce08e94d02764"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/4d0fb46cdf81-icons.png",
+   "bytes": 2997,
+   "sha256": "5047f7dd1844ade9a0c7801a82b4d2bc1fd05fef9b43956d8782958f3871c86f"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/5679a832c5f3-arrow.svg",
+   "bytes": 309,
+   "sha256": "6b1e5d1f5ebab9600deb13fd0f8fd39dc56f287ccff25d20758e93c90d8904a2"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/5888df5f7822-base.css",
+   "bytes": 13040,
+   "sha256": "0121afea6d76f718529687e8ab53f54eccee8fc8014d6586e86ed0dc4c94497f"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/5d29a62f9a77-ask.svg",
+   "bytes": 807,
+   "sha256": "2e812240e5ae7e2140cb360abcb731743cd05a8b694618d0115c12f3e03dd699"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/5eeac9101545-search.svg",
+   "bytes": 606,
+   "sha256": "aba1bda6bfa0a8bcf858837e0a4a5960e425377580be4a1e6b121794fbba5421"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/605747a16730-arrow_up_white.svg",
+   "bytes": 306,
+   "sha256": "d53eec31378a945f7d5475115faa73eeaaefa186eab7eb2019c6b37ee232886e"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/95387ce0cd71-Inter-BoldItalic.woff",
+   "bytes": 149808,
+   "sha256": "133ac2ded104fcb51673192344d2717cfb28dfaee043e1b61a6af5469549a99c"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/95627266d043-text.css",
+   "bytes": 342,
+   "sha256": "403c3d882ea8b2c71600ebd5c543a8a77bd32d241b9075ee0abe229df68e76c2"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/973b8726a177-Inter-Regular.woff",
+   "bytes": 172268,
+   "sha256": "6970c68c9faa14c21cfe44f5bdc6567118f65840931ab50caa405e210fe73bc7"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/9e3c6f591ad2-arrow_down.svg",
+   "bytes": 206,
+   "sha256": "93955f84e267198bd887154fb876cd43fec31b387047432363680a023fe897c3"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/a0cd3b1c2833-Inter-Bold.woff2",
+   "bytes": 114840,
+   "sha256": "fa888127b6da015b65569f0351f3b5c391ad928904951f1c20e9f8462a8d95ea"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/aa43e85c1c2a-info.svg",
+   "bytes": 775,
+   "sha256": "bfe272bdb6ad70ad43678447b531507b3001b1c411d64d85d7b831432ef20764"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/b170f69ea6ee-arrow_down_white.svg",
+   "bytes": 203,
+   "sha256": "4102f3f96a832dd388ae3eea19f4eeb7c98b6eb3b52d34d46389303d6ef94c94"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/b28d4bcbbd48-Inter-Regular.woff2",
+   "bytes": 111268,
+   "sha256": "e06f6b1bc553aaea4e4668023ed0ab0a147129c3107f511bc7d03d361b0ae085"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/b75b327ccbd2-Inter-Bold.woff",
+   "bytes": 143100,
+   "sha256": "57027b1c72507c75cf9fc21dcbbbd4366f01901b598764cb8703dfa4988a60ca"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/cc688f85500f-book_color.svg",
+   "bytes": 910,
+   "sha256": "605cb89251ea52cdedc1b5b1f34df4b740ffd8a05848b53b9f210d4a208959b2"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/cc7297b1116e-arrow_back.svg",
+   "bytes": 440,
+   "sha256": "3bf7fce0ebb07b54b084c2c1ba8e3ddc93de37f8816999a6f745cfc1e574080c"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/ce6542baf06a-book.svg",
+   "bytes": 913,
+   "sha256": "8e91bfd692ed543d0a4924b61148d0ec033b18d03ee9b4395d1ad0bb48401b9c"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/d048d6fce1a7-exe_powered_logo.png",
+   "bytes": 1996,
+   "sha256": "1851550bc5f459142bfb132fbb150e6b3fa77036f4692e4b955d2e12d95e859c"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/e1b7c4761ee3-style.css",
+   "bytes": 28886,
+   "sha256": "3e057f19f9a3e36c2a8f929a0277d9f1d1011228c3311c854501394ac2fe44e9"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/e58bbedbffab-switch.svg",
+   "bytes": 149,
+   "sha256": "a33bdacf7685f4492fef300f139f0fe966ee5a992e06ccf94dd77dff6e45d7c3"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/assets/f6dd257f6d4e-arrow_forward.svg",
+   "bytes": 453,
+   "sha256": "de94c9e4322d82d5fe0b57b89302e2b225a512ca06eab46f0fac5b44c2d3b7bf"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/contenido.html",
+   "bytes": 1490,
+   "sha256": "bb01c03e08d56ccc581d9664bb883dce1c71a451a8fc1448f89cbe8ef3806eaa"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/contenido.md",
+   "bytes": 559,
+   "sha256": "e49e14a967efa55c1292e7695990b03aee2347df4ec742566b3bd2827cd1770a"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/recurso-6797ccd6ba.html",
+   "bytes": 6132,
+   "sha256": "e827544daa1bb44fc970a23e03a4b8703f465e1db92b9874cf3cc63e74dae50d"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198982-UT1 Archivo/recurso-6797ccd6ba.md",
+   "bytes": 2942,
+   "sha256": "5414f71df29e2a0001e6888a35980ff55f46eda536c962acada6f649bc22487b"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/0994ff493c94-bootstrap.min.css",
+   "bytes": 232018,
+   "sha256": "a31a97d0b41c95bbebb09b7c2329a4c672129f8369d96cb6ad8f638e84250c48"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/103039be0c60-switch.svg",
+   "bytes": 149,
+   "sha256": "a33bdacf7685f4492fef300f139f0fe966ee5a992e06ccf94dd77dff6e45d7c3"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/188be48a1238-Inter-Italic.woff",
+   "bytes": 181100,
+   "sha256": "223eb91a8ca9e71aaaf6f55c76ae3c66802a08eb606f74ea8262f8ac080b434d"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/1acc5e2a0500-arrow.svg",
+   "bytes": 309,
+   "sha256": "6b1e5d1f5ebab9600deb13fd0f8fd39dc56f287ccff25d20758e93c90d8904a2"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/22c4c6d71402-arrow_up_white.svg",
+   "bytes": 306,
+   "sha256": "d53eec31378a945f7d5475115faa73eeaaefa186eab7eb2019c6b37ee232886e"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/3699b5c82306-teacher_hat.svg",
+   "bytes": 778,
+   "sha256": "66788fbb3a57a12f5be7cf2f0efc93387dc15c80822970e9fe0ce08e94d02764"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/39aed0f4fd37-Inter-Italic.woff2",
+   "bytes": 117700,
+   "sha256": "2d078cb3bc8f934740d53b39dd23b0678f2f97477e49ec785dd9d8acd8b96bfc"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/43e4123ae645-style.css",
+   "bytes": 28886,
+   "sha256": "43ad12dae0e07b3e700f90c63f7be21a62f9fd015a479fe89ba58ac95e804297"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/4f46bbf24ddc-exe_powered_logo.png",
+   "bytes": 1996,
+   "sha256": "1851550bc5f459142bfb132fbb150e6b3fa77036f4692e4b955d2e12d95e859c"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/60ceca6d7b85-arrow_forward.svg",
+   "bytes": 453,
+   "sha256": "de94c9e4322d82d5fe0b57b89302e2b225a512ca06eab46f0fac5b44c2d3b7bf"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/61ada5c13854-menu_open.svg",
+   "bytes": 498,
+   "sha256": "fd2c1d72e0579fa3f4fbea5fde37c65d52d0dcc5979876f9d31a372bd5117e7d"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/66e1832f9244-arrow_back.svg",
+   "bytes": 440,
+   "sha256": "3bf7fce0ebb07b54b084c2c1ba8e3ddc93de37f8816999a6f745cfc1e574080c"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/6a25e5c2a5b3-jquery.qtip.min.css",
+   "bytes": 12681,
+   "sha256": "d8fac3f7f3e2943abfd00bfd8a3de1d7709d5cfd69c426a8cf2c85cd1211aa9d"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/6ed7b7dbe323-Inter-BoldItalic.woff2",
+   "bytes": 121500,
+   "sha256": "4a10532d76c90c4597c0ad4bfc9284600e597d3012dd1ec16c1d44e0ad0058ab"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/71fff57b0941-Inter-BoldItalic.woff",
+   "bytes": 149808,
+   "sha256": "133ac2ded104fcb51673192344d2717cfb28dfaee043e1b61a6af5469549a99c"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/7427e2baa99a-icons.png",
+   "bytes": 2997,
+   "sha256": "5047f7dd1844ade9a0c7801a82b4d2bc1fd05fef9b43956d8782958f3871c86f"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/7cd1d01af3d2-arrow_down.svg",
+   "bytes": 206,
+   "sha256": "93955f84e267198bd887154fb876cd43fec31b387047432363680a023fe897c3"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/9200230cfd0c-arrow_down_white.svg",
+   "bytes": 203,
+   "sha256": "4102f3f96a832dd388ae3eea19f4eeb7c98b6eb3b52d34d46389303d6ef94c94"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/9424007f59e3-book_color.svg",
+   "bytes": 910,
+   "sha256": "605cb89251ea52cdedc1b5b1f34df4b740ffd8a05848b53b9f210d4a208959b2"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/98b3647b31ad-Inter-Bold.woff2",
+   "bytes": 114840,
+   "sha256": "fa888127b6da015b65569f0351f3b5c391ad928904951f1c20e9f8462a8d95ea"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/b6dc64c0981e-info.svg",
+   "bytes": 775,
+   "sha256": "bfe272bdb6ad70ad43678447b531507b3001b1c411d64d85d7b831432ef20764"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/bb41335d4966-licenses.gif",
+   "bytes": 1916,
+   "sha256": "0ec5267ecf464c437ac59afd6d27efde9ec0977c938563d3f69f65473a7cbc28"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/bd18e5f0f2ab-book.svg",
+   "bytes": 913,
+   "sha256": "8e91bfd692ed543d0a4924b61148d0ec033b18d03ee9b4395d1ad0bb48401b9c"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/c73671110b42-text.css",
+   "bytes": 342,
+   "sha256": "403c3d882ea8b2c71600ebd5c543a8a77bd32d241b9075ee0abe229df68e76c2"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/c9574f93e1b5-switch_white.svg",
+   "bytes": 149,
+   "sha256": "2834088def1431225ae751e1ce6924963b6b21ed1c0e59d16e5ae98c044f6c9b"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/d91f39ed0363-menu_closed.svg",
+   "bytes": 647,
+   "sha256": "f8e3818b6ed75d795881f7ba587d440ec46da4fb9e317e694a11e1c8bea4707e"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/dc57b5433987-Inter-Bold.woff",
+   "bytes": 143100,
+   "sha256": "57027b1c72507c75cf9fc21dcbbbd4366f01901b598764cb8703dfa4988a60ca"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/dc68b501994a-Inter-Regular.woff2",
+   "bytes": 111268,
+   "sha256": "e06f6b1bc553aaea4e4668023ed0ab0a147129c3107f511bc7d03d361b0ae085"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/e0d3cb02b4e3-base.css",
+   "bytes": 13040,
+   "sha256": "ecdf9f7ed20c2c403ec955012d4dada111b0c20e2c923635f0f159369c19b7d1"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/e338992c0113-search.svg",
+   "bytes": 606,
+   "sha256": "aba1bda6bfa0a8bcf858837e0a4a5960e425377580be4a1e6b121794fbba5421"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/assets/f20d57f64a73-Inter-Regular.woff",
+   "bytes": 172268,
+   "sha256": "6970c68c9faa14c21cfe44f5bdc6567118f65840931ab50caa405e210fe73bc7"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/contenido.html",
+   "bytes": 1476,
+   "sha256": "169bfd4c61ccaf98cd0cc38238b3614a32e0c05eaeca5362df91e3b771a58d1a"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/contenido.md",
+   "bytes": 553,
+   "sha256": "22c47b590810705aa5c67cd371fb9dee65dfce47855122ee7c27cdfb937d542b"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/recurso-dd8ee2f2a4.html",
+   "bytes": 4454,
+   "sha256": "0d05c3e00a9638cdde7ae5d6a198f6e8a8d7ffe8597919c4af10b7dcc8878fb0"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198983-UT2 Archivo/recurso-dd8ee2f2a4.md",
+   "bytes": 1853,
+   "sha256": "c7e3625ff0677e9882426b47758d20f008aa81ee667396d3fc2335ab8bb4262d"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198984-UT3 Archivo/assets/1cd47d64c09a-text.css",
+   "bytes": 342,
+   "sha256": "403c3d882ea8b2c71600ebd5c543a8a77bd32d241b9075ee0abe229df68e76c2"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198984-UT3 Archivo/assets/28d60e4803b4-licenses.gif",
+   "bytes": 1916,
+   "sha256": "0ec5267ecf464c437ac59afd6d27efde9ec0977c938563d3f69f65473a7cbc28"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198984-UT3 Archivo/assets/66a32439cd77-base.css",
+   "bytes": 13040,
+   "sha256": "91d0a861fa0aae86b4c6c35d2bda447493d4cda30de10062a67752fba8e296ae"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198984-UT3 Archivo/assets/b6e8d79d03bf-exe_powered_logo.png",
+   "bytes": 1996,
+   "sha256": "1851550bc5f459142bfb132fbb150e6b3fa77036f4692e4b955d2e12d95e859c"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198984-UT3 Archivo/assets/cc5661992302-ask.png",
+   "bytes": 2275,
+   "sha256": "519785dcce1b9b873fb31c497dba65a0c7f2b208680c6215f30fe942227c4fdc"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198984-UT3 Archivo/assets/d27f866baa23-style.css",
+   "bytes": 13814,
+   "sha256": "7406365b0bf075520d8392f669b6e1a971ecae49965513220a671b429e6e8e14"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198984-UT3 Archivo/assets/ef07982b6758-icons.png",
+   "bytes": 2997,
+   "sha256": "5047f7dd1844ade9a0c7801a82b4d2bc1fd05fef9b43956d8782958f3871c86f"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198984-UT3 Archivo/assets/f0ca184b7f87-bootstrap.min.css",
+   "bytes": 232018,
+   "sha256": "a31a97d0b41c95bbebb09b7c2329a4c672129f8369d96cb6ad8f638e84250c48"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198984-UT3 Archivo/contenido.html",
+   "bytes": 1504,
+   "sha256": "0638e255db818fdc6ed207cb321891983d9c537597b8ae8b074a777a7418011b"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198984-UT3 Archivo/contenido.md",
+   "bytes": 568,
+   "sha256": "efca72b0de2b6be51880b4df11adcefb937d5438998977a80b0f2f7891e0611f"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198984-UT3 Archivo/recurso-7a2615d8dc.html",
+   "bytes": 6310,
+   "sha256": "31529d0efe92fc0b958df4b385a643bffa1ac4081420f64894a2baa7270e5154"
+  },
+  {
+   "path": "originales/Curso 2026-2027/198984-UT3 Archivo/recurso-7a2615d8dc.md",
+   "bytes": 3578,
+   "sha256": "7b7c97bcff3caaf7181c45de879b13ccfc35bc726402a3ab8893ac5aa599d914"
+  },
+  {
+   "path": "originales/General/221521-Programación didactica Archivo/a71bbd5369-presencial-ProgramaciÃ³n de servicios y procesos-2026-10-02 (1).docx",
+   "bytes": 152336,
+   "sha256": "9ad2f0eaf32293201b744f96204c771274f0f291fff98b808e92c0fad4a23277"
+  },
+  {
+   "path": "originales/INDICE.md",
+   "bytes": 10386,
+   "sha256": "5d2514a3b8f6e5baf432bc749a76f7862b416899b13765674aa79cbb9b1d9b35"
+  },
+  {
+   "path": "originales/PROGRAMACIÓN MULTIHILO/109301-Tema 2_Presentación Archivo/e3651786ff-ð PROCESOS_c03 Hilos.pdf",
+   "bytes": 1841741,
+   "sha256": "9fbd3cb77e9f61a50b9c450a527247b657cf4dc6ba94d63d6fb7109f9509a10c"
+  },
+  {
+   "path": "originales/PROGRAMACIÓN MULTIHILO/109713-Estados de un hilo Carpeta/assets/9c6170484e2e-archive",
+   "bytes": 1551,
+   "sha256": "05fe7bcaf6cf0924bc285c786ba63c5eaeb9640b6bab4ec7edb535f246f47aa2"
+  },
+  {
+   "path": "originales/PROGRAMACIÓN MULTIHILO/109713-Estados de un hilo Carpeta/assets/bd10210a39ce-image.png",
+   "bytes": 282420,
+   "sha256": "93a4c4fd1e5b358db388945491b629f965377cc4fd03e92db816b67173133c89"
+  },
+  {
+   "path": "originales/PROGRAMACIÓN MULTIHILO/109713-Estados de un hilo Carpeta/assets/e0cd670f1a8b-folder",
+   "bytes": 792,
+   "sha256": "e1c53f60659048f35e9e949c9217556ad5944a4ffb053b8f82a06a595920bb30"
+  },
+  {
+   "path": "originales/PROGRAMACIÓN MULTIHILO/109713-Estados de un hilo Carpeta/contenido.html",
+   "bytes": 2929,
+   "sha256": "1a86902c56d93b4c8fa0896438d8cfcae674cf10814cd17ff115e019594488fa"
+  },
+  {
+   "path": "originales/PROGRAMACIÓN MULTIHILO/109713-Estados de un hilo Carpeta/contenido.md",
+   "bytes": 761,
+   "sha256": "c9a087aac1cc46166f36b41067d30b1b48935ecb203a12342584d35da68fee66"
+  },
+  {
+   "path": "originales/PROGRAMACIÓN MULTIHILO/109713-Estados de un hilo Carpeta/ed86e36b3b-2_estadosHilos.zip",
+   "bytes": 21806,
+   "sha256": "1f4704597406230892717bf2865d34c42bb4c1070269a6e86d529511dd70271a"
+  },
+  {
+   "path": "originales/PROGRAMACIÓN MULTIHILO/137238-Heladeria _) Archivo/456746aec1-02e03_HeladerÃ­a(3) (2).pdf",
+   "bytes": 36388,
+   "sha256": "97560ebe2484eb794185b9f2868316fc3ebf79a5158ce9d75425e4b5092b95ed"
+  },
+  {
+   "path": "originales/PROGRAMACIÓN MULTIHILO/140024-Gallinas y buitres Archivo/d8eeb028e6-02e05_GallinasyBuitres (1).pdf",
+   "bytes": 33294,
+   "sha256": "f566d8f308f324d5b29892f3324092e205c33ab124cc90231dd01bc17b571634"
+  },
+  {
+   "path": "originales/PROGRAMACIÓN MULTIHILO/140614-Ejercicios extra Archivo/d1ccfe2773-02e06_TuercasYtornillos (2).zip",
+   "bytes": 174726,
+   "sha256": "5d70a49f7ece3dd37acf9dcc837300b873c9dc5d9ad031504b90358f3d74b4e0"
+  },
+  {
+   "path": "originales/PROGRAMACIÓN MULTIHILO/144542-Cafeteria Archivo/47e8494e96-02e13_cafeteria (2).pdf",
+   "bytes": 52556,
+   "sha256": "bdbc9c91797ca2fc09f3e528916ee7586c65381ccab1d6e5514a421affd59570"
+  },
+  {
+   "path": "originales/PROGRAMACIÓN MULTIHILO/171136-Ejemplo base hilo Archivo/d43c2aea04-Hilos.zip",
+   "bytes": 22328,
+   "sha256": "c29dfa2c18fc944cdc8d4f3619732e6744ba885bd2dcdb8e5d55d93d9d1c9307"
+  },
+  {
+   "path": "originales/PROGRAMACIÓN MULTIHILO/179982-Herreria Archivo/assets/be686942bc64-Herreria.png",
+   "bytes": 61262,
+   "sha256": "3bb59dd69c96850197e472be2a084322ab2ac99e741b5507120c6dee42dc0260"
+  },
+  {
+   "path": "originales/PROGRAMACIÓN MULTIHILO/179982-Herreria Archivo/contenido.html",
+   "bytes": 1463,
+   "sha256": "b7457baebdaa782687934a9e5630d561b4c246da4bd6981936ee1e7b598d9154"
+  },
+  {
+   "path": "originales/PROGRAMACIÓN MULTIHILO/179982-Herreria Archivo/contenido.md",
+   "bytes": 466,
+   "sha256": "ab3c76d3a1675c2ad8904809fe2c3b4e513f2c514e031d55c823a3861f3772a5"
+  },
+  {
+   "path": "originales/PROGRAMACIÓN MULTIHILO/216173-Heladeria Sol2627 Archivo/ca784a13e0-Heladeria2627.rar",
+   "bytes": 25001,
+   "sha256": "88bb66ba1a98b5a953bdc733d1294097a97874e3e12bcc1817dff6202b39c0ab"
+  },
+  {
+   "path": "originales/PROGRAMACIÓN MULTIHILO/218298-Sol Gallinas y buitres Archivo/75b8fe172f-GallinasBuitre202526.rar",
+   "bytes": 30878,
+   "sha256": "a1af1f62d86ccb5d8c0f7f6232e9b5cb20827b81679006e91ad91a2ce70a248c"
+  },
+  {
+   "path": "originales/PROGRAMACIÓN MULTIHILO/222934-Sinc y wait Archivo/d9ae006e1e-waitSync.rar",
+   "bytes": 18293,
+   "sha256": "5fd9fa8680bfe33f548f7af4edf2914e7adf07773caca943e21aeec776e1e7de"
+  },
+  {
+   "path": "originales/PROGRAMACIÓN MULTIHILO/222948-Ejercicio pizzeria Archivo/assets/6c64b5defad9-pizzeria.png",
+   "bytes": 94869,
+   "sha256": "fd539a6bbf2542b8b71b7f3f33a29fe23cf1a61fa4f082283a21796dd8b7ce99"
+  },
+  {
+   "path": "originales/PROGRAMACIÓN MULTIHILO/222948-Ejercicio pizzeria Archivo/contenido.html",
+   "bytes": 1489,
+   "sha256": "d29afd69ffc25999a457edabc180f277e8cf7531395658bf822c1aa0e59c4140"
+  },
+  {
+   "path": "originales/PROGRAMACIÓN MULTIHILO/222948-Ejercicio pizzeria Archivo/contenido.md",
+   "bytes": 484,
+   "sha256": "d8f16f1a149225e883b0b14a566fe268726645361e1f50a07adfe99248310967"
+  },
+  {
+   "path": "originales/PROGRAMACIÓN MULTIHILO/223175-sync a nivel de clase Archivo/c5b81ef2ef-sync.rar",
+   "bytes": 18065,
+   "sha256": "e6372e773cd0948e0e33fcafd3d3b2b3db269c6ee3f9d6ee58108344facd9a5f"
+  },
+  {
+   "path": "originales/PROGRAMACIÓN MULTIHILO/223191-Hereria sol semaforo solo 2026-27 Archivo/e1818d2028-HerreriaSemaforoSolo.rar",
+   "bytes": 32624,
+   "sha256": "bdd7b30da20fd12f36f5731439b5983a15fcbbd5a1ef407cd29ca9499d894dea"
+  },
+  {
+   "path": "originales/PROGRAMACIÓN MULTIHILO/223192-Gallinas Sol solo semaforos Archivo/dccc9ce072-GallinasBuitre202526.rar",
+   "bytes": 32518,
+   "sha256": "34c826e7e090037e70da5ff3b02c7251236a6b12c75460bb6c522105542041ed"
+  },
+  {
+   "path": "originales/PROGRAMACIÓN MULTIHILO/223937-Heladería con sync Archivo/566cfe1bba-Helado.rar",
+   "bytes": 25155,
+   "sha256": "6f67046021f2873eaffa69e0f028d847e52505ab94ff7355815f7431fb587c28"
+  },
+  {
+   "path": "originales/PROGRAMACIÓN MULTIHILO/83552-Tema 2_teoría Archivo/6e17b3c5c9-psp_02_hilosPSP02completa.pdf",
+   "bytes": 2695679,
+   "sha256": "d3fbcbc4df16d2e7a60ea75f91434dc577e54b17c64e8fa7da2da54442d531f4"
+  },
+  {
+   "path": "originales/UT-1 Procesos/135721-ejemplos_variados Archivo/76493d65c6-tm01a_Procesos.zip",
+   "bytes": 90128,
+   "sha256": "d8e1e789c7d66e4d10f94ca0b6d00a80a746a0601f6469d6cd2f77109c774d20"
+  },
+  {
+   "path": "originales/UT-1 Procesos/135722-teoria_extra Archivo/cca8212775-01_procesos (4).pdf",
+   "bytes": 538648,
+   "sha256": "4f63d3c9d5ace7a025dda8b45c69bc44841ad89858f994cb573fc40dbf78d572"
+  },
+  {
+   "path": "originales/UT-1 Procesos/171135-Ejercicios_Process Archivo/a935df5b42-Psp.zip",
+   "bytes": 46997,
+   "sha256": "19598528fcfc52d0b54812aec75ad6d676dd47669af509ff56b3bcc1ca1a5038"
+  },
+  {
+   "path": "originales/UT03_PROGRAMACIÓN DE COMUNICACIONES EN RED/145846-Teoria comunicacion entre procesos Archivo/523523c2b7-psp_03_comRed (2).zip",
+   "bytes": 1081418,
+   "sha256": "2cd5ae79c4ea7eac43269cb7f052c80832ac6cded158a59cc2f23ee1891b2078"
+  },
+  {
+   "path": "originales/UT03_PROGRAMACIÓN DE COMUNICACIONES EN RED/147990-ejemplos_variados Archivo/2ccbe1d9d3-tm03_comunicacionesIP (2).zip",
+   "bytes": 93720,
+   "sha256": "4ba83626306cdb08a5b15912762fab436c284fccaea0dc279f51846715ae0c28"
+  },
+  {
+   "path": "originales/UT03_PROGRAMACIÓN DE COMUNICACIONES EN RED/86136-Tema3_teoría Archivo/cbb0b4bc17-Tema3.zip",
+   "bytes": 1081594,
+   "sha256": "7a9403fde01c9088e8dce33815d040a79e10d1bba41da38efa5d9f4e00187ad3"
+  },
+  {
+   "path": "originales/UT03_PROGRAMACIÓN DE COMUNICACIONES EN RED/86888-Tem3 Archivo/ca01c2b092-Tema3.rar",
+   "bytes": 19307,
+   "sha256": "c2fd0cdbe5cb78936c0baeec12381f09ce92e6547fdccfe6062feb0d91a91e4f"
+  },
+  {
+   "path": "originales/UT03_PROGRAMACIÓN DE COMUNICACIONES EN RED/87513-Ejercicios Base Archivo/4c9ceaae25-ResueltosT3.zip",
+   "bytes": 23277,
+   "sha256": "4eb958d004072bf1c2765c7ff9ec3b8554bf36f5fcd0ff4a501bf510c80a44b7"
+  },
+  {
+   "path": "originales/index.html",
+   "bytes": 7359,
+   "sha256": "52df0b474ad6382c9ec019f6d491d8f67ffb022d8b827a2eecc482e3e936176d"
+  },
+  {
+   "path": "originales/registro.json",
+   "bytes": 13528,
+   "sha256": "f702d069384abd2f38ff893c2810f400287ee119bbf2aae427239a3cf5875f7e"
+  },
+  {
+   "path": "peticiones.json",
+   "bytes": 90320,
+   "sha256": "4f0b355ad16f270aff9848604f2637bae13c71e987caa9c96c4f4b6c5dcdfacd"
+  }
+ ]
+}

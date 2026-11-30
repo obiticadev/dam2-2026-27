@@ -1,0 +1,392 @@
+{
+  "date": "2026-11-28",
+  "authenticated": true,
+  "course": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/course/view.php?id=783",
+  "activities": [
+    {
+      "title": "Foro general y avisos",
+      "section": "General",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/forum/view.php?id=201970",
+      "type": "forum",
+      "new_activity": false,
+      "status": "omitido",
+      "warnings": [
+        "No se envían formularios, entregas ni respuestas; actividad fuera de los recursos descargables."
+      ]
+    },
+    {
+      "title": "Reunion BigBlueButton",
+      "section": "General",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/bigbluebuttonbn/view.php?id=191682",
+      "type": "bigbluebuttonbn",
+      "new_activity": false,
+      "status": "omitido",
+      "warnings": [
+        "No se envían formularios, entregas ni respuestas; actividad fuera de los recursos descargables."
+      ]
+    },
+    {
+      "title": "Programación didactica Archivo",
+      "section": "General",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=221521",
+      "type": "resource",
+      "new_activity": true,
+      "warnings": [],
+      "files": [
+        "General/221521-Programación didactica Archivo/a71bbd5369-presencial-ProgramaciÃ³n de servicios y procesos-2026-10-02 (1).docx"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "Entrega RA1 Tarea",
+      "section": "General",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/assign/view.php?id=222210",
+      "type": "assign",
+      "new_activity": true,
+      "status": "omitido",
+      "warnings": [
+        "No se envían formularios, entregas ni respuestas; actividad fuera de los recursos descargables."
+      ]
+    },
+    {
+      "title": "UT1 Archivo",
+      "section": "Curso 2026-2027",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=198982",
+      "type": "resource",
+      "new_activity": false,
+      "warnings": [],
+      "files": [
+        "Curso 2026-2027/198982-UT1 Archivo/contenido.html",
+        "Curso 2026-2027/198982-UT1 Archivo/recurso-6797ccd6ba.html"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "UT2 Archivo",
+      "section": "Curso 2026-2027",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=198983",
+      "type": "resource",
+      "new_activity": false,
+      "warnings": [],
+      "files": [
+        "Curso 2026-2027/198983-UT2 Archivo/contenido.html",
+        "Curso 2026-2027/198983-UT2 Archivo/recurso-dd8ee2f2a4.html"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "UT3 Archivo",
+      "section": "Curso 2026-2027",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=198984",
+      "type": "resource",
+      "new_activity": true,
+      "warnings": [],
+      "files": [
+        "Curso 2026-2027/198984-UT3 Archivo/contenido.html",
+        "Curso 2026-2027/198984-UT3 Archivo/recurso-7a2615d8dc.html"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "ejemplos_variados Archivo",
+      "section": "UT-1 Procesos",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=135721",
+      "type": "resource",
+      "new_activity": false,
+      "warnings": [],
+      "files": [
+        "UT-1 Procesos/135721-ejemplos_variados Archivo/76493d65c6-tm01a_Procesos.zip"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "teoria_extra Archivo",
+      "section": "UT-1 Procesos",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=135722",
+      "type": "resource",
+      "new_activity": false,
+      "warnings": [],
+      "files": [
+        "UT-1 Procesos/135722-teoria_extra Archivo/cca8212775-01_procesos (4).pdf"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "Ejercicios_Process Archivo",
+      "section": "UT-1 Procesos",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=171135",
+      "type": "resource",
+      "new_activity": false,
+      "warnings": [],
+      "files": [
+        "UT-1 Procesos/171135-Ejercicios_Process Archivo/a935df5b42-Psp.zip"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "Tema 2_teoría Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=83552",
+      "type": "resource",
+      "new_activity": false,
+      "warnings": [],
+      "files": [
+        "PROGRAMACIÓN MULTIHILO/83552-Tema 2_teoría Archivo/6e17b3c5c9-psp_02_hilosPSP02completa.pdf"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "Tema 2_Presentación Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=109301",
+      "type": "resource",
+      "new_activity": false,
+      "warnings": [],
+      "files": [
+        "PROGRAMACIÓN MULTIHILO/109301-Tema 2_Presentación Archivo/e3651786ff-ð PROCESOS_c03 Hilos.pdf"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "Estados de un hilo Carpeta",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/folder/view.php?id=109713",
+      "type": "folder",
+      "new_activity": false,
+      "warnings": [],
+      "files": [
+        "PROGRAMACIÓN MULTIHILO/109713-Estados de un hilo Carpeta/contenido.html",
+        "PROGRAMACIÓN MULTIHILO/109713-Estados de un hilo Carpeta/ed86e36b3b-2_estadosHilos.zip"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "Heladeria :) Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=137238",
+      "type": "resource",
+      "new_activity": false,
+      "warnings": [],
+      "files": [
+        "PROGRAMACIÓN MULTIHILO/137238-Heladeria _) Archivo/456746aec1-02e03_HeladerÃ­a(3) (2).pdf"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "Gallinas y buitres Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=140024",
+      "type": "resource",
+      "new_activity": false,
+      "warnings": [],
+      "files": [
+        "PROGRAMACIÓN MULTIHILO/140024-Gallinas y buitres Archivo/d8eeb028e6-02e05_GallinasyBuitres (1).pdf"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "Ejercicios extra Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=140614",
+      "type": "resource",
+      "new_activity": false,
+      "warnings": [],
+      "files": [
+        "PROGRAMACIÓN MULTIHILO/140614-Ejercicios extra Archivo/d1ccfe2773-02e06_TuercasYtornillos (2).zip"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "Cafeteria Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=144542",
+      "type": "resource",
+      "new_activity": false,
+      "warnings": [],
+      "files": [
+        "PROGRAMACIÓN MULTIHILO/144542-Cafeteria Archivo/47e8494e96-02e13_cafeteria (2).pdf"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "Ejemplo base hilo Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=171136",
+      "type": "resource",
+      "new_activity": false,
+      "warnings": [],
+      "files": [
+        "PROGRAMACIÓN MULTIHILO/171136-Ejemplo base hilo Archivo/d43c2aea04-Hilos.zip"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "Herreria Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=179982",
+      "type": "resource",
+      "new_activity": true,
+      "warnings": [],
+      "files": [
+        "PROGRAMACIÓN MULTIHILO/179982-Herreria Archivo/contenido.html"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "Heladeria Sol2627 Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=216173",
+      "type": "resource",
+      "new_activity": false,
+      "warnings": [],
+      "files": [
+        "PROGRAMACIÓN MULTIHILO/216173-Heladeria Sol2627 Archivo/ca784a13e0-Heladeria2627.rar"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "Sol Gallinas y buitres Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=218298",
+      "type": "resource",
+      "new_activity": false,
+      "warnings": [],
+      "files": [
+        "PROGRAMACIÓN MULTIHILO/218298-Sol Gallinas y buitres Archivo/75b8fe172f-GallinasBuitre202526.rar"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "Sinc y wait Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=222934",
+      "type": "resource",
+      "new_activity": true,
+      "warnings": [],
+      "files": [
+        "PROGRAMACIÓN MULTIHILO/222934-Sinc y wait Archivo/d9ae006e1e-waitSync.rar"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "Ejercicio pizzeria Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=222948",
+      "type": "resource",
+      "new_activity": true,
+      "warnings": [],
+      "files": [
+        "PROGRAMACIÓN MULTIHILO/222948-Ejercicio pizzeria Archivo/contenido.html"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "sync a nivel de clase Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=223175",
+      "type": "resource",
+      "new_activity": true,
+      "warnings": [],
+      "files": [
+        "PROGRAMACIÓN MULTIHILO/223175-sync a nivel de clase Archivo/c5b81ef2ef-sync.rar"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "Hereria sol semaforo solo 2026-27 Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=223191",
+      "type": "resource",
+      "new_activity": true,
+      "warnings": [],
+      "files": [
+        "PROGRAMACIÓN MULTIHILO/223191-Hereria sol semaforo solo 2026-27 Archivo/e1818d2028-HerreriaSemaforoSolo.rar"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "Gallinas Sol solo semaforos Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=223192",
+      "type": "resource",
+      "new_activity": true,
+      "warnings": [],
+      "files": [
+        "PROGRAMACIÓN MULTIHILO/223192-Gallinas Sol solo semaforos Archivo/dccc9ce072-GallinasBuitre202526.rar"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "Heladería con sync Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=223937",
+      "type": "resource",
+      "new_activity": true,
+      "warnings": [],
+      "files": [
+        "PROGRAMACIÓN MULTIHILO/223937-Heladería con sync Archivo/566cfe1bba-Helado.rar"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "Tem3 Archivo",
+      "section": "UT03_PROGRAMACIÓN DE COMUNICACIONES EN RED",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=86888",
+      "type": "resource",
+      "new_activity": true,
+      "warnings": [],
+      "files": [
+        "UT03_PROGRAMACIÓN DE COMUNICACIONES EN RED/86888-Tem3 Archivo/ca01c2b092-Tema3.rar"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "Tema3_teoría Archivo",
+      "section": "UT03_PROGRAMACIÓN DE COMUNICACIONES EN RED",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=86136",
+      "type": "resource",
+      "new_activity": true,
+      "warnings": [],
+      "files": [
+        "UT03_PROGRAMACIÓN DE COMUNICACIONES EN RED/86136-Tema3_teoría Archivo/cbb0b4bc17-Tema3.zip"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "Ejercicios Base Archivo",
+      "section": "UT03_PROGRAMACIÓN DE COMUNICACIONES EN RED",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=87513",
+      "type": "resource",
+      "new_activity": true,
+      "warnings": [],
+      "files": [
+        "UT03_PROGRAMACIÓN DE COMUNICACIONES EN RED/87513-Ejercicios Base Archivo/4c9ceaae25-ResueltosT3.zip"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "Teoria comunicacion entre procesos Archivo",
+      "section": "UT03_PROGRAMACIÓN DE COMUNICACIONES EN RED",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=145846",
+      "type": "resource",
+      "new_activity": true,
+      "warnings": [],
+      "files": [
+        "UT03_PROGRAMACIÓN DE COMUNICACIONES EN RED/145846-Teoria comunicacion entre procesos Archivo/523523c2b7-psp_03_comRed (2).zip"
+      ],
+      "status": "guardado"
+    },
+    {
+      "title": "ejemplos_variados Archivo",
+      "section": "UT03_PROGRAMACIÓN DE COMUNICACIONES EN RED",
+      "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/resource/view.php?id=147990",
+      "type": "resource",
+      "new_activity": true,
+      "warnings": [],
+      "files": [
+        "UT03_PROGRAMACIÓN DE COMUNICACIONES EN RED/147990-ejemplos_variados Archivo/2ccbe1d9d3-tm03_comunicacionesIP (2).zip"
+      ],
+      "status": "guardado"
+    }
+  ]
+}

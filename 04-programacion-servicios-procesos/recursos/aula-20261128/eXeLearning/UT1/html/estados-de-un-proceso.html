@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-page-mpycw7oi-382qisy4x">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v4.0.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estados de un proceso | Programacion de servicios y procesos</title>
+<link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
+<meta name="description" content="Este documento es el temario para 2º DAM PSP">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../search_index.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<script src="../idevices/text/text.js"></script><link rel="stylesheet" href="../idevices/text/text.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script><link rel="stylesheet" href="../theme/style.css">
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#page-mpycw7oi-382qisy4x" id="skipNav">Skip to content</a> <nav id="siteNav">
+<ul>
+<li class="current-page-parent"> <a href="../index.html" class="main-node daddy highlighted-link">Introducción</a>
+<ul class="other-section">
+<li> <a href="../html/definiciones.html" class="no-ch">Definiciones</a>
+</li>
+<li> <a href="../html/estados-del-ciclo-de-vida-de-un-proceso.html" class="no-ch">Estados del Ciclo de Vida de un Proceso</a>
+</li>
+<li class="current-page-parent"> <a href="../html/procesos-y-bcp.html" class="daddy">Procesos y BCP</a>
+<ul class="other-section">
+<li class="active"> <a href="../html/estados-de-un-proceso.html" class="active no-ch">Estados de un proceso</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/planificador-de-procesos.html" class="daddy">Planificador de procesos</a>
+<ul class="other-section">
+<li> <a href="../html/algoritmos-de-planificacion.html" class="no-ch">Algoritmos de planificacion</a>
+</li>
+<li> <a href="../html/tiempos-en-la-planificacion-de-procesos.html" class="no-ch">Tiempos en la planificación de procesos</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/preguntas.html" class="no-ch">Preguntas</a>
+</li>
+<li> <a href="../html/codigo-ejemplo.html" class="no-ch">Código ejemplo</a>
+</li>
+</ul>
+</li>
+</ul>
+</nav><main id="page-mpycw7oi-382qisy4x" class="page"> <div id="exe-client-search" data-block-order-string="Caja %e" data-no-results-string="Sin resultados.">
+</div>
+<header class="main-header">
+<div class="package-header"><p class="package-title">Programacion de servicios y procesos</p>
+<p class="package-subtitle">RA1</p></div>
+<div class="page-header"><h1 class="page-title">Estados de un proceso</h1></div>
+</header><div id="page-content-page-mpycw7oi-382qisy4x" class="page-content">
+<article id="20260521163520VIBNCX" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/ask.svg" alt="">
+</div>
+<h1 class="box-title">Introducción</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20260521144053332EK6" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20260521144053332EK6&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent">
+            <div class="exe-text-activity">
+                <div><p>Si el sistema tiene que repartir el uso del microprocesador entre los distintos procesos, ¿Qué le sucede a un proceso cuando no se está ejecutando? Y, si un proceso está esperando datos, ¿por qué el equipo hace otras cosas mientras que un proceso queda a la espera de datos?</p>
+<p>Veamos con detenimiento, cómo es que el SO controla la ejecución de los procesos. El SO es el encargado de la gestión de procesos. Recordad que vuestros procesos no son los que manda sobre el SSOO sino al revés y que cuando realizáis un comando es una "solicitud" no una orden, el SSOO puede negarlo si así lo considera.</p><p class="clearfix"></p></div>
+            </div></div></div>
+</div>
+</div>
+</article><article id="20260521163520YPZHCZ" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/book.svg" alt="">
+</div>
+<h1 class="box-title">Modelo de dos estados</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20260521134100555MQ7" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20260521134100555MQ7&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent">
+            <div class="exe-text-activity">
+                <div><p><img src="../content/resources/20260521134100555MQ7/mceclip0.png"></p>
+<p>• Es el modelo más simple • En este modelo, un proceso puede estar ejecutándose o no</p>
+<p>Cuando se crea un nuevo proceso, se pone en estado de No ejecución. En algún momento el proceso que se está ejecutando pasará al estado No ejecución y otro proceso se elegirá de la lista de procesos listos para ejecutar para ponerlo en estado Ejecución. • De esta explicación se desprende que es necesario que el sistema operativo pueda seguirle la pista a los procesos, conociendo su estado y el lugar que ocupa en memoria. Además los procesos que no se están ejecutando deben guardarse en algún tipo de cola mientras esperan su turno para ejecutar.</p><p class="clearfix"></p></div>
+            </div></div></div>
+</div>
+</div>
+</article><article id="20260521163520ZTUCKJ" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/book.svg" alt="">
+</div>
+<h1 class="box-title">MODELO DE CINCO ESTADOS&amp;nbsp;</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20260521134149733CO9" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20260521134149733CO9&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent">
+            <div class="exe-text-activity">
+                <div><p><img src="../content/resources/20260521134149733CO9/mceclip1.png"></p>
+<p>•Ejecución: el proceso está actualmente en ejecución. •Listo: el proceso está listo para ser ejecutado, sólo está esperando que el planificador así lo disponga. •Bloqueado: el proceso no puede ejecutar hasta que no se produzca cierto suceso, como una operación de Entrada/Salida. •Nuevo: El proceso recién fue creado y todavía no fue admitido por el sistema operativo. En general los procesos que se encuentran en este estado todavía no fueron cargados en la memoria principal. •Terminado: El proceso fue expulsado del grupo de procesos ejecutables, ya sea porque terminó o por algún fallo, como un error de protección, aritmético, etc.</p>
+<p></p>
+<p>El modelo de dos estados funcionaría bien con una cola FIFO y planificación &nbsp;por turno rotatorio para los procesos que no están en ejecución, si los procesos estuvieran siempre listos para ejecutar. • En la realidad, los procesos utilizan datos para operar con ellos, y puede suceder que no se encuentren listos, o que se deba esperar algún suceso antes de continuar, como una operación de Entrada/Salida. Es por esto que se necesita un estado donde los procesos permanezcan bloqueados esperando hasta que puedan proseguir. Se divide entonces al estado No ejecución en dos estados: Listo y Bloqueado. Se agregan además un estado Nuevo y otro Terminado.</p><p class="clearfix"></p></div>
+            </div></div></div>
+</div>
+</div>
+</article><article id="20260521163520ZFMMPB" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/book.svg" alt="">
+</div>
+<h1 class="box-title">ESTADO SUSPENDIDO</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20260521134249979VNA" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20260521134249979VNA&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent">
+            <div class="exe-text-activity">
+                <div><p></p>
+<p></p>
+<p><img src="../content/resources/20260521134249979VNA/mceclip2.png"></p>
+<p></p>
+<p>Una de las razones para implementar el estado Bloqueado era poder hacer que los procesos se puedan mantener esperando algún suceso, por ejemplo una Entrada/Salida. • Al ser mucho más lentas estas operaciones en el modelo de cinco estados, puede que todos los procesos en memoria estén esperando en el estado Bloqueado y que no haya más memoria disponible para nuevos procesos. • Una solución es el intercambio. El intercambio se lleva a cabo moviendo una parte de un proceso o un proceso completo desde la memoria principal al disco, quedando en el estado Suspendido. Después del intercambio, se puede aceptar un nuevo proceso o traer a memoria un proceso suspendido anteriormente. • El problema que se presenta ahora es que puede ser que si se decide traer a memoria un proceso que está en el estado Suspendido, el mismo todavía se encuentre bloqueado. Sólo convendría traerlo cuando ya está listo para ejecutar, esto implica que ya aconteció el suceso que estaba esperando cuando se bloqueó. Para tener esta diferenciación entre procesos suspendidos, ya sean listos como bloqueados, se utilizan cuatro estados: Listo, Bloqueado, Bloqueado y suspendido y Listo y suspendido.</p>
+<p></p>
+<p></p>
+<p>Dos o más procesos pueden cooperar mediante señales de forma que uno obliga a detenerse a los otros hasta que reciban una señal para continuar. •Se usa una variable llamada semáforo para intercambiar señales. •Si un proceso esta esperando una señal, se suspende (WAIT) hasta que la señal se envíe (SIGNAL). •Se mantiene una cola de procesos en ESPERA en el semáforo. •La forma de elegir los procesos de la cola en ESPERA es mediante una política FIFO. La sincronización explícita entre procesos es un caso particular del estado "bloqueado". En este caso, el suceso que permite desbloquear un proceso no es una operación de entrada/salida, sino una señal generada a propósito por el programador desde otro proceso.</p>
+<p></p>
+<p></p>
+<p></p><p class="clearfix"></p></div>
+            </div></div></div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<a href="../html/procesos-y-bcp.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
+<a href="../html/planificador-de-procesos.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"></div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(nueva ventana)</span></span></a></p>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-page-mpydd789-qsqdkg0cj">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v4.0.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<title>Código | PSP</title>
+<link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<script src="../idevices/text/text.js"></script><link rel="stylesheet" href="../idevices/text/text.css">
+<script src="../libs/exe_effects/exe_effects.js"> </script>
+<link rel="stylesheet" href="../libs/exe_effects/exe_effects.css">
+<script src="../libs/exe_tooltips/exe_tooltips.js"> </script>
+<script src="../libs/exe_tooltips/jquery.qtip.min.js"> </script>
+<script src="../libs/exe_tooltips/imagesloaded.pkg.min.js"> </script>
+<link rel="stylesheet" href="../libs/exe_tooltips/jquery.qtip.min.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script><link rel="stylesheet" href="../theme/style.css">
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#page-mpydd789-qsqdkg0cj" id="skipNav">Skip to content</a> <nav id="siteNav">
+<ul>
+<li> <a href="../index.html" class="main-node daddy">Introducción UT2</a>
+<ul class="other-section">
+<li> <a href="../html/flujos-de-ejecucion.html" class="no-ch">Flujos de ejecución</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/hilo.html" class="daddy">Hilo</a>
+<ul class="other-section">
+<li> <a href="../html/estados-de-un-hilo.html" class="no-ch">Estados de un Hilo</a>
+</li>
+</ul>
+</li>
+<li class="active"> <a href="../html/codigo.html" class="active no-ch">Código</a>
+</li>
+</ul>
+</nav><main id="page-mpydd789-qsqdkg0cj" class="page"> 
+<header class="main-header">
+<div class="package-header"><p class="package-title">PSP</p>
+<p class="package-subtitle">UT2</p></div>
+<div class="page-header"><h1 class="page-title">Código</h1></div>
+</header><div id="page-content-page-mpydd789-qsqdkg0cj" class="page-content">
+<article id="block-1780406264722-sm9t9iudf" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/activity.svg" alt="">
+</div>
+<h1 class="box-title">Iniciar Hilos</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-1780406264720-uqz340ezx" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1780406264720-uqz340ezx&quot;}">
+<div class="exe-text-template">
+    <p>Existen varias formas de inicializar un hilo:</p>
+<div class="exe-fx exe-carousel">
+<h2>Forma 1</h2>
+<p><img src="../content/resources/mceclip5.png" /></p>
+<h2>Forma2</h2>
+<p><img src="../content/resources/mceclip6.png" /></p>
+</div>
+<p>Son bastante similares, podéis usar cualquiera de ambas.</p>
+<p>IMPORTANTE: NO hacer NUNCA ch.run(), el método start lo que hace es solicitar al sistema operativo la creación del hilo y que este empiece a ejecutarse en el método run, si haceis ch.run simplemente se ejecutara el método sin la creación del hilo (por lo que será programación secuencial y no concurrente -> motivo de suspenso)</p>
+</div>
+</div>
+</div>
+</article><article id="block-1780405546848-ngjdd6g80" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/activity.svg" alt="">
+</div>
+<h1 class="box-title">Código Thread</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-1780405650578-5bcnzwfed" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1780405650578-5bcnzwfed&quot;}">
+<div class="exe-text-template">
+    <p>En esta sección hablaremos de las principales herramientas a dominar, cabe mencionar que la mejor forma de aprender estos conceptos es realizando los ejercicios propuestos(o incluso auto-proponerte ejercicios), memorizar código no solo es poco recomendado sino que cuando sea necesario adaptarlo a tus necesidades futuras(examen incluido) por experiencia he observado un fracaso severo. Hacer/intentar ejercicios y cuando te bloquees contactar conmigo y poco a poco ir avanzando es el mejor camino (de lejos).</p>
+</div>
+</div><div id="idevice-1780405546846-yr9kv8u8g" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1780405546846-yr9kv8u8g&quot;}">
+<div class="exe-text-template">
+    <div class="exe-fx exe-tabs">
+<h2>Declaración de clase, forma 1</h2>
+<p><img src="../content/resources/mceclip2_1.png" /></p>
+<p>Cuidado al implementar el método run, ese método proviene de Thread y por tanto la firma del método debe ser idéntica, cuando inicialicemos el código será por el método run por donde empiece.</p>
+<h2>Declaración de clase, forma 2</h2>
+<p><img src="../content/resources/mceclip3_1.png" /></p>
+<p>Cuidado, al ser extends, ya no podrás hacer que esta clase herede de otra a la vez, aunque es subsanable, en caso de que ya debería tener esa clase un padre, recomiendo usar forma1</p>
+</div>
+<p><br /></p>
+</div>
+</div><div id="idevice-1780405644969-ykvm0effu" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1780405644969-ykvm0effu&quot;}">
+<div class="exe-text-template">
+    <p>Aquí presento un listado de los métodos de la clase Thread mas llamativos por si los necesitáis:</p>
+<p><img src="../content/resources/mceclip4.png" /></p>
+<p>Cabe mencionar que aunque están presentados aquí los principales métodos, la mayoría no los vais a necesitar/usar, de estos métodos el mas usado es sleep y el que MENOS RECOMIENDO USAR POR NO DECIR NO USAR NUNCA, es el método interrupt ya que los hilos deberían finalizar de forma natural mediante un buen diseño, usarlo implica una rotura en el flujo natural de ejecución(bajo mucha nota).</p>
+<p>Entre los métodos hay uno que puede dar confusión y es el método sleep, especialmente cuando trabajemos con el wait mas adelante, adjunto comparativa de ambos:</p>
+<p><img src="../content/resources/mceclip14.png" style="display: block; margin-left: auto; margin-right: auto;" /></p>
+</div>
+</div>
+</div>
+</article><article id="block-1780407049371-ex58d7hx8" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/ask.svg" alt="">
+</div>
+<h1 class="box-title">¿Un hilo puede esperar a otro hilo?</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-1780407049370-35lco343x" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1780407049370-35lco343x&quot;}">
+<div class="exe-text-template">
+    <p>Un hilo puede esperar a otros hilo, para esto se utiliza el método join(). De esta forma un hilo entra en estado de espera hasta que el otro hilo finalize TODA su ejecución (similar al waitFor de Process).Un ejemplo podría ser:</p>
+<p><em>objetoThread.join();</em></p>
+<p>Aunque puede usarse, utilizarlo normalmente significaría que se reduce el paralelismo entre hilos (que es lo mas deseado), por lo que aunque puede usarse (y habrá lugares donde se deba), es una practica a usar en <a href="#tafc2154b-3d98-de73-90ab-e206aeba5ddc" id="linkafc2154b-3d98-de73-90ab-e206aeba5ddc" class="exe-tooltip definition-tt rounded-tt shadowed-tt">momentos puntuales</a>.</p>
+<p><br /></p>
+<div id="tafc2154b-3d98-de73-90ab-e206aeba5ddc" class="exe-tooltip-text">
+<p>Si no sabeís usarlo, recomiendo no usarlo, sobre todo en el examen.</p>
+</div>
+</div>
+</div>
+</div>
+</article><article id="block-1780407370506-mzgyqk7jx" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/alert.svg" alt="">
+</div>
+<h1 class="box-title">Volatile(no usar)</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-1780407370505-lz5jmktbm" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1780407370505-lz5jmktbm&quot;}">
+<div class="exe-text-template">
+    <p>Volatile es una palabra reservada en java que sirve para que ciertos atributos se realicen directamente sobre la memoria principal, esto hace que solucione los futuros problemas que veremos sobre la consistencia de datos. Sin embargo, al cargar en memoria principal nos cargamos toda la optimización que tanto estamos trabajando (si en memoria se manejan unidades de tiempo de milisegundos en la CPU de nanosegundos, esto es mil veces mas ineficiente). Además, no garantiza la atomicidad, por lo que de usarse se debería utilizar con otras herramientas de control que veremos en adelante. Por tanto, NO recomiendo que lo <a href="#t6d014efa-b083-0554-68cc-39dd2d7ae1f2" id="link6d014efa-b083-0554-68cc-39dd2d7ae1f2" class="exe-tooltip definition-tt rounded-tt shadowed-tt">uséis</a>.</p>
+<div id="t6d014efa-b083-0554-68cc-39dd2d7ae1f2" class="exe-tooltip-text">
+<p>Hachazo para el que lo use en el examen</p>
+</div>
+</div>
+</div>
+</div>
+</article><article id="block-1780407942412-0k75y1qky" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/think.svg" alt="">
+</div>
+<h1 class="box-title">Herramientas de control en secciones críticas</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-1780407942411-fhm97fedw" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1780407942411-fhm97fedw&quot;}">
+<div class="exe-text-template">
+    <p>Si habéis realizado el <a href="#tbb616592-0004-879e-02ba-a7c8576a1410" id="linkbb616592-0004-879e-02ba-a7c8576a1410" class="exe-tooltip definition-tt rounded-tt shadowed-tt">ejercicio base,</a> habréis observado que cuando dos hilos acceden a un recurso compartido, al traer dicho recurso a la CPU hacer el calculo y devolverlo a la memoria principal existe un retraso, durante ese retraso otros hilos pueden estar accediendo al mismo recurso, lo que origina una "falta de coherencia en el dato" esto es un <a href="#td0b2c0fb-a24a-4442-5ca1-a7fd4a5bde73" id="linkd0b2c0fb-a24a-4442-5ca1-a7fd4a5bde73" class="exe-tooltip definition-tt rounded-tt shadowed-tt">error fatal</a> ya que el código puede ejecutar y tomar decisiones en base a datos no correctos, para evitar todo esto <a href="#t9b7126da-1de4-1a46-f4ce-4196d6ee09a7" id="link9b7126da-1de4-1a46-f4ce-4196d6ee09a7" class="exe-tooltip definition-tt rounded-tt shadowed-tt">se ha implementado diversas herramientas de control</a>. En java tenemos las siguientes:</p>
+<div id="tbb616592-0004-879e-02ba-a7c8576a1410" class="exe-tooltip-text">
+<p>Y si no lo habéis hecho no avancéis hasta comprender realmente el motivo de por que falla.</p>
+</div>
+<div id="td0b2c0fb-a24a-4442-5ca1-a7fd4a5bde73" class="exe-tooltip-text">
+<p>Si no se controla puede fallar todo, aunque todo "compile" o "se ejecute"-> suspenso</p>
+</div>
+<div id="t9b7126da-1de4-1a46-f4ce-4196d6ee09a7" class="exe-tooltip-text">
+<p>Exclusión mutua</p>
+</div>
+</div>
+</div><div id="idevice-1780412128324-pq7qkv9gz" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1780412128324-pq7qkv9gz&quot;}">
+<div class="exe-text-template">
+    <p><br /></p>
+<div class="exe-fx exe-accordion">
+<h2>Lock</h2>
+<p>Tambíen conocido como cerrojo. Cuando un hilo accede al objeto, puede hacerse que "obtenga" el lock del objeto. El resto de hilos que intenten acceder al objeto no pueden hacerlo hasta que el primer hilo "libere" el lock del objeto. Esta sincronización fuerza a que la ejecución de los dos hilos sea mutuamente exclusiva en el tiempo. Se recomienda la clase ReentrantLock y sus métodos .lock() y .unlock() para coger y soltar permisos.Recomiendo utilizar encarecidamente un lock por recurso compartido.</p>
+<h2>Semaforos</h2>
+<p>Tiene una función similar al lock, pero se le añade el uso de permisos, esto permite operaciones de lectura(obteniendo un permiso -> semaforo.adquire() ) que se realicen de forma paralela, pero las operaciones de escritura se debe mantener a un solo hilo a la vez (obteniendo todos los permisos -> semaforo.adquire(MAX_Permisos)), recomiendo declarar tantos permisos como hilos pueda llegar a haber en un recuso compartido "a la vez". Se recomienda la clase Semaphore. Recomiendo utilizar encarecidamente un semáforo por recurso compartido.<br />Adjunto otros métodos que pueden ser útiles:</p>
+<p><img src="../content/resources/mceclip9.png" /></p>
+<h2>Synchronized</h2>
+<p>Se puede utilizar cierres a nivel de bloque de código y a nivel de método, es recomendado cuando el objeto tiene muchos atributos al que acceder o para hacer esperas dinámicas utilizando wait y notify/notifyall, estos métodos son para ponerse a la espera y para activar a otros hilos que estén <a href="#t3eed78b0-510e-9116-ae73-80ca101dcbb1" id="link3eed78b0-510e-9116-ae73-80ca101dcbb1" class="exe-tooltip definition-tt rounded-tt shadowed-tt">esperando dentro de dicho objeto</a>:</p>
+<p><img src="../content/resources/mceclip7.png" style="display: block; margin-left: auto; margin-right: auto;" /></p>
+<p>Ejemplo de uso de metodo sync con wait y notify:</p>
+<p><img src="../content/resources/mceclip8.png" /></p>
+</div>
+<p>IMPORTANTE: Interbloqueo (deadlock) son dos o más hilos que están esperando indefinidamente un evento que sólo puede ser causado por uno de los procesos que está en espera. De ocurrir recomiendo soltar permisos y volver a intentar después de un tiempo. Si no se soluciona acabara en la muerte del proceso por inanición(normalmente si veis que vuestro programa no acaba, salvo que forme parte del diseño del problema es por el interbloqueo).</p>
+<p>Para trabajar todos estos conceptos que pueden ser complejos lo mejor es realizar problemas de tipo "productor y consumidor" en el aula virtual se proporciona varios ejercicios y ejemplos, recomiendo encarecidamente su uso y trabajo en profundidad, suele ser candidatos a ejercicio de examen.</p>
+<div id="t3eed78b0-510e-9116-ae73-80ca101dcbb1" class="exe-tooltip-text">
+<p>Solo puede haber un hilo activo por objeto dentro de un sync, CUIDADO CON USAR STATIC YA QUE ESTA FUERA DEL OBJETO Y SE CONSIDERA OTRA ENTIDAD</p>
+</div>
+</div>
+</div>
+</div>
+</article><article id="block-1780413963473-vznl4u3kf" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/activity.svg" alt="">
+</div>
+<h1 class="box-title">Thread Groups</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-1780413963471-4ig8vrss1" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1780413963471-4ig8vrss1&quot;}">
+<div class="exe-text-template">
+    <p>La clase ThreadGroup maneja grupos de threads. Los threads de un grupo normalmente no son añadidos explícitamente al grupo, sino que están relacionados (y asociados directamente al grupo) de alguna forma, como por quién fueron creados, qué función realizan o cuándo deben arrancar o parar. </p>
+<p>Un ThreadGroup puede contener cualquier número de threads, y además, no sólo puede contener threads, también puede contener otros ThreadGroups.</p>
+<p>Ejemplo:</p>
+<p><img src="../content/resources/mceclip10.png" style="display: block; margin-left: auto; margin-right: auto;" /></p>
+<p>La clase hilo lo que haría...</p>
+<p><img src="../content/resources/mceclip11.png" style="display: block; margin-left: auto; margin-right: auto;" /></p>
+<p>Creando una salida:</p>
+<p><img src="../content/resources/mceclip12.png" style="display: block; margin-left: auto; margin-right: auto;" /></p>
+</div>
+</div>
+</div>
+</article><article id="block-1780414777403-fxnlgrred" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/think.svg" alt="">
+</div>
+<h1 class="box-title">Exchanger</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-1780414777401-ivgv3wnye" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1780414777401-ivgv3wnye&quot;}">
+<div class="exe-text-template">
+    <p>La clase Exchanger, del paquete java.util.concurrent, establece un punto de sincronización donde se intercambian objetos entre dos hilos. La clase Exchanger<V> es genérica, lo que significa que tendrás que especificar en <V> el tipo de objeto a compartir entre los hilos.</p>
+<p><img src="../content/resources/mceclip15.png" style="display: block; margin-left: auto; margin-right: auto;" /></p>
+<p>Sirve para el intercambio de información entre hilos, siempre y cuando haya dos hilos o mas (que no queden impares o uno se quedara suelto) y no importa el orden(ya que no podemos controlarlo). <br />Un ejemplo de como instanciarlo podría ser así (se necesita los dos hilos para que funcione, recuerden):</p>
+<p><img src="../content/resources/mceclip16.png" style="display: block; margin-left: auto; margin-right: auto;" /></p>
+</div>
+</div>
+</div>
+</article><article id="block-1780414888456-01t63v65c" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/activity.svg" alt="">
+</div>
+<h1 class="box-title">CountDownLatch</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-1780414888455-gv6qylrvz" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1780414888455-gv6qylrvz&quot;}">
+<div class="exe-text-template">
+    <p>La clase CountDownLatch del paquete java.util.concurrent es una utilidad de sincronización que permite que uno o más threads esperen hasta que otros threads finalicen su trabajo</p>
+<p>El funcionamiento esquemático de CountDownLatch o "cuenta atrás de cierre" es el siguiente:</p>
+<ol>
+<li>Implementa un punto de espera que denominaremos "puerta de cierre", donde uno o más hilos esperan a que otros finalicen su trabajo.</li>
+<li>Los hilos que deben finalizar su trabajo se controlan mediante un contador que llamaremos "cuenta atrás".</li>
+<li>Cuando la "cuenta atrás" llega a cero se reanudará el trabajo del hilo o hilos interrumpidos y puestos en espera. No será posible volver a utilizar la "cuenta atrás", es decir, no se puede reiniciar.</li>
+<li>Si fuera necesario reiniciar la "cuenta atrás" habrá que pensar en utilizar la clase CyclicBarrier</li>
+</ol>
+<p>Al constructor countDownLatch(int cuenta) se le indica, mediante el parámetro "cuenta", el total de hilos que deben completar su trabajo, que será el valor de la "cuenta atrás". El código seria algo asi:</p>
+<p><em>final CountDownLatch latch = new CountDownLatch(3);</em></p>
+<p>y para que esperen</p>
+<p><em>latch.await();</em></p>
+<p>Y para decrementar el valor del hilo:</p>
+<p><em>latch.countDown();</em></p>
+</div>
+</div>
+</div>
+</article><article id="block-1780415258754-44xvjdvp4" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/activity.svg" alt="">
+</div>
+<h1 class="box-title">CyclicBarrier</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-1780415258752-c9chuprlc" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1780415258752-c9chuprlc&quot;}">
+<div class="exe-text-template">
+    <p>La clase CyclicBarrier del paquete java.util.concurrent es una utilidad de sincronización que permite que uno o más threads se esperen hasta que todos ellos finalicen su trabajo.</p>
+<p>El funcionamiento esquemático de CyclicBarrier o "barrera cíclica" es el siguiente:</p>
+<ol>
+<li>Implementa un punto de espera que llamaremos "barrera", donde cierto número de hilos esperan a que todos ellos finalicen su trabajo.</li>
+<li>Finalizado el trabajo de estos hilos, se dispara la ejecución de una determinada acción o bien el hilo interrumpido continúa su trabajo.</li>
+<li>La barrera se llama cíclica, porque se puede volver a utilizar después de que los hilos en espera han sido liberados tras finalizar todos su trabajo, y también se puede reiniciar.</li>
+</ol>
+<p>Los aspectos más importantes al usar la clase CyclicBarrier son los siguientes:</p>
+<ul>
+<li>Indicar al constructor CyclicBarrier(int hilosAcceden) el total de hilos que van a usar la barrera mediante el parámetro hilosAcceden. Este número sirve para disparar la barrera. La barrera se dispara cuando llega el último hilo.</li>
+<li>Cuando se dispara la barrera, dependiendo del constructor, CyclicBarrier(int hilosAcceden) o CyclicBarrier(int hilosAcceden, Runnable acciónBarrera) se lanzará o no una acción, y entonces se liberan los hilos de la barrera.</li>
+<li>Esa acción puede ser realizada mediante cualquier objeto que implemente Runnable.</li>
+<li>El método principal de esta clase es await() que se utiliza para indicar que el hilo en curso ha concluido su trabajo y queda a la espera de que lo hagan los demás.</li>
+</ul>
+</div>
+</div>
+</div>
+</article><article id="block-1780415429044-xzz33mi4m" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/ask.svg" alt="">
+</div>
+<h1 class="box-title">Executor</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-1780415429043-atqxse01w" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1780415429043-atqxse01w&quot;}">
+<div class="exe-text-template">
+    <p>Además de las utilidades de sincronización que hemos visto en apartados anteriores, el paquete java.util.concurrent</p>
+<p>El programador de tareas Executor es una interfaz que permite:</p>
+<ol>
+<li>Realizar la ejecución de tareas en un único hilo en segundo plano (como eventos Swing), en un hilo nuevo, o en un pool de hilos Diseñar políticas propias de ejecución y añadirlas a Executor.</li>
+<li>Ejecutar tareas mediante el método execute().</li>
+<li>Estas tareas tienen que implementar la interfaz Runnable.</li>
+<li>Hacer uso de diferentes implementaciones de Executor, como ExecutorService.</li>
+</ol>
+<p>Para evitar extenderme demasiado solo se menciona pero no se usara durante el curso ni se pedirá en el examen(pero si alguna vez lo veis en vuestra vida empresarial ya sabréis un poco).</p>
+</div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<a href="../html/estados-de-un-hilo.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
+<span class="nav-button nav-button-right" aria-hidden="true"><span>Siguiente</span></span>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-sa"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-sa/4.0/" class="license">Creative Commons: Reconocimiento - compartir igual 4.0</a></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(nueva ventana)</span></span></a></p>
+</body>
+</html>

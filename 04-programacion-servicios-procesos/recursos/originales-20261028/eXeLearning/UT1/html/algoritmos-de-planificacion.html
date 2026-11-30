@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-page-mpycw7om-5yfh6frjp">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v4.0.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algoritmos de planificacion | Programacion de servicios y procesos</title>
+<link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
+<meta name="description" content="Este documento es el temario para 2º DAM PSP">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../search_index.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<script src="../idevices/text/text.js"></script><link rel="stylesheet" href="../idevices/text/text.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script><link rel="stylesheet" href="../theme/style.css">
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#page-mpycw7om-5yfh6frjp" id="skipNav">Skip to content</a> <nav id="siteNav">
+<ul>
+<li class="current-page-parent"> <a href="../index.html" class="main-node daddy highlighted-link">Introducción</a>
+<ul class="other-section">
+<li> <a href="../html/definiciones.html" class="no-ch">Definiciones</a>
+</li>
+<li> <a href="../html/estados-del-ciclo-de-vida-de-un-proceso.html" class="no-ch">Estados del Ciclo de Vida de un Proceso</a>
+</li>
+<li> <a href="../html/procesos-y-bcp.html" class="daddy">Procesos y BCP</a>
+<ul class="other-section">
+<li> <a href="../html/estados-de-un-proceso.html" class="no-ch">Estados de un proceso</a>
+</li>
+</ul>
+</li>
+<li class="current-page-parent"> <a href="../html/planificador-de-procesos.html" class="daddy">Planificador de procesos</a>
+<ul class="other-section">
+<li class="active"> <a href="../html/algoritmos-de-planificacion.html" class="active no-ch">Algoritmos de planificacion</a>
+</li>
+<li> <a href="../html/tiempos-en-la-planificacion-de-procesos.html" class="no-ch">Tiempos en la planificación de procesos</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/preguntas.html" class="no-ch">Preguntas</a>
+</li>
+<li> <a href="../html/codigo-ejemplo.html" class="no-ch">Código ejemplo</a>
+</li>
+</ul>
+</li>
+</ul>
+</nav><main id="page-mpycw7om-5yfh6frjp" class="page"> <div id="exe-client-search" data-block-order-string="Caja %e" data-no-results-string="Sin resultados.">
+</div>
+<header class="main-header">
+<div class="package-header"><p class="package-title">Programacion de servicios y procesos</p>
+<p class="package-subtitle">RA1</p></div>
+<div class="page-header"><h1 class="page-title">Algoritmos de planificacion</h1></div>
+</header><div id="page-content-page-mpycw7om-5yfh6frjp" class="page-content">
+<article id="20260521163520WSLFHR" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/book.svg" alt="">
+</div>
+<h1 class="box-title">SJF(Shortest job first)</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20260521134517009JTA" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20260521134517009JTA&quot;}">
+<div class="exe-text-template">
+    <p>Se trata de un algoritmo de prioridad al proceso que sea el mas corto se le da la prioridad. El proceso que se encuentra en ejecución cambiará de estado voluntariamente, o sea, no tendrá un tiempo de ejecución determinado para el proceso. A cada proceso se le asigna el tiempo que usará cuando vuelva a estar en ejecución, y se irá ejecutando el que tenga un menor tiempo asignado.</p>
+<p>Si se da el caso de que dos procesos tengan igual valor en ese aspecto emplea el algoritmo FCFS. </p>
+</div>
+</div>
+</div>
+</article><article id="20260521163520ONFRTH" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/book.svg" alt="">
+</div>
+<h1 class="box-title">FCFS (First come first served)</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="202605211344557187KW" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;202605211344557187KW&quot;}">
+<div class="exe-text-template">
+    <p>Este algoritmo emplea una cola de procesos, asignando un lugar a cada proceso por el orden de llegada. Cuando el proceso llega es puesto en su lugar en la cola después del que llegó antes que él y se pone en estado de listo. Cuando un proceso comienza a ejecutarse no se interrumpe su ejecución hasta que termina de hacerlo.</p>
+</div>
+</div>
+</div>
+</article><article id="20260521163520TEBSPW" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/book.svg" alt="">
+</div>
+<h1 class="box-title">Round Robin</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20260521134538305SFZ" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20260521134538305SFZ&quot;}">
+<div class="exe-text-template">
+    <p>A cada proceso se le asigna un tiempo determinado para su ejecución, el mismo tiempo para todos. En caso de que un proceso no pueda ser ejecutado completamente en ese tiempo se continuará su ejecución después de que todos los procesos restantes sean ejecutados durante el tiempo establecido.</p>
+<p>Este es un algoritmo basado en FCFS que trata la cola de procesos que se encuentran en estado de listos como una cola circular. </p>
+</div>
+</div>
+</div>
+</article><article id="20260521163520LZIXSL" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/book.svg" alt="">
+</div>
+<h1 class="box-title">Planificador por prioridad</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="2026052113460612131T" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;2026052113460612131T&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent">
+            <div class="exe-text-activity">
+                <div><p>En este tipo de planificación a cada proceso se le asigna una prioridad siguiendo un criterio determinado, y de acuerdo con esa prioridad será el orden en que se atienda cada proceso.&nbsp;</p><p class="clearfix"></p></div>
+            </div></div></div>
+</div>
+</div>
+</article><article id="20260521163520WSPQGO" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/book.svg" alt="">
+</div>
+<h1 class="box-title">Planificación garantizada</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20260521134628944CAV" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20260521134628944CAV&quot;}">
+<div class="exe-text-template">
+    <p>Para realizar esta planificación el sistema tiene en cuenta el número de usuarios que deben ser atendidos. Para un número "n" de usuarios se asignará a cada uno un tiempo de ejecución igual a 1/n. </p>
+</div>
+</div>
+</div>
+</article><article id="20260521163520XRMMWB" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/book.svg" alt="">
+</div>
+<h1 class="box-title">Planificación de colas multiples</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20260521134647113BMS" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20260521134647113BMS&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent">
+            <div class="exe-text-activity">
+                <div><p>La cola de procesos que se encuentran en estado de listos es dividida en un número determinado de colas más pequeñas. Los procesos son clasificados mediante un criterio para determinar en qué cola será colocado cada uno cuando quede en estado de listo. Cada cola puede manejar un algoritmo de planificación diferente a las demás.&nbsp;</p><p class="clearfix"></p></div>
+            </div></div></div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<a href="../html/planificador-de-procesos.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
+<a href="../html/tiempos-en-la-planificacion-de-procesos.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"></div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(nueva ventana)</span></span></a></p>
+</body>
+</html>

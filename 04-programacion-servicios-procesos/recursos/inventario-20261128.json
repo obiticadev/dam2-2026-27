@@ -1,0 +1,1788 @@
+{
+  "snapshot_date": "2026-10-28",
+  "copied_on": "2026-11-28",
+  "live_checked": false,
+  "course_url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/course/view.php?id=783",
+  "files": [
+    {
+      "path": "recursos/edicion-20261028/Auditoria/INFORME.md",
+      "sha256": "2b16cfb91e4c73bd75611ae6fdacca13f855f90e39dc636b0d5b83dfd9e1e5e1"
+    },
+    {
+      "path": "recursos/edicion-20261028/Auditoria/VERIFICACION.json",
+      "sha256": "57cb16ae4cd6732c1585ccf07e0f67adf732d7a114aefad2c44a8863520de143"
+    },
+    {
+      "path": "recursos/edicion-20261028/LEEME.md",
+      "sha256": "4aa165013a3beb57f5f56a3d3b162faa46099d032d1eddc26dd2d269fbbda596"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/Ejercicios_Process/Psp/src/psp/Psp.java",
+      "sha256": "95de5ec846f73b16132e0108289c2f81de41e1352b20aff4333f000692fa99b4"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/Ejercicios_Process/psp2/src/psp2/ProcBuild.java",
+      "sha256": "677f3f9a42d5baa22c1ea0485c3fde9224bd4dece3c7b03dc0b561bf1eadabec"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/Ejercicios_Process/psp2/src/psp2/Psp2.java",
+      "sha256": "2252dad725bb5df3561da4cf8b1027f24d49602e375bc43f71f77229af41ef9c"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/Ejercicios_Process/psp2/src/psp2/PspDir.java",
+      "sha256": "708bfe49cca007d3740997d2d6f48b1e275e78f62c08fc46ba09223a11f7ddec"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/myfile.txt",
+      "sha256": "04291bd357d85f1e7c2ca459f9300e364ac8b96a88295fdf0971f866594a0f8b"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg01_Aplicaciones/C01_arrancarNotepad.java",
+      "sha256": "49e647792f64fd6e6acd3a6a0dbe07983998de152c068bbb02dd3b0643936e9c"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg01_Aplicaciones/C02_arrancarFirefox.java",
+      "sha256": "1f7106c4c3dc035ba246055b2c58f57dbde647b4589785f4ecf420f1b4ea51f8"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg01_Aplicaciones/C03_arrancarFirefoxURL.java",
+      "sha256": "d1cee57be66ade8eff144f6cb8ba827a82039813daa684c1de49c0df23439439"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg01_Aplicaciones/C04_waitForNotepad.java",
+      "sha256": "b1acc8fbc229eba2dad0dd440e2efbf7766793571941023e41ce88f2713ebe79"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg01_Aplicaciones/C05_waitForFirefoxURL.java",
+      "sha256": "ea7f54871d701d5fc238b8bc2d638f4cb7e9fdecdc05327c604cfd35f2cc001f"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg01_Aplicaciones/C06_waitForNotepathFirefox.java",
+      "sha256": "9986b1db32d02bbc9f40cfd49d53eb61e0935ebc1224762a486c1ae3e2cab941"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg01_Aplicaciones/C07_destroyProcess.java",
+      "sha256": "6b6578939f095da12fc8250e58f57480da42863f55bb4ca780241a7d8f892e35"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg01_Aplicaciones/C08_ProcessExitCode.java",
+      "sha256": "a4a83f23165aa41792db8efd489fa9e3960397f96d3ddca61c7d9a037c2cef16"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg01_Aplicaciones/C09_systemEntorno.java",
+      "sha256": "5377fef648dfcb78d0ca0482db4177b00f6638d930f32142ed32c8b6f18580fb"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg01_Aplicaciones/C10_processBuilder.java",
+      "sha256": "886d252031ce259ab9ce53f369a196ab1bb216b936daff229fc48dec3132a667"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg01_Aplicaciones/C11_processBuilderEnviron1.java",
+      "sha256": "d8fbe1a17a97f93c2ec52e0fdf0ac598f8b4b34a9eb6f664f592f6c175b2e3c5"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg01_Aplicaciones/C12_processBuilderEnviron2.java",
+      "sha256": "e667d73ae64cc0268eb7a87d5e7e0f2d7d4e474063bee26af01d9336553cb408"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg01_Aplicaciones/C13_processBuilderEnviron3.java",
+      "sha256": "a356a27be33f81ba112a50920310f4ba321ea3045d57708895fc0533dbef43f4"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg01_Aplicaciones/C14_systemEntorno.java",
+      "sha256": "dd6a7758c2839c4dc44a7e5b46b4769fb5bacb0ff5355210dfb0dd8831cb92ee"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg01_Aplicaciones/NewClass.java",
+      "sha256": "3050958a1c791aaebf7e6aa00cf85412e920dbf759f41e1ff79ea27a5ad24e19"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg02_Comandos/C01_windowsComandoCMD.java",
+      "sha256": "171ef6508581d67bd430b26697eebfebb5e509509bea2f97a94f394492e60062"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg02_Comandos/C02_windowsComandoDir.java",
+      "sha256": "7be4399da4c038947f71b6ee57910a79fbb6e61c88a2dfdc211c3e823f7e9a49"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg02_Comandos/C03_windowsComandoTree.java",
+      "sha256": "3d2f52c38b07e643274a0a3fe004309dc0f57df00451bfc8d5b2ca6dfb28fa03"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg02_Comandos/C04_windowsComandoTree.java",
+      "sha256": "954f1a6b78002afaae329783d0688262a05956d5e69dd941e488cd15b4fd2109"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg02_Comandos/C10_LinuxComandoXterm.java",
+      "sha256": "99cd84cc7069435eddf85882d38683b91ddafaad63ee9ccc888442a9f8518f05"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg02_Comandos/C11_LinuxComandoSH.java",
+      "sha256": "be98a0deb7476a18e0edc617859decf0ba5dd0d53a3a0122c7fc361e7432fd93"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg_Streams__NOimpartido/C01_InputStream_notepad.java",
+      "sha256": "1df42f356acbb3ea810381901f71bee7d4c10dd9294de84b2b1c7d67ca004332"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg_Streams__NOimpartido/C02_outputStream_notepad.java",
+      "sha256": "66a62ff241ff4d3f78b83d96c612c3ea15c69d17704e62a6ef6340fde7b140e9"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg_Streams__NOimpartido/C09_procesWithInputOutpuStream.java",
+      "sha256": "4d5f393f9d32fb37c1b8ed2c34ae59b4c69474108aa66839334e525dff54a617"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg_Streams__NOimpartido/C10_notepadLecturaInput.java",
+      "sha256": "78911be1bbd8816e98da1accdeb5f0d2a628962d4cd84ff161c9eaee56c2b75c"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg_Streams__NOimpartido/C34_InputStream.java",
+      "sha256": "449daebe9ad09e90e4eb55db4c18e8a33bb218b5be72e96414462aec62feeb98"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg_Streams__NOimpartido/C35_InputStream.java",
+      "sha256": "2eb3e33be0e4b2c49a50374f89715a7453b0f9e6b68367b2426b713e3c157bc1"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg_Streams__NOimpartido/C36_ErrorStream.java",
+      "sha256": "3370772e564cec06dca98c4287098309e630e916408900ecf613afeb66686fb5"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg_Streams__NOimpartido/zz_procesWithInputOutpuStream.java",
+      "sha256": "6c7784f1c545350bb769b92aa3f41f0bd07dbb45720ca5c37334de46db0224dd"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg_javaIO__NOimpartido/C00_main.java",
+      "sha256": "e7c342bde8fa680cd03e6c33083136774d025d8a012ff2b46b7f83be9ef8d1df"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg_javaIO__NOimpartido/C03_bufferedFileInputStream.java",
+      "sha256": "eff2363e9c7c9d1562ec247d8f3900a2f21665b69e32c806405e5e5cedfa637f"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg_javaIO__NOimpartido/C04_bufferedFileOutputStream.java",
+      "sha256": "b50d9f1e568a7e6514c4af3f076dd84bfe529b739921d544ebfe63a71d0d1a93"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg_javaIO__NOimpartido/C05_reader.java",
+      "sha256": "62def0186a028105e5b13df74097040ba76d59e591b2ef23481db112bdcf0fc1"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg_javaIO__NOimpartido/C06_CORRECTexceptionHandling.java",
+      "sha256": "64f7153cf4fa0add62cef3acc18464e3c78da7487a5b4a076bfa027604816337"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg_javaIO__NOimpartido/C07_inputStream.java",
+      "sha256": "001e34235121b300608db091e0879c88fa3d520d038e6c508ff79493daa1cc0d"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg_javaIO__NOimpartido/C08_outputStream.java",
+      "sha256": "abadf7a9ffc4bdce8f8ba7527a2a19016b94bf8805045806e421f3173c7e5ec1"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg_javaIO__NOimpartido/C09_fileInputStream.java",
+      "sha256": "94ea3b3446b4673a287f48bda4dc4e40a9f6118e03fa12a4034cc8220134489f"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg_javaIO__NOimpartido/C10_fileOputStream.java",
+      "sha256": "8f50c082320f4e2c7af2ec707652fa95a68a3b90d1cc565ece2dfd3d4325afe9"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg_javaIO__NOimpartido/C11_ByteArrayInputStream.java",
+      "sha256": "41dacebde563825d46d75ff0d34dbfb2d6e6f96e30c201b7e0a202e52fe8e7d6"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT1/tm01a_Procesos/src/pkg_javaIO__NOimpartido/C90FileReader.java",
+      "sha256": "ffb89d75fc610fdd293b71712ba194ac77a068d02cf5d3a257948dadf3fafb5a"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT2/GallinasBuitre202526/src/gallinasbuitre202526/Buitre.java",
+      "sha256": "99ada291dbc73e4d76e7049d6e2bf60a70980c94a754cd7000e503de0fe8e677"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT2/GallinasBuitre202526/src/gallinasbuitre202526/Gallina.java",
+      "sha256": "6289bf200cd48c325071501df441120ab6ae65f8e6b9b8aca8e73ad369d013ee"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT2/GallinasBuitre202526/src/gallinasbuitre202526/GallinasBuitre202526.java",
+      "sha256": "d35352792bb6b3603aecaaf6f3e0f71043b0219d5b0f886ea2e1f77f155c1c53"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT2/GallinasBuitre202526/src/gallinasbuitre202526/Granjero.java",
+      "sha256": "68f25102f9860db5d4ee7d8ca0723c7f801a6daf5243a5ec8a1b18c7cba911b5"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT2/GallinasBuitre202526/src/gallinasbuitre202526/Huevera.java",
+      "sha256": "d6fe09a24ed94cd94434881440189b2874afc4dd3ede355832b0410fced50dfd"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT2/GallinasBuitre202526/src/gallinasbuitre202526/Huevo.java",
+      "sha256": "e22c9f39ba107b5503003e62fea2edf47d8805e04b0c5e3842d8bed27d0dbf94"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT2/GallinasBuitre202526/src/gallinasbuitre202526/Hurraca.java",
+      "sha256": "14b37f7091aed8ae91d3a4db59f2af40f36b0b94887110e16dfd7dffc0614dea"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT2/GallinasBuitre202526/src/gallinasbuitre202526/Pulardas.java",
+      "sha256": "3692e9196fdb68d095569fb14a0c34dde1b9f30c4e4e82f45153a068ff909eff"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT2/Heladeria2627/src/heladeria2627/Heladeria2627.java",
+      "sha256": "a281bd00ed2a27362436916620a440577628f5b85f24b84e440802cbad52722c"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT2/Heladeria2627/src/heladeria2627/Heladero.java",
+      "sha256": "92c17c6a7f77e15f7d8d648b19be00ff22d0c497c3fd48134250c1610deff8d7"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT2/Heladeria2627/src/heladeria2627/Helado.java",
+      "sha256": "7f0962b8d788857e8defdc7107b78b666bbbc77b7ba2fb4bf2068cf39ae085fb"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT2/Heladeria2627/src/heladeria2627/Nevera.java",
+      "sha256": "d123b0f7318bb0e6f7e2f84d7d42b7eca094e7bb48ab6fb773eb372128fe4c8c"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT2/Heladeria2627/src/heladeria2627/Niño.java",
+      "sha256": "42dcef5d5f589282aadb23492044eed7d737910592a948af71edb24f1bc19c06"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT2/Hilos/src/hilos/HiloA.java",
+      "sha256": "e264e1181c745cb412adaf4caee68805752735d4ac4509c6b33852b3bc1abc7d"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT2/Hilos/src/hilos/HiloB.java",
+      "sha256": "44f9e09ce2d2b94184b86b3c84eaee29186a1af84d26d5368889e067b3847b99"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT2/Hilos/src/hilos/Hilos.java",
+      "sha256": "91f5a834ede3628cf6ff08c7d7a2bb92dcd55f5099591c9832e43e281f36b9b6"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT2/estadosHilos/src/estadoshilos/EstadosHilos.java",
+      "sha256": "10e03cbee67baaa858d63d11a13a7766a651e5edeaffded42ec2ec3494aa25da"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Codigo/UT2/estadosHilos/src/estadoshilos/Raton.java",
+      "sha256": "c8e98a2315bdbccce99e624a59a086054e0f8ee2d8c307f4201da815cd2308f4"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Aula/Concurrencia.png",
+      "sha256": "e598a6ad3af2a78fad7c7a184e7474cb45908435a705c47444b138dd33fd0f78"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Aula/mceclip0.png",
+      "sha256": "eee546a8af4e4e88f7b1a448c0a74b9a75ff301712773a83e6ee71782c025b81"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Aula/mceclip1.png",
+      "sha256": "69f02275cd696febc6e299d23434c3c177125df30be579a876a2b8794625001e"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Aula/mceclip11.png",
+      "sha256": "6c91e40427e5df9b8b0d8d724530671e42784d1aca6154bf64c87f6f0a7e641f"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Aula/mceclip12.png",
+      "sha256": "bedec1f34c9a20ba13cb854f543dacc58caae82ff598d508784842950171fe9e"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Aula/mceclip13.png",
+      "sha256": "de13562b85370307d5e2279858acbd5f1c1659cdaf283e795d087ed4710351cd"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Aula/mceclip2.png",
+      "sha256": "bdf67f5799014f67ab49855b0268b648669563a96d765c53fd2c739ad1f3048b"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Aula/mceclip3.png",
+      "sha256": "c0d44d02b1c3b28f9865c198def34de7fda3ca375a4d67b4f5a38de38f891f2e"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Aula/mceclip4.png",
+      "sha256": "59b85a875b2cf34513627dc745872493c3073c2584615f24adc64eb436d0559e"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Aula/mceclip5.png",
+      "sha256": "ea3d7b48184009cdf00e66ef4cdfb8b3c3b692ee11e59c2da0dca81acf885075"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Aula/mceclip6.png",
+      "sha256": "edd5b95a56cb44e413350da45ddea6b38265ee86f98c9b368eb2ff1af4a3a49a"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Aula/mceclip7.png",
+      "sha256": "193a66b99f5f1eda529d3633472fa5e1ceb757243a1db8a76d350e3a6f923be1"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Aula/mceclip8.png",
+      "sha256": "cc73611cabf76532e393139650ed334aac70946327cde461b20bfcef5592a458"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Aula/mceclip9.png",
+      "sha256": "377d6c0a753f5c2612023d8f509426a7e38e4ca633ab2b38191ce1f14e2cfcc0"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Teoria-extra/procesos-p02-1196f2ee63a0.png",
+      "sha256": "1196f2ee63a070d62f9cdd73a5841a150e886e0c62c6f3ccb16e8b2fe6a61071"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Teoria-extra/procesos-p03-2ad63a8f1931.png",
+      "sha256": "2ad63a8f19314da356bc22d6d33df9e92a42c5bc09b38fbc4d2c956be92691d4"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Teoria-extra/procesos-p03-cdb885aa145e.png",
+      "sha256": "cdb885aa145e645319ebeb491cf535206292fe2ff407c170ab5962baf68350d1"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Teoria-extra/procesos-p03-dd37a47f85ce.png",
+      "sha256": "dd37a47f85ce5a32bd35e8f4445fa1faba359fcc4fba0997fd3e22e878600510"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Teoria-extra/procesos-p04-1a63ffa3bfcc.jpeg",
+      "sha256": "1a63ffa3bfccef5bc59a65ed8697800598b16e380c5d12d4af13475d1521ae2e"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Teoria-extra/procesos-p04-46b2ec9f0b6d.jpeg",
+      "sha256": "46b2ec9f0b6df2c4c3407990a7a491fbaf2c4799e3c9ed5bf6c3fbec6d74e308"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Teoria-extra/procesos-p04-6c6b343cb98f.png",
+      "sha256": "6c6b343cb98fa30e72de891ff1b658697f69fca2c7a88e0676566e60a5043ce6"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Teoria-extra/procesos-p04-88b77cbe8fad.jpeg",
+      "sha256": "88b77cbe8fadb2b9379ba3821b0fb365de2ad76aa281ca8bc03d4b05f6672cb0"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Teoria-extra/procesos-p04-8c0b2b310d01.jpeg",
+      "sha256": "8c0b2b310d01948d64707e230254ed0343245d2f5994c14a2ff4b7c2a1841b1b"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Teoria-extra/procesos-p05-00684626053d.jpeg",
+      "sha256": "00684626053dc791d7edb0bb74cfba4dbbb65a04cea1c942fe643791d5b5c269"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Teoria-extra/procesos-p05-36331a6f8d4f.jpeg",
+      "sha256": "36331a6f8d4f3c0783381fb09943325b654f3331a38b17b171bfb85a86afeb05"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Teoria-extra/procesos-p05-d525f2049f7e.png",
+      "sha256": "d525f2049f7e4dec9bda0677276133f23552200b7f66f9bb06ee409943665c60"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT1-Teoria-extra/procesos-p06-49a648d6be9c.png",
+      "sha256": "49a648d6be9c4c8196f082e79a35834c571240c6d9ee6449919de73ce9933ad8"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Aula/mceclip0_1.png",
+      "sha256": "5f0618cb02b88fdf1437c4fb23f003c61d5fcd33925bc58bb8ff8f1de9b3cd7b"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Aula/mceclip1.png",
+      "sha256": "0b7083769701f7ad0304b3b6da5ab6d45de66a12148478af0012ac44db38c425"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Aula/mceclip10.png",
+      "sha256": "546b1c61101ce61cd1e7ea2e0ccb9501bd4a9e6848d512489e5198baa7ea34a8"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Aula/mceclip11.png",
+      "sha256": "6ee4900971d5f94499d899c9d008d5d4d9c57db3af4a52d2bc0a066a3ea4ea22"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Aula/mceclip12.png",
+      "sha256": "6c1347c8218da065f616f416a6c77297cbb12d8bcbd874b88b0b138b96dd9d0f"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Aula/mceclip14.png",
+      "sha256": "da579e144091688998917ac1cb9f77809908cab9bf72e41965e5db5a237bbf16"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Aula/mceclip15.png",
+      "sha256": "c46f56ac0427f22990bbe8b5e304ccabbb33e74d82f58f1624352a52267c7f75"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Aula/mceclip16.png",
+      "sha256": "e3d18667ae3227745dfdd573a8ba8889027bd8df09539b8eb5aaac9c193dcb40"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Aula/mceclip1_1.png",
+      "sha256": "8e90788a10b92162ffc69f4c26c17353da444628319b75b45916a5419c27c39c"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Aula/mceclip2_1.png",
+      "sha256": "d5312fde850cb64fd2b666d76661b5977c7082765a6792c9d04fd71bd515337a"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Aula/mceclip3.png",
+      "sha256": "abf472e5668040b73a25c913b8f0ac47463a1b11bf3db7d4633604017511d115"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Aula/mceclip3_1.png",
+      "sha256": "88fced56681be7fcd797d983cf359c981ca31195e8174f896148fdfcf5c346b7"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Aula/mceclip4.png",
+      "sha256": "9038c49b8e6a0627adb7eafdfc6dd9165568490841f4df633c09d162515cdbb9"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Aula/mceclip5.png",
+      "sha256": "453182756e47e5a3b19d6b78b9c17a7925ac3b31c1f7731005b9a944b51743b4"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Aula/mceclip6.png",
+      "sha256": "72ade0d217bf4680110ce437d4cf875a5108981871ecf3db45c0972da789704e"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Aula/mceclip7.png",
+      "sha256": "671dbda13e25c8df8ae2f108a61fb14c4b685d3edf87b6f902af9c4dd233a42b"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Aula/mceclip8.png",
+      "sha256": "9b951e8ceee203a2736d109d4d3b4592590987bfaf5efc3e600547ff03ae66a1"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Aula/mceclip9.png",
+      "sha256": "6dbae2cecc23ed369266351d491e9d665877f85f76c40715c20629b1de729041"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-FPD/hilos-p02-fa51454f3bfd.png",
+      "sha256": "fa51454f3bfd28129fe6041b742c2f870935ae6c73ca210e4a4eae9b6f87b282"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-FPD/hilos-p04-1f7020b39801.png",
+      "sha256": "1f7020b398012e1d91576e3aec88a3ff37764c811fbc88e52f50566d537cc80f"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-FPD/hilos-p04-4d9742a8da43.png",
+      "sha256": "4d9742a8da437bcd8e8d0054f63c9be3302cf5c530098c3be0a9b2f6286a3951"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-FPD/hilos-p06-4fb05f8aeb35.png",
+      "sha256": "4fb05f8aeb35340ca3c5e286751eda0185630ed1579d5f7295da1862c253d81f"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-FPD/hilos-p06-96c86830c865.png",
+      "sha256": "96c86830c8652e7ad9c8b841f764772fb9eeb468c2951f7a2f5e2cf8a681df66"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-FPD/hilos-p08-901b4d7bce41.png",
+      "sha256": "901b4d7bce41917a1f5c3da4382c56f85ba5faddb3f45123625a13a96d12c7e4"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-FPD/hilos-p13-e20a4b3fb2c7.png",
+      "sha256": "e20a4b3fb2c7f63a75af5dc22b72acc115ae0c9ddbd5b04daccec07a4f7f0629"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-FPD/hilos-p15-1144cb4aedde.png",
+      "sha256": "1144cb4aedde1122281d71320117adbbac6792ff7cb148814fee4dd5678229b3"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-FPD/hilos-p16-1d7d6b0a14c4.png",
+      "sha256": "1d7d6b0a14c42be2e752ac0859a8880de6d756c77d590edd3a751e5daadd6f81"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-FPD/hilos-p17-b0fc0bbb50ca.png",
+      "sha256": "b0fc0bbb50cae8c98baa35a74207086f2a3bd30187fc47ae2e8284b420c56782"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-FPD/hilos-p21-c4005ffa4275.png",
+      "sha256": "c4005ffa427554f78c4cd2f8ccf18ca8d19d60c5c419148bfdf354136498a38f"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-FPD/hilos-p27-adcf620eb8fb.png",
+      "sha256": "adcf620eb8fb36b78c9c094cdaeae23b40a4a90c6cdcf2f39647e7f98936438b"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-FPD/hilos-p31-96cf00a373e8.png",
+      "sha256": "96cf00a373e8b149ed504c404ed13c9f469c716331aae6f889a7b99a9a69d895"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-FPD/hilos-p31-d757d190b0f2.png",
+      "sha256": "d757d190b0f299d470d4162846b7e3e8d0ad6c05a90b1af7b3c74cc7fd996b98"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-FPD/hilos-p31-f291f72d429f.png",
+      "sha256": "f291f72d429f839b6d4688d7d40b01b6a5debe1960f8576b69995fbdab2d6c67"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-FPD/hilos-p32-c8cb77325633.png",
+      "sha256": "c8cb773256331a7ebd23eada5ce511f8d1edea4c2a2ba347ccc9e076207c3edf"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-FPD/hilos-p35-dcf087b392a7.png",
+      "sha256": "dcf087b392a75d14825e43eb1fc8b619dbf6cd307c12f83aec4c1fab7b704933"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-FPD/hilos-p37-a6589d77f25e.png",
+      "sha256": "a6589d77f25e50b53ccde3457cc3a6933ec3f75695ceb63a94b16994724bfcfb"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-FPD/hilos-p39-2269197ea312.png",
+      "sha256": "2269197ea3128a28b7b73f05cbc549f79581a390c0888ad8e106b53057559d3e"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-FPD/hilos-p41-5e1a5cec259a.png",
+      "sha256": "5e1a5cec259accd00b883e556daf4ff46d3b848cdf97cf722a982ef586b80c80"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-FPD/hilos-p47-dc00ee5ec88e.png",
+      "sha256": "dc00ee5ec88e9af526a3998e549b39b349ed80ed8fd5de500091277bb811cfe9"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-FPD/hilos-p58-4e69d11c6f46.png",
+      "sha256": "4e69d11c6f4616492b1260166b0775b4c35b60da8fabedde8a5681c9db623edf"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-01.jpg",
+      "sha256": "b54a63c27783914e3bb1845700e3e5fd4f2b13ae3f4e5772ccf3ced3f3871afd"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-02.jpg",
+      "sha256": "14cb69763f2d79151222e99f8392db01528529f49977be0361564893628dfd34"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-03.jpg",
+      "sha256": "7f7445896cec0d0a1bf5cc693ba6d96816b3b6ff6a6261ee806ae7545b5b5c06"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-04.jpg",
+      "sha256": "e6fed157faddc9a2d78e5911e8da69399a53f4ff2869059941bad96912917565"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-05.jpg",
+      "sha256": "fa79cc76994a86812117c6d492384f241c68e181e9175a2d4bc0adc23fa97390"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-06.jpg",
+      "sha256": "ff456bbd1204e65775bb0c1523622381656c2d33d2f242b0d72a0f36bb8bcacb"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-07.jpg",
+      "sha256": "6a2f84019683ca5f253a2204910bf9398694a33c4bc908680cd20790a9a4df5c"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-08.jpg",
+      "sha256": "ef7199d5da4047d833894b9edfece649f2b96f7282f24612f197a40a75e2fd37"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-09.jpg",
+      "sha256": "d929d4eeed80f26b92349c02ebba78351149b84e8f45d44600c446bf807f6806"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-10.jpg",
+      "sha256": "4ffd29367a783c93e99fa3890fa38c36dc62d4bbfca1a3dd6a2783b496c52efb"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-11.jpg",
+      "sha256": "d4fcdad314b6ac0ce55de78c37b3b21c8b91f56cf266744f7d5b25f711e5b4be"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-12.jpg",
+      "sha256": "6804c1b3dc398a84c119877c05944cb37bb8246564d1214584c030cd7c6c93e0"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-13.jpg",
+      "sha256": "47410318ee6f9e1e2d9b49c42e93741d97899fd9623c27dddec730510b689b72"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-14.jpg",
+      "sha256": "2a0c7926045fdb0b424c09b5b46851a746241a6bdfb91dc85424f4faa32bc2bb"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-15.jpg",
+      "sha256": "12aea74ba7181843b27ee1ed3661864215c1f98070407876253dcc28e4cbc865"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-16.jpg",
+      "sha256": "b9567adca0cc1b919f567d200ed14f894ce18ec23f90c61a7556b9089f02625a"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-17.jpg",
+      "sha256": "ceafcc0f114c1ebcf37fb96e3d16ce9fa440b1e358a2f6dc02d19d6f9624f2f5"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-18.jpg",
+      "sha256": "a71d6d10efaa13d52f0505ca49ecc8ac83fa44671a3b83f7e48ac07c9e8f6e35"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-19.jpg",
+      "sha256": "1fc3ac0e0c94bc12edc39c4f55239dceb3e39de2bbda0d3599fac318f471680c"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-20.jpg",
+      "sha256": "6290c8db709389033648a591e87acbe2e239dc04fd3f3f8853a0bdbd412fc4dc"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-21.jpg",
+      "sha256": "cd06d4599c81865265f7fa137639a63d7ba2d71a908ac5f4ae53e95babe17f0a"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-22.jpg",
+      "sha256": "a474af998e9c86e1511f1dd315bc91ee8e7da20e7251fc9edb38668cd2a3dce5"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-23.jpg",
+      "sha256": "dc1034bd030fef502d922898c8d2e440a7ed3b141979ac5482e23e4e4d95476e"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-24.jpg",
+      "sha256": "61b1d8181bec1969bea650a797b75edfb76445a25cfa610e1422ce3c97864f8f"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-25.jpg",
+      "sha256": "23406709dbd872efb2c060c1da3f61e770fe8b79e4c6bc5ac6b4a36e8b9c88e6"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-26.jpg",
+      "sha256": "bb01d73daca590bd99977ac8af78a182346ce8393c14808cc39f742ac761753d"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-27.jpg",
+      "sha256": "0873c55ca7cc72a0eda51e59187c6c1acdaff804a3776c8604ddf9751a55e5a9"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-28.jpg",
+      "sha256": "7e1054480770db3d181fae8b16e92eeb6b9554b9243221c6c863bf107d52e1a9"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-29.jpg",
+      "sha256": "fe56637580b17fe2d1dde577f5d7c181c794c32a348ce284fafbf58a8b62e488"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-30.jpg",
+      "sha256": "598e5e87604ab4c9f00edba847c1f2447e83ac4f6fd1041d365732bab0c03595"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-31.jpg",
+      "sha256": "247cf975a56f4573aa977f1491790cd637dc17d48e05b894e99b0bf7808d3a26"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-32.jpg",
+      "sha256": "4df1c5e86a7b5c22ae3484c0e929f049d4accac2acf21f1700c343b39e0b29f3"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-33.jpg",
+      "sha256": "254ea2f64a4d9fe261b8669ed56662e800c961cf56888607de3e8c44dd1cb799"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-34.jpg",
+      "sha256": "f27b45579049e222f0b6ae7d74689d0834cb740dd75871b7714ed8a79fb97ad9"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-35.jpg",
+      "sha256": "3a029e53a84f6b40de76c8daf19054d0750418cd498e6eb728cb441543d2e3c8"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-36.jpg",
+      "sha256": "1112150ebe78edf7e8b2e0e8307bbcb7397ae8912ea4e6fd3bd7f00ce1e8e4ea"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-37.jpg",
+      "sha256": "2987209f0ab47780646017a4d88d324828e0aa2bb0298d385c06f97a2e1b6e3e"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-38.jpg",
+      "sha256": "b178407f65210d8d73ca7d416ccb263ef9c08b8f0a9b74b73c35f2c16e2cc132"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-39.jpg",
+      "sha256": "fd3d0d7cf90896df2e2e967117ee3999df6eeb5384072eec6ab2e73e453be427"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-40.jpg",
+      "sha256": "54698f6b40b4874e67cc0808d442e19846fc417f7bdda2f734b70927b4976f56"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-41.jpg",
+      "sha256": "07b204b96e09b7cc4d2627737b74aa0f0903fd31c2c15b98557004232859e9e0"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-42.jpg",
+      "sha256": "bf323ee2d6c3e911c7493bf99b9c8d60b43d5dde5777d2acb4c090deeeb66c81"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-43.jpg",
+      "sha256": "89bead45b03d5cd4d013c56b7bf71efc9520d7c792e969effc3aa641e577780b"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-44.jpg",
+      "sha256": "dff2408e2c94657e5e6b3931a9ef99829c7102868fd6d40734df4534af192690"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-45.jpg",
+      "sha256": "756ed79340b1d82a130ded8fce81321ecad451854d14b4b807d3237d4776340e"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-46.jpg",
+      "sha256": "a0020b8f6fbcdb7232b9d0cea6f81c6202f64ac163e9e4f7887dea63976bbc10"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-47.jpg",
+      "sha256": "6584fd4303e01d9568edc913b3f62cd2636baefaa97145d06510e07215b75ff6"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-48.jpg",
+      "sha256": "fe8773decf8c1f673d3eaf24d1a15c3d123cae44687b546258d6082b1b01cc1b"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-49.jpg",
+      "sha256": "60cce0e3c82ca6fed46850110fec467a8c13ba98956771220e713e67279fb39e"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-50.jpg",
+      "sha256": "02afab70422754f77bc6a88cad6cf483616aa3b60f671265558647b5d3fead08"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-51.jpg",
+      "sha256": "c2f143c171e171b3174285105495854cb0ea43c1883716d9bc3845551b59ef04"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-52.jpg",
+      "sha256": "40fc855c3527c25c171d82d9ea7f03a78da872725504da953b268fcdc010c3f5"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-53.jpg",
+      "sha256": "7827514ccc9c4945b7b393a8f9adf9f3182aa46bdcece4a0c15e097bfa693f96"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-54.jpg",
+      "sha256": "34ca57874d89b38a59d43d3fe3f24f7aa8bf2dbd48013c8ad3f105c83b60617e"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-55.jpg",
+      "sha256": "a4f23c8fe7fded3abfb21fd54ca46756d9ab6fa5c2f172072be92c8a06cdc02b"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-56.jpg",
+      "sha256": "f6f739296eb9f955fdc10d1772f0571ab3fc46db9c465b1a35f842a9ee6870c4"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-57.jpg",
+      "sha256": "5f2f4e4e9f647e807a6a87f43e306ce903267e20f887461bd563d5aaddde5645"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-58.jpg",
+      "sha256": "0253459d9bebfb1e020e27bd9c637961ccf1b2eadb2df53c6a73439fbc1c1e1d"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-59.jpg",
+      "sha256": "6c029f64a3a3e446b3e2c333290dcc2c06db3466d17c5a86134f54c676b0e159"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-60.jpg",
+      "sha256": "23d90d2fe018b13239df3760cf5741408c63d3f79a23a9bcfa820f239508ee46"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-61.jpg",
+      "sha256": "c45c623b9451d04127cf975637ec5c7c417d91cb2897a6918d527c222dbb83c6"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-62.jpg",
+      "sha256": "bdd780daf3f6e81f48af2f1e8d5cd26251da794a1387d274ac1ae6d794c1c58b"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-63.jpg",
+      "sha256": "212184ef3462f1153ffe9734f60b292acc29732d421ab6428afe6044cb1e2122"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-64.jpg",
+      "sha256": "a8edb4fb49f5d9e9a3f3b88fa35edff672541a099e56ff42252fb06a67abb7d6"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-65.jpg",
+      "sha256": "cd4be3abbb4d1c08ad81a534a98f9e2b9e67d208eeab8299fea4eeac77743398"
+    },
+    {
+      "path": "recursos/edicion-20261028/Recursos/Imagenes/UT2-Presentacion/diapositiva-66.jpg",
+      "sha256": "670037eb96733d371d23237b0c3fb87547390c5660a4ee749f9bc463f3068e46"
+    },
+    {
+      "path": "recursos/edicion-20261028/UT1/01 - Apuntes del aula - Procesos.md",
+      "sha256": "36e5e636e4d5870749992e6e1d2c0c2da0d6baa599cc57671fd4c223db0aa01a"
+    },
+    {
+      "path": "recursos/edicion-20261028/UT1/02 - Teoría extra - Procesos.md",
+      "sha256": "ccf264a1f0c141bc09caaeb597a09f6b553b74d58c339a171cbaeed82cf91ef5"
+    },
+    {
+      "path": "recursos/edicion-20261028/UT1/03 - Ejemplos y ejercicios de procesos.md",
+      "sha256": "7bfee4b6fa0731eb457a750af9db81736db801a24d37cc5d544b973fa2361b23"
+    },
+    {
+      "path": "recursos/edicion-20261028/UT2/01 - Apuntes del aula - Hilos.md",
+      "sha256": "654cc0bfcc2291d2bdcba2464346759cf8f8a1f6adc11fb2485ad88b37f3e501"
+    },
+    {
+      "path": "recursos/edicion-20261028/UT2/02 - Programación multihilo - FP a distancia.md",
+      "sha256": "e5f4440fca9a5490adadc250c05e525af219468f12efbc461c38f75c91eb930c"
+    },
+    {
+      "path": "recursos/edicion-20261028/UT2/03 - Presentación - Hilos.md",
+      "sha256": "32b76a5c6896bc142dd40888e5bd188cb97908a6807645eba8d5cc22a003d559"
+    },
+    {
+      "path": "recursos/edicion-20261028/UT2/04 - Ejercicios de hilos.md",
+      "sha256": "bf9275444af537987b3bd0003a7d252888e30a92e8e07b4e4a90ee07274719f6"
+    },
+    {
+      "path": "recursos/edicion-20261028/UT2/05 - Código y soluciones de hilos.md",
+      "sha256": "afcf876cb435e4c50cb36fb74bf12023116b90a87e3df326a718f0828cc7e4b4"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/02fbdb516e2e-bootstrap.min.css",
+      "sha256": "a31a97d0b41c95bbebb09b7c2329a4c672129f8369d96cb6ad8f638e84250c48"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/04d95ab1bef7-Inter-BoldItalic.woff2",
+      "sha256": "4a10532d76c90c4597c0ad4bfc9284600e597d3012dd1ec16c1d44e0ad0058ab"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/0c59c98bde66-menu_closed.svg",
+      "sha256": "f8e3818b6ed75d795881f7ba587d440ec46da4fb9e317e694a11e1c8bea4707e"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/1da9a0a67e5b-menu_open.svg",
+      "sha256": "fd2c1d72e0579fa3f4fbea5fde37c65d52d0dcc5979876f9d31a372bd5117e7d"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/25f15e2ba2cf-switch_white.svg",
+      "sha256": "2834088def1431225ae751e1ce6924963b6b21ed1c0e59d16e5ae98c044f6c9b"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/279578e229ea-licenses.gif",
+      "sha256": "0ec5267ecf464c437ac59afd6d27efde9ec0977c938563d3f69f65473a7cbc28"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/2b63294f5bec-Inter-Italic.woff",
+      "sha256": "223eb91a8ca9e71aaaf6f55c76ae3c66802a08eb606f74ea8262f8ac080b434d"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/43e202ffcfcb-Inter-Italic.woff2",
+      "sha256": "2d078cb3bc8f934740d53b39dd23b0678f2f97477e49ec785dd9d8acd8b96bfc"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/4a519202ab4d-teacher_hat.svg",
+      "sha256": "66788fbb3a57a12f5be7cf2f0efc93387dc15c80822970e9fe0ce08e94d02764"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/4d0fb46cdf81-icons.png",
+      "sha256": "5047f7dd1844ade9a0c7801a82b4d2bc1fd05fef9b43956d8782958f3871c86f"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/5679a832c5f3-arrow.svg",
+      "sha256": "6b1e5d1f5ebab9600deb13fd0f8fd39dc56f287ccff25d20758e93c90d8904a2"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/5888df5f7822-base.css",
+      "sha256": "0121afea6d76f718529687e8ab53f54eccee8fc8014d6586e86ed0dc4c94497f"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/5d29a62f9a77-ask.svg",
+      "sha256": "2e812240e5ae7e2140cb360abcb731743cd05a8b694618d0115c12f3e03dd699"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/5eeac9101545-search.svg",
+      "sha256": "aba1bda6bfa0a8bcf858837e0a4a5960e425377580be4a1e6b121794fbba5421"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/605747a16730-arrow_up_white.svg",
+      "sha256": "d53eec31378a945f7d5475115faa73eeaaefa186eab7eb2019c6b37ee232886e"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/95387ce0cd71-Inter-BoldItalic.woff",
+      "sha256": "133ac2ded104fcb51673192344d2717cfb28dfaee043e1b61a6af5469549a99c"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/95627266d043-text.css",
+      "sha256": "403c3d882ea8b2c71600ebd5c543a8a77bd32d241b9075ee0abe229df68e76c2"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/973b8726a177-Inter-Regular.woff",
+      "sha256": "6970c68c9faa14c21cfe44f5bdc6567118f65840931ab50caa405e210fe73bc7"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/9e3c6f591ad2-arrow_down.svg",
+      "sha256": "93955f84e267198bd887154fb876cd43fec31b387047432363680a023fe897c3"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/a0cd3b1c2833-Inter-Bold.woff2",
+      "sha256": "fa888127b6da015b65569f0351f3b5c391ad928904951f1c20e9f8462a8d95ea"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/aa43e85c1c2a-info.svg",
+      "sha256": "bfe272bdb6ad70ad43678447b531507b3001b1c411d64d85d7b831432ef20764"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/b170f69ea6ee-arrow_down_white.svg",
+      "sha256": "4102f3f96a832dd388ae3eea19f4eeb7c98b6eb3b52d34d46389303d6ef94c94"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/b28d4bcbbd48-Inter-Regular.woff2",
+      "sha256": "e06f6b1bc553aaea4e4668023ed0ab0a147129c3107f511bc7d03d361b0ae085"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/b75b327ccbd2-Inter-Bold.woff",
+      "sha256": "57027b1c72507c75cf9fc21dcbbbd4366f01901b598764cb8703dfa4988a60ca"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/cc688f85500f-book_color.svg",
+      "sha256": "605cb89251ea52cdedc1b5b1f34df4b740ffd8a05848b53b9f210d4a208959b2"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/cc7297b1116e-arrow_back.svg",
+      "sha256": "3bf7fce0ebb07b54b084c2c1ba8e3ddc93de37f8816999a6f745cfc1e574080c"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/ce6542baf06a-book.svg",
+      "sha256": "8e91bfd692ed543d0a4924b61148d0ec033b18d03ee9b4395d1ad0bb48401b9c"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/d048d6fce1a7-exe_powered_logo.png",
+      "sha256": "1851550bc5f459142bfb132fbb150e6b3fa77036f4692e4b955d2e12d95e859c"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/e1b7c4761ee3-style.css",
+      "sha256": "3e057f19f9a3e36c2a8f929a0277d9f1d1011228c3311c854501394ac2fe44e9"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/e58bbedbffab-switch.svg",
+      "sha256": "a33bdacf7685f4492fef300f139f0fe966ee5a992e06ccf94dd77dff6e45d7c3"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/assets/f6dd257f6d4e-arrow_forward.svg",
+      "sha256": "de94c9e4322d82d5fe0b57b89302e2b225a512ca06eab46f0fac5b44c2d3b7bf"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/contenido.html",
+      "sha256": "29875c10753b19c1d2bb9e38ed0d16437f01ce82b49db3a01da77ba6ab7e54f3"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/contenido.md",
+      "sha256": "dfecc6e943a9b64581d3cca0b90bc1f775962fdd8c95218cd7a1789ebccddfa0"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/recurso-6797ccd6ba.html",
+      "sha256": "e827544daa1bb44fc970a23e03a4b8703f465e1db92b9874cf3cc63e74dae50d"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198982-UT1 Archivo/recurso-6797ccd6ba.md",
+      "sha256": "5414f71df29e2a0001e6888a35980ff55f46eda536c962acada6f649bc22487b"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/0994ff493c94-bootstrap.min.css",
+      "sha256": "a31a97d0b41c95bbebb09b7c2329a4c672129f8369d96cb6ad8f638e84250c48"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/103039be0c60-switch.svg",
+      "sha256": "a33bdacf7685f4492fef300f139f0fe966ee5a992e06ccf94dd77dff6e45d7c3"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/188be48a1238-Inter-Italic.woff",
+      "sha256": "223eb91a8ca9e71aaaf6f55c76ae3c66802a08eb606f74ea8262f8ac080b434d"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/1acc5e2a0500-arrow.svg",
+      "sha256": "6b1e5d1f5ebab9600deb13fd0f8fd39dc56f287ccff25d20758e93c90d8904a2"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/22c4c6d71402-arrow_up_white.svg",
+      "sha256": "d53eec31378a945f7d5475115faa73eeaaefa186eab7eb2019c6b37ee232886e"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/3699b5c82306-teacher_hat.svg",
+      "sha256": "66788fbb3a57a12f5be7cf2f0efc93387dc15c80822970e9fe0ce08e94d02764"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/39aed0f4fd37-Inter-Italic.woff2",
+      "sha256": "2d078cb3bc8f934740d53b39dd23b0678f2f97477e49ec785dd9d8acd8b96bfc"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/43e4123ae645-style.css",
+      "sha256": "43ad12dae0e07b3e700f90c63f7be21a62f9fd015a479fe89ba58ac95e804297"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/4f46bbf24ddc-exe_powered_logo.png",
+      "sha256": "1851550bc5f459142bfb132fbb150e6b3fa77036f4692e4b955d2e12d95e859c"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/60ceca6d7b85-arrow_forward.svg",
+      "sha256": "de94c9e4322d82d5fe0b57b89302e2b225a512ca06eab46f0fac5b44c2d3b7bf"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/61ada5c13854-menu_open.svg",
+      "sha256": "fd2c1d72e0579fa3f4fbea5fde37c65d52d0dcc5979876f9d31a372bd5117e7d"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/66e1832f9244-arrow_back.svg",
+      "sha256": "3bf7fce0ebb07b54b084c2c1ba8e3ddc93de37f8816999a6f745cfc1e574080c"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/6a25e5c2a5b3-jquery.qtip.min.css",
+      "sha256": "d8fac3f7f3e2943abfd00bfd8a3de1d7709d5cfd69c426a8cf2c85cd1211aa9d"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/6ed7b7dbe323-Inter-BoldItalic.woff2",
+      "sha256": "4a10532d76c90c4597c0ad4bfc9284600e597d3012dd1ec16c1d44e0ad0058ab"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/71fff57b0941-Inter-BoldItalic.woff",
+      "sha256": "133ac2ded104fcb51673192344d2717cfb28dfaee043e1b61a6af5469549a99c"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/7427e2baa99a-icons.png",
+      "sha256": "5047f7dd1844ade9a0c7801a82b4d2bc1fd05fef9b43956d8782958f3871c86f"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/7cd1d01af3d2-arrow_down.svg",
+      "sha256": "93955f84e267198bd887154fb876cd43fec31b387047432363680a023fe897c3"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/9200230cfd0c-arrow_down_white.svg",
+      "sha256": "4102f3f96a832dd388ae3eea19f4eeb7c98b6eb3b52d34d46389303d6ef94c94"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/9424007f59e3-book_color.svg",
+      "sha256": "605cb89251ea52cdedc1b5b1f34df4b740ffd8a05848b53b9f210d4a208959b2"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/98b3647b31ad-Inter-Bold.woff2",
+      "sha256": "fa888127b6da015b65569f0351f3b5c391ad928904951f1c20e9f8462a8d95ea"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/b6dc64c0981e-info.svg",
+      "sha256": "bfe272bdb6ad70ad43678447b531507b3001b1c411d64d85d7b831432ef20764"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/bb41335d4966-licenses.gif",
+      "sha256": "0ec5267ecf464c437ac59afd6d27efde9ec0977c938563d3f69f65473a7cbc28"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/bd18e5f0f2ab-book.svg",
+      "sha256": "8e91bfd692ed543d0a4924b61148d0ec033b18d03ee9b4395d1ad0bb48401b9c"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/c73671110b42-text.css",
+      "sha256": "403c3d882ea8b2c71600ebd5c543a8a77bd32d241b9075ee0abe229df68e76c2"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/c9574f93e1b5-switch_white.svg",
+      "sha256": "2834088def1431225ae751e1ce6924963b6b21ed1c0e59d16e5ae98c044f6c9b"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/d91f39ed0363-menu_closed.svg",
+      "sha256": "f8e3818b6ed75d795881f7ba587d440ec46da4fb9e317e694a11e1c8bea4707e"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/dc57b5433987-Inter-Bold.woff",
+      "sha256": "57027b1c72507c75cf9fc21dcbbbd4366f01901b598764cb8703dfa4988a60ca"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/dc68b501994a-Inter-Regular.woff2",
+      "sha256": "e06f6b1bc553aaea4e4668023ed0ab0a147129c3107f511bc7d03d361b0ae085"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/e0d3cb02b4e3-base.css",
+      "sha256": "ecdf9f7ed20c2c403ec955012d4dada111b0c20e2c923635f0f159369c19b7d1"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/e338992c0113-search.svg",
+      "sha256": "aba1bda6bfa0a8bcf858837e0a4a5960e425377580be4a1e6b121794fbba5421"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/assets/f20d57f64a73-Inter-Regular.woff",
+      "sha256": "6970c68c9faa14c21cfe44f5bdc6567118f65840931ab50caa405e210fe73bc7"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/contenido.html",
+      "sha256": "9c730ef9f80eec28ededf8c9c33615346bf9a64358dbbd2ec3964603a8fe0309"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/contenido.md",
+      "sha256": "8d50ae5d1a38ab854bea9ae01837c146de942772185326776a31f9c6be1eb981"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/recurso-dd8ee2f2a4.html",
+      "sha256": "0d05c3e00a9638cdde7ae5d6a198f6e8a8d7ffe8597919c4af10b7dcc8878fb0"
+    },
+    {
+      "path": "recursos/originales-20261028/Curso 2026-2027/198983-UT2 Archivo/recurso-dd8ee2f2a4.md",
+      "sha256": "c7e3625ff0677e9882426b47758d20f008aa81ee667396d3fc2335ab8bb4262d"
+    },
+    {
+      "path": "recursos/originales-20261028/INDICE.md",
+      "sha256": "3d05fc3db0d1d73c734a6fbaf0224249940fd656512122f9f8fda751d0a382ff"
+    },
+    {
+      "path": "recursos/originales-20261028/PROGRAMACIÓN MULTIHILO/109301-Tema 2_Presentación Archivo/e3651786ff-ð PROCESOS_c03 Hilos.pdf",
+      "sha256": "9fbd3cb77e9f61a50b9c450a527247b657cf4dc6ba94d63d6fb7109f9509a10c"
+    },
+    {
+      "path": "recursos/originales-20261028/PROGRAMACIÓN MULTIHILO/109713-Estados de un hilo Carpeta/assets/66310aff1b2b-archive",
+      "sha256": "05fe7bcaf6cf0924bc285c786ba63c5eaeb9640b6bab4ec7edb535f246f47aa2"
+    },
+    {
+      "path": "recursos/originales-20261028/PROGRAMACIÓN MULTIHILO/109713-Estados de un hilo Carpeta/assets/bd10210a39ce-image.png",
+      "sha256": "93a4c4fd1e5b358db388945491b629f965377cc4fd03e92db816b67173133c89"
+    },
+    {
+      "path": "recursos/originales-20261028/PROGRAMACIÓN MULTIHILO/109713-Estados de un hilo Carpeta/assets/bd72bc55c7f7-folder",
+      "sha256": "e1c53f60659048f35e9e949c9217556ad5944a4ffb053b8f82a06a595920bb30"
+    },
+    {
+      "path": "recursos/originales-20261028/PROGRAMACIÓN MULTIHILO/109713-Estados de un hilo Carpeta/contenido.html",
+      "sha256": "33f9e67ed9a3dfd0218f37aac2183f5a38a8224887784aea9fc75003abbe8f17"
+    },
+    {
+      "path": "recursos/originales-20261028/PROGRAMACIÓN MULTIHILO/109713-Estados de un hilo Carpeta/contenido.md",
+      "sha256": "f2373e6c559137e7a59b4b8d72d6f669f01e44321948a03b667d29dc1b90eb51"
+    },
+    {
+      "path": "recursos/originales-20261028/PROGRAMACIÓN MULTIHILO/109713-Estados de un hilo Carpeta/ed86e36b3b-2_estadosHilos.zip",
+      "sha256": "1f4704597406230892717bf2865d34c42bb4c1070269a6e86d529511dd70271a"
+    },
+    {
+      "path": "recursos/originales-20261028/PROGRAMACIÓN MULTIHILO/137238-Heladeria _) Archivo/456746aec1-02e03_HeladerÃ­a(3) (2).pdf",
+      "sha256": "97560ebe2484eb794185b9f2868316fc3ebf79a5158ce9d75425e4b5092b95ed"
+    },
+    {
+      "path": "recursos/originales-20261028/PROGRAMACIÓN MULTIHILO/140024-Gallinas y buitres Archivo/d8eeb028e6-02e05_GallinasyBuitres (1).pdf",
+      "sha256": "f566d8f308f324d5b29892f3324092e205c33ab124cc90231dd01bc17b571634"
+    },
+    {
+      "path": "recursos/originales-20261028/PROGRAMACIÓN MULTIHILO/140614-Ejercicios extra Archivo/d1ccfe2773-02e06_TuercasYtornillos (2).zip",
+      "sha256": "5d70a49f7ece3dd37acf9dcc837300b873c9dc5d9ad031504b90358f3d74b4e0"
+    },
+    {
+      "path": "recursos/originales-20261028/PROGRAMACIÓN MULTIHILO/144542-Cafeteria Archivo/47e8494e96-02e13_cafeteria (2).pdf",
+      "sha256": "bdbc9c91797ca2fc09f3e528916ee7586c65381ccab1d6e5514a421affd59570"
+    },
+    {
+      "path": "recursos/originales-20261028/PROGRAMACIÓN MULTIHILO/171136-Ejemplo base hilo Archivo/d43c2aea04-Hilos.zip",
+      "sha256": "c29dfa2c18fc944cdc8d4f3619732e6744ba885bd2dcdb8e5d55d93d9d1c9307"
+    },
+    {
+      "path": "recursos/originales-20261028/PROGRAMACIÓN MULTIHILO/216173-Heladeria Sol2627 Archivo/ca784a13e0-Heladeria2627.rar",
+      "sha256": "88bb66ba1a98b5a953bdc733d1294097a97874e3e12bcc1817dff6202b39c0ab"
+    },
+    {
+      "path": "recursos/originales-20261028/PROGRAMACIÓN MULTIHILO/218298-Sol Gallinas y buitres Archivo/75b8fe172f-GallinasBuitre202526.rar",
+      "sha256": "a1af1f62d86ccb5d8c0f7f6232e9b5cb20827b81679006e91ad91a2ce70a248c"
+    },
+    {
+      "path": "recursos/originales-20261028/PROGRAMACIÓN MULTIHILO/83552-Tema 2_teoría Archivo/6e17b3c5c9-psp_02_hilosPSP02completa.pdf",
+      "sha256": "d3fbcbc4df16d2e7a60ea75f91434dc577e54b17c64e8fa7da2da54442d531f4"
+    },
+    {
+      "path": "recursos/originales-20261028/UT-1 Procesos/135721-ejemplos_variados Archivo/76493d65c6-tm01a_Procesos.zip",
+      "sha256": "d8e1e789c7d66e4d10f94ca0b6d00a80a746a0601f6469d6cd2f77109c774d20"
+    },
+    {
+      "path": "recursos/originales-20261028/UT-1 Procesos/135722-teoria_extra Archivo/cca8212775-01_procesos (4).pdf",
+      "sha256": "4f63d3c9d5ace7a025dda8b45c69bc44841ad89858f994cb573fc40dbf78d572"
+    },
+    {
+      "path": "recursos/originales-20261028/UT-1 Procesos/171135-Ejercicios_Process Archivo/a935df5b42-Psp.zip",
+      "sha256": "19598528fcfc52d0b54812aec75ad6d676dd47669af509ff56b3bcc1ca1a5038"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/_errores.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/content/css/base.css",
+      "sha256": "5aa174d9816666e562ae9fb861e65be5d2e287c9b5216ef1ec0cf81b2ddd1cce"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/content/img/exe_powered_logo.png",
+      "sha256": "1851550bc5f459142bfb132fbb150e6b3fa77036f4692e4b955d2e12d95e859c"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/content/resources/20260521133409935V33/Concurrencia.png",
+      "sha256": "e598a6ad3af2a78fad7c7a184e7474cb45908435a705c47444b138dd33fd0f78"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/content/resources/20260521134100555MQ7/mceclip0.png",
+      "sha256": "eee546a8af4e4e88f7b1a448c0a74b9a75ff301712773a83e6ee71782c025b81"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/content/resources/20260521134149733CO9/mceclip1.png",
+      "sha256": "69f02275cd696febc6e299d23434c3c177125df30be579a876a2b8794625001e"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/content/resources/20260521134249979VNA/mceclip2.png",
+      "sha256": "bdf67f5799014f67ab49855b0268b648669563a96d765c53fd2c739ad1f3048b"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/content/resources/20260521134355511QLR/mceclip13.png",
+      "sha256": "de13562b85370307d5e2279858acbd5f1c1659cdaf283e795d087ed4710351cd"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/content/resources/20260521134930485G0M/mceclip3.png",
+      "sha256": "c0d44d02b1c3b28f9865c198def34de7fda3ca375a4d67b4f5a38de38f891f2e"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/content/resources/202605211351309339U2/mceclip4.png",
+      "sha256": "59b85a875b2cf34513627dc745872493c3073c2584615f24adc64eb436d0559e"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/content/resources/20260521135332923GTR/mceclip5.png",
+      "sha256": "ea3d7b48184009cdf00e66ef4cdfb8b3c3b692ee11e59c2da0dca81acf885075"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/content/resources/20260521135423234LOX/mceclip6.png",
+      "sha256": "edd5b95a56cb44e413350da45ddea6b38265ee86f98c9b368eb2ff1af4a3a49a"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/content/resources/20260521135634727NQM/mceclip7.png",
+      "sha256": "193a66b99f5f1eda529d3633472fa5e1ceb757243a1db8a76d350e3a6f923be1"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/content/resources/202605211358542178UT/mceclip8.png",
+      "sha256": "cc73611cabf76532e393139650ed334aac70946327cde461b20bfcef5592a458"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/content/resources/202605211400213435CZ/mceclip11.png",
+      "sha256": "6c91e40427e5df9b8b0d8d724530671e42784d1aca6154bf64c87f6f0a7e641f"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/content/resources/202605211400213435CZ/mceclip9.png",
+      "sha256": "377d6c0a753f5c2612023d8f509426a7e38e4ca633ab2b38191ce1f14e2cfcc0"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/content/resources/20260521140235094EOY/mceclip12.png",
+      "sha256": "bedec1f34c9a20ba13cb854f543dacc58caae82ff598d508784842950171fe9e"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/html/algoritmos-de-planificacion.html",
+      "sha256": "5e2a4f98215d83d0e27ffae48d973e65748e9d6cc5218b1107662e70f5fa509d"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/html/codigo-ejemplo.html",
+      "sha256": "41601fb68ea744106ccc48ec3b8db3717629741519491a6b6d3f4fbb8c3c2b35"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/html/definiciones.html",
+      "sha256": "a7ca7b74908aa25f65cbe15612f41dcb3e69c2be0e4a0e0072aaccd01ee456a4"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/html/estados-de-un-proceso.html",
+      "sha256": "b03e0e0eb1b5b278c2689920409f33612258d8cf723393e2dc0880938f087cb6"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/html/estados-del-ciclo-de-vida-de-un-proceso.html",
+      "sha256": "57db90f90844da6d11e7012bc66ca161f4a790240ca088cc2f6402e3ad5d0af4"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/html/planificador-de-procesos.html",
+      "sha256": "32bd2de844f8e2e674349217616b4e747be91a9dbc453a74f548186aa86124c0"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/html/preguntas.html",
+      "sha256": "3538aee09ddcd52d6b9b24abcb935da951e829855ba444054f8d20bfe797fecf"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/html/procesos-y-bcp.html",
+      "sha256": "5167602689c4bf21c92f1bc81b03c808fbaa4a63bd0c6ebd5c22d2dd9ada292b"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/html/tiempos-en-la-planificacion-de-procesos.html",
+      "sha256": "3eb2ea9ec075d06e7d9cfa4c78fbe8e485ea80dac10a74ffe3273376b2d998dc"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/idevices/text/text.css",
+      "sha256": "403c3d882ea8b2c71600ebd5c543a8a77bd32d241b9075ee0abe229df68e76c2"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/idevices/text/text.js",
+      "sha256": "180adc1036ea89419c33088f1ec9d3c2d3341125753de1a24b235ae9b3263f86"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/index.html",
+      "sha256": "5edc70b6f72b90c7b7c422de9a10a8ee0095a498a98cdd42b9c8dfae6bc8c5e1"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/libs/bootstrap/bootstrap.bundle.min.js",
+      "sha256": "cb789b7cec81aa580177e1b3c0561011539974d243d3a1de0d78a1a278015cab"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/libs/bootstrap/bootstrap.min.css",
+      "sha256": "a31a97d0b41c95bbebb09b7c2329a4c672129f8369d96cb6ad8f638e84250c48"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/libs/common.js",
+      "sha256": "63f0a652e009f31210028ad0ed6e4b4ca50c04e2bf5575a6e166e0a36374bdb5"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/libs/common_i18n.js",
+      "sha256": "b324b4146dfc138a3e8a293549c8eec0fb0f35aa7a26a9868dd4a5e610a19d8f"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/libs/exe_effects/exe_effects.css",
+      "sha256": "830ae6818e7823a4fb3f9b67483509fb21d9b9b83ea990ec835ef7fb552dfe95"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/libs/exe_effects/exe_effects.js",
+      "sha256": "32ab3ae24285105b86326cbfc0bbc1e905f669eefd8bea96280da49a54b234bf"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/libs/exe_export.js",
+      "sha256": "9ae98cbfaaccb77a20f1fae346634ec6b038f09b0ecb939d482436a3a2fd7f40"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/libs/favicon.ico",
+      "sha256": "bee8c9fbb84fcb45bf0382a4b35e00d8724b05f5a6f23fdef6d4292549f24107"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/libs/jquery/jquery.min.js",
+      "sha256": "fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/search_index.js",
+      "sha256": "86390c3f8d660cd5147dfea21610427c19de1109c5d9557b3dc1c81ed0e68fae"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/fonts/Inter-Bold.woff",
+      "sha256": "57027b1c72507c75cf9fc21dcbbbd4366f01901b598764cb8703dfa4988a60ca"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/fonts/Inter-Bold.woff2",
+      "sha256": "fa888127b6da015b65569f0351f3b5c391ad928904951f1c20e9f8462a8d95ea"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/fonts/Inter-BoldItalic.woff",
+      "sha256": "133ac2ded104fcb51673192344d2717cfb28dfaee043e1b61a6af5469549a99c"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/fonts/Inter-BoldItalic.woff2",
+      "sha256": "4a10532d76c90c4597c0ad4bfc9284600e597d3012dd1ec16c1d44e0ad0058ab"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/fonts/Inter-Italic.woff",
+      "sha256": "223eb91a8ca9e71aaaf6f55c76ae3c66802a08eb606f74ea8262f8ac080b434d"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/fonts/Inter-Italic.woff2",
+      "sha256": "2d078cb3bc8f934740d53b39dd23b0678f2f97477e49ec785dd9d8acd8b96bfc"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/fonts/Inter-Regular.woff",
+      "sha256": "6970c68c9faa14c21cfe44f5bdc6567118f65840931ab50caa405e210fe73bc7"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/fonts/Inter-Regular.woff2",
+      "sha256": "e06f6b1bc553aaea4e4668023ed0ab0a147129c3107f511bc7d03d361b0ae085"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/icons/activity.svg",
+      "sha256": "bf7cdf20f4ff74f76f591a38f66f85bc3a6ce57d10019d33d81a2c94d58152e5"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/icons/alert.svg",
+      "sha256": "5e324c76997696f9a69461abb4617d068f4d28c55648ab63ee48227be77da031"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/icons/ask.svg",
+      "sha256": "2e812240e5ae7e2140cb360abcb731743cd05a8b694618d0115c12f3e03dd699"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/icons/book.svg",
+      "sha256": "725d6e3069f9f7e15c95bc1873febd58b7a40757855f132970f39402d016d09f"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/icons/explore.svg",
+      "sha256": "29a6aac8f5a519dc7e9dbc8b888d59da8b0346cb27d34ab357982910a39688dd"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/icons/file.svg",
+      "sha256": "1bd185e08bcaf8455366ba60a91ffe19d66cbfb8b537dd94fceadbb81f947e0c"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/icons/info.svg",
+      "sha256": "bfe272bdb6ad70ad43678447b531507b3001b1c411d64d85d7b831432ef20764"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/icons/observe.svg",
+      "sha256": "fe61320b8b2d592fd7ff454d46284e79dbeda784b661ea1d1116ad41c88d50d9"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/icons/think.svg",
+      "sha256": "f496e534ac5996f2ff7f90dfe9a92c71d91813b9b6ffab345dfe9e3c91651255"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/img/arrow.svg",
+      "sha256": "6b1e5d1f5ebab9600deb13fd0f8fd39dc56f287ccff25d20758e93c90d8904a2"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/img/arrow_back.svg",
+      "sha256": "3bf7fce0ebb07b54b084c2c1ba8e3ddc93de37f8816999a6f745cfc1e574080c"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/img/arrow_down.svg",
+      "sha256": "93955f84e267198bd887154fb876cd43fec31b387047432363680a023fe897c3"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/img/arrow_down_white.svg",
+      "sha256": "4102f3f96a832dd388ae3eea19f4eeb7c98b6eb3b52d34d46389303d6ef94c94"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/img/arrow_forward.svg",
+      "sha256": "de94c9e4322d82d5fe0b57b89302e2b225a512ca06eab46f0fac5b44c2d3b7bf"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/img/arrow_up_white.svg",
+      "sha256": "d53eec31378a945f7d5475115faa73eeaaefa186eab7eb2019c6b37ee232886e"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/img/book.svg",
+      "sha256": "8e91bfd692ed543d0a4924b61148d0ec033b18d03ee9b4395d1ad0bb48401b9c"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/img/book_color.svg",
+      "sha256": "605cb89251ea52cdedc1b5b1f34df4b740ffd8a05848b53b9f210d4a208959b2"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/img/icons.png",
+      "sha256": "5047f7dd1844ade9a0c7801a82b4d2bc1fd05fef9b43956d8782958f3871c86f"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/img/licenses.gif",
+      "sha256": "0ec5267ecf464c437ac59afd6d27efde9ec0977c938563d3f69f65473a7cbc28"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/img/menu_closed.svg",
+      "sha256": "f8e3818b6ed75d795881f7ba587d440ec46da4fb9e317e694a11e1c8bea4707e"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/img/menu_open.svg",
+      "sha256": "fd2c1d72e0579fa3f4fbea5fde37c65d52d0dcc5979876f9d31a372bd5117e7d"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/img/search.svg",
+      "sha256": "aba1bda6bfa0a8bcf858837e0a4a5960e425377580be4a1e6b121794fbba5421"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/img/switch.svg",
+      "sha256": "a33bdacf7685f4492fef300f139f0fe966ee5a992e06ccf94dd77dff6e45d7c3"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/img/switch_white.svg",
+      "sha256": "2834088def1431225ae751e1ce6924963b6b21ed1c0e59d16e5ae98c044f6c9b"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/img/teacher_hat.svg",
+      "sha256": "66788fbb3a57a12f5be7cf2f0efc93387dc15c80822970e9fe0ce08e94d02764"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/style.css",
+      "sha256": "d533f15806d443870a2443be9f31b925b6b4711238c1d8005a08a314a079e79c"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT1/theme/style.js",
+      "sha256": "81181711d122ce11fca36f6b4da12d7a490c5db7f0cea4991b13895107d6ab34"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/_errores.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/content/css/base.css",
+      "sha256": "5aa174d9816666e562ae9fb861e65be5d2e287c9b5216ef1ec0cf81b2ddd1cce"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/content/img/exe_powered_logo.png",
+      "sha256": "1851550bc5f459142bfb132fbb150e6b3fa77036f4692e4b955d2e12d95e859c"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/content/resources/mceclip0_1.png",
+      "sha256": "5f0618cb02b88fdf1437c4fb23f003c61d5fcd33925bc58bb8ff8f1de9b3cd7b"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/content/resources/mceclip1.png",
+      "sha256": "0b7083769701f7ad0304b3b6da5ab6d45de66a12148478af0012ac44db38c425"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/content/resources/mceclip10.png",
+      "sha256": "546b1c61101ce61cd1e7ea2e0ccb9501bd4a9e6848d512489e5198baa7ea34a8"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/content/resources/mceclip11.png",
+      "sha256": "6ee4900971d5f94499d899c9d008d5d4d9c57db3af4a52d2bc0a066a3ea4ea22"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/content/resources/mceclip12.png",
+      "sha256": "6c1347c8218da065f616f416a6c77297cbb12d8bcbd874b88b0b138b96dd9d0f"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/content/resources/mceclip14.png",
+      "sha256": "da579e144091688998917ac1cb9f77809908cab9bf72e41965e5db5a237bbf16"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/content/resources/mceclip15.png",
+      "sha256": "c46f56ac0427f22990bbe8b5e304ccabbb33e74d82f58f1624352a52267c7f75"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/content/resources/mceclip16.png",
+      "sha256": "e3d18667ae3227745dfdd573a8ba8889027bd8df09539b8eb5aaac9c193dcb40"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/content/resources/mceclip1_1.png",
+      "sha256": "8e90788a10b92162ffc69f4c26c17353da444628319b75b45916a5419c27c39c"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/content/resources/mceclip2_1.png",
+      "sha256": "d5312fde850cb64fd2b666d76661b5977c7082765a6792c9d04fd71bd515337a"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/content/resources/mceclip3.png",
+      "sha256": "abf472e5668040b73a25c913b8f0ac47463a1b11bf3db7d4633604017511d115"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/content/resources/mceclip3_1.png",
+      "sha256": "88fced56681be7fcd797d983cf359c981ca31195e8174f896148fdfcf5c346b7"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/content/resources/mceclip4.png",
+      "sha256": "9038c49b8e6a0627adb7eafdfc6dd9165568490841f4df633c09d162515cdbb9"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/content/resources/mceclip5.png",
+      "sha256": "453182756e47e5a3b19d6b78b9c17a7925ac3b31c1f7731005b9a944b51743b4"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/content/resources/mceclip6.png",
+      "sha256": "72ade0d217bf4680110ce437d4cf875a5108981871ecf3db45c0972da789704e"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/content/resources/mceclip7.png",
+      "sha256": "671dbda13e25c8df8ae2f108a61fb14c4b685d3edf87b6f902af9c4dd233a42b"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/content/resources/mceclip8.png",
+      "sha256": "9b951e8ceee203a2736d109d4d3b4592590987bfaf5efc3e600547ff03ae66a1"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/content/resources/mceclip9.png",
+      "sha256": "6dbae2cecc23ed369266351d491e9d665877f85f76c40715c20629b1de729041"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/html/codigo.html",
+      "sha256": "27e99177f918bc8b5098c6c9c966d7511c7acc130e0e35852ebef22eff5345f4"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/html/estados-de-un-hilo.html",
+      "sha256": "c1fbcb7707606454b4b806cd7af50c2492030851c00235682c4cb6c897c66e99"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/html/flujos-de-ejecucion.html",
+      "sha256": "a2d3d69dba82fbd66d87d563c8265c526f99c148fcaa542080f71da3ba544916"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/html/hilo.html",
+      "sha256": "80a19b63269eee67a2229a57935e3127bbab35f7cc51eff354e8d947ad78e4e3"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/idevices/text/text.css",
+      "sha256": "403c3d882ea8b2c71600ebd5c543a8a77bd32d241b9075ee0abe229df68e76c2"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/idevices/text/text.js",
+      "sha256": "180adc1036ea89419c33088f1ec9d3c2d3341125753de1a24b235ae9b3263f86"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/index.html",
+      "sha256": "b84beebd143f5116083a65fb0b0a6c2e35c6b112a3ec99e2bea3e0cb913cb471"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/libs/bootstrap/bootstrap.bundle.min.js",
+      "sha256": "cb789b7cec81aa580177e1b3c0561011539974d243d3a1de0d78a1a278015cab"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/libs/bootstrap/bootstrap.min.css",
+      "sha256": "a31a97d0b41c95bbebb09b7c2329a4c672129f8369d96cb6ad8f638e84250c48"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/libs/common.js",
+      "sha256": "63f0a652e009f31210028ad0ed6e4b4ca50c04e2bf5575a6e166e0a36374bdb5"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/libs/common_i18n.js",
+      "sha256": "b324b4146dfc138a3e8a293549c8eec0fb0f35aa7a26a9868dd4a5e610a19d8f"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/libs/exe_effects/exe_effects.css",
+      "sha256": "830ae6818e7823a4fb3f9b67483509fb21d9b9b83ea990ec835ef7fb552dfe95"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/libs/exe_effects/exe_effects.js",
+      "sha256": "32ab3ae24285105b86326cbfc0bbc1e905f669eefd8bea96280da49a54b234bf"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/libs/exe_export.js",
+      "sha256": "9ae98cbfaaccb77a20f1fae346634ec6b038f09b0ecb939d482436a3a2fd7f40"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/libs/exe_tooltips/exe_tooltips.js",
+      "sha256": "f325c2e631500c26eaed4979c458e3b21f1c0763abe5988a09c92e3f9b0af4b1"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/libs/exe_tooltips/imagesloaded.pkg.min.js",
+      "sha256": "b84955de59cef43ef5a3fb7c9a3796e2869927c855e3eb40cd510009335f7f79"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/libs/exe_tooltips/jquery.qtip.min.css",
+      "sha256": "d8fac3f7f3e2943abfd00bfd8a3de1d7709d5cfd69c426a8cf2c85cd1211aa9d"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/libs/exe_tooltips/jquery.qtip.min.js",
+      "sha256": "6c7dcde0becd51a993e935cbbb9d510d505d57f6bd32edac285e3459c4e2b1d5"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/libs/favicon.ico",
+      "sha256": "bee8c9fbb84fcb45bf0382a4b35e00d8724b05f5a6f23fdef6d4292549f24107"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/libs/jquery/jquery.min.js",
+      "sha256": "fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/fonts/Inter-Bold.woff",
+      "sha256": "57027b1c72507c75cf9fc21dcbbbd4366f01901b598764cb8703dfa4988a60ca"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/fonts/Inter-Bold.woff2",
+      "sha256": "fa888127b6da015b65569f0351f3b5c391ad928904951f1c20e9f8462a8d95ea"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/fonts/Inter-BoldItalic.woff",
+      "sha256": "133ac2ded104fcb51673192344d2717cfb28dfaee043e1b61a6af5469549a99c"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/fonts/Inter-BoldItalic.woff2",
+      "sha256": "4a10532d76c90c4597c0ad4bfc9284600e597d3012dd1ec16c1d44e0ad0058ab"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/fonts/Inter-Italic.woff",
+      "sha256": "223eb91a8ca9e71aaaf6f55c76ae3c66802a08eb606f74ea8262f8ac080b434d"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/fonts/Inter-Italic.woff2",
+      "sha256": "2d078cb3bc8f934740d53b39dd23b0678f2f97477e49ec785dd9d8acd8b96bfc"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/fonts/Inter-Regular.woff",
+      "sha256": "6970c68c9faa14c21cfe44f5bdc6567118f65840931ab50caa405e210fe73bc7"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/fonts/Inter-Regular.woff2",
+      "sha256": "e06f6b1bc553aaea4e4668023ed0ab0a147129c3107f511bc7d03d361b0ae085"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/icons/activity.svg",
+      "sha256": "bf7cdf20f4ff74f76f591a38f66f85bc3a6ce57d10019d33d81a2c94d58152e5"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/icons/alert.svg",
+      "sha256": "5e324c76997696f9a69461abb4617d068f4d28c55648ab63ee48227be77da031"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/icons/ask.svg",
+      "sha256": "2e812240e5ae7e2140cb360abcb731743cd05a8b694618d0115c12f3e03dd699"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/icons/book.svg",
+      "sha256": "725d6e3069f9f7e15c95bc1873febd58b7a40757855f132970f39402d016d09f"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/icons/info.svg",
+      "sha256": "bfe272bdb6ad70ad43678447b531507b3001b1c411d64d85d7b831432ef20764"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/icons/think.svg",
+      "sha256": "f496e534ac5996f2ff7f90dfe9a92c71d91813b9b6ffab345dfe9e3c91651255"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/img/arrow.svg",
+      "sha256": "6b1e5d1f5ebab9600deb13fd0f8fd39dc56f287ccff25d20758e93c90d8904a2"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/img/arrow_back.svg",
+      "sha256": "3bf7fce0ebb07b54b084c2c1ba8e3ddc93de37f8816999a6f745cfc1e574080c"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/img/arrow_down.svg",
+      "sha256": "93955f84e267198bd887154fb876cd43fec31b387047432363680a023fe897c3"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/img/arrow_down_white.svg",
+      "sha256": "4102f3f96a832dd388ae3eea19f4eeb7c98b6eb3b52d34d46389303d6ef94c94"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/img/arrow_forward.svg",
+      "sha256": "de94c9e4322d82d5fe0b57b89302e2b225a512ca06eab46f0fac5b44c2d3b7bf"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/img/arrow_up_white.svg",
+      "sha256": "d53eec31378a945f7d5475115faa73eeaaefa186eab7eb2019c6b37ee232886e"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/img/book.svg",
+      "sha256": "8e91bfd692ed543d0a4924b61148d0ec033b18d03ee9b4395d1ad0bb48401b9c"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/img/book_color.svg",
+      "sha256": "605cb89251ea52cdedc1b5b1f34df4b740ffd8a05848b53b9f210d4a208959b2"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/img/icons.png",
+      "sha256": "5047f7dd1844ade9a0c7801a82b4d2bc1fd05fef9b43956d8782958f3871c86f"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/img/licenses.gif",
+      "sha256": "0ec5267ecf464c437ac59afd6d27efde9ec0977c938563d3f69f65473a7cbc28"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/img/menu_closed.svg",
+      "sha256": "f8e3818b6ed75d795881f7ba587d440ec46da4fb9e317e694a11e1c8bea4707e"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/img/menu_open.svg",
+      "sha256": "fd2c1d72e0579fa3f4fbea5fde37c65d52d0dcc5979876f9d31a372bd5117e7d"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/img/search.svg",
+      "sha256": "aba1bda6bfa0a8bcf858837e0a4a5960e425377580be4a1e6b121794fbba5421"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/img/switch.svg",
+      "sha256": "a33bdacf7685f4492fef300f139f0fe966ee5a992e06ccf94dd77dff6e45d7c3"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/img/switch_white.svg",
+      "sha256": "2834088def1431225ae751e1ce6924963b6b21ed1c0e59d16e5ae98c044f6c9b"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/img/teacher_hat.svg",
+      "sha256": "66788fbb3a57a12f5be7cf2f0efc93387dc15c80822970e9fe0ce08e94d02764"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/style.css",
+      "sha256": "d533f15806d443870a2443be9f31b925b6b4711238c1d8005a08a314a079e79c"
+    },
+    {
+      "path": "recursos/originales-20261028/eXeLearning/UT2/theme/style.js",
+      "sha256": "81181711d122ce11fca36f6b4da12d7a490c5db7f0cea4991b13895107d6ab34"
+    },
+    {
+      "path": "recursos/originales-20261028/index.html",
+      "sha256": "cdf4910efcaa35d55bf101c324d2a884fab86b9967ac1726d0804e03d22c27be"
+    },
+    {
+      "path": "recursos/originales-20261028/registro.json",
+      "sha256": "9e634f57ae00a8989de9cd926464eeb4fbfe6c0ea5a7c6d27053c2d9638b5467"
+    }
+  ]
+}

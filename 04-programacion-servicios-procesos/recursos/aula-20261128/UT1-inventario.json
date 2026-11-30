@@ -1,0 +1,367 @@
+[
+  {
+    "path": "eXeLearning/UT1/index.html",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/index.html",
+    "sha256": "5edc70b6f72b90c7b7c422de9a10a8ee0095a498a98cdd42b9c8dfae6bc8c5e1"
+  },
+  {
+    "path": "eXeLearning/UT1/libs/favicon.ico",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/libs/favicon.ico",
+    "sha256": "bee8c9fbb84fcb45bf0382a4b35e00d8724b05f5a6f23fdef6d4292549f24107"
+  },
+  {
+    "path": "eXeLearning/UT1/libs/jquery/jquery.min.js",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/libs/jquery/jquery.min.js",
+    "sha256": "fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a"
+  },
+  {
+    "path": "eXeLearning/UT1/libs/common_i18n.js",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/libs/common_i18n.js",
+    "sha256": "b324b4146dfc138a3e8a293549c8eec0fb0f35aa7a26a9868dd4a5e610a19d8f"
+  },
+  {
+    "path": "eXeLearning/UT1/libs/common.js",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/libs/common.js",
+    "sha256": "63f0a652e009f31210028ad0ed6e4b4ca50c04e2bf5575a6e166e0a36374bdb5"
+  },
+  {
+    "path": "eXeLearning/UT1/libs/exe_export.js",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/libs/exe_export.js",
+    "sha256": "9ae98cbfaaccb77a20f1fae346634ec6b038f09b0ecb939d482436a3a2fd7f40"
+  },
+  {
+    "path": "eXeLearning/UT1/search_index.js",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/search_index.js",
+    "sha256": "86390c3f8d660cd5147dfea21610427c19de1109c5d9557b3dc1c81ed0e68fae"
+  },
+  {
+    "path": "eXeLearning/UT1/libs/bootstrap/bootstrap.bundle.min.js",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/libs/bootstrap/bootstrap.bundle.min.js",
+    "sha256": "cb789b7cec81aa580177e1b3c0561011539974d243d3a1de0d78a1a278015cab"
+  },
+  {
+    "path": "eXeLearning/UT1/libs/bootstrap/bootstrap.min.css",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/libs/bootstrap/bootstrap.min.css",
+    "sha256": "a31a97d0b41c95bbebb09b7c2329a4c672129f8369d96cb6ad8f638e84250c48"
+  },
+  {
+    "path": "eXeLearning/UT1/idevices/text/text.js",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/idevices/text/text.js",
+    "sha256": "180adc1036ea89419c33088f1ec9d3c2d3341125753de1a24b235ae9b3263f86"
+  },
+  {
+    "path": "eXeLearning/UT1/idevices/text/text.css",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/idevices/text/text.css",
+    "sha256": "403c3d882ea8b2c71600ebd5c543a8a77bd32d241b9075ee0abe229df68e76c2"
+  },
+  {
+    "path": "eXeLearning/UT1/content/css/base.css",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/content/css/base.css",
+    "sha256": "5aa174d9816666e562ae9fb861e65be5d2e287c9b5216ef1ec0cf81b2ddd1cce"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/style.js",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/style.js",
+    "sha256": "81181711d122ce11fca36f6b4da12d7a490c5db7f0cea4991b13895107d6ab34"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/style.css",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/style.css",
+    "sha256": "d533f15806d443870a2443be9f31b925b6b4711238c1d8005a08a314a079e79c"
+  },
+  {
+    "path": "eXeLearning/UT1/html/definiciones.html",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/html/definiciones.html",
+    "sha256": "a7ca7b74908aa25f65cbe15612f41dcb3e69c2be0e4a0e0072aaccd01ee456a4"
+  },
+  {
+    "path": "eXeLearning/UT1/html/estados-del-ciclo-de-vida-de-un-proceso.html",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/html/estados-del-ciclo-de-vida-de-un-proceso.html",
+    "sha256": "57db90f90844da6d11e7012bc66ca161f4a790240ca088cc2f6402e3ad5d0af4"
+  },
+  {
+    "path": "eXeLearning/UT1/html/procesos-y-bcp.html",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/html/procesos-y-bcp.html",
+    "sha256": "5167602689c4bf21c92f1bc81b03c808fbaa4a63bd0c6ebd5c22d2dd9ada292b"
+  },
+  {
+    "path": "eXeLearning/UT1/html/estados-de-un-proceso.html",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/html/estados-de-un-proceso.html",
+    "sha256": "b03e0e0eb1b5b278c2689920409f33612258d8cf723393e2dc0880938f087cb6"
+  },
+  {
+    "path": "eXeLearning/UT1/html/planificador-de-procesos.html",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/html/planificador-de-procesos.html",
+    "sha256": "32bd2de844f8e2e674349217616b4e747be91a9dbc453a74f548186aa86124c0"
+  },
+  {
+    "path": "eXeLearning/UT1/html/algoritmos-de-planificacion.html",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/html/algoritmos-de-planificacion.html",
+    "sha256": "5e2a4f98215d83d0e27ffae48d973e65748e9d6cc5218b1107662e70f5fa509d"
+  },
+  {
+    "path": "eXeLearning/UT1/html/tiempos-en-la-planificacion-de-procesos.html",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/html/tiempos-en-la-planificacion-de-procesos.html",
+    "sha256": "3eb2ea9ec075d06e7d9cfa4c78fbe8e485ea80dac10a74ffe3273376b2d998dc"
+  },
+  {
+    "path": "eXeLearning/UT1/html/preguntas.html",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/html/preguntas.html",
+    "sha256": "3538aee09ddcd52d6b9b24abcb935da951e829855ba444054f8d20bfe797fecf"
+  },
+  {
+    "path": "eXeLearning/UT1/html/codigo-ejemplo.html",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/html/codigo-ejemplo.html",
+    "sha256": "41601fb68ea744106ccc48ec3b8db3717629741519491a6b6d3f4fbb8c3c2b35"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/icons/info.svg",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/icons/info.svg",
+    "sha256": "bfe272bdb6ad70ad43678447b531507b3001b1c411d64d85d7b831432ef20764"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/icons/ask.svg",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/icons/ask.svg",
+    "sha256": "2e812240e5ae7e2140cb360abcb731743cd05a8b694618d0115c12f3e03dd699"
+  },
+  {
+    "path": "eXeLearning/UT1/content/img/exe_powered_logo.png",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/content/img/exe_powered_logo.png",
+    "sha256": "1851550bc5f459142bfb132fbb150e6b3fa77036f4692e4b955d2e12d95e859c"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/fonts/Inter-Regular.woff2",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/fonts/Inter-Regular.woff2",
+    "sha256": "e06f6b1bc553aaea4e4668023ed0ab0a147129c3107f511bc7d03d361b0ae085"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/fonts/Inter-Regular.woff",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/fonts/Inter-Regular.woff",
+    "sha256": "6970c68c9faa14c21cfe44f5bdc6567118f65840931ab50caa405e210fe73bc7"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/fonts/Inter-Italic.woff2",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/fonts/Inter-Italic.woff2",
+    "sha256": "2d078cb3bc8f934740d53b39dd23b0678f2f97477e49ec785dd9d8acd8b96bfc"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/fonts/Inter-Italic.woff",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/fonts/Inter-Italic.woff",
+    "sha256": "223eb91a8ca9e71aaaf6f55c76ae3c66802a08eb606f74ea8262f8ac080b434d"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/fonts/Inter-Bold.woff2",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/fonts/Inter-Bold.woff2",
+    "sha256": "fa888127b6da015b65569f0351f3b5c391ad928904951f1c20e9f8462a8d95ea"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/fonts/Inter-Bold.woff",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/fonts/Inter-Bold.woff",
+    "sha256": "57027b1c72507c75cf9fc21dcbbbd4366f01901b598764cb8703dfa4988a60ca"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/fonts/Inter-BoldItalic.woff2",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/fonts/Inter-BoldItalic.woff2",
+    "sha256": "4a10532d76c90c4597c0ad4bfc9284600e597d3012dd1ec16c1d44e0ad0058ab"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/fonts/Inter-BoldItalic.woff",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/fonts/Inter-BoldItalic.woff",
+    "sha256": "133ac2ded104fcb51673192344d2717cfb28dfaee043e1b61a6af5469549a99c"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/img/book.svg",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/img/book.svg",
+    "sha256": "8e91bfd692ed543d0a4924b61148d0ec033b18d03ee9b4395d1ad0bb48401b9c"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/img/book_color.svg",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/img/book_color.svg",
+    "sha256": "605cb89251ea52cdedc1b5b1f34df4b740ffd8a05848b53b9f210d4a208959b2"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/img/arrow_down.svg",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/img/arrow_down.svg",
+    "sha256": "93955f84e267198bd887154fb876cd43fec31b387047432363680a023fe897c3"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/img/arrow_up_white.svg",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/img/arrow_up_white.svg",
+    "sha256": "d53eec31378a945f7d5475115faa73eeaaefa186eab7eb2019c6b37ee232886e"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/img/arrow_down_white.svg",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/img/arrow_down_white.svg",
+    "sha256": "4102f3f96a832dd388ae3eea19f4eeb7c98b6eb3b52d34d46389303d6ef94c94"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/img/arrow_back.svg",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/img/arrow_back.svg",
+    "sha256": "3bf7fce0ebb07b54b084c2c1ba8e3ddc93de37f8816999a6f745cfc1e574080c"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/img/arrow_forward.svg",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/img/arrow_forward.svg",
+    "sha256": "de94c9e4322d82d5fe0b57b89302e2b225a512ca06eab46f0fac5b44c2d3b7bf"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/img/menu_open.svg",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/img/menu_open.svg",
+    "sha256": "fd2c1d72e0579fa3f4fbea5fde37c65d52d0dcc5979876f9d31a372bd5117e7d"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/img/menu_closed.svg",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/img/menu_closed.svg",
+    "sha256": "f8e3818b6ed75d795881f7ba587d440ec46da4fb9e317e694a11e1c8bea4707e"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/img/arrow.svg",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/img/arrow.svg",
+    "sha256": "6b1e5d1f5ebab9600deb13fd0f8fd39dc56f287ccff25d20758e93c90d8904a2"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/img/licenses.gif",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/img/licenses.gif",
+    "sha256": "0ec5267ecf464c437ac59afd6d27efde9ec0977c938563d3f69f65473a7cbc28"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/img/search.svg",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/img/search.svg",
+    "sha256": "aba1bda6bfa0a8bcf858837e0a4a5960e425377580be4a1e6b121794fbba5421"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/img/icons.png",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/img/icons.png",
+    "sha256": "5047f7dd1844ade9a0c7801a82b4d2bc1fd05fef9b43956d8782958f3871c86f"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/img/teacher_hat.svg",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/img/teacher_hat.svg",
+    "sha256": "66788fbb3a57a12f5be7cf2f0efc93387dc15c80822970e9fe0ce08e94d02764"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/img/switch.svg",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/img/switch.svg",
+    "sha256": "a33bdacf7685f4492fef300f139f0fe966ee5a992e06ccf94dd77dff6e45d7c3"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/img/switch_white.svg",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/img/switch_white.svg",
+    "sha256": "2834088def1431225ae751e1ce6924963b6b21ed1c0e59d16e5ae98c044f6c9b"
+  },
+  {
+    "path": "eXeLearning/UT1/libs/exe_effects/exe_effects.js",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/libs/exe_effects/exe_effects.js",
+    "sha256": "32ab3ae24285105b86326cbfc0bbc1e905f669eefd8bea96280da49a54b234bf"
+  },
+  {
+    "path": "eXeLearning/UT1/libs/exe_effects/exe_effects.css",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/libs/exe_effects/exe_effects.css",
+    "sha256": "830ae6818e7823a4fb3f9b67483509fb21d9b9b83ea990ec835ef7fb552dfe95"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/icons/book.svg",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/icons/book.svg",
+    "sha256": "725d6e3069f9f7e15c95bc1873febd58b7a40757855f132970f39402d016d09f"
+  },
+  {
+    "path": "eXeLearning/UT1/content/resources/20260521133409935V33/Concurrencia.png",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/content/resources/20260521133409935V33/Concurrencia.png",
+    "sha256": "e598a6ad3af2a78fad7c7a184e7474cb45908435a705c47444b138dd33fd0f78"
+  },
+  {
+    "path": "eXeLearning/UT1/content/resources/20260521134100555MQ7/mceclip0.png",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/content/resources/20260521134100555MQ7/mceclip0.png",
+    "sha256": "eee546a8af4e4e88f7b1a448c0a74b9a75ff301712773a83e6ee71782c025b81"
+  },
+  {
+    "path": "eXeLearning/UT1/content/resources/20260521134149733CO9/mceclip1.png",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/content/resources/20260521134149733CO9/mceclip1.png",
+    "sha256": "69f02275cd696febc6e299d23434c3c177125df30be579a876a2b8794625001e"
+  },
+  {
+    "path": "eXeLearning/UT1/content/resources/20260521134249979VNA/mceclip2.png",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/content/resources/20260521134249979VNA/mceclip2.png",
+    "sha256": "bdf67f5799014f67ab49855b0268b648669563a96d765c53fd2c739ad1f3048b"
+  },
+  {
+    "path": "eXeLearning/UT1/content/resources/20260521134355511QLR/mceclip13.png",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/content/resources/20260521134355511QLR/mceclip13.png",
+    "sha256": "de13562b85370307d5e2279858acbd5f1c1659cdaf283e795d087ed4710351cd"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/icons/activity.svg",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/icons/activity.svg",
+    "sha256": "bf7cdf20f4ff74f76f591a38f66f85bc3a6ce57d10019d33d81a2c94d58152e5"
+  },
+  {
+    "path": "eXeLearning/UT1/content/resources/20260521134930485G0M/mceclip3.png",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/content/resources/20260521134930485G0M/mceclip3.png",
+    "sha256": "c0d44d02b1c3b28f9865c198def34de7fda3ca375a4d67b4f5a38de38f891f2e"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/icons/explore.svg",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/icons/explore.svg",
+    "sha256": "29a6aac8f5a519dc7e9dbc8b888d59da8b0346cb27d34ab357982910a39688dd"
+  },
+  {
+    "path": "eXeLearning/UT1/content/resources/202605211351309339U2/mceclip4.png",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/content/resources/202605211351309339U2/mceclip4.png",
+    "sha256": "59b85a875b2cf34513627dc745872493c3073c2584615f24adc64eb436d0559e"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/icons/think.svg",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/icons/think.svg",
+    "sha256": "f496e534ac5996f2ff7f90dfe9a92c71d91813b9b6ffab345dfe9e3c91651255"
+  },
+  {
+    "path": "eXeLearning/UT1/content/resources/20260521135332923GTR/mceclip5.png",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/content/resources/20260521135332923GTR/mceclip5.png",
+    "sha256": "ea3d7b48184009cdf00e66ef4cdfb8b3c3b692ee11e59c2da0dca81acf885075"
+  },
+  {
+    "path": "eXeLearning/UT1/content/resources/20260521135423234LOX/mceclip6.png",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/content/resources/20260521135423234LOX/mceclip6.png",
+    "sha256": "edd5b95a56cb44e413350da45ddea6b38265ee86f98c9b368eb2ff1af4a3a49a"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/icons/alert.svg",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/icons/alert.svg",
+    "sha256": "5e324c76997696f9a69461abb4617d068f4d28c55648ab63ee48227be77da031"
+  },
+  {
+    "path": "eXeLearning/UT1/content/resources/20260521135634727NQM/mceclip7.png",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/content/resources/20260521135634727NQM/mceclip7.png",
+    "sha256": "193a66b99f5f1eda529d3633472fa5e1ceb757243a1db8a76d350e3a6f923be1"
+  },
+  {
+    "path": "eXeLearning/UT1/content/resources/202605211358542178UT/mceclip8.png",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/content/resources/202605211358542178UT/mceclip8.png",
+    "sha256": "cc73611cabf76532e393139650ed334aac70946327cde461b20bfcef5592a458"
+  },
+  {
+    "path": "eXeLearning/UT1/content/resources/202605211400213435CZ/mceclip9.png",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/content/resources/202605211400213435CZ/mceclip9.png",
+    "sha256": "377d6c0a753f5c2612023d8f509426a7e38e4ca633ab2b38191ce1f14e2cfcc0"
+  },
+  {
+    "path": "eXeLearning/UT1/content/resources/202605211400213435CZ/mceclip11.png",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/content/resources/202605211400213435CZ/mceclip11.png",
+    "sha256": "6c91e40427e5df9b8b0d8d724530671e42784d1aca6154bf64c87f6f0a7e641f"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/icons/observe.svg",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/icons/observe.svg",
+    "sha256": "fe61320b8b2d592fd7ff454d46284e79dbeda784b661ea1d1116ad41c88d50d9"
+  },
+  {
+    "path": "eXeLearning/UT1/content/resources/20260521140235094EOY/mceclip12.png",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/content/resources/20260521140235094EOY/mceclip12.png",
+    "sha256": "bedec1f34c9a20ba13cb854f543dacc58caae82ff598d508784842950171fe9e"
+  },
+  {
+    "path": "eXeLearning/UT1/theme/icons/file.svg",
+    "url": "https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/pluginfile.php/269406/mod_resource/content/1/theme/icons/file.svg",
+    "sha256": "1bd185e08bcaf8455366ba60a91ffe19d66cbfb8b537dd94fceadbb81f947e0c"
+  }
+]

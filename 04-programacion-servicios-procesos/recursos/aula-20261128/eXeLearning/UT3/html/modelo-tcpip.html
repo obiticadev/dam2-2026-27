@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-page-mpydf1hb-3kkfzug8u">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v4.0.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<title>Modelo TCP/IP | UT3</title>
+<link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<script src="../idevices/text/text.js"></script><link rel="stylesheet" href="../idevices/text/text.css">
+<script src="../libs/exe_effects/exe_effects.js"> </script>
+<link rel="stylesheet" href="../libs/exe_effects/exe_effects.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script><link rel="stylesheet" href="../theme/style.css">
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#page-mpydf1hb-3kkfzug8u" id="skipNav">Skip to content</a> <nav id="siteNav">
+<ul>
+<li class="current-page-parent"> <a href="../index.html" class="main-node daddy">UT3</a>
+<ul class="other-section">
+<li class="current-page-parent"> <a href="../html/tcpip.html" class="daddy">TCP/IP</a>
+<ul class="other-section">
+<li class="active"> <a href="../html/modelo-tcpip.html" class="active no-ch">Modelo TCP/IP</a>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li> <a href="../html/conexiones-tcp-y-udp.html" class="no-ch">Conexiones TCP y UDP</a>
+</li>
+<li> <a href="../html/puertos.html" class="no-ch">Puertos</a>
+</li>
+<li> <a href="../html/dns.html" class="no-ch">DNS</a>
+</li>
+<li> <a href="../html/modelos-de-comunicacion.html" class="no-ch">Modelos de comunicación</a>
+</li>
+<li> <a href="../html/sockets.html" class="daddy">Sockets</a>
+<ul class="other-section">
+<li> <a href="../html/socket-tcp.html" class="daddy">Socket TCP</a>
+<ul class="other-section">
+<li> <a href="../html/servidorsockettcp.html" class="no-ch">ServidorSocketTCP</a>
+</li>
+<li> <a href="../html/clientesockettcp.html" class="no-ch">ClienteSocketTCP</a>
+</li>
+<li> <a href="../html/flujos-de-entrada-y-salida.html" class="no-ch">Flujos de entrada y salida</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/socketsudp.html" class="daddy">SocketsUDP</a>
+<ul class="other-section">
+<li> <a href="../html/servidorsocketudp.html" class="no-ch">ServidorSocketUDP</a>
+</li>
+<li> <a href="../html/clientesocketudp.html" class="no-ch">ClienteSocketUDP</a>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav><main id="page-mpydf1hb-3kkfzug8u" class="page"> 
+<header class="main-header">
+<div class="package-header"><p class="package-title">UT3</p></div>
+<div class="page-header"><h1 class="page-title">Modelo TCP/IP</h1></div>
+</header><div id="page-content-page-mpydf1hb-3kkfzug8u" class="page-content">
+<article id="block-1779980064766-pqypup5ld" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/book.png" alt="">
+</div>
+<h1 class="box-title">Los modelos TCP/IP</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-1779980064763-ry9hsm2y6" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1779980064763-ry9hsm2y6&quot;}">
+<div class="exe-text-template">
+    <div class="exe-fx exe-tabs">
+<h2>La capa host-red</h2>
+<p>Esta capa permite comunicar el ordenador con el medio que conecta el equipo a la red. Para ello primero debe permitir convertir la información en impulsos físicos (p.ej. eléctricos, magnéticos, luminosos) y además, debe permitir las conexiones entre los ordenadores de la red. En esta capa se realiza un direccionamiento físico utilizando las direcciones MAC.</p>
+<h2>La capa de red</h2>
+<p>Esta capa es el eje de la arquitectura TCP/IP ya que permite que los equipos envíen paquetes en cualquier red y viajen de forma independiente a su destino (que podría estar en una red diferente). Los paquetes pueden llegar incluso en un orden diferente a aquel en que se enviaron, en cuyo caso corresponde a las capas superiores reordenándolos, si se desea la entrega ordenada. La capa de red define un formato de paquete y protocolo oficial llamado IP (Internet Protocol). El trabajo de la capa de red es entregar paquetes IP a su destino. Aquí la consideración más importante es decidir el camino que tienen que seguir los paquetes (encaminamiento), y también evitar la congestión. En esta capa se realiza el direccionamiento lógico o direccionamiento por IP, ya que ésta es la capa encargada de enviar un determinado mensaje a su dirección IP de destino.</p>
+<p></p>
+<h2>La capa de transporte</h2>
+<p>La capa de transporte permite que los equipos lleven a cabo una conversación. Aquí se definieron dos protocolos de transporte: TCP (Transmission Control Protocol) y UDP (User Datagram Protocol). El protocolo TCP es un protocolo orientado a conexión y fiable, y el protocolo UDP es un protocolo no orientado a conexión y no fiable En esta capa además se realiza el direccionamiento por puertos. Gracias a la capa anterior, los paquetes viajan de un equipo origen a un equipo destino. La capa de transporte se encarga de que la información se envíe a la aplicación adecuada (mediante un determinado puerto).</p>
+<h2>La capa de aplicación</h2>
+<p>Esta capa engloba las funcionalidades de las capas de sesión, presentación y aplicación del modelo OSI. Incluye todos los protocolos de alto nivel relacionados con las aplicaciones que se utilizan en Internet (por ejemplo HTTP, FTP, TELNET).</p>
+</div>
+<p></p>
+</div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<a href="../html/tcpip.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
+<a href="../html/conexiones-tcp-y-udp.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-sa"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-sa/4.0/" class="license">Creative Commons: Reconocimiento - compartir igual 4.0</a></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(nueva ventana)</span></span></a></p>
+</body>
+</html>

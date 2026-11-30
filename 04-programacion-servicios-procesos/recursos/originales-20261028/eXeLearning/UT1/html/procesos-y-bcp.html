@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-page-mpycw7og-351n4fjgv">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v4.0.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procesos y BCP | Programacion de servicios y procesos</title>
+<link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
+<meta name="description" content="Este documento es el temario para 2º DAM PSP">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../search_index.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<script src="../idevices/text/text.js"></script><link rel="stylesheet" href="../idevices/text/text.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script><link rel="stylesheet" href="../theme/style.css">
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#page-mpycw7og-351n4fjgv" id="skipNav">Skip to content</a> <nav id="siteNav">
+<ul>
+<li class="current-page-parent"> <a href="../index.html" class="main-node daddy highlighted-link">Introducción</a>
+<ul class="other-section">
+<li> <a href="../html/definiciones.html" class="no-ch">Definiciones</a>
+</li>
+<li> <a href="../html/estados-del-ciclo-de-vida-de-un-proceso.html" class="no-ch">Estados del Ciclo de Vida de un Proceso</a>
+</li>
+<li class="active"> <a href="../html/procesos-y-bcp.html" class="active daddy">Procesos y BCP</a>
+<ul class="other-section">
+<li> <a href="../html/estados-de-un-proceso.html" class="no-ch">Estados de un proceso</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/planificador-de-procesos.html" class="daddy">Planificador de procesos</a>
+<ul class="other-section">
+<li> <a href="../html/algoritmos-de-planificacion.html" class="no-ch">Algoritmos de planificacion</a>
+</li>
+<li> <a href="../html/tiempos-en-la-planificacion-de-procesos.html" class="no-ch">Tiempos en la planificación de procesos</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/preguntas.html" class="no-ch">Preguntas</a>
+</li>
+<li> <a href="../html/codigo-ejemplo.html" class="no-ch">Código ejemplo</a>
+</li>
+</ul>
+</li>
+</ul>
+</nav><main id="page-mpycw7og-351n4fjgv" class="page"> <div id="exe-client-search" data-block-order-string="Caja %e" data-no-results-string="Sin resultados.">
+</div>
+<header class="main-header">
+<div class="package-header"><p class="package-title">Programacion de servicios y procesos</p>
+<p class="package-subtitle">RA1</p></div>
+<div class="page-header"><h1 class="page-title">Procesos y BCP</h1></div>
+</header><div id="page-content-page-mpycw7og-351n4fjgv" class="page-content">
+<article id="20260521163520UGTXEU" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/book.svg" alt="">
+</div>
+<h1 class="box-title">El cargador y el BCP</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20260521134019403467" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20260521134019403467&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent">
+            <div class="exe-text-activity">
+                <div><p>Dentro de la gestión de procesos vamos a destacar dos componentes del SO que llevan a cabo : el <strong>cargador </strong>y el <strong>planificador</strong>.</p>
+<p>El cargador es el encargado de crear los procesos. Cuando se inicia un proceso (para cada proceso), realiza las siguientes tareas:</p>
+<p>Reserva&nbsp; y carga el proceso en memoria principal. En ese espacio, copia el <strong>código </strong>o instrucciones que lo componen, el <strong>contador de programa</strong>, los <strong>registros </strong>y las <strong>variables</strong>, es decir, contiene toda la información relativa al entorno en donde se ejecuta. Un proceso, durante su ejecución, no podrá hacer referencia a direcciones que se encuentren fuera de su espacio de memoria; si lo intentara, el SO lo detectará y generará una excepción (produciendo, por ejemplo, los típicos pantallazos azules de Windows).</p>
+<p>Después, crea una estructura de información llamada <strong>PCB </strong>(Bloque de Control de Proceso), es un registro donde el sistema operativo agrupa la información que necesita con respecto &nbsp;a un proceso. La información del PCB, es única para cada proceso y permite controlarlo. Esta información, también la utilizará el planificador. Aunque el contenido puede cambiar entre SSOO, el PCB estará formado por:</p>
+<ol>
+<li>Identificador del proceso o PID. Es un número único para cada proceso, como un DNI de proceso.</li>
+<li>Estado actual del proceso: en ejecución, listo, bloqueado, suspendido, finalizando.</li>
+<li>Espacio de direcciones de memoria donde comienza la zona de memoria reservada al proceso y su tamaño.</li>
+<li>Información para la planificación: prioridad, quamtum, estadísticas, ...</li>
+<li>Información para el cambio de contexto: valor de los registros de la CPU, entre ellos el contador de programa y el puntero a pila. Esta información es necesaria para poder cambiar de la ejecución de un proceso a otro.</li>
+<li>Recursos utilizados. Ficheros abiertos, conexiones..</li>
+</ol>
+<p></p>
+<p><br></p>
+<p><br></p>
+<p><br></p>
+<p><br></p><p class="clearfix"></p></div>
+            </div></div></div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<a href="../html/estados-del-ciclo-de-vida-de-un-proceso.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
+<a href="../html/estados-de-un-proceso.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"></div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(nueva ventana)</span></span></a></p>
+</body>
+</html>

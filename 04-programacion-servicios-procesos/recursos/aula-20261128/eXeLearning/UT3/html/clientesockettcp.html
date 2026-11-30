@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-page-mpydf1hm-fww85dod2">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v4.0.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<title>ClienteSocketTCP | UT3</title>
+<link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<script src="../idevices/text/text.js"></script><link rel="stylesheet" href="../idevices/text/text.css">
+<script src="../libs/exe_effects/exe_effects.js"> </script>
+<link rel="stylesheet" href="../libs/exe_effects/exe_effects.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script><link rel="stylesheet" href="../theme/style.css">
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#page-mpydf1hm-fww85dod2" id="skipNav">Skip to content</a> <nav id="siteNav">
+<ul>
+<li> <a href="../index.html" class="main-node daddy">UT3</a>
+<ul class="other-section">
+<li> <a href="../html/tcpip.html" class="daddy">TCP/IP</a>
+<ul class="other-section">
+<li> <a href="../html/modelo-tcpip.html" class="no-ch">Modelo TCP/IP</a>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li> <a href="../html/conexiones-tcp-y-udp.html" class="no-ch">Conexiones TCP y UDP</a>
+</li>
+<li> <a href="../html/puertos.html" class="no-ch">Puertos</a>
+</li>
+<li> <a href="../html/dns.html" class="no-ch">DNS</a>
+</li>
+<li> <a href="../html/modelos-de-comunicacion.html" class="no-ch">Modelos de comunicación</a>
+</li>
+<li class="current-page-parent"> <a href="../html/sockets.html" class="daddy">Sockets</a>
+<ul class="other-section">
+<li class="current-page-parent"> <a href="../html/socket-tcp.html" class="daddy">Socket TCP</a>
+<ul class="other-section">
+<li> <a href="../html/servidorsockettcp.html" class="no-ch">ServidorSocketTCP</a>
+</li>
+<li class="active"> <a href="../html/clientesockettcp.html" class="active no-ch">ClienteSocketTCP</a>
+</li>
+<li> <a href="../html/flujos-de-entrada-y-salida.html" class="no-ch">Flujos de entrada y salida</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/socketsudp.html" class="daddy">SocketsUDP</a>
+<ul class="other-section">
+<li> <a href="../html/servidorsocketudp.html" class="no-ch">ServidorSocketUDP</a>
+</li>
+<li> <a href="../html/clientesocketudp.html" class="no-ch">ClienteSocketUDP</a>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav><main id="page-mpydf1hm-fww85dod2" class="page"> 
+<header class="main-header">
+<div class="package-header"><p class="package-title">UT3</p></div>
+<div class="page-header"><h1 class="page-title">ClienteSocketTCP</h1></div>
+</header><div id="page-content-page-mpydf1hm-fww85dod2" class="page-content">
+<article id="block-1779984412769-mkhj8rmyy" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/activity.png" alt="">
+</div>
+<h1 class="box-title">Desde el lado del cliente</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-1779984412767-nwr06pchk" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1779984412767-nwr06pchk&quot;}">
+<div class="exe-text-template">
+    <p>Los pasos que realiza el cliente para realizar una comunicación son:</p>
+<div class="exe-fx exe-accordion">
+<h2>Conectarse con el servidor</h2>
+<p>El cliente utiliza la función Socket para indicarse con un determinado servidor a un puerto específico. Una vez realizada la conexión se crea el socket por donde se realizará la comunicación.</p>
+<h2>Envío y recepción de datos</h2>
+<p>Para poder recibir/enviar datos es necesario crear un flujo (stream) de entrada y otro de salida.</p>
+<h2>Cierre</h2>
+<p>Una vez finalizada la comunicación se cierra el socket.</p>
+</div>
+<p><br /></p>
+</div>
+</div>
+</div>
+</article><article id="block-1779985946459-4vbg0srd6" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/activity.png" alt="">
+</div>
+<h1 class="box-title">Explicación del Código</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-1779985946459-nt4imxaem" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1779985946459-nt4imxaem&quot;}">
+<div class="exe-text-template">
+    <p>Para conectarse a un servidor se utiliza la función Socket indicando el equipo y el puerto al que desea conectarse. Su sintaxis es:</p>
+<p><em>Socket sCliente = new Socket( Host , Puerto );</em></p>
+<p>donde Host es un string que guarda el nombre o dirección IP del servidor y Puerto es una variable del<br />tipo int que guarda el puerto.<br />Si lo prefiere también puede realizar la conexión directamente:</p>
+<p><em>Socket sCliente = new Socket("192.168.1.200", 1500);</em></p>
+<p>Una vez establecida la comunicación, se crean los streams de entrada y salida para realizar las<br />diferentes comunicaciones entre el cliente y el servidor. En el siguiente apartado veremos la creación de<br />streams.<br />Finalmente, una vez terminada la comunicación se cierra el socket de la siguiente forma:</p>
+<p><em>sCliente.close();</em></p>
+<p>En el aula virtual hay ejemplos subidos para analizar. RECUERDA EJECUTAR POR SEPARADO EL CLIENTE Y EL SERVIDOR</p>
+</div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<a href="../html/servidorsockettcp.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
+<a href="../html/flujos-de-entrada-y-salida.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-sa"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-sa/4.0/" class="license">Creative Commons: Reconocimiento - compartir igual 4.0</a></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(nueva ventana)</span></span></a></p>
+</body>
+</html>

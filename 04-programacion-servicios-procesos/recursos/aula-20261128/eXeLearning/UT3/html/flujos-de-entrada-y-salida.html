@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-page-mpydf1hn-ql2ikyzo3">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v4.0.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<title>Flujos de entrada y salida | UT3</title>
+<link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<script src="../idevices/text/text.js"></script><link rel="stylesheet" href="../idevices/text/text.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script><link rel="stylesheet" href="../theme/style.css">
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#page-mpydf1hn-ql2ikyzo3" id="skipNav">Skip to content</a> <nav id="siteNav">
+<ul>
+<li> <a href="../index.html" class="main-node daddy">UT3</a>
+<ul class="other-section">
+<li> <a href="../html/tcpip.html" class="daddy">TCP/IP</a>
+<ul class="other-section">
+<li> <a href="../html/modelo-tcpip.html" class="no-ch">Modelo TCP/IP</a>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li> <a href="../html/conexiones-tcp-y-udp.html" class="no-ch">Conexiones TCP y UDP</a>
+</li>
+<li> <a href="../html/puertos.html" class="no-ch">Puertos</a>
+</li>
+<li> <a href="../html/dns.html" class="no-ch">DNS</a>
+</li>
+<li> <a href="../html/modelos-de-comunicacion.html" class="no-ch">Modelos de comunicación</a>
+</li>
+<li class="current-page-parent"> <a href="../html/sockets.html" class="daddy">Sockets</a>
+<ul class="other-section">
+<li class="current-page-parent"> <a href="../html/socket-tcp.html" class="daddy">Socket TCP</a>
+<ul class="other-section">
+<li> <a href="../html/servidorsockettcp.html" class="no-ch">ServidorSocketTCP</a>
+</li>
+<li> <a href="../html/clientesockettcp.html" class="no-ch">ClienteSocketTCP</a>
+</li>
+<li class="active"> <a href="../html/flujos-de-entrada-y-salida.html" class="active no-ch">Flujos de entrada y salida</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/socketsudp.html" class="daddy">SocketsUDP</a>
+<ul class="other-section">
+<li> <a href="../html/servidorsocketudp.html" class="no-ch">ServidorSocketUDP</a>
+</li>
+<li> <a href="../html/clientesocketudp.html" class="no-ch">ClienteSocketUDP</a>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav><main id="page-mpydf1hn-ql2ikyzo3" class="page"> 
+<header class="main-header">
+<div class="package-header"><p class="package-title">UT3</p></div>
+<div class="page-header"><h1 class="page-title">Flujos de entrada y salida</h1></div>
+</header><div id="page-content-page-mpydf1hn-ql2ikyzo3" class="page-content">
+<article id="block-1779986141738-jmi2ferdx" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/activity.png" alt="">
+</div>
+<h1 class="box-title">Explicación del código</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-1779986141735-8sb2cv7sh" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1779986141735-8sb2cv7sh&quot;}">
+<div class="exe-text-template">
+    <p>Una vez establecida la conexión entre el cliente y el servidor se inicializa la variable del tipo Socket que en el ejemplo se llama sCliente. Para poder enviar o recibir datos a través del socket es necesario establecer un stream (flujo) de entrada o de salida según corresponda.</p>
+<p>Continuando con el ejemplo anterior, a continuación se va a establecer un stream de salida llamado flujo_salida.</p>
+<p><em>OutputStream aux = sCliente.getOutputStream();</em><br /><em>DataOutputStream flujo_salida= new DataOutputStream( aux</em><br /><em>);</em></p>
+<p>O tambien:</p>
+<p><em>DataOutputStream flujo_salida= new</em><br /><em>DataOutputStream(sCliente.getOutputStream());</em></p>
+<p>A partir de éste momento puede enviar información de la siguiente forma:</p>
+<p><em>flujo_salida.writeUTF( "Enviar datos");</em></p>
+<p>De forma análoga, puede establecer el stream de entrada de la siguiente forma:</p>
+<p><em>InputStream aux = sCliente.getInputStream();</em><br /><em>DataInputStream flujo_entrada = new DataInputStream( aux );</em></p>
+<p><em>//tambien</em></p>
+<p><em>DataInputStream flujo_entrada = new</em><br /><em>DataInputStream(sCliente.getInputStream());</em></p>
+<p><em>//recibir datos</em></p>
+<p><em>String datos=new String();</em><br /><em>Datos=flujo_entrada.readUTF();</em></p>
+<p>RECUERDA EJECUTAR POR SEPARADO EL CLIENTE Y EL SERVIDOR</p>
+</div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<a href="../html/clientesockettcp.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
+<a href="../html/socketsudp.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-sa"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-sa/4.0/" class="license">Creative Commons: Reconocimiento - compartir igual 4.0</a></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(nueva ventana)</span></span></a></p>
+</body>
+</html>

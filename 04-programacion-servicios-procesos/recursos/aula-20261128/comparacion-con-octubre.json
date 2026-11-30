@@ -1,0 +1,683 @@
+{
+  "date": "2026-11-28",
+  "authenticated": true,
+  "activities": [
+    {
+      "id": "201970",
+      "title": "Foro general y avisos",
+      "section": "General",
+      "new_activity": false,
+      "status": "omitido",
+      "payload_unchanged": null,
+      "payloads": 0,
+      "warnings": [
+        "No se envían formularios, entregas ni respuestas; actividad fuera de los recursos descargables."
+      ]
+    },
+    {
+      "id": "191682",
+      "title": "Reunion BigBlueButton",
+      "section": "General",
+      "new_activity": false,
+      "status": "omitido",
+      "payload_unchanged": null,
+      "payloads": 0,
+      "warnings": [
+        "No se envían formularios, entregas ni respuestas; actividad fuera de los recursos descargables."
+      ]
+    },
+    {
+      "id": "221521",
+      "title": "Programación didactica Archivo",
+      "section": "General",
+      "new_activity": true,
+      "status": "guardado",
+      "payload_unchanged": null,
+      "payloads": 1,
+      "warnings": []
+    },
+    {
+      "id": "222210",
+      "title": "Entrega RA1 Tarea",
+      "section": "General",
+      "new_activity": true,
+      "status": "omitido",
+      "payload_unchanged": null,
+      "payloads": 0,
+      "warnings": [
+        "No se envían formularios, entregas ni respuestas; actividad fuera de los recursos descargables."
+      ]
+    },
+    {
+      "id": "198982",
+      "title": "UT1 Archivo",
+      "section": "Curso 2026-2027",
+      "new_activity": false,
+      "status": "guardado",
+      "payload_unchanged": null,
+      "payloads": 0,
+      "warnings": []
+    },
+    {
+      "id": "198983",
+      "title": "UT2 Archivo",
+      "section": "Curso 2026-2027",
+      "new_activity": false,
+      "status": "guardado",
+      "payload_unchanged": null,
+      "payloads": 0,
+      "warnings": []
+    },
+    {
+      "id": "198984",
+      "title": "UT3 Archivo",
+      "section": "Curso 2026-2027",
+      "new_activity": true,
+      "status": "guardado",
+      "payload_unchanged": null,
+      "payloads": 0,
+      "warnings": []
+    },
+    {
+      "id": "135721",
+      "title": "ejemplos_variados Archivo",
+      "section": "UT-1 Procesos",
+      "new_activity": false,
+      "status": "guardado",
+      "payload_unchanged": true,
+      "payloads": 1,
+      "warnings": []
+    },
+    {
+      "id": "135722",
+      "title": "teoria_extra Archivo",
+      "section": "UT-1 Procesos",
+      "new_activity": false,
+      "status": "guardado",
+      "payload_unchanged": true,
+      "payloads": 1,
+      "warnings": []
+    },
+    {
+      "id": "171135",
+      "title": "Ejercicios_Process Archivo",
+      "section": "UT-1 Procesos",
+      "new_activity": false,
+      "status": "guardado",
+      "payload_unchanged": true,
+      "payloads": 1,
+      "warnings": []
+    },
+    {
+      "id": "83552",
+      "title": "Tema 2_teoría Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "new_activity": false,
+      "status": "guardado",
+      "payload_unchanged": true,
+      "payloads": 1,
+      "warnings": []
+    },
+    {
+      "id": "109301",
+      "title": "Tema 2_Presentación Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "new_activity": false,
+      "status": "guardado",
+      "payload_unchanged": true,
+      "payloads": 1,
+      "warnings": []
+    },
+    {
+      "id": "109713",
+      "title": "Estados de un hilo Carpeta",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "new_activity": false,
+      "status": "guardado",
+      "payload_unchanged": true,
+      "payloads": 1,
+      "warnings": []
+    },
+    {
+      "id": "137238",
+      "title": "Heladeria :) Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "new_activity": false,
+      "status": "guardado",
+      "payload_unchanged": true,
+      "payloads": 1,
+      "warnings": []
+    },
+    {
+      "id": "140024",
+      "title": "Gallinas y buitres Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "new_activity": false,
+      "status": "guardado",
+      "payload_unchanged": true,
+      "payloads": 1,
+      "warnings": []
+    },
+    {
+      "id": "140614",
+      "title": "Ejercicios extra Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "new_activity": false,
+      "status": "guardado",
+      "payload_unchanged": true,
+      "payloads": 1,
+      "warnings": []
+    },
+    {
+      "id": "144542",
+      "title": "Cafeteria Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "new_activity": false,
+      "status": "guardado",
+      "payload_unchanged": true,
+      "payloads": 1,
+      "warnings": []
+    },
+    {
+      "id": "171136",
+      "title": "Ejemplo base hilo Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "new_activity": false,
+      "status": "guardado",
+      "payload_unchanged": true,
+      "payloads": 1,
+      "warnings": []
+    },
+    {
+      "id": "179982",
+      "title": "Herreria Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "new_activity": true,
+      "status": "guardado",
+      "payload_unchanged": null,
+      "payloads": 0,
+      "warnings": []
+    },
+    {
+      "id": "216173",
+      "title": "Heladeria Sol2627 Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "new_activity": false,
+      "status": "guardado",
+      "payload_unchanged": true,
+      "payloads": 1,
+      "warnings": []
+    },
+    {
+      "id": "218298",
+      "title": "Sol Gallinas y buitres Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "new_activity": false,
+      "status": "guardado",
+      "payload_unchanged": true,
+      "payloads": 1,
+      "warnings": []
+    },
+    {
+      "id": "222934",
+      "title": "Sinc y wait Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "new_activity": true,
+      "status": "guardado",
+      "payload_unchanged": null,
+      "payloads": 1,
+      "warnings": []
+    },
+    {
+      "id": "222948",
+      "title": "Ejercicio pizzeria Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "new_activity": true,
+      "status": "guardado",
+      "payload_unchanged": null,
+      "payloads": 0,
+      "warnings": []
+    },
+    {
+      "id": "223175",
+      "title": "sync a nivel de clase Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "new_activity": true,
+      "status": "guardado",
+      "payload_unchanged": null,
+      "payloads": 1,
+      "warnings": []
+    },
+    {
+      "id": "223191",
+      "title": "Hereria sol semaforo solo 2026-27 Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "new_activity": true,
+      "status": "guardado",
+      "payload_unchanged": null,
+      "payloads": 1,
+      "warnings": []
+    },
+    {
+      "id": "223192",
+      "title": "Gallinas Sol solo semaforos Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "new_activity": true,
+      "status": "guardado",
+      "payload_unchanged": null,
+      "payloads": 1,
+      "warnings": []
+    },
+    {
+      "id": "223937",
+      "title": "Heladería con sync Archivo",
+      "section": "PROGRAMACIÓN MULTIHILO",
+      "new_activity": true,
+      "status": "guardado",
+      "payload_unchanged": null,
+      "payloads": 1,
+      "warnings": []
+    },
+    {
+      "id": "86888",
+      "title": "Tem3 Archivo",
+      "section": "UT03_PROGRAMACIÓN DE COMUNICACIONES EN RED",
+      "new_activity": true,
+      "status": "guardado",
+      "payload_unchanged": null,
+      "payloads": 1,
+      "warnings": []
+    },
+    {
+      "id": "86136",
+      "title": "Tema3_teoría Archivo",
+      "section": "UT03_PROGRAMACIÓN DE COMUNICACIONES EN RED",
+      "new_activity": true,
+      "status": "guardado",
+      "payload_unchanged": null,
+      "payloads": 1,
+      "warnings": []
+    },
+    {
+      "id": "87513",
+      "title": "Ejercicios Base Archivo",
+      "section": "UT03_PROGRAMACIÓN DE COMUNICACIONES EN RED",
+      "new_activity": true,
+      "status": "guardado",
+      "payload_unchanged": null,
+      "payloads": 1,
+      "warnings": []
+    },
+    {
+      "id": "145846",
+      "title": "Teoria comunicacion entre procesos Archivo",
+      "section": "UT03_PROGRAMACIÓN DE COMUNICACIONES EN RED",
+      "new_activity": true,
+      "status": "guardado",
+      "payload_unchanged": null,
+      "payloads": 1,
+      "warnings": []
+    },
+    {
+      "id": "147990",
+      "title": "ejemplos_variados Archivo",
+      "section": "UT03_PROGRAMACIÓN DE COMUNICACIONES EN RED",
+      "new_activity": true,
+      "status": "guardado",
+      "payload_unchanged": null,
+      "payloads": 1,
+      "warnings": []
+    }
+  ],
+  "packages": [
+    {
+      "unit": "UT1",
+      "pages": [
+        {
+          "path": "html/algoritmos-de-planificacion.html",
+          "same_docent_text": true,
+          "same_bytes": true,
+          "characters": 1934
+        },
+        {
+          "path": "html/codigo-ejemplo.html",
+          "same_docent_text": true,
+          "same_bytes": true,
+          "characters": 1998
+        },
+        {
+          "path": "html/definiciones.html",
+          "same_docent_text": true,
+          "same_bytes": true,
+          "characters": 2668
+        },
+        {
+          "path": "html/estados-de-un-proceso.html",
+          "same_docent_text": true,
+          "same_bytes": true,
+          "characters": 4411
+        },
+        {
+          "path": "html/estados-del-ciclo-de-vida-de-un-proceso.html",
+          "same_docent_text": true,
+          "same_bytes": true,
+          "characters": 415
+        },
+        {
+          "path": "html/planificador-de-procesos.html",
+          "same_docent_text": true,
+          "same_bytes": true,
+          "characters": 1766
+        },
+        {
+          "path": "html/preguntas.html",
+          "same_docent_text": true,
+          "same_bytes": true,
+          "characters": 518
+        },
+        {
+          "path": "html/procesos-y-bcp.html",
+          "same_docent_text": true,
+          "same_bytes": true,
+          "characters": 1785
+        },
+        {
+          "path": "html/tiempos-en-la-planificacion-de-procesos.html",
+          "same_docent_text": true,
+          "same_bytes": true,
+          "characters": 874
+        },
+        {
+          "path": "index.html",
+          "same_docent_text": true,
+          "same_bytes": true,
+          "characters": 584
+        }
+      ],
+      "images": [
+        {
+          "path": "content/resources/20260521133409935V33/Concurrencia.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/20260521134100555MQ7/mceclip0.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/20260521134149733CO9/mceclip1.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/20260521134249979VNA/mceclip2.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/20260521134355511QLR/mceclip13.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/20260521134930485G0M/mceclip3.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/202605211351309339U2/mceclip4.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/20260521135332923GTR/mceclip5.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/20260521135423234LOX/mceclip6.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/20260521135634727NQM/mceclip7.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/202605211358542178UT/mceclip8.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/202605211400213435CZ/mceclip11.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/202605211400213435CZ/mceclip9.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/20260521140235094EOY/mceclip12.png",
+          "same_bytes": true
+        }
+      ]
+    },
+    {
+      "unit": "UT2",
+      "pages": [
+        {
+          "path": "html/codigo.html",
+          "same_docent_text": true,
+          "same_bytes": true,
+          "characters": 10814
+        },
+        {
+          "path": "html/estados-de-un-hilo.html",
+          "same_docent_text": true,
+          "same_bytes": true,
+          "characters": 1380
+        },
+        {
+          "path": "html/flujos-de-ejecucion.html",
+          "same_docent_text": true,
+          "same_bytes": true,
+          "characters": 1112
+        },
+        {
+          "path": "html/hilo.html",
+          "same_docent_text": true,
+          "same_bytes": true,
+          "characters": 3311
+        },
+        {
+          "path": "index.html",
+          "same_docent_text": true,
+          "same_bytes": true,
+          "characters": 420
+        }
+      ],
+      "images": [
+        {
+          "path": "content/resources/mceclip0_1.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/mceclip1.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/mceclip10.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/mceclip11.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/mceclip12.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/mceclip14.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/mceclip15.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/mceclip16.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/mceclip1_1.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/mceclip2_1.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/mceclip3.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/mceclip3_1.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/mceclip4.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/mceclip5.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/mceclip6.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/mceclip7.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/mceclip8.png",
+          "same_bytes": true
+        },
+        {
+          "path": "content/resources/mceclip9.png",
+          "same_bytes": true
+        }
+      ]
+    },
+    {
+      "unit": "UT3",
+      "pages": [
+        {
+          "path": "html/clientesockettcp.html",
+          "same_docent_text": null,
+          "same_bytes": null,
+          "characters": 1333
+        },
+        {
+          "path": "html/clientesocketudp.html",
+          "same_docent_text": null,
+          "same_bytes": null,
+          "characters": 445
+        },
+        {
+          "path": "html/conexiones-tcp-y-udp.html",
+          "same_docent_text": null,
+          "same_bytes": null,
+          "characters": 1155
+        },
+        {
+          "path": "html/dns.html",
+          "same_docent_text": null,
+          "same_bytes": null,
+          "characters": 781
+        },
+        {
+          "path": "html/flujos-de-entrada-y-salida.html",
+          "same_docent_text": null,
+          "same_bytes": null,
+          "characters": 1108
+        },
+        {
+          "path": "html/modelo-tcpip.html",
+          "same_docent_text": null,
+          "same_bytes": null,
+          "characters": 2141
+        },
+        {
+          "path": "html/modelos-de-comunicacion.html",
+          "same_docent_text": null,
+          "same_bytes": null,
+          "characters": 665
+        },
+        {
+          "path": "html/puertos.html",
+          "same_docent_text": null,
+          "same_bytes": null,
+          "characters": 1205
+        },
+        {
+          "path": "html/servidorsockettcp.html",
+          "same_docent_text": null,
+          "same_bytes": null,
+          "characters": 1463
+        },
+        {
+          "path": "html/servidorsocketudp.html",
+          "same_docent_text": null,
+          "same_bytes": null,
+          "characters": 478
+        },
+        {
+          "path": "html/socket-tcp.html",
+          "same_docent_text": null,
+          "same_bytes": null,
+          "characters": 929
+        },
+        {
+          "path": "html/sockets.html",
+          "same_docent_text": null,
+          "same_bytes": null,
+          "characters": 642
+        },
+        {
+          "path": "html/socketsudp.html",
+          "same_docent_text": null,
+          "same_bytes": null,
+          "characters": 559
+        },
+        {
+          "path": "html/tcpip.html",
+          "same_docent_text": null,
+          "same_bytes": null,
+          "characters": 1173
+        },
+        {
+          "path": "index.html",
+          "same_docent_text": null,
+          "same_bytes": null,
+          "characters": 633
+        }
+      ],
+      "images": [
+        {
+          "path": "content/resources/mceclip0.png",
+          "same_bytes": null
+        },
+        {
+          "path": "content/resources/mceclip2.png",
+          "same_bytes": null
+        },
+        {
+          "path": "content/resources/mceclip3.png",
+          "same_bytes": null
+        },
+        {
+          "path": "content/resources/mceclip4.png",
+          "same_bytes": null
+        },
+        {
+          "path": "content/resources/mceclip5.png",
+          "same_bytes": null
+        }
+      ]
+    }
+  ]
+}

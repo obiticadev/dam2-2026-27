@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-page-mpycw7ok-sult83c0o">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v4.0.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planificador de procesos | Programacion de servicios y procesos</title>
+<link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
+<meta name="description" content="Este documento es el temario para 2º DAM PSP">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../search_index.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<script src="../idevices/text/text.js"></script><link rel="stylesheet" href="../idevices/text/text.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script><link rel="stylesheet" href="../theme/style.css">
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#page-mpycw7ok-sult83c0o" id="skipNav">Skip to content</a> <nav id="siteNav">
+<ul>
+<li class="current-page-parent"> <a href="../index.html" class="main-node daddy highlighted-link">Introducción</a>
+<ul class="other-section">
+<li> <a href="../html/definiciones.html" class="no-ch">Definiciones</a>
+</li>
+<li> <a href="../html/estados-del-ciclo-de-vida-de-un-proceso.html" class="no-ch">Estados del Ciclo de Vida de un Proceso</a>
+</li>
+<li> <a href="../html/procesos-y-bcp.html" class="daddy">Procesos y BCP</a>
+<ul class="other-section">
+<li> <a href="../html/estados-de-un-proceso.html" class="no-ch">Estados de un proceso</a>
+</li>
+</ul>
+</li>
+<li class="active"> <a href="../html/planificador-de-procesos.html" class="active daddy">Planificador de procesos</a>
+<ul class="other-section">
+<li> <a href="../html/algoritmos-de-planificacion.html" class="no-ch">Algoritmos de planificacion</a>
+</li>
+<li> <a href="../html/tiempos-en-la-planificacion-de-procesos.html" class="no-ch">Tiempos en la planificación de procesos</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/preguntas.html" class="no-ch">Preguntas</a>
+</li>
+<li> <a href="../html/codigo-ejemplo.html" class="no-ch">Código ejemplo</a>
+</li>
+</ul>
+</li>
+</ul>
+</nav><main id="page-mpycw7ok-sult83c0o" class="page"> <div id="exe-client-search" data-block-order-string="Caja %e" data-no-results-string="Sin resultados.">
+</div>
+<header class="main-header">
+<div class="package-header"><p class="package-title">Programacion de servicios y procesos</p>
+<p class="package-subtitle">RA1</p></div>
+<div class="page-header"><h1 class="page-title">Planificador de procesos</h1></div>
+</header><div id="page-content-page-mpycw7ok-sult83c0o" class="page-content">
+<article id="20260521163520VMGTPR" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/book.svg" alt="">
+</div>
+<h1 class="box-title">Introducción</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20260521144857681CZI" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20260521144857681CZI&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent">
+            <div class="exe-text-activity">
+                <div><p>Entonces, ¿un proceso sabe cuando tiene o no la CPU? ¿Cómo se decide qué proceso debe ejecutarse en cada momento?</p>
+<p>Hemos visto que un proceso, desde su creación hasta su fin (durante su vida), pasa por muchos estados. Esa transición de estados, es transparente para él, todo lo realiza el SO. Desde el punto de vista de un proceso, él siempre se está ejecutando en la CPU sin esperas.</p>
+<p>Dentro de la gestión de procesos vamos a destacar dos componentes del SO que llevan a cabo : el cargador y el planificador.</p><p class="clearfix"></p></div>
+            </div></div></div>
+</div>
+</div>
+</article><article id="20260521163520BJLHDB" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/book.svg" alt="">
+</div>
+<h1 class="box-title">BCP</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20260521134355511QLR" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20260521134355511QLR&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent">
+            <div class="exe-text-activity">
+                <div><p><img src="../content/resources/20260521134355511QLR/mceclip13.png" width="665" height="251" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p>Planificación de procesos en Sistemas Operativos. Conjunto de políticas y mecanismos incorporados al sistema operativo, a través de un módulo denominado planificador, que debe decidir cuál de los procesos en condiciones de ser ejecutado conviene ser despachado primero y qué orden de ejecución debe seguirse. • Para el control de los mismos internamente son almacenados en una lista, cada uno de los nodos guarda información de un proceso. En esa información se almacena, entre otros aspectos: • El estado en que se encuentra el proceso • El tiempo que el proceso ha usado el CPU • Información de E/S (entrada/salida) • El planificador se encarga de decidir cuál de los procesos hará uso del procesador. • La toma de esta decisión, así como el tiempo de ejecución del proceso, estará dada por un algoritmo, denominado Algoritmo de Planificación.&nbsp;</p><p class="clearfix"></p></div>
+            </div></div></div>
+</div>
+</div>
+</article><article id="20260521163520IJVUQY" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/book.svg" alt="">
+</div>
+<h1 class="box-title">Objetivos del planificador de procesos</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20260521134413068J40" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20260521134413068J40&quot;}">
+<div class="exe-text-template">
+    <ol>
+<li>Equidad: Todos los procesos deben ser atendidos.</li>
+<li>Eficacia: El procesador debe estar ocupado el 100% del tiempo.</li>
+<li>Tiempo de respuesta: El tiempo empleado en dar respuesta a las solicitudes del usuario debe ser el menor posible.</li>
+<li>Tiempo de regreso: Reducir al mínimo el tiempo de espera de los resultados esperados por los usuarios por lotes.</li>
+<li>Rendimiento: Maximizar el número de tareas que se procesan por cada hora.</li>
+</ol>
+</div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<a href="../html/estados-de-un-proceso.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
+<a href="../html/algoritmos-de-planificacion.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"></div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(nueva ventana)</span></span></a></p>
+</body>
+</html>

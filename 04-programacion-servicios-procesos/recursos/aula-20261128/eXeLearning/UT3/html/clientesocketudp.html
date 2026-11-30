@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-page-mpydf1hp-fu1iv7cxj">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v4.0.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<title>ClienteSocketUDP | UT3</title>
+<link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<script src="../idevices/text/text.js"></script><link rel="stylesheet" href="../idevices/text/text.css">
+<script src="../libs/exe_effects/exe_effects.js"> </script>
+<link rel="stylesheet" href="../libs/exe_effects/exe_effects.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script><link rel="stylesheet" href="../theme/style.css">
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#page-mpydf1hp-fu1iv7cxj" id="skipNav">Skip to content</a> <nav id="siteNav">
+<ul>
+<li> <a href="../index.html" class="main-node daddy">UT3</a>
+<ul class="other-section">
+<li> <a href="../html/tcpip.html" class="daddy">TCP/IP</a>
+<ul class="other-section">
+<li> <a href="../html/modelo-tcpip.html" class="no-ch">Modelo TCP/IP</a>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li> <a href="../html/conexiones-tcp-y-udp.html" class="no-ch">Conexiones TCP y UDP</a>
+</li>
+<li> <a href="../html/puertos.html" class="no-ch">Puertos</a>
+</li>
+<li> <a href="../html/dns.html" class="no-ch">DNS</a>
+</li>
+<li> <a href="../html/modelos-de-comunicacion.html" class="no-ch">Modelos de comunicación</a>
+</li>
+<li class="current-page-parent"> <a href="../html/sockets.html" class="daddy">Sockets</a>
+<ul class="other-section">
+<li> <a href="../html/socket-tcp.html" class="daddy">Socket TCP</a>
+<ul class="other-section">
+<li> <a href="../html/servidorsockettcp.html" class="no-ch">ServidorSocketTCP</a>
+</li>
+<li> <a href="../html/clientesockettcp.html" class="no-ch">ClienteSocketTCP</a>
+</li>
+<li> <a href="../html/flujos-de-entrada-y-salida.html" class="no-ch">Flujos de entrada y salida</a>
+</li>
+</ul>
+</li>
+<li class="current-page-parent"> <a href="../html/socketsudp.html" class="daddy">SocketsUDP</a>
+<ul class="other-section">
+<li> <a href="../html/servidorsocketudp.html" class="no-ch">ServidorSocketUDP</a>
+</li>
+<li class="active"> <a href="../html/clientesocketudp.html" class="active no-ch">ClienteSocketUDP</a>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav><main id="page-mpydf1hp-fu1iv7cxj" class="page"> 
+<header class="main-header">
+<div class="package-header"><p class="package-title">UT3</p></div>
+<div class="page-header"><h1 class="page-title">ClienteSocketUDP</h1></div>
+</header><div id="page-content-page-mpydf1hp-fu1iv7cxj" class="page-content">
+<article id="block-1779988411554-xcq7wdbcq" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/activity.png" alt="">
+</div>
+<h1 class="box-title">UDP pasos cliente</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-1779988411553-g9j4wkin1" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1779988411553-g9j4wkin1&quot;}">
+<div class="exe-text-template">
+    <div class="exe-fx exe-accordion">
+<h2>Inicialización</h2>
+<p>DatagramSocket sSocket = new DatagramSocket();</p>
+<p>Se debe indicar:</p>
+<ol>
+<li>Mensaje a enviar.</li>
+<li>Longitud del mensaje.</li>
+<li>Equipo al que se le envía el mensaje</li>
+<li>Puerto destino.<br /> </li>
+</ol>
+<h2>Crear mensaje</h2>
+<p><em>DatagramPacket mensaje = new DatagramPacket(mensaje,longitud_mensaje, Equipo,Puerto);</em></p>
+<h2>Obtener la IP al que se le envia el mensaje</h2>
+<p><em>InetAddress Equipo = InetAddress.getByName("localhost");</em></p>
+<h2>Envío de mensaje<em>s</em></h2>
+<p><em>Socket.send(mensaje);</em></p>
+<h2>Cerrar el socket</h2>
+<p><em>Socket.close()</em></p>
+<p><em></em></p>
+</div>
+<p><br /></p>
+<p></p>
+</div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<a href="../html/servidorsocketudp.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
+<span class="nav-button nav-button-right" aria-hidden="true"><span>Siguiente</span></span>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-sa"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-sa/4.0/" class="license">Creative Commons: Reconocimiento - compartir igual 4.0</a></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(nueva ventana)</span></span></a></p>
+</body>
+</html>

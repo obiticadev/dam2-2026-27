@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-page-mpydd788-cfxtd0h3e">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v4.0.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<title>Estados de un Hilo | PSP</title>
+<link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<script src="../idevices/text/text.js"></script><link rel="stylesheet" href="../idevices/text/text.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script><link rel="stylesheet" href="../theme/style.css">
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#page-mpydd788-cfxtd0h3e" id="skipNav">Skip to content</a> <nav id="siteNav">
+<ul>
+<li> <a href="../index.html" class="main-node daddy">Introducción UT2</a>
+<ul class="other-section">
+<li> <a href="../html/flujos-de-ejecucion.html" class="no-ch">Flujos de ejecución</a>
+</li>
+</ul>
+</li>
+<li class="current-page-parent"> <a href="../html/hilo.html" class="daddy">Hilo</a>
+<ul class="other-section">
+<li class="active"> <a href="../html/estados-de-un-hilo.html" class="active no-ch">Estados de un Hilo</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/codigo.html" class="no-ch">Código</a>
+</li>
+</ul>
+</nav><main id="page-mpydd788-cfxtd0h3e" class="page"> 
+<header class="main-header">
+<div class="package-header"><p class="package-title">PSP</p>
+<p class="package-subtitle">UT2</p></div>
+<div class="page-header"><h1 class="page-title">Estados de un Hilo</h1></div>
+</header><div id="page-content-page-mpydd788-cfxtd0h3e" class="page-content">
+<article id="block-1780404761126-62xh0s4aj" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/book.svg" alt="">
+</div>
+<h1 class="box-title">Estados del hilo</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-1780404761125-z7f04oqb4" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1780404761125-z7f04oqb4&quot;}">
+<div class="exe-text-template">
+    <p><img src="../content/resources/mceclip1_1.png" style="display: block; margin-left: auto; margin-right: auto;" /></p>
+<ol>
+<li>Nuevo (new): se ha creado un nuevo hilo, pero aún no está disponible para su ejecución.</li>
+<li>Ejecutable (runnable): el hilo está preparado para ejecutarse. Puede estar Ejecutándose, siempre y cuando se le haya asignado tiempo de procesamiento, o bien que no esté ejecutándose en un instante determinado en beneficio de otro hilo, en cuyo caso estará Preparado.</li>
+<li>Running: (en ejecución) El thread se ha seleccionado por el planificador y está ejecutando el método run ().</li>
+<li>No Ejecutable o Detenido (no runnable): el hilo podría estar ejecutándose, pero hay alguna actividad interna al propio hilo que se lo impide, como por ejemplo una espera producida por una operación de Entrada/Salida (E/S). Si un hilo está en estado "No Ejecutable", no tiene oportunidad de que se le asigne tiempo de procesamiento.</li>
+<li>Muerto o Finalizado (terminated): el hilo ha finalizado. La forma natural de que muera un hilo es finalizando su método run().</li>
+</ol>
+</div>
+</div>
+</div>
+</article><article id="block-1780414635161-sl155wpf0" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/book.svg" alt="">
+</div>
+<h1 class="box-title">Prioridad de hilos</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-1780414635160-jit53iwna" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1780414635160-jit53iwna&quot;}">
+<div class="exe-text-template">
+    <p>En Java, cada hilo tiene una prioridad representada por un valor de tipo entero entre 1 y 10. Cuanto mayor es el valor, mayor es la prioridad del hilo. Por defecto el valor es 5 y se puede cambiar con el método setPriority y saber cual tiene con getPriority. Aunque aumente las probabilidades de que se ejecute unos frente a otros NUNCA GARANTIZA que un hilo se vaya a ejecutar SIEMPRE después de otro, por tanto no se considera una herramienta de control.</p>
+</div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<a href="../html/hilo.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
+<a href="../html/codigo.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-sa"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-sa/4.0/" class="license">Creative Commons: Reconocimiento - compartir igual 4.0</a></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(nueva ventana)</span></span></a></p>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-page-mpydf1hd-thwunzh9q">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v4.0.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<title>Puertos | UT3</title>
+<link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<script src="../idevices/text/text.js"></script><link rel="stylesheet" href="../idevices/text/text.css">
+<script src="../libs/exe_effects/exe_effects.js"> </script>
+<link rel="stylesheet" href="../libs/exe_effects/exe_effects.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script><link rel="stylesheet" href="../theme/style.css">
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#page-mpydf1hd-thwunzh9q" id="skipNav">Skip to content</a> <nav id="siteNav">
+<ul>
+<li> <a href="../index.html" class="main-node daddy">UT3</a>
+<ul class="other-section">
+<li> <a href="../html/tcpip.html" class="daddy">TCP/IP</a>
+<ul class="other-section">
+<li> <a href="../html/modelo-tcpip.html" class="no-ch">Modelo TCP/IP</a>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li> <a href="../html/conexiones-tcp-y-udp.html" class="no-ch">Conexiones TCP y UDP</a>
+</li>
+<li class="active"> <a href="../html/puertos.html" class="active no-ch">Puertos</a>
+</li>
+<li> <a href="../html/dns.html" class="no-ch">DNS</a>
+</li>
+<li> <a href="../html/modelos-de-comunicacion.html" class="no-ch">Modelos de comunicación</a>
+</li>
+<li> <a href="../html/sockets.html" class="daddy">Sockets</a>
+<ul class="other-section">
+<li> <a href="../html/socket-tcp.html" class="daddy">Socket TCP</a>
+<ul class="other-section">
+<li> <a href="../html/servidorsockettcp.html" class="no-ch">ServidorSocketTCP</a>
+</li>
+<li> <a href="../html/clientesockettcp.html" class="no-ch">ClienteSocketTCP</a>
+</li>
+<li> <a href="../html/flujos-de-entrada-y-salida.html" class="no-ch">Flujos de entrada y salida</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/socketsudp.html" class="daddy">SocketsUDP</a>
+<ul class="other-section">
+<li> <a href="../html/servidorsocketudp.html" class="no-ch">ServidorSocketUDP</a>
+</li>
+<li> <a href="../html/clientesocketudp.html" class="no-ch">ClienteSocketUDP</a>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav><main id="page-mpydf1hd-thwunzh9q" class="page"> 
+<header class="main-header">
+<div class="package-header"><p class="package-title">UT3</p></div>
+<div class="page-header"><h1 class="page-title">Puertos</h1></div>
+</header><div id="page-content-page-mpydf1hd-thwunzh9q" class="page-content">
+<article id="block-1779982036907-eadgly8sv" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/draw.png" alt="">
+</div>
+<h1 class="box-title">Introducción</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-1779982036903-nu0pfzdf8" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1779982036903-nu0pfzdf8&quot;}">
+<div class="exe-text-template">
+    <p>Para que una aplicación pueda comunicarse con otra aplicación es necesario establecer a qué aplicación se conectará. El método que se emplea es el de definir direcciones de transporte en las que los procesos pueden estar a la escucha de solicitudes de conexión. Estos puntos terminales se llaman puertos.<br /></p>
+<p>Aunque muchos de los puertos se asignan de manera arbitraria, ciertos puertos se asignan, por convenio, a ciertas aplicaciones particulares o servicios de carácter universal. De hecho, la IANA (Internet Assigned Numbers Authority) determina, las asignaciones de todos los puertos.</p>
+<div class="exe-fx exe-accordion">
+<h2>Puertos conocidos [0, 1023]</h2>
+<p>Son puertos reservados a aplicaciones de uso estándar como: 21<br />– FTP (File Transfer Protocol), 22 – SSH (Secure SHell), 53 – DNS (Servicio de nombres de<br />dominio), 80 – HTTP (Hypertext Transfer Protocol), etc.</p>
+<h2>Puertos registrados [1024, 49151]</h2>
+<p>Estos puertos son asignados por IANA para un servicio<br />específico o aplicaciones. Estos puertos pueden ser utilizados por los usuarios libremente.</p>
+<h2>Puertos dinámicos [49152, 65535].</h2>
+<p>Este rango de puertos no puede ser registrado y su uso se establece para conexiones temporales entre aplicaciones.</p>
+</div>
+<p>Se recomienda usar puertos entre el rango 1024-49151.</p>
+</div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<a href="../html/conexiones-tcp-y-udp.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
+<a href="../html/dns.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-sa"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-sa/4.0/" class="license">Creative Commons: Reconocimiento - compartir igual 4.0</a></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(nueva ventana)</span></span></a></p>
+</body>
+</html>

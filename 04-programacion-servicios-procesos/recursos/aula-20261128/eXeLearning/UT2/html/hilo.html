@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-page-mpydd787-gkfqi38dn">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v4.0.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<title>Hilo | PSP</title>
+<link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<script src="../idevices/text/text.js"></script><link rel="stylesheet" href="../idevices/text/text.css">
+<script src="../libs/exe_effects/exe_effects.js"> </script>
+<link rel="stylesheet" href="../libs/exe_effects/exe_effects.css">
+<script src="../libs/exe_tooltips/exe_tooltips.js"> </script>
+<script src="../libs/exe_tooltips/jquery.qtip.min.js"> </script>
+<script src="../libs/exe_tooltips/imagesloaded.pkg.min.js"> </script>
+<link rel="stylesheet" href="../libs/exe_tooltips/jquery.qtip.min.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script><link rel="stylesheet" href="../theme/style.css">
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#page-mpydd787-gkfqi38dn" id="skipNav">Skip to content</a> <nav id="siteNav">
+<ul>
+<li> <a href="../index.html" class="main-node daddy">Introducción UT2</a>
+<ul class="other-section">
+<li> <a href="../html/flujos-de-ejecucion.html" class="no-ch">Flujos de ejecución</a>
+</li>
+</ul>
+</li>
+<li class="active"> <a href="../html/hilo.html" class="active daddy">Hilo</a>
+<ul class="other-section">
+<li> <a href="../html/estados-de-un-hilo.html" class="no-ch">Estados de un Hilo</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/codigo.html" class="no-ch">Código</a>
+</li>
+</ul>
+</nav><main id="page-mpydd787-gkfqi38dn" class="page"> 
+<header class="main-header">
+<div class="package-header"><p class="package-title">PSP</p>
+<p class="package-subtitle">UT2</p></div>
+<div class="page-header"><h1 class="page-title">Hilo</h1></div>
+</header><div id="page-content-page-mpydd787-gkfqi38dn" class="page-content">
+<article id="block-1779970160808-kvt90kcch" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/book.svg" alt="">
+</div>
+<h1 class="box-title">Definición</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-1779970160807-1l625fvsq" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1779970160807-1l625fvsq&quot;}">
+<div class="exe-text-template">
+    <p>Un hilo, denominado también subproceso, es un flujo de control secuencial independiente dentro de un proceso y está asociado con una secuencia de instrucciones, un conjunto de registros y una pila.</p>
+<div class="exe-fx exe-tabs">
+<h2>Programación secuencial </h2>
+<p>Es la ejecución secuencial de una lista de instrucciones (una instrucción detras de otra) </p>
+<h2>Programación concurrente (concurrencia o multitarea) </h2>
+<p>Es la ejecución de varios proceso o hilos a la vez. Puede implicar que hay un solo procesador compartido por varios procesos/hilos, o varios procesadores compartiendo por varios procesos/hilos </p>
+<h2>Paralelismo </h2>
+<p>Es el efecto de ejecutar estrictamente a la vez varios hilos o procesos. Para ello se exige la existencia de más de un procesador, así cada core puede ejecutar en paralelo un proceso/hilo</p>
+<h2>Interacción </h2>
+<p>Los procesos pueden comunicarse entre si, pasándose información entre ellos o compartiendo zonas de datos</p>
+<h2>Indeterminismo</h2>
+<p>Los procesos tienen ejecuciones no controladas por ellos, sino por el Sistema Operativo, así que cuando los hilos compartan acceso a un mismo dato, de cada posible ejecución se podrán obtener resultados diferentes</p>
+<h2>Multiproceso </h2>
+<p>Varios procesos comparten uno o más procesadores</p>
+<h2>Multiprogramming </h2>
+<p>Cada uno de los procesos tiene su propio procesador y se comunican mediante memoria compartida</p>
+<h2>Operación atómica</h2>
+<p>Una operación atómica es una operación <a href="#t9b8e08bd-9277-e9b7-47ad-c4fbf7f92f4f" id="link9b8e08bd-9277-e9b7-47ad-c4fbf7f92f4f" class="exe-tooltip definition-tt rounded-tt shadowed-tt">indivisible</a>. Se realiza de manera completa por un mismo proceso, sin permitir que ningún otro proceso le interrumpa hasta que termina (o poder deshacerse de manera completa en caso de fallar o ser interrumpidas)</p>
+<h2>Sección crítica</h2>
+<p>Una parte del código que se desea que solo un hilo pueda ejecutar cada vez. Suele ser zonas donde se acceden a recursos compartidos por varios hilos</p>
+<h2>Exclusión mutua</h2>
+<p>Los hilos deben implementar protocolos que impidan acceder a secciones criticas mientras otros hilos están en ella.(<a href="#tf5d69aea-7063-3824-6cef-2914d0dfdfba" id="linkf5d69aea-7063-3824-6cef-2914d0dfdfba" class="exe-tooltip definition-tt rounded-tt shadowed-tt">sincronización, semáforos, monitores, locks...</a>)</p>
+<p>Hilo demonio</p>
+<p>Se puede marcar un hilo como “demonio”. En este caso, el proceso que los lanza finaliza cuando le toque, aunque no haya acabado el hilo demonio. Se marca un hilo como demonio con el método setDaemon(), y debe invocarse antes de lanzar el hilo (antes de efectuar el start() del mismo). Se suele realizar en segundo plano para realizar tareas de soporte en una aplicación, tales como tareas de mantenimiento, monitoreo, o limpieza(Por ejemplo, el recolector de basura)</p>
+</div>
+<p><br /></p>
+<div id="t9b8e08bd-9277-e9b7-47ad-c4fbf7f92f4f" class="exe-tooltip-text">
+<p>i++, aunque pueda ser una operación atómica, no lo es!</p>
+</div>
+<div id="tf5d69aea-7063-3824-6cef-2914d0dfdfba" class="exe-tooltip-text">
+<p>El objetivo principal de esta UT es aprender a manejarlos con soltura</p>
+</div>
+</div>
+</div>
+</div>
+</article><article id="block-1779969871219-mtsctpl1g" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/think.svg" alt="">
+</div>
+<h1 class="box-title">Explicación</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-1779969871218-d9oq6bwr8" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1779969871218-d9oq6bwr8&quot;}">
+<div class="exe-text-template">
+    <p>Cuando se ejecuta un programa, el Sistema Operativo crea un proceso y también crea su primer hilo, hilo primario, el cual puede a su vez crear hilos adicionales. Desde este punto de vista, un proceso no se ejecuta, sino que solo es el espacio de direcciones donde reside el código que es ejecutado mediante uno o más hilos. <strong>IMPORTANTE</strong>:</p>
+<ul>
+<li>Un hilo no puede existir independientemente de un proceso.</li>
+<li>Un hilo no puede ejecutarse por si solo.</li>
+<li>Dentro de cada proceso puede haber varios hilos ejecutándose.</li>
+</ul>
+<p><br /></p>
+<p>Un único hilo es similar a un programa secuencial; por si mismo no nos ofrece nada nuevo. Es la habilidad de ejecutar varios hilos dentro de un proceso lo que ofrece algo <a href="#tb179b26d-a223-1fa9-f416-6fbf8712a175" id="linkb179b26d-a223-1fa9-f416-6fbf8712a175" class="exe-tooltip definition-tt rounded-tt shadowed-tt">nuevo y útil.</a></p>
+<p> <img src="../content/resources/mceclip3.png" style="display: block; margin-left: auto; margin-right: auto;" /></p>
+<div id="tb179b26d-a223-1fa9-f416-6fbf8712a175" class="exe-tooltip-text">
+<p>Por tanto, cuanto mejor sepas programar, mejor optimización podrás sacar de la concurrencia</p>
+</div>
+</div>
+</div><div id="idevice-1780404700544-20kik9p61" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1780404700544-20kik9p61&quot;}">
+<div class="exe-text-template">
+    <p>Comparativa entre procesos e hilos</p>
+<p><img src="../content/resources/mceclip0_1.png" style="display: block; margin-left: auto; margin-right: auto;" /></p>
+</div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<a href="../html/flujos-de-ejecucion.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
+<a href="../html/estados-de-un-hilo.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-sa"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-sa/4.0/" class="license">Creative Commons: Reconocimiento - compartir igual 4.0</a></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(nueva ventana)</span></span></a></p>
+</body>
+</html>
