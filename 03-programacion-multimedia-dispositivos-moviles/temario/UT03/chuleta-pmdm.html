@@ -408,6 +408,7 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
 <tr><td>Consumir una API REST (GET, POST, PUT, DELETE)</td><td><a href="#retrofit">Retrofit</a></td></tr>
 <tr><td>No conecta con el servidor local o falla el http://</td><td><a href="#json-server">Servidor y red</a></td></tr>
 <tr><td>Preparar el examen de contactos</td><td><a href="#examen-contactos">Receta del examen</a></td></tr>
+<tr><td>Resolver un ejercicio de los PDF de la unidad</td><td><a href="#ejercicios-mapa">Ejercicio → receta</a></td></tr>
 </tbody>
 </table>
 </div>
@@ -2830,6 +2831,96 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
 <span class="ln">}</span></code></pre>
 </figure>
 <p>Para la fila de la lista, sigue el patrón de <a href="#adapter-propio">ProductoAdapter</a> con dos <code>TextView</code> (nombre, teléfono) y un <code>ImageView</code> con <code>android:src="@android:drawable/sym_contact_card"</code>.</p>
+</section>
+
+<section class="block" style="--h:#475569">
+<h2 id="ejercicios"><span class="num">9</span>Ejercicios de la unidad</h2>
+<h3 id="ejercicios-mapa" data-busqueda="entrada" data-k="lista de ejercicios relacion de ejercicios">Ejercicio → receta</h3>
+<p>Cada ejercicio de los PDF de la UT03, con la receta que lo resuelve.</p>
+<div class="table-scroll">
+<table data-busqueda="mapa">
+<thead><tr><th scope="col">PDF</th><th scope="col">Ejercicio</th><th scope="col">Receta</th></tr></thead>
+<tbody>
+<tr><td>3.4 Layouts</td><td>1–2: interfaz con LinearLayout</td><td><a href="#linearlayout">LinearLayout</a></td></tr>
+<tr><td>3.4 Layouts</td><td>3–4: interfaz con RelativeLayout</td><td><a href="#relativelayout">RelativeLayout</a></td></tr>
+<tr><td>3.4 Layouts</td><td>5: interfaz con ConstraintLayout</td><td><a href="#constraintlayout">ConstraintLayout</a></td></tr>
+<tr><td>3.10 Actividades</td><td>1: registrar usuario con formulario, casilla de política y confirmación</td><td><a href="#ejercicio-registro">Formulario de registro</a></td></tr>
+<tr><td>3.10 Actividades</td><td>2: abrir Google Maps en Cibeles y el navegador en android.com</td><td><a href="#intents-implicitos">Intents implícitos</a></td></tr>
+<tr><td>3.10 Actividades</td><td>3: redactar y enviar un correo</td><td><a href="#intent-email">Enviar un correo</a></td></tr>
+<tr><td>3.10 Actividades</td><td>4 y 6: abrir la cámara y cargar la foto en un ImageView</td><td><a href="#intent-camara">Cámara</a></td></tr>
+<tr><td>3.10 Actividades</td><td>5: crear un evento en el calendario</td><td><a href="#intent-calendario">Calendario</a></td></tr>
+<tr><td>3.10 Actividades</td><td>7: evento del calendario que sobrevive al girar</td><td><a href="#guardar-estado">Guardar el estado</a></td></tr>
+<tr><td>5.10 ListView y GridView</td><td>1: tienda de electrodomésticos con estilo según el stock</td><td><a href="#adapter-propio">Adapter propio</a></td></tr>
+<tr><td>5.10 ListView y GridView</td><td>2: banderas en GridView con Toast del país</td><td><a href="#adapter-gridview-imagenes">GridView de imágenes</a></td></tr>
+<tr><td>6.4 Storage</td><td>1: crear, ver, modificar y borrar ficheros en el almacenamiento externo; preferencia interno/externo</td><td><a href="#almacenamiento-externo">Externo</a> · <a href="#almacenamiento-interno">Interno</a> · <a href="#sharedpreferences">SharedPreferences</a></td></tr>
+<tr><td>6.4 Storage</td><td>2: actividad gestora de ficheros (listar, borrar, espacio) invocable desde Ajustes</td><td><a href="#almacenamiento-externo">manageSpaceActivity y espacio</a></td></tr>
+<tr><td>6.6 Room</td><td>1: catálogo de autores y libros (1 autor → N libros), CRUD</td><td><a href="#room">Room</a> · <a href="#adapter-propio">Adapter</a> · <a href="#dialogos">Diálogos</a></td></tr>
+<tr><td>Enunciado</td><td>App «Gestor de Contactos» con Retrofit y fragmentos</td><td><a href="#examen-contactos">Receta del examen</a></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="ejercicio-registro" data-k="formulario CheckBox isChecked DatePicker sexo">Formulario de registro (ejercicio 3.10.1)</h3>
+<p>Ejemplo de referencia. La segunda actividad recibe los datos y decide el mensaje según la casilla, como pide el enunciado. Como el formulario usa <code>EditText</code>, <code>RadioButton</code> y <code>CheckBox</code> con <code>android:id</code>, sus valores sobreviven al giro sin código extra (ver <a href="#guardar-estado">guardar el estado</a>).</p>
+<figure class="snippet">
+  <figcaption><span class="lang programacion">Java</span><span class="fname">RegistroActivity.java</span><span class="kind k-frag">Fragmento</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-type">EditText</span> etNombre = <span class="hljs-title function_">findViewById</span>(R.id.etNombre);</span>
+<span class="ln"><span class="hljs-type">EditText</span> etApellidos = <span class="hljs-title function_">findViewById</span>(R.id.etApellidos);</span>
+<span class="ln"><span class="hljs-type">RadioGroup</span> rgSexo = <span class="hljs-title function_">findViewById</span>(R.id.rgSexo);</span>
+<span class="ln"><span class="hljs-type">DatePicker</span> dpNacimiento = <span class="hljs-title function_">findViewById</span>(R.id.dpNacimiento);</span>
+<span class="ln"><span class="hljs-type">CheckBox</span> cbPolitica = <span class="hljs-title function_">findViewById</span>(R.id.cbPolitica);</span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-title function_">findViewById</span>(R.id.btnGuardar).<span class="hljs-title function_">setOnClickListener</span>(v -&gt; {</span>
+<span class="ln">    <span class="hljs-keyword">int</span> idSexo = rgSexo.<span class="hljs-title function_">getCheckedRadioButtonId</span>();             <span class="hljs-comment">// -1 si no hay ninguno marcado</span></span>
+<span class="ln">    <span class="hljs-type">String</span> sexo = idSexo == -<span class="hljs-number">1</span> ? <span class="hljs-string">""</span> : ((<span class="hljs-type">RadioButton</span>) <span class="hljs-title function_">findViewById</span>(idSexo)).<span class="hljs-title function_">getText</span>().<span class="hljs-title function_">toString</span>();</span>
+<span class="ln">    <span class="hljs-type">String</span> fecha = dpNacimiento.<span class="hljs-title function_">getDayOfMonth</span>() + <span class="hljs-string">"/"</span> + (dpNacimiento.<span class="hljs-title function_">getMonth</span>() + <span class="hljs-number">1</span>) + <span class="hljs-string">"/"</span> + dpNacimiento.<span class="hljs-title function_">getYear</span>();</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-type">Intent</span> i = <span class="hljs-keyword">new</span> <span class="hljs-title function_">Intent</span>(<span class="hljs-keyword">this</span>, <span class="hljs-type">ConfirmacionActivity</span>.<span class="hljs-keyword">class</span>);</span>
+<span class="ln">    i.<span class="hljs-title function_">putExtra</span>(<span class="hljs-string">"nombre"</span>, etNombre.<span class="hljs-title function_">getText</span>().<span class="hljs-title function_">toString</span>().<span class="hljs-title function_">trim</span>());</span>
+<span class="ln">    i.<span class="hljs-title function_">putExtra</span>(<span class="hljs-string">"apellidos"</span>, etApellidos.<span class="hljs-title function_">getText</span>().<span class="hljs-title function_">toString</span>().<span class="hljs-title function_">trim</span>());</span>
+<span class="ln">    i.<span class="hljs-title function_">putExtra</span>(<span class="hljs-string">"sexo"</span>, sexo);</span>
+<span class="ln">    i.<span class="hljs-title function_">putExtra</span>(<span class="hljs-string">"fecha"</span>, fecha);</span>
+<span class="ln">    i.<span class="hljs-title function_">putExtra</span>(<span class="hljs-string">"acepta"</span>, cbPolitica.<span class="hljs-title function_">isChecked</span>());</span>
+<span class="ln">    <span class="hljs-title function_">startActivity</span>(i);</span>
+<span class="ln">});</span></code></pre>
+</figure>
+<figure class="snippet">
+  <figcaption><span class="lang programacion">Java</span><span class="fname">ConfirmacionActivity.java</span><span class="kind k-frag">Fragmento</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-type">Intent</span> i = <span class="hljs-title function_">getIntent</span>();</span>
+<span class="ln"><span class="hljs-type">TextView</span> tvMensaje = <span class="hljs-title function_">findViewById</span>(R.id.tvMensaje);</span>
+<span class="ln"><span class="hljs-keyword">if</span> (i.<span class="hljs-title function_">getBooleanExtra</span>(<span class="hljs-string">"acepta"</span>, <span class="hljs-literal">false</span>)) {</span>
+<span class="ln">    tvMensaje.<span class="hljs-title function_">setText</span>(<span class="hljs-string">"Registro realizado correctamente para el usuario "</span></span>
+<span class="ln">            + i.<span class="hljs-title function_">getStringExtra</span>(<span class="hljs-string">"nombre"</span>) + <span class="hljs-string">" "</span> + i.<span class="hljs-title function_">getStringExtra</span>(<span class="hljs-string">"apellidos"</span>));</span>
+<span class="ln">} <span class="hljs-keyword">else</span> {</span>
+<span class="ln">    tvMensaje.<span class="hljs-title function_">setTextColor</span>(<span class="hljs-type">Color</span>.RED);</span>
+<span class="ln">    tvMensaje.<span class="hljs-title function_">setText</span>(<span class="hljs-string">"Debe aceptar la política de protección de datos"</span>);</span>
+<span class="ln">}</span></code></pre>
+</figure>
+<figure class="snippet">
+  <figcaption><span class="lang marcado">XML</span><span class="fname">res/layout/activity_registro.xml</span><span class="kind k-frag">Fragmento</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-tag">&lt;</span><span class="hljs-name">RadioGroup</span></span>
+<span class="ln">    <span class="hljs-attr">android:id</span>=<span class="hljs-string">"@+id/rgSexo"</span></span>
+<span class="ln">    <span class="hljs-attr">android:layout_width</span>=<span class="hljs-string">"match_parent"</span></span>
+<span class="ln">    <span class="hljs-attr">android:layout_height</span>=<span class="hljs-string">"wrap_content"</span></span>
+<span class="ln">    <span class="hljs-attr">android:orientation</span>=<span class="hljs-string">"horizontal"</span><span class="hljs-tag">&gt;</span></span>
+<span class="ln">    <span class="hljs-tag">&lt;</span><span class="hljs-name">RadioButton</span> <span class="hljs-attr">android:id</span>=<span class="hljs-string">"@+id/rbMujer"</span> <span class="hljs-attr">android:layout_width</span>=<span class="hljs-string">"wrap_content"</span></span>
+<span class="ln">        <span class="hljs-attr">android:layout_height</span>=<span class="hljs-string">"wrap_content"</span> <span class="hljs-attr">android:text</span>=<span class="hljs-string">"Mujer"</span> <span class="hljs-tag">/&gt;</span></span>
+<span class="ln">    <span class="hljs-tag">&lt;</span><span class="hljs-name">RadioButton</span> <span class="hljs-attr">android:id</span>=<span class="hljs-string">"@+id/rbHombre"</span> <span class="hljs-attr">android:layout_width</span>=<span class="hljs-string">"wrap_content"</span></span>
+<span class="ln">        <span class="hljs-attr">android:layout_height</span>=<span class="hljs-string">"wrap_content"</span> <span class="hljs-attr">android:text</span>=<span class="hljs-string">"Hombre"</span> <span class="hljs-tag">/&gt;</span></span>
+<span class="ln"><span class="hljs-tag">&lt;/</span><span class="hljs-name">RadioGroup</span><span class="hljs-tag">&gt;</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-tag">&lt;</span><span class="hljs-name">DatePicker</span></span>
+<span class="ln">    <span class="hljs-attr">android:id</span>=<span class="hljs-string">"@+id/dpNacimiento"</span></span>
+<span class="ln">    <span class="hljs-attr">android:layout_width</span>=<span class="hljs-string">"wrap_content"</span></span>
+<span class="ln">    <span class="hljs-attr">android:layout_height</span>=<span class="hljs-string">"wrap_content"</span></span>
+<span class="ln">    <span class="hljs-attr">android:datePickerMode</span>=<span class="hljs-string">"spinner"</span></span>
+<span class="ln">    <span class="hljs-attr">android:calendarViewShown</span>=<span class="hljs-string">"false"</span> <span class="hljs-tag">/&gt;</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-tag">&lt;</span><span class="hljs-name">CheckBox</span></span>
+<span class="ln">    <span class="hljs-attr">android:id</span>=<span class="hljs-string">"@+id/cbPolitica"</span></span>
+<span class="ln">    <span class="hljs-attr">android:layout_width</span>=<span class="hljs-string">"wrap_content"</span></span>
+<span class="ln">    <span class="hljs-attr">android:layout_height</span>=<span class="hljs-string">"wrap_content"</span></span>
+<span class="ln">    <span class="hljs-attr">android:text</span>=<span class="hljs-string">"Acepto la política de protección de datos"</span> <span class="hljs-tag">/&gt;</span></span></code></pre>
+</figure>
 </section>
 
 <!-- FIN DE LOS BLOQUES -->

@@ -19,3 +19,4 @@ Ruling: el usuario pide commit + push por bloque desde ahora; el primero agrupa 
 Ruling: el usuario pide subir todo el repo local en cada commit (git add -A). Revisado antes: sin .env, claves ni ficheros >5 MB (recursos/UT03 ocupa 6,7 MB) — coste: si hubiera algo privado en recursos, quedaría publicado.
 - Bloque 8 (Web services + receta del examen): completo — probar.py 102/102; validador 0/0.
 Ruling: la consulta «retrofit» abre «3. Cliente con URL configurable» y no «Retrofit paso a paso»: la regla RANK.CHILD de la plantilla deja que un hijo sustituya al padre y todos los pasos nombran Retrofit. No se toca RANK (global) por un caso — coste: el lector ve primero el paso 3 y tiene los demás en la lista.
+- Bloque 9 (Ejercicios → receta, formulario de registro): completo — probar.py 107/107; validador 0/0. RED: 4 de 5 consultas fallaban antes.
