@@ -1,0 +1,313 @@
+<section class="block" style="--h:#15803d">
+<h2 id="almacenamiento"><span class="num">5</span>Almacenamiento local</h2>
+<h3 id="elegir-almacenamiento" data-k="persistencia guardar datos">¿Qué almacenamiento uso?</h3>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Necesito guardar…</th><th scope="col">Usa</th><th scope="col">Se borra al desinstalar</th></tr></thead>
+<tbody>
+<tr><td>Pocos datos sueltos: ajustes, URL del servidor, último usuario</td><td><a href="#sharedpreferences">SharedPreferences</a></td><td>Sí</td></tr>
+<tr><td>Ficheros privados de la app (texto, JSON, imágenes)</td><td><a href="#almacenamiento-interno">Almacenamiento interno</a></td><td>Sí</td></tr>
+<tr><td>Ficheros grandes o cuando falta espacio interno</td><td><a href="#almacenamiento-externo">Almacenamiento externo</a> (<code>getExternalFilesDir</code>)</td><td>Sí (la carpeta de la app)</td></tr>
+<tr><td>Datos estructurados con relaciones y consultas</td><td><a href="#room">Room (SQLite)</a></td><td>Sí</td></tr>
+<tr><td>Estado temporal de una pantalla al girar</td><td><a href="#guardar-estado">Bundle</a> o <a href="#comunicacion-viewmodel">ViewModel</a></td><td>No persiste</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="sharedpreferences" data-k="preferencias clave valor getSharedPreferences guardar ajustes">SharedPreferences</h3>
+<p>Un fichero de pares clave-valor (<code>String</code>, <code>int</code>, <code>long</code>, <code>float</code>, <code>boolean</code>, <code>Set&lt;String&gt;</code>). <code>getSharedPreferences("nombre", MODE_PRIVATE)</code> sirve desde cualquier parte y permite varios ficheros con nombre. <code>getPreferences(MODE_PRIVATE)</code> da uno solo, ligado a la actividad. Código de clase (proyecto <em>InternalStorage</em>):</p>
+@@code java MainActivity.java file
+package com.example.internalstorage;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+
+    private static final String PREF_NAME = "AppInternalStoragePrefs";
+    private SharedPreferences sharedPreferences;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        sharedPreferences = getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
+
+        Button miBoton = findViewById(R.id.button);
+        TextView miTextView = findViewById(R.id.TextoGuardado);
+
+        String cadena = sharedPreferences.getString("GUARDADO", "no existe");
+        if(!cadena.equals("no existe")){
+            miTextView.setText(cadena);
+        }
+
+        miBoton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                TextView miTextView = findViewById(R.id.editTextText);
+                String texto = miTextView.getText().toString();
+
+                SharedPreferences.Editor editor = sharedPreferences.edit();
+                editor.putString("GUARDADO", texto);
+
+                editor.commit();
+            }
+        });
+    }
+
+    //Si quiero borrar algo
+    public boolean deleteData(String key) {
+        SharedPreferences.Editor editor = sharedPreferences.edit();
+        editor.remove(key);
+        return editor.commit();
+    }
+}
+@@end
+<p>La misma idea, en corto (ejemplo de referencia):</p>
+@@code java MainActivity.java frag
+SharedPreferences prefs = getSharedPreferences("ajustes", MODE_PRIVATE);
+// en un fragmento: requireContext().getSharedPreferences("ajustes", Context.MODE_PRIVATE)
+
+prefs.edit()
+     .putString("url", "http://10.0.2.2:3000/")
+     .putBoolean("modoOscuro", true)
+     .apply();                                      // guarda en segundo plano
+
+String url = prefs.getString("url", "https://jsonplaceholder.typicode.com/");   // 2.º: valor si no existe
+boolean oscuro = prefs.getBoolean("modoOscuro", false);
+
+prefs.edit().remove("url").apply();                 // borrar una clave
+prefs.edit().clear().apply();                       // borrar todas
+@@end
+@@nota key | apply() o commit() | <code>apply()</code> guarda en segundo plano y no bloquea la interfaz: úsalo por defecto. <code>commit()</code> es síncrono y devuelve <code>true</code>/<code>false</code>; úsalo solo si necesitas saber el resultado en ese momento. <code>MODE_WORLD_READABLE</code>/<code>WRITEABLE</code> están obsoletos desde la API 17: para compartir ficheros con otras apps se usa <code>FileProvider</code>.
+<h3 id="almacenamiento-interno" data-k="fichero interno openFileInput fileList getFilesDir leer escribir archivo">Almacenamiento interno (ficheros)</h3>
+<p>Ficheros privados y cifrados de tu app, en <code>getFilesDir()</code> (persistentes) o <code>getCacheDir()</code> (temporales; el sistema puede borrarlos). Se abren con <code>openFileOutput</code>/<code>openFileInput</code>: <code>MODE_PRIVATE</code> crea o sobrescribe y <code>MODE_APPEND</code> añade al final. Ejemplo de referencia:</p>
+@@code java MainActivity.java frag
+// Escribir
+try (FileOutputStream fos = openFileOutput("notas.txt", Context.MODE_PRIVATE)) {
+    fos.write(texto.getBytes(StandardCharsets.UTF_8));
+} catch (IOException e) {
+    Log.e("Ficheros", "Error al escribir", e);
+}
+
+// Leer
+StringBuilder sb = new StringBuilder();
+try (BufferedReader br = new BufferedReader(
+        new InputStreamReader(openFileInput("notas.txt"), StandardCharsets.UTF_8))) {
+    String linea;
+    while ((linea = br.readLine()) != null) {
+        sb.append(linea).append('\n');
+    }
+} catch (FileNotFoundException e) {
+    // todavía no existe: no es un error
+} catch (IOException e) {
+    Log.e("Ficheros", "Error al leer", e);
+}
+
+String[] archivos = fileList();          // nombres de los ficheros de getFilesDir()
+boolean borrado = deleteFile("notas.txt");
+
+File temporal = new File(getCacheDir(), "descarga.json");   // caché: con java.io.File normal
+@@end
+<h3 id="almacenamiento-externo" data-k="tarjeta sd getExternalStorageState getExternalFilesDir espacio disponible StorageManager">Almacenamiento externo</h3>
+<p>Funciona igual que el interno, pero antes hay que comprobar que el medio está montado. La carpeta propia de la app, <code>getExternalFilesDir()</code>, no necesita permisos. Ejemplo de referencia:</p>
+@@code java MainActivity.java frag
+String estado = Environment.getExternalStorageState();
+boolean puedoEscribir = Environment.MEDIA_MOUNTED.equals(estado);
+boolean soloLectura = Environment.MEDIA_MOUNTED_READ_ONLY.equals(estado);
+
+File dir = getExternalFilesDir(null);              // …/Android/data/<paquete>/files
+File cacheExt = getExternalCacheDir();             // temporales
+File[] volumenes = ContextCompat.getExternalFilesDirs(this, null);   // [0] principal, [1] SD si hay
+
+byte[] datos = texto.getBytes(StandardCharsets.UTF_8);
+if (puedoEscribir && dir != null && dir.getUsableSpace() > datos.length) {   // ¿cabe?
+    File f = new File(dir, "nota.txt");
+    try (FileOutputStream fos = new FileOutputStream(f)) {
+        fos.write(datos);
+    } catch (IOException e) {
+        Log.e("Externo", "Error al escribir", e);
+    }
+}
+
+if (dir != null) {
+    File[] archivos = dir.listFiles();             // listar
+    new File(dir, "nota.txt").delete();            // borrar
+}
+@@end
+<p>Para ver el espacio disponible y el ocupado:</p>
+@@code java GestorArchivosActivity.java frag
+long ocupado = 0;
+for (File f : getFilesDir().listFiles()) ocupado += f.length();
+for (File f : getCacheDir().listFiles()) ocupado += f.length();
+
+long libre = getFilesDir().getUsableSpace();
+if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {      // StorageManager: API 26+
+    StorageManager sm = getSystemService(StorageManager.class);
+    try {
+        UUID uuid = sm.getUuidForPath(getFilesDir());
+        libre = sm.getAllocatableBytes(uuid);              // incluye lo que el sistema puede liberar
+    } catch (IOException e) {
+        Log.e("Espacio", "No se pudo consultar", e);
+    }
+}
+String texto = Formatter.formatFileSize(this, libre);      // "1,2 GB"
+@@end
+<p>Si una actividad tuya gestiona los ficheros, decláralo en el manifest y Android la abrirá desde <em>Ajustes › Apps › Almacenamiento › Gestionar espacio</em>:</p>
+@@code xml AndroidManifest.xml frag
+<application
+    android:manageSpaceActivity=".GestorArchivosActivity"
+    ...>
+    <activity android:name=".GestorArchivosActivity" android:exported="false" />
+</application>
+@@end
+<h3 id="room" data-k="SQLite Entity Dao Database ORM base de datos">Room (SQLite)</h3>
+<p>SQLite es una base de datos relacional en un fichero. Room es la librería ORM de AndroidX que la envuelve. Defines tres piezas con anotaciones y Room genera el SQL de acceso:</p>
+<div class="ficha">
+<p class="ficha-t">Las tres piezas</p>
+<dl>
+<dt><code>@Entity</code></dt><dd>Clase = tabla; atributo = columna; <code>@PrimaryKey</code> la clave.</dd>
+<dt><code>@Dao</code></dt><dd>Interfaz con las operaciones: <code>@Insert</code>, <code>@Update</code>, <code>@Delete</code>, <code>@Query("SQL")</code>.</dd>
+<dt><code>@Database</code></dt><dd>Clase abstracta que lista las entidades y da acceso a los DAO.</dd>
+</dl>
+</div>
+<p>Ejemplo de referencia completo para el ejercicio de autores y libros (un autor tiene muchos libros). Versión de ejemplo: usa la que te proponga Android Studio.</p>
+@@code gradle app/build.gradle.kts frag
+dependencies {
+    val roomVersion = "2.7.2"
+    implementation("androidx.room:room-runtime:$roomVersion")
+    annotationProcessor("androidx.room:room-compiler:$roomVersion")   // Java: annotationProcessor
+}
+@@end
+@@code java Autor.java frag
+@Entity(tableName = "autores")
+public class Autor {
+    @PrimaryKey(autoGenerate = true)
+    public long id;
+
+    @NonNull
+    public String name = "";
+    public int birthYear;
+    public String nationality;
+    public String biography;
+
+    @NonNull
+    @Override
+    public String toString() { return name; }      // lo que muestra un ArrayAdapter
+}
+@@end
+@@code java Libro.java frag
+@Entity(tableName = "libros",
+        foreignKeys = @ForeignKey(entity = Autor.class,
+                                  parentColumns = "id",
+                                  childColumns = "authorId",
+                                  onDelete = ForeignKey.CASCADE),   // borrar autor → borra sus libros
+        indices = @Index("authorId"))
+public class Libro {
+    @PrimaryKey(autoGenerate = true)
+    public long id;
+
+    public String title;
+    public long authorId;                          // clave foránea
+    public String isbn;
+    public int publishYear;
+}
+@@end
+@@code java AutorDao.java frag
+@Dao
+public interface AutorDao {
+    @Insert
+    long insertar(Autor autor);                    // devuelve el id generado
+
+    @Update
+    void actualizar(Autor autor);
+
+    @Delete
+    void borrar(Autor autor);
+
+    @Query("SELECT * FROM autores ORDER BY name")
+    LiveData<List<Autor>> todos();                 // LiveData: avisa sola cuando cambian los datos
+
+    @Query("SELECT * FROM autores WHERE id = :id")
+    Autor porId(long id);
+}
+@@end
+@@code java LibroDao.java frag
+@Dao
+public interface LibroDao {
+    @Insert
+    void insertar(Libro libro);
+
+    @Update
+    void actualizar(Libro libro);
+
+    @Delete
+    void borrar(Libro libro);
+
+    @Query("SELECT * FROM libros WHERE authorId = :autorId ORDER BY publishYear")
+    LiveData<List<Libro>> deAutor(long autorId);
+}
+@@end
+@@code java AppDatabase.java frag
+@Database(entities = {Autor.class, Libro.class}, version = 1, exportSchema = false)
+public abstract class AppDatabase extends RoomDatabase {
+
+    public abstract AutorDao autorDao();
+    public abstract LibroDao libroDao();
+
+    private static volatile AppDatabase instancia;
+    public static final ExecutorService escritura = Executors.newFixedThreadPool(2);
+
+    public static AppDatabase get(Context context) {          // una sola instancia (singleton)
+        if (instancia == null) {
+            synchronized (AppDatabase.class) {
+                if (instancia == null) {
+                    instancia = Room.databaseBuilder(context.getApplicationContext(),
+                            AppDatabase.class, "biblioteca.db").build();
+                }
+            }
+        }
+        return instancia;
+    }
+}
+@@end
+@@code java MainActivity.java frag
+AppDatabase db = AppDatabase.get(this);
+
+// Leer: LiveData se consulta en segundo plano y se observa desde la interfaz
+ArrayAdapter<Autor> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, new ArrayList<>());
+lvAutores.setAdapter(adapter);
+db.autorDao().todos().observe(this, autores -> {
+    adapter.clear();
+    adapter.addAll(autores);
+});
+
+// Escribir: SIEMPRE fuera del hilo principal
+AppDatabase.escritura.execute(() -> {
+    Autor a = new Autor();
+    a.name = "Miguel de Cervantes";
+    a.birthYear = 1547;
+    a.nationality = "Española";
+    long id = db.autorDao().insertar(a);
+    runOnUiThread(() -> Toast.makeText(this, "Autor " + id + " guardado", Toast.LENGTH_SHORT).show());
+});
+@@end
+@@nota err | Cannot access database on the main thread | Room no deja consultar ni escribir en el hilo de la interfaz. Lee con <code>LiveData</code> y escribe con un <code>Executor</code>, como arriba. Para tocar vistas desde ese hilo, usa <code>runOnUiThread()</code>. Si cambias una entidad tras instalar la app, sube <code>version</code> <em>y</em> añade <code>.fallbackToDestructiveMigration()</code> al <code>databaseBuilder</code> (borra los datos), o desinstala la app. Subir solo la versión cierra la app con <code>A migration from 1 to 2 was required but not found</code>.
+<p>Otras formas de hacer las llamadas asíncronas que citan los apuntes: <strong>RxJava</strong> (<code>Completable</code>, <code>Single&lt;T&gt;</code>, <code>Maybe&lt;T&gt;</code>, <code>Flowable&lt;T&gt;</code>) y <strong>Guava</strong> (<code>ListenableFuture&lt;T&gt;</code>). Cada una necesita su artefacto <code>room-rxjava3</code> o <code>room-guava</code>.</p>
+</section>

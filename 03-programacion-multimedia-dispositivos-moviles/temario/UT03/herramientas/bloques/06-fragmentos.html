@@ -1,0 +1,473 @@
+<section class="block" style="--h:#be185d">
+<h2 id="fragmentos"><span class="num">6</span>Fragmentos y navegación</h2>
+<h3 id="fragmento-base" data-k="Fragment onViewCreated inflate">Crear un fragmento</h3>
+<p>Un <code>Fragment</code> es un trozo reutilizable de interfaz, con su propio layout, ciclo de vida y eventos. No vive solo: siempre está dentro de una actividad o de otro fragmento. Un fragmento no debe depender de otro ni manipularlo directamente. Código de clase (proyecto <em>fragmentos_base</em>):</p>
+@@code java InicioFragment.java file
+package com.example.fragmentos;
+
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+
+public class InicioFragment extends Fragment {
+
+    public InicioFragment() {
+        // Required empty public constructor
+    }
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater,
+                             @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
+        return inflater.inflate(R.layout.fragment_inicio, container, false);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        TextView tvMensaje = view.findViewById(R.id.tvMensaje);
+        Button btnAccion = view.findViewById(R.id.btnAccion);
+
+        btnAccion.setOnClickListener(v -> {
+            tvMensaje.setText("¡Botón pulsado!");
+            Toast.makeText(requireContext(), "Acción ejecutada", Toast.LENGTH_SHORT).show();
+        });
+    }
+}
+@@end
+<div class="ficha">
+<p class="ficha-t">Diferencias con una actividad</p>
+<dl>
+<dt>Layout</dt><dd>Se infla en <code>onCreateView()</code> (con <code>false</code> como tercer parámetro). Las vistas se buscan en <code>onViewCreated()</code> con <code>view.findViewById()</code>.</dd>
+<dt>Contexto</dt><dd><code>requireContext()</code> o <code>requireActivity()</code>, nunca <code>this</code>.</dd>
+<dt>Constructor</dt><dd>Siempre uno vacío y público: Android lo usa para recrearlo. Los datos se pasan con <a href="#fragmento-argumentos">argumentos</a>.</dd>
+<dt>Observar LiveData</dt><dd>Con <code>getViewLifecycleOwner()</code>, no con <code>this</code>.</dd>
+</dl>
+</div>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Ciclo de vida del fragmento</th><th scope="col">Cuándo</th></tr></thead>
+<tbody>
+<tr><td><code>onAttach(Context)</code></td><td>Se une a la actividad (aquí se recoge el listener de la actividad)</td></tr>
+<tr><td><code>onCreate()</code></td><td>Se crea (leer argumentos, iniciar datos)</td></tr>
+<tr><td><code>onCreateView()</code></td><td>Crear la vista: inflar el layout</td></tr>
+<tr><td><code>onViewCreated()</code></td><td>Vista lista: <code>findViewById</code>, listeners, adaptadores, observadores</td></tr>
+<tr><td><code>onStart()</code> / <code>onResume()</code></td><td>Visible / con foco (como en la actividad)</td></tr>
+<tr><td><code>onPause()</code> / <code>onStop()</code></td><td>Pierde el foco / deja de verse</td></tr>
+<tr><td><code>onDestroyView()</code></td><td>Se destruye su vista (pasa al ir a la pila con <code>replace</code>); el fragmento sigue vivo</td></tr>
+<tr><td><code>onDestroy()</code> / <code>onDetach()</code></td><td>Se destruye / se separa de la actividad</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="fragmento-contenedor" data-k="cambiar de fragmento FragmentManager FragmentTransaction replace commit getSupportFragmentManager mostrar fragmento">Poner un fragmento en la actividad</h3>
+<p><strong>Modo estático:</strong> el fragmento queda fijo en el XML con <code>android:name</code>. <strong>Modo dinámico:</strong> el XML deja un hueco (<code>FragmentContainerView</code>) y el código coloca o cambia el fragmento con una transacción. El XML estático es un ejemplo de referencia; el dinámico y su Java son código de clase:</p>
+@@code xml res/layout/activity_main.xml frag
+<!-- estático: el fragmento queda fijo -->
+<androidx.fragment.app.FragmentContainerView
+    android:id="@+id/fragmentoFijo"
+    android:name="com.example.fragmentos.InicioFragment"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content" />
+
+<!-- dinámico: hueco que se rellena desde código -->
+<androidx.fragment.app.FragmentContainerView
+    android:id="@+id/fragmentContainerView"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" />
+@@end
+@@code java MainActivity.java frag
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_main);
+
+    if (savedInstanceState == null) {      // al girar, Android ya restaura el fragmento: no lo dupliques
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.fragmentContainerView, new InicioFragment())
+                .commit();
+    }
+}
+@@end
+<div class="ficha">
+<p class="ficha-t">FragmentManager</p>
+<dl>
+<dt><code>getSupportFragmentManager()</code></dt><dd>Desde la actividad. Los apuntes escriben <code>getSupportManager()</code>, pero ese método no existe.</dd>
+<dt><code>getParentFragmentManager()</code></dt><dd>Desde un fragmento: el manager que lo contiene (para navegar a otro fragmento de la actividad).</dd>
+<dt><code>getChildFragmentManager()</code></dt><dd>Fragmentos anidados dentro de un fragmento.</dd>
+<dt><code>add</code> / <code>replace</code> / <code>remove</code></dt><dd><code>replace</code> quita el actual y pone el nuevo; <code>add</code> los superpone.</dd>
+<dt><code>findFragmentById(R.id.contenedor)</code></dt><dd>El fragmento que hay ahora en ese hueco.</dd>
+</dl>
+</div>
+<h3 id="back-stack" data-k="pila de retroceso popBackStack boton volver atras fragmento">Pila de retroceso: que «Atrás» vuelva al fragmento anterior</h3>
+<p>Sin <code>addToBackStack</code>, «Atrás» cierra la actividad entera. Ejemplo de referencia:</p>
+@@code java ContactListFragment.java frag
+// Navegar al detalle desde un fragmento
+getParentFragmentManager()
+        .beginTransaction()
+        .setReorderingAllowed(true)
+        .replace(R.id.contenedor, ContactDetailFragment.newInstance(contactoId))
+        .addToBackStack(null)              // «Atrás» deshace esta transacción
+        .commit();
+@@end
+@@code java ContactDetailFragment.java frag
+// Botón "Volver" (o tras borrar): mismo efecto que «Atrás»
+btnVolver.setOnClickListener(v -> getParentFragmentManager().popBackStack());
+@@end
+@@nota key | Cuándo apilar | Apila al ir <em>hacia dentro</em> (lista → detalle). Al cambiar de sección desde el menú, normalmente no se apila, o se vacía antes la pila con <code>getSupportFragmentManager().popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)</code>.
+<h4 id="fragmento-visible" data-k="findFragmentById instanceof fragmento actual">Saber qué fragmento se está mostrando</h4>
+@@code java MainActivity.java frag
+// p. ej. "Actualizar contactos" solo si la lista está en pantalla
+Fragment actual = getSupportFragmentManager().findFragmentById(R.id.contenedor);
+if (actual instanceof ContactListFragment) {
+    ((ContactListFragment) actual).cargarContactos();
+} else {
+    Toast.makeText(this, "Abre la lista de contactos", Toast.LENGTH_SHORT).show();
+}
+@@end
+<h3 id="fragmento-argumentos" data-k="newInstance Bundle requireArguments pasar id">Pasar datos a un fragmento (argumentos)</h3>
+<p>Nunca por el constructor: los argumentos se guardan en un <code>Bundle</code> con <code>setArguments()</code> y sobreviven a los giros. Patrón <code>newInstance</code> (ejemplo de referencia):</p>
+@@code java ContactDetailFragment.java frag
+public class ContactDetailFragment extends Fragment {
+    private static final String ARG_ID = "id";
+
+    public static ContactDetailFragment newInstance(int id) {
+        ContactDetailFragment f = new ContactDetailFragment();
+        Bundle args = new Bundle();
+        args.putInt(ARG_ID, id);
+        f.setArguments(args);
+        return f;
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        int id = requireArguments().getInt(ARG_ID);    // excepción si no hay argumentos
+        // … cargar el contacto con ese id
+    }
+}
+@@end
+<h3 id="comunicacion-fragmentos" data-k="comunicar dos fragmentos enviar datos entre fragmentos">Comunicar fragmentos entre sí</h3>
+<p>Un fragmento no llama directamente a otro. Hay tres formas, de la más clásica a la recomendada hoy:</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Forma</th><th scope="col">Cuándo</th></tr></thead>
+<tbody>
+<tr><td><a href="#comunicacion-interfaz">Interfaz + <code>onAttach</code></a></td><td>La de los apuntes: la actividad recibe el evento y decide</td></tr>
+<tr><td><a href="#comunicacion-fragmentresult">Fragment Result API</a></td><td>Un envío puntual de datos a otro fragmento</td></tr>
+<tr><td><a href="#comunicacion-viewmodel">ViewModel compartido</a></td><td>Datos que comparten y observan varios fragmentos; sobrevive a los giros</td></tr>
+</tbody>
+</table>
+</div>
+<h4 id="comunicacion-interfaz" data-k="onAttach listener callback">Interfaz con la actividad (onAttach)</h4>
+<p>Ejemplo de referencia: el fragmento declara qué evento emite y la actividad lo implementa y hace la transacción.</p>
+@@code java ContactListFragment.java frag
+public class ContactListFragment extends Fragment {
+
+    public interface OnContactoSeleccionado {
+        void onContactoSeleccionado(int id);
+    }
+
+    private OnContactoSeleccionado listener;
+
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        if (context instanceof OnContactoSeleccionado) {
+            listener = (OnContactoSeleccionado) context;
+        } else {
+            throw new IllegalStateException("La actividad debe implementar OnContactoSeleccionado");
+        }
+    }
+
+    // al pulsar una fila:
+    // listener.onContactoSeleccionado(contacto.getId());
+}
+@@end
+@@code java MainActivity.java frag
+public class MainActivity extends AppCompatActivity
+        implements ContactListFragment.OnContactoSeleccionado {
+
+    @Override
+    public void onContactoSeleccionado(int id) {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.contenedor, ContactDetailFragment.newInstance(id))
+                .addToBackStack(null)
+                .commit();
+    }
+}
+@@end
+<h4 id="comunicacion-fragmentresult" data-k="setFragmentResult request_clave">Fragment Result API</h4>
+<p>Código de clase (estaba comentado en <em>Fragmentos_Comunicacion_viewModel</em>): el emisor publica un <code>Bundle</code> con una clave y el receptor escucha esa clave.</p>
+@@code java InicioFragment.java frag
+// Emisor
+Bundle result = new Bundle();
+result.putString("mensaje", "Hola desde FragmentInicio");
+getParentFragmentManager().setFragmentResult("request_clave", result);
+@@end
+@@code java SegundoFragment.java frag
+// Receptor (en onViewCreated)
+getParentFragmentManager().setFragmentResultListener(
+        "request_clave",
+        getViewLifecycleOwner(),
+        (requestKey, bundle) -> {
+            String texto = bundle.getString("mensaje");
+            TextView tvMensaje = view.findViewById(R.id.segundoTexto);
+            tvMensaje.setText(texto);
+        }
+);
+@@end
+<h4 id="comunicacion-viewmodel" data-k="LiveData observe ViewModelProvider requireActivity compartir datos">ViewModel compartido</h4>
+<p>Un <code>ViewModel</code> guarda datos de pantalla y <em>sobrevive a los giros</em>. Si los dos fragmentos lo piden con <code>requireActivity()</code>, reciben la misma instancia. Código de clase (proyecto <em>Fragmentos_Comunicacion_viewModel</em>):</p>
+@@code java FiltroViewModel.java file
+package com.example.fragmentos;
+
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.ViewModel;
+
+public class FiltroViewModel extends ViewModel {
+    private final MutableLiveData<String> categoriaSeleccionada = new MutableLiveData<>();//Si queremos poner un valor por defecto se pone aqui, un string
+
+    public LiveData<String> getTexto() {
+        return categoriaSeleccionada;
+    }
+
+    public void setTexto(String categoria) {
+        categoriaSeleccionada.setValue(categoria);
+    }
+}
+@@end
+@@code java InicioFragment.java frag
+// Emisor: escribe en el ViewModel
+btnAccion.setOnClickListener(v -> {
+    FiltroViewModel viewModel = new ViewModelProvider(requireActivity()).get(FiltroViewModel.class);
+    viewModel.setTexto("Hola desde InicioFragment");
+});
+@@end
+@@code java SegundoFragment.java frag
+// Receptor: observa y se actualiza solo
+TextView tvMensaje = view.findViewById(R.id.segundoTexto);
+FiltroViewModel viewModel = new ViewModelProvider(requireActivity()).get(FiltroViewModel.class);
+viewModel.getTexto().observe(getViewLifecycleOwner(), texto -> {
+    if (texto != null && !texto.isEmpty()) {
+        tvMensaje.setText(texto);
+    }
+});
+@@end
+@@nota key | setValue o postValue | <code>setValue()</code> se llama desde el hilo principal. Desde un hilo de fondo (Room, red), usa <code>postValue()</code>. La actividad de este proyecto pone cada fragmento en su propio <code>FragmentContainerView</code>.
+<h3 id="cambios-configuracion" data-k="retener objetos girar fragmento">Fragmentos y cambios de configuración</h3>
+<p>Al girar la pantalla o cambiar el idioma, Android destruye y recrea la actividad <em>y sus fragmentos</em>. Para datos pequeños basta <a href="#guardar-estado"><code>onSaveInstanceState</code></a>. Para muchos datos u objetos, los apuntes proponen <em>retener objetos</em> en vez de pares clave-valor. Hoy eso se hace con un <code>ViewModel</code>: créalo con <code>new ViewModelProvider(this)</code> (solo para ese fragmento) o con <code>requireActivity()</code> (compartido), guarda ahí los datos y la red no se vuelve a llamar al girar.</p>
+@@nota err | Fugas de memoria | No guardes en un ViewModel nada ligado a un <code>Context</code>: <code>View</code>, <code>Adapter</code>, <code>Drawable</code>, <code>Activity</code>. Si necesitas contexto, extiende <code>AndroidViewModel</code> y usa <code>getApplication()</code>.
+<h3 id="viewpager-tabs" data-k="SwipeView TabbedView ViewPager2 FragmentStateAdapter TabLayout deslizar">Pestañas deslizables: ViewPager2 + TabLayout</h3>
+<p><strong>SwipeView:</strong> se pasa de pantalla deslizando en horizontal, con <code>ViewPager2</code>. <strong>TabbedView:</strong> le añade pestañas arriba, con el <code>TabLayout</code> de Material. Cada página es un fragmento. Ejemplo de referencia (<code>material</code> ya trae <code>viewpager2</code>):</p>
+@@code xml res/layout/activity_main.xml frag
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/pager"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+</LinearLayout>
+@@end
+@@code java PaginasAdapter.java frag
+public class PaginasAdapter extends FragmentStateAdapter {
+
+    public PaginasAdapter(@NonNull FragmentActivity activity) {
+        super(activity);
+    }
+
+    @NonNull
+    @Override
+    public Fragment createFragment(int position) {      // un fragmento nuevo por página
+        switch (position) {
+            case 0:  return new InicioFragment();
+            case 1:  return new ContactosFragment();
+            default: return new AjustesFragment();
+        }
+    }
+
+    @Override
+    public int getItemCount() {
+        return 3;
+    }
+}
+@@end
+@@code java MainActivity.java frag
+ViewPager2 pager = findViewById(R.id.pager);
+TabLayout tabs = findViewById(R.id.tabs);
+pager.setAdapter(new PaginasAdapter(this));
+
+String[] titulos = {"Inicio", "Contactos", "Ajustes"};
+new TabLayoutMediator(tabs, pager, (tab, position) -> tab.setText(titulos[position])).attach();
+@@end
+<h3 id="navigation-drawer" data-k="DrawerLayout NavigationView ActionBarDrawerToggle panel lateral">Menú lateral: NavigationDrawer</h3>
+<p>Un <code>DrawerLayout</code> con dos hijos: el contenido (Toolbar + hueco para fragmentos) y un <code>NavigationView</code> con el menú. <code>ActionBarDrawerToggle</code> pone el botón «hamburguesa» y abre o cierra el panel. Un <code>OnBackPressedCallback</code> cierra el panel con «Atrás». Ejemplo de referencia; el tema debe ser <code>…NoActionBar</code>. Con <code>EdgeToEdge</code> añade el bloque de insets de <a href="#proyecto-android">Estructura de un proyecto</a> para que la Toolbar no quede bajo la barra de estado:</p>
+@@code xml res/layout/activity_main.xml frag
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.drawerlayout.widget.DrawerLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/drawer_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- 1.º hijo: contenido -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize" />
+
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/contenedor"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </LinearLayout>
+
+    <!-- 2.º hijo: el panel -->
+    <com.google.android.material.navigation.NavigationView
+        android:id="@+id/nav_view"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        app:menu="@menu/drawer_menu" />
+</androidx.drawerlayout.widget.DrawerLayout>
+@@end
+@@code xml res/menu/drawer_menu.xml frag
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item android:id="@+id/nav_inicio"
+            android:icon="@android:drawable/ic_menu_view"
+            android:title="Inicio" />
+        <item android:id="@+id/nav_ajustes"
+            android:icon="@android:drawable/ic_menu_preferences"
+            android:title="Ajustes" />
+    </group>
+</menu>
+@@end
+@@code java MainActivity.java frag
+public class MainActivity extends AppCompatActivity
+        implements NavigationView.OnNavigationItemSelectedListener {
+
+    private DrawerLayout drawer;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        Toolbar toolbar = findViewById(R.id.toolbar);      // androidx.appcompat.widget.Toolbar
+        setSupportActionBar(toolbar);
+
+        drawer = findViewById(R.id.drawer_layout);
+        NavigationView nav = findViewById(R.id.nav_view);
+        nav.setNavigationItemSelectedListener(this);
+
+        ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(this, drawer, toolbar,
+                R.string.abrir_menu, R.string.cerrar_menu);  // textos de accesibilidad en strings.xml
+        drawer.addDrawerListener(toggle);
+        toggle.syncState();                                 // dibuja la hamburguesa
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (drawer.isDrawerOpen(GravityCompat.START)) {
+                    drawer.closeDrawer(GravityCompat.START);
+                } else {
+                    setEnabled(false);                      // deja actuar al «Atrás» normal
+                    getOnBackPressedDispatcher().onBackPressed();
+                    setEnabled(true);
+                }
+            }
+        });
+
+        if (savedInstanceState == null) {
+            mostrar(new InicioFragment());
+            nav.setCheckedItem(R.id.nav_inicio);
+        }
+    }
+
+    @Override
+    public boolean onNavigationItemSelected(@NonNull MenuItem item) {
+        int id = item.getItemId();
+        if (id == R.id.nav_inicio) {
+            mostrar(new InicioFragment());
+        } else if (id == R.id.nav_ajustes) {
+            mostrar(new SettingsFragment());
+        }
+        drawer.closeDrawer(GravityCompat.START);
+        return true;
+    }
+
+    private void mostrar(Fragment fragmento) {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.contenedor, fragmento)
+                .commit();
+    }
+}
+@@end
+<h3 id="preferencias-fragment" data-k="PreferenceFragmentCompat ajustes settings preferencias fragmento">Pantalla de ajustes con PreferenceFragmentCompat</h3>
+<p>Construye una pantalla de ajustes a partir de un XML y guarda cada valor en las <a href="#sharedpreferences">SharedPreferences</a> por defecto sin código extra. <code>EditTextPreference</code> ya abre un diálogo para editar el valor. Ejemplo de referencia:</p>
+@@code gradle app/build.gradle.kts frag
+dependencies {
+    implementation("androidx.preference:preference:1.2.1")
+}
+@@end
+@@code xml res/xml/preferencias.xml frag
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="Servidor">
+        <EditTextPreference
+            app:key="url"
+            app:title="Domain URL"
+            app:defaultValue="https://jsonplaceholder.typicode.com/"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+    <SwitchPreferenceCompat
+        app:key="notificaciones"
+        app:title="Notificaciones"
+        app:defaultValue="true" />
+</PreferenceScreen>
+@@end
+@@code java SettingsFragment.java frag
+public class SettingsFragment extends PreferenceFragmentCompat {
+    @Override
+    public void onCreatePreferences(@Nullable Bundle savedInstanceState, @Nullable String rootKey) {
+        setPreferencesFromResource(R.xml.preferencias, rootKey);
+    }
+}
+@@end
+@@code java ApiClient.java frag
+// Leer el valor desde cualquier sitio (androidx.preference.PreferenceManager)
+SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+String url = prefs.getString("url", "https://jsonplaceholder.typicode.com/");
+@@end
+</section>

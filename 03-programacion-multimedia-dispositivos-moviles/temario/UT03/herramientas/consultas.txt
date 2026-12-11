@@ -1,0 +1,122 @@
+# consulta => id esperado del primer resultado ("-" = sin resultados)
+# B0-B1 interfaz
+unidades de medida => atributos-comunes
+diferencia entre gravity y layout_gravity => linearlayout
+layout_weight => linearlayout
+centrar un boton con constraints => constraintlayout
+contraintlayout => constraintlayout
+colocar un elemento debajo de otro => relativelayout
+dp o sp para el texto => atributos-comunes
+colors.xml => recursos-valores
+estructura de un proyecto android => proyecto-android
+xyzzy quantum => -
+# B2 actividades
+pasar datos a otra actividad => intent-explicito-extras
+putExtra => intent-explicito-extras
+abrir google maps => intents-implicitos
+enviar un correo => intent-email
+hacer una foto con la camara => intent-camara
+recibir resultado de otra actividad => resultado-actividad
+startActivityForResult => resultado-actividad
+se pierden los datos al girar la pantalla => guardar-estado
+onSaveInstanceState => guardar-estado
+orden de onCreate onStart onResume => ciclo-vida
+ciclo de vda => ciclo-vida
+actividad principal LAUNCHER => manifest-actividad
+singleTop => pila-tareas
+FLAG_ACTIVITY_CLEAR_TOP => pila-tareas
+crear evento en el calendario => intent-calendario
+# B3 listas
+mostrar una lista de elementos => listview-arrayadapter
+ArrayAdapter => listview-arrayadapter
+click en un elemento de la lista => listview-arrayadapter
+numColumns => gridview
+cuadricula de imagenes => adapter-gridview-imagenes
+fila con imagen y texto => adapter-propio
+getView => adapter-propio
+la lista no se actualiza => actualizar-lista
+listviw => listview-arrayadapter
+# B4 menus
+menu de opciones en la barra => menu-opciones
+onOptionsItemSelected => menu-opciones
+menu al mantener pulsado => menu-contextual
+PopupMenu => menu-popup
+el popup no responde al pulsar => menu-popup
+showAsAction => menu-xml
+cambiar el menu en ejecucion => cambiar-menu
+traducir la app al ingles => idiomas
+values-es => idiomas
+dialogo de confirmacion => dialogos
+AlertDialog => dialogos
+# B5 almacenamiento
+guardar una preferencia del usuario => sharedpreferences
+sharedpreferense => sharedpreferences
+apply o commit => sharedpreferences
+guardar un archivo de texto => almacenamiento-interno
+openFileOutput => almacenamiento-interno
+getCacheDir => almacenamiento-interno
+comprobar si hay tarjeta sd => almacenamiento-externo
+espacio libre => almacenamiento-externo
+manageSpaceActivity => almacenamiento-externo
+que almacenamiento uso => elegir-almacenamiento
+base de datos room => room
+Cannot access database on the main thread => room
+clave foranea autor libro => room
+@PrimaryKey => room
+# B6 fragmentos
+crear un fragmento => fragmento-base
+onCreateView => fragmento-base
+ciclo de vida del fragmento => fragmento-base
+FragmentContainerView => fragmento-contenedor
+cambiar de fragmento => fragmento-contenedor
+el boton atras cierra la app => back-stack
+addToBackStack => back-stack
+pasar datos a un fragmento => fragmento-argumentos
+setArguments => fragmento-argumentos
+comunicar dos fragmentos => comunicacion-fragmentos
+setFragmentResultListener => comunicacion-fragmentresult
+ViewModel => comunicacion-viewmodel
+MutableLiveData => comunicacion-viewmodel
+que fragmento se esta mostrando => fragmento-visible
+pestañas deslizables => viewpager-tabs
+TabLayoutMediator => viewpager-tabs
+menu lateral hamburguesa => navigation-drawer
+pantalla de ajustes => preferencias-fragment
+EditTextPreference => preferencias-fragment
+# B7 permisos sensores multimedia
+pedir permiso de camara => permisos-ejecucion
+checkSelfPermission => permisos-ejecucion
+uses-permission => permisos-ejecucion
+tipos de permisos => permisos-tipos
+acelerometro => sensores
+SensorEventListener => sensores
+el sensor gasta bateria => sensores
+reproducir audio => multimedia
+MediaPlayer => multimedia
+reproducir un video => multimedia-video
+grabar audio => multimedia-grabar
+# B8 web services
+consumir una api rest => retrofit
+retrofit => retrofit-cliente
+@GET => retrofit-interfaz
+Callback onResponse => retrofit-llamada
+enqueue => retrofit-llamada
+GsonConverterFactory => retrofit-cliente
+url configurable del servicio => retrofit-cliente
+json server => json-server
+no conecta con localhost desde el emulador => json-server
+CLEARTEXT communication not permitted => json-server
+volley => http-librerias
+gestor de contactos examen => examen-contactos
+eliminar con DELETE => retrofit-borrar
+# B9 ejercicios
+lista de ejercicios => ejercicios-mapa
+ejercicio registrar usuario => ejercicio-registro
+politica de proteccion de datos => ejercicio-registro
+RadioGroup => ejercicio-registro
+ejercicio tienda de electrodomesticos => adapter-propio
+# Revisión final
+fallbackToDestructiveMigration => room
+detalle del contacto por id => examen-detalle
+cargar la lista de contactos en el fragmento => examen-lista
+imports ambiguos no compila => proyecto-android

@@ -6,7 +6,7 @@
 
 **Registro:** `temario/UT03/registro-chuleta-pmdm.md` (avance por bloque y decisiones).
 
-**Architecture:** los bloques se escriben como fuentes HTML en `scratchpad/build/bloques/NN-*.html` con marcadores de código en crudo; `build.py` los resalta, escapa, numera e inserta entre los marcadores de una copia de PLANTILLA.html. `probar.py` abre una copia de prueba en chrome-headless-shell (`--dump-dom`) y comprueba consultas reales de `searchSections()`.
+**Architecture:** los bloques se escriben como fuentes HTML en `temario/UT03/herramientas/bloques/NN-*.html` (ver `herramientas/LEEME.md`) con marcadores de código en crudo; `build.py` los resalta, escapa, numera e inserta entre los marcadores de una copia de PLANTILLA.html. `probar.py` abre una copia de prueba en chrome-headless-shell (`--dump-dom`) y comprueba consultas reales de `searchSections()`.
 
 **Tech Stack:** Python 3 stdlib, chrome-headless-shell de ~/.cache/ms-playwright, `validar_chuleta.py`.
 

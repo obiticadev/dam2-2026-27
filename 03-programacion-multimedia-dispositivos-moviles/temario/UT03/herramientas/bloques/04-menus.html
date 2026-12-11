@@ -1,0 +1,238 @@
+<section class="block" style="--h:#0369a1">
+<h2 id="menus"><span class="num">4</span>Menús, diálogos e idiomas</h2>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Tipo de menú</th><th scope="col">Aparece</th><th scope="col">Para</th></tr></thead>
+<tbody>
+<tr><td><a href="#menu-opciones">De opciones</a></td><td>En la barra superior y en el menú ⋮</td><td>Acciones globales: Buscar, Ajustes, Acerca de</td></tr>
+<tr><td><a href="#menu-contextual">Contextual</a></td><td>Al mantener pulsada una vista</td><td>Acciones sobre ese elemento</td></tr>
+<tr><td><a href="#menu-popup">Emergente (popup)</a></td><td>Anclado a la vista que lo abre</td><td>Opciones extra de un contenido concreto</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="menu-xml" data-k="res/menu item group">Definir un menú en XML</h3>
+<p>Los menús van en <code>res/menu/</code>. <code>&lt;menu&gt;</code> contiene <code>&lt;item&gt;</code> (una opción, que puede llevar otro <code>&lt;menu&gt;</code> dentro como submenú) y <code>&lt;group&gt;</code> (agrupa ítems para mostrarlos u ocultarlos juntos). Código de clase (proyecto <em>MenuApp</em>):</p>
+@@code xml res/menu/options_menu.xml file
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/action_settings"
+        android:title="@string/settings" />
+    <item android:id="@+id/action_find"
+        android:title="@string/find"
+        android:icon="@android:drawable/ic_menu_search"
+        app:showAsAction="ifRoom"/>
+    <item
+        android:id="@+id/action_new"
+        android:icon="@android:drawable/ic_input_add"
+        android:title="@string/new_file"
+        app:showAsAction="ifRoom|withText"/>
+</menu>
+@@end
+<div class="ficha">
+<p class="ficha-t">Atributos de <code>&lt;item&gt;</code></p>
+<dl>
+<dt><code>android:title</code></dt><dd>Texto (usa <code>@string</code> para poder traducirlo).</dd>
+<dt><code>android:icon</code></dt><dd>Icono cuando sale en la barra.</dd>
+<dt><code>app:showAsAction</code></dt><dd><code>ifRoom</code> (en la barra si cabe), <code>always</code>, <code>never</code> (siempre en ⋮), <code>withText</code> (icono y texto). Con AppCompat, el prefijo es <code>app:</code>, no <code>android:</code>.</dd>
+</dl>
+</div>
+<h3 id="menu-opciones" data-k="onCreateOptionsMenu barra de la app ActionBar Toolbar">Menú de opciones</h3>
+<p>Código de clase (proyecto <em>MenuApp</em>): se infla en <code>onCreateOptionsMenu</code> y se atiende en <code>onOptionsItemSelected</code>.</p>
+@@code java MainActivity.java frag
+@Override
+public boolean onCreateOptionsMenu(Menu menu) {
+    MenuInflater menuInflater = getMenuInflater();
+    menuInflater.inflate(R.menu.options_menu, menu);
+    return true;
+}
+
+@Override
+public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+    int itemId = item.getItemId();
+    if (itemId == R.id.action_new) {
+        Toast.makeText(this, "Option New Clicked", Toast.LENGTH_SHORT).show();
+        return true;
+    } else if (itemId == R.id.action_find) {
+        Toast.makeText(this, "Option Find Clicked", Toast.LENGTH_SHORT).show();
+        return true;
+    } else if (itemId == R.id.action_settings) {
+        Toast.makeText(this, "Option Settings Clicked", Toast.LENGTH_SHORT).show();
+        return true;
+    } else {
+        return super.onOptionsItemSelected(item);
+    }
+}
+@@end
+@@nota err | El menú no aparece | Si el tema es <code>…NoActionBar</code>, no hay barra donde pintarlo. Usa un tema con barra (MenuApp usa <code>Theme.Material3.DayNight</code>) o añade una Toolbar y llama a <code>setSupportActionBar()</code>. Usa <code>if/else</code>, no <code>switch</code>, con <code>R.id</code>: desde Android Gradle Plugin 8, los <code>R.id</code> no son constantes y el <code>switch</code> no compila.
+<p>Toolbar propia con título (ejemplo de referencia):</p>
+@@code xml res/layout/activity_main.xml frag
+<com.google.android.material.appbar.MaterialToolbar
+    android:id="@+id/toolbar"
+    android:layout_width="match_parent"
+    android:layout_height="?attr/actionBarSize"
+    app:title="Gestor de Contactos" />
+@@end
+@@code java MainActivity.java frag
+MaterialToolbar toolbar = findViewById(R.id.toolbar);
+setSupportActionBar(toolbar);       // a partir de aquí, onCreateOptionsMenu pinta en ella
+// con tema que ya trae ActionBar: getSupportActionBar().setTitle("Gestor de Contactos");
+@@end
+<h3 id="menu-contextual" data-k="registerForContextMenu onCreateContextMenu mantener pulsado">Menú contextual</h3>
+<p>Registra la vista y Android abre el menú al mantenerla pulsada. Código de clase, con la lógica de <code>onContextItemSelected</code> completada:</p>
+@@code java MainActivity.java frag
+// en onCreate
+TextView textView = findViewById(R.id.hello);
+registerForContextMenu(textView);           // también vale con un ListView: menú por fila
+
+@Override
+public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
+    super.onCreateContextMenu(menu, v, menuInfo);
+    getMenuInflater().inflate(R.menu.contextual_menu, menu);
+}
+
+@Override
+public boolean onContextItemSelected(@NonNull MenuItem item) {
+    if (item.getItemId() == R.id.action_one) {
+        Toast.makeText(this, "Acción uno", Toast.LENGTH_SHORT).show();
+        return true;
+    } else if (item.getItemId() == R.id.action_two) {
+        Toast.makeText(this, "Acción dos", Toast.LENGTH_SHORT).show();
+        return true;
+    }
+    return super.onContextItemSelected(item);
+}
+@@end
+<p>En un <code>ListView</code>, la fila pulsada se obtiene con <code>((AdapterView.AdapterContextMenuInfo) item.getMenuInfo()).position</code>.</p>
+<h3 id="menu-popup" data-k="menu emergente setOnMenuItemClickListener">Menú emergente (PopupMenu)</h3>
+<p>Código de clase (MenuApp), con el fallo corregido:</p>
+@@code java MainActivity.java frag
+Button button = findViewById(R.id.button);
+button.setOnClickListener(v -> {
+    PopupMenu popupMenu = new PopupMenu(this, v);              // anclado al botón
+    popupMenu.getMenuInflater().inflate(R.menu.popup_menu, popupMenu.getMenu());
+    popupMenu.setOnMenuItemClickListener(item -> {             // ← faltaba en el proyecto
+        if (item.getItemId() == R.id.popup_one) {
+            Toast.makeText(this, "Popup uno", Toast.LENGTH_SHORT).show();
+            return true;
+        }
+        return false;
+    });
+    popupMenu.show();
+});
+@@end
+@@nota err | En el proyecto de clase el popup no responde | <code>MainActivity</code> implementa <code>PopupMenu.OnMenuItemClickListener</code>, pero nunca llama a <code>popupMenu.setOnMenuItemClickListener(this)</code>. Por eso <code>onMenuItemClick()</code> no se ejecuta. Añade esa línea o usa la lambda de arriba.
+<h3 id="cambiar-menu" data-k="onPrepareOptionsMenu invalidateOptionsMenu ocultar opcion setVisible">Cambiar el menú en tiempo de ejecución</h3>
+<p>Android no repinta el menú solo. Cambia el estado, llama a <code>invalidateOptionsMenu()</code> y ajusta los ítems en <code>onPrepareOptionsMenu()</code>. Ejemplo de referencia:</p>
+@@code java MainActivity.java frag
+private boolean conectado = false;
+
+@Override
+public boolean onPrepareOptionsMenu(Menu menu) {
+    menu.findItem(R.id.action_login).setVisible(!conectado);
+    menu.findItem(R.id.action_logout).setVisible(conectado);
+    return super.onPrepareOptionsMenu(menu);
+}
+
+private void alIniciarSesion() {
+    conectado = true;
+    invalidateOptionsMenu();       // fuerza la llamada a onPrepareOptionsMenu
+}
+@@end
+<h3 id="dialogos" data-k="confirmacion ventana de dialogo acerca de Toast">Diálogos: confirmar, pedir un dato, «Acerca de»</h3>
+<p>Usa <code>androidx.appcompat.app.AlertDialog</code>. En un fragmento, cambia <code>this</code> por <code>requireContext()</code>. Ejemplos de referencia:</p>
+@@code java MainActivity.java frag
+// Confirmación antes de borrar
+new AlertDialog.Builder(this)
+        .setTitle("Eliminar contacto")
+        .setMessage("¿Seguro que quieres eliminarlo?")
+        .setPositiveButton("Eliminar", (dialog, which) -> eliminarContacto())
+        .setNegativeButton("Cancelar", null)          // null: solo cierra
+        .show();
+
+// Pedir un texto (por ejemplo, la URL del servidor)
+EditText etUrl = new EditText(this);
+etUrl.setText(urlActual);
+new AlertDialog.Builder(this)
+        .setTitle("Domain URL")
+        .setView(etUrl)
+        .setPositiveButton("Guardar", (d, w) -> guardarUrl(etUrl.getText().toString()))
+        .setNegativeButton("Cancelar", null)
+        .show();
+
+// Acerca de
+new AlertDialog.Builder(this)
+        .setIcon(R.mipmap.ic_launcher)
+        .setTitle(R.string.app_name)
+        .setMessage("Versión 1.0\nAutor: …\nDAM2 · PMDM")
+        .setPositiveButton(android.R.string.ok, null)
+        .show();
+@@end
+<p>Para un aviso breve que no bloquea: <code>Toast.makeText(context, "Texto", Toast.LENGTH_SHORT).show();</code>. No olvides el <code>.show()</code>.</p>
+<h3 id="idiomas" data-k="values-es internacionalizar traduccion idioma español ingles locale setApplicationLocales">Idiomas: traducir y cambiar el idioma de la app</h3>
+<p>Pon cada texto en <code>res/values/strings.xml</code> (idioma por defecto) y su traducción, con la <em>misma</em> clave, en <code>res/values-es/strings.xml</code>, <code>values-en/</code>… Android elige la carpeta según el idioma del móvil. Si no hay carpeta para ese idioma, usa <code>values/</code>. Código de clase (proyecto <em>Traductor</em>):</p>
+@@code xml res/values/strings.xml file
+<resources>
+    <string name="app_name">Traductor</string>
+    <string name="Hola">Hellow</string>
+    <string name="Adios">Chao</string>
+    <string name="Español">Spanish</string>
+    <string name="Registro">Register</string>
+    <string name="Ingles">English</string>
+</resources>
+@@end
+@@code xml res/values-es/strings.xml file
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Traductor</string>
+    <string name="Hola">Hola</string>
+    <string name="Adios">Adios</string>
+    <string name="Español">Español</string>
+    <string name="Registro">Registro</string>
+    <string name="Ingles">Ingles</string>
+</resources>
+@@end
+<p>Para cambiar el idioma desde la app sin tocar el del sistema (Traductor):</p>
+@@code java MainActivity.java frag
+Button btnCambiarEspañol = findViewById(R.id.button);
+btnCambiarEspañol.setOnClickListener(v -> {
+    // Cambiar al español ("es")
+    LocaleListCompat appLocale = LocaleListCompat.forLanguageTags("es");
+    AppCompatDelegate.setApplicationLocales(appLocale);    // recrea la actividad con el nuevo idioma
+});
+
+Button btnCambiarIngles = findViewById(R.id.button2);
+btnCambiarIngles.setOnClickListener(v -> {
+    // Cambiar al inglés ("en")
+    LocaleListCompat appLocale = LocaleListCompat.forLanguageTags("en");
+    AppCompatDelegate.setApplicationLocales(appLocale);
+});
+
+// Si necesito saber el idioma
+// String idiomaActual = AppCompatDelegate.getApplicationLocales().get(0).getLanguage();
+@@end
+@@code xml res/xml/locales_config.xml file
+<?xml version="1.0" encoding="utf-8"?>
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="en"/> <!-- Inglés -->
+    <locale android:name="es"/> <!-- Español -->
+</locale-config>
+@@end
+@@code xml AndroidManifest.xml frag
+<application
+    android:localeConfig="@xml/locales_config"
+    ...>
+
+    <!-- Android 12 o anterior: guarda el idioma elegido entre ejecuciones (referencia) -->
+    <service
+        android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+        android:enabled="false"
+        android:exported="false">
+        <meta-data
+            android:name="autoStoreLocales"
+            android:value="true" />
+    </service>
+</application>
+@@end
+@@nota key | Errores típicos | La actividad debe extender <code>AppCompatActivity</code>. Si un texto no se traduce, está escrito a mano en el layout (<code>android:text="Hola"</code>) en vez de usar <code>@string/Hola</code>. Los títulos de los menús también se traducen así.
+</section>
