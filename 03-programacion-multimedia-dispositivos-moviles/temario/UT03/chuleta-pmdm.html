@@ -405,6 +405,9 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
 <tr><td>SecurityException o «permission denied»</td><td><a href="#permisos-ejecucion">Permisos en ejecución</a></td></tr>
 <tr><td>Leer el acelerómetro, la luz o la proximidad</td><td><a href="#sensores">Sensores</a></td></tr>
 <tr><td>Reproducir sonido o vídeo, grabar audio</td><td><a href="#multimedia">Multimedia</a></td></tr>
+<tr><td>Consumir una API REST (GET, POST, PUT, DELETE)</td><td><a href="#retrofit">Retrofit</a></td></tr>
+<tr><td>No conecta con el servidor local o falla el http://</td><td><a href="#json-server">Servidor y red</a></td></tr>
+<tr><td>Preparar el examen de contactos</td><td><a href="#examen-contactos">Receta del examen</a></td></tr>
 </tbody>
 </table>
 </div>
@@ -2503,6 +2506,330 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
 <span class="ln">    grabadora = <span class="hljs-literal">null</span>;</span>
 <span class="ln">}</span></code></pre>
 </figure>
+</section>
+
+<section class="block" style="--h:#4f46e5">
+<h2 id="webservices"><span class="num">8</span>Web services (REST)</h2>
+<h3 id="http-librerias" data-k="HttpURLConnection Volley Retrofit comparar librerias http">Qué librería HTTP usar</h3>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Librería</th><th scope="col">Características</th><th scope="col">Cuándo</th></tr></thead>
+<tbody>
+<tr><td><code>HttpURLConnection</code></td><td>Nativa, sin dependencias. Hilos y parseo JSON a mano</td><td>Apps mínimas, poco tráfico</td></tr>
+<tr><td>Volley (Google)</td><td>Cola de peticiones en segundo plano, caché, reintentos, imágenes. JSON con <code>JsonObjectRequest</code>/<code>JSONObject</code>, parseado a mano</td><td>Muchas peticiones pequeñas</td></tr>
+<tr><td>Retrofit (Square)</td><td>Una interfaz con anotaciones (<code>@GET</code>, <code>@POST</code>, <code>@PUT</code>, <code>@DELETE</code>). JSON → objetos Java con Gson, llamadas asíncronas, interceptores</td><td>APIs REST. <strong>La que pide el examen</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>Volley, en corto (ejemplo de referencia; dependencia <code>com.android.volley:volley:1.2.1</code>):</p>
+<figure class="snippet">
+  <figcaption><span class="lang programacion">Java</span><span class="fname">MainActivity.java</span><span class="kind k-frag">Fragmento</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-type">RequestQueue</span> cola = <span class="hljs-type">Volley</span>.<span class="hljs-title function_">newRequestQueue</span>(<span class="hljs-keyword">this</span>);</span>
+<span class="ln"><span class="hljs-type">JsonArrayRequest</span> peticion = <span class="hljs-keyword">new</span> <span class="hljs-title function_">JsonArrayRequest</span>(<span class="hljs-type">Request</span>.<span class="hljs-type">Method</span>.GET, baseUrl + <span class="hljs-string">"users"</span>, <span class="hljs-literal">null</span>,</span>
+<span class="ln">        respuesta -&gt; {</span>
+<span class="ln">            <span class="hljs-keyword">for</span> (<span class="hljs-keyword">int</span> i = <span class="hljs-number">0</span>; i &lt; respuesta.<span class="hljs-title function_">length</span>(); i++) {</span>
+<span class="ln">                <span class="hljs-type">JSONObject</span> o = respuesta.<span class="hljs-title function_">optJSONObject</span>(i);</span>
+<span class="ln">                nombres.<span class="hljs-title function_">add</span>(o.<span class="hljs-title function_">optString</span>(<span class="hljs-string">"name"</span>));</span>
+<span class="ln">            }</span>
+<span class="ln">            adapter.<span class="hljs-title function_">notifyDataSetChanged</span>();</span>
+<span class="ln">        },</span>
+<span class="ln">        error -&gt; <span class="hljs-type">Toast</span>.<span class="hljs-title function_">makeText</span>(<span class="hljs-keyword">this</span>, <span class="hljs-string">"Error: "</span> + error.<span class="hljs-title function_">getMessage</span>(), <span class="hljs-type">Toast</span>.LENGTH_SHORT).<span class="hljs-title function_">show</span>());</span>
+<span class="ln">cola.<span class="hljs-title function_">add</span>(peticion);</span></code></pre>
+</figure>
+<h3 id="json-server" data-k="servidor local 10.0.2.2 usesCleartextTraffic INTERNET db.json localhost emulador">Preparar el servidor: json-server y la red</h3>
+<p>Si el servicio público no responde, levanta uno local con <em>json-server</em>. Una API REST completa a partir de un fichero JSON. Instalación en Fedora (nota del aula):</p>
+<figure class="snippet">
+  <figcaption><span class="lang programacion">Shell</span><span class="fname">terminal</span><span class="kind k-frag">Fragmento</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-built_in">curl</span><span class="hljs-attr"> -sL</span> https://rpm.nodesource.com/setup_lts.x | <span class="hljs-built_in">sudo</span> bash -</span>
+<span class="ln"><span class="hljs-built_in">sudo</span> dnf install nodejs</span>
+<span class="ln"><span class="hljs-built_in">npm</span> install<span class="hljs-attr"> -g</span> json-server</span></code></pre>
+</figure>
+<figure class="snippet is-file">
+  <figcaption><span class="lang marcado">JSON</span><span class="fname">db.json</span><span class="kind k-file">Archivo completo</span></figcaption>
+  <pre><code><span class="ln">{</span>
+<span class="ln">  <span class="hljs-attr">"users"</span>: [</span>
+<span class="ln">    { <span class="hljs-attr">"id"</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">"name"</span>: <span class="hljs-string">"Ana López"</span>, <span class="hljs-attr">"phone"</span>: <span class="hljs-string">"912987654"</span>, <span class="hljs-attr">"email"</span>: <span class="hljs-string">"ana@example.com"</span> },</span>
+<span class="ln">    { <span class="hljs-attr">"id"</span>: <span class="hljs-number">2</span>, <span class="hljs-attr">"name"</span>: <span class="hljs-string">"Luis Pérez"</span>, <span class="hljs-attr">"phone"</span>: <span class="hljs-string">"913123456"</span>, <span class="hljs-attr">"email"</span>: <span class="hljs-string">"luis@example.com"</span> }</span>
+<span class="ln">  ]</span>
+<span class="ln">}</span></code></pre>
+</figure>
+<figure class="snippet">
+  <figcaption><span class="lang programacion">Shell</span><span class="fname">terminal</span><span class="kind k-frag">Fragmento</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-built_in">json-server</span> db.json<span class="hljs-attr"> --port</span> 3000<span class="hljs-attr"> --host</span> 0.0.0.0     <span class="hljs-comment"># GET/POST/PUT/DELETE en http://IP:3000/users</span></span></code></pre>
+</figure>
+<div class="ficha">
+<p class="ficha-t">Desde dónde llamas al servidor</p>
+<dl>
+<dt>Emulador → tu PC</dt><dd><code>http://10.0.2.2:3000/</code>. <code>localhost</code> dentro del emulador es el propio emulador.</dd>
+<dt>Móvil real o PC del profesor</dt><dd>La IP del equipo en la red (<code>ip a</code>), con <code>--host 0.0.0.0</code> y el puerto abierto en el cortafuegos.</dd>
+<dt>Servicio público</dt><dd><code>https://jsonplaceholder.typicode.com/</code></dd>
+</dl>
+</div>
+<figure class="snippet">
+  <figcaption><span class="lang marcado">XML</span><span class="fname">AndroidManifest.xml</span><span class="kind k-frag">Fragmento</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-tag">&lt;</span><span class="hljs-name">manifest</span> <span class="hljs-attr">xmlns:android</span>=<span class="hljs-string">"http://schemas.android.com/apk/res/android"</span><span class="hljs-tag">&gt;</span></span>
+<span class="ln">    <span class="hljs-tag">&lt;</span><span class="hljs-name">uses</span>-permission <span class="hljs-attr">android:name</span>=<span class="hljs-string">"android.permission.INTERNET"</span> <span class="hljs-tag">/&gt;</span></span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-comment">&lt;!-- http:// sin s está bloqueado desde Android 9: permítelo para el servidor local --&gt;</span></span>
+<span class="ln">    <span class="hljs-tag">&lt;</span><span class="hljs-name">application</span></span>
+<span class="ln">        <span class="hljs-attr">android:usesCleartextTraffic</span>=<span class="hljs-string">"true"</span></span>
+<span class="ln">        ...<span class="hljs-tag">&gt;</span></span>
+<span class="ln"><span class="hljs-tag">&lt;/</span><span class="hljs-name">manifest</span><span class="hljs-tag">&gt;</span></span></code></pre>
+</figure>
+<aside class="note err"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20Z"/><path d="M12 10v5M12 18v.5"/></svg><b>Fallos típicos de conexión</b><p><code>CLEARTEXT communication … not permitted</code>: falta <code>usesCleartextTraffic</code> y usas <code>http://</code>. <code>SecurityException: Permission denied (missing INTERNET permission?)</code>: falta el permiso. <code>Failed to connect to localhost</code>: en el emulador usa <code>10.0.2.2</code>. <code>NetworkOnMainThreadException</code>: has hecho la llamada síncrona en el hilo principal; usa <code>enqueue</code>.</p></aside>
+<h3 id="retrofit" data-k="cliente REST api rest consumir servicio">Retrofit paso a paso</h3>
+<p>Pasos: dependencias → modelo → interfaz con las peticiones → cliente <code>Retrofit</code> → llamada asíncrona con <code>enqueue</code>. Ejemplo de referencia con los contactos del examen. Versión de ejemplo: usa la que te proponga Android Studio.</p>
+<figure class="snippet">
+  <figcaption><span class="lang programacion">Gradle (kts)</span><span class="fname">app/build.gradle.kts</span><span class="kind k-frag">Fragmento</span></figcaption>
+  <pre><code><span class="ln">dependencies {</span>
+<span class="ln">    <span class="hljs-title function_">implementation</span>(<span class="hljs-string">"com.squareup.retrofit2:retrofit:2.11.0"</span>)</span>
+<span class="ln">    <span class="hljs-title function_">implementation</span>(<span class="hljs-string">"com.squareup.retrofit2:converter-gson:2.11.0"</span>)   <span class="hljs-comment">// JSON ↔ objetos Java</span></span>
+<span class="ln">}</span></code></pre>
+</figure>
+<h4 id="retrofit-modelo" data-k="POJO modelo json SerializedName">1. Modelo</h4>
+<p>Los nombres de los atributos coinciden con las claves del JSON. Si no, usa <code>@SerializedName("clave")</code>. Los campos del JSON que no estén en la clase se ignoran.</p>
+<figure class="snippet is-file">
+  <figcaption><span class="lang programacion">Java</span><span class="fname">Contacto.java</span><span class="kind k-file">Archivo completo</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-type">Contacto</span> {</span>
+<span class="ln">    <span class="hljs-keyword">private</span> <span class="hljs-keyword">int</span> id;</span>
+<span class="ln">    <span class="hljs-keyword">private</span> <span class="hljs-type">String</span> name;</span>
+<span class="ln">    <span class="hljs-keyword">private</span> <span class="hljs-type">String</span> phone;</span>
+<span class="ln">    <span class="hljs-keyword">private</span> <span class="hljs-type">String</span> email;</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-keyword">public</span> <span class="hljs-keyword">int</span> <span class="hljs-title function_">getId</span>() { <span class="hljs-keyword">return</span> id; }</span>
+<span class="ln">    <span class="hljs-keyword">public</span> <span class="hljs-type">String</span> <span class="hljs-title function_">getName</span>() { <span class="hljs-keyword">return</span> name; }</span>
+<span class="ln">    <span class="hljs-keyword">public</span> <span class="hljs-type">String</span> <span class="hljs-title function_">getPhone</span>() { <span class="hljs-keyword">return</span> phone; }</span>
+<span class="ln">    <span class="hljs-keyword">public</span> <span class="hljs-type">String</span> <span class="hljs-title function_">getEmail</span>() { <span class="hljs-keyword">return</span> email; }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-meta">@NonNull</span></span>
+<span class="ln">    <span class="hljs-meta">@Override</span></span>
+<span class="ln">    <span class="hljs-keyword">public</span> <span class="hljs-type">String</span> <span class="hljs-title function_">toString</span>() { <span class="hljs-keyword">return</span> name; }</span>
+<span class="ln">}</span></code></pre>
+</figure>
+<h4 id="retrofit-interfaz" data-k="@Path @Body @POST @PUT @DELETE endpoints">2. Interfaz de la API</h4>
+<figure class="snippet is-file">
+  <figcaption><span class="lang programacion">Java</span><span class="fname">ContactosApi.java</span><span class="kind k-file">Archivo completo</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-type">ContactosApi</span> {</span>
+<span class="ln">    <span class="hljs-meta">@GET</span>(<span class="hljs-string">"users"</span>)</span>
+<span class="ln">    <span class="hljs-type">Call</span>&lt;<span class="hljs-type">List</span>&lt;<span class="hljs-type">Contacto</span>&gt;&gt; <span class="hljs-title function_">listar</span>();</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-meta">@GET</span>(<span class="hljs-string">"users/{id}"</span>)</span>
+<span class="ln">    <span class="hljs-type">Call</span>&lt;<span class="hljs-type">Contacto</span>&gt; <span class="hljs-title function_">obtener</span>(<span class="hljs-meta">@Path</span>(<span class="hljs-string">"id"</span>) <span class="hljs-keyword">int</span> id);</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-meta">@DELETE</span>(<span class="hljs-string">"users/{id}"</span>)</span>
+<span class="ln">    <span class="hljs-type">Call</span>&lt;<span class="hljs-type">Void</span>&gt; <span class="hljs-title function_">borrar</span>(<span class="hljs-meta">@Path</span>(<span class="hljs-string">"id"</span>) <span class="hljs-keyword">int</span> id);</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-meta">@POST</span>(<span class="hljs-string">"users"</span>)</span>
+<span class="ln">    <span class="hljs-type">Call</span>&lt;<span class="hljs-type">Contacto</span>&gt; <span class="hljs-title function_">crear</span>(<span class="hljs-meta">@Body</span> <span class="hljs-type">Contacto</span> contacto);</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-meta">@PUT</span>(<span class="hljs-string">"users/{id}"</span>)</span>
+<span class="ln">    <span class="hljs-type">Call</span>&lt;<span class="hljs-type">Contacto</span>&gt; <span class="hljs-title function_">actualizar</span>(<span class="hljs-meta">@Path</span>(<span class="hljs-string">"id"</span>) <span class="hljs-keyword">int</span> id, <span class="hljs-meta">@Body</span> <span class="hljs-type">Contacto</span> contacto);</span>
+<span class="ln">}</span></code></pre>
+</figure>
+<h4 id="retrofit-cliente" data-k="baseUrl url del servidor SharedPreferences">3. Cliente con URL configurable</h4>
+<p>La URL base sale de las preferencias (la pantalla de <a href="#preferencias-fragment">ajustes</a> escribe la clave <code>url</code>). Si la URL cambia, el cliente se reconstruye.</p>
+<figure class="snippet is-file">
+  <figcaption><span class="lang programacion">Java</span><span class="fname">ApiClient.java</span><span class="kind k-file">Archivo completo</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-keyword">public</span> <span class="hljs-keyword">final</span> <span class="hljs-keyword">class</span> <span class="hljs-type">ApiClient</span> {</span>
+<span class="ln">    <span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">final</span> <span class="hljs-type">String</span> URL_POR_DEFECTO = <span class="hljs-string">"https://jsonplaceholder.typicode.com/"</span>;</span>
+<span class="ln">    <span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> <span class="hljs-type">Retrofit</span> retrofit;</span>
+<span class="ln">    <span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> <span class="hljs-type">String</span> urlActual;</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-keyword">private</span> <span class="hljs-title function_">ApiClient</span>() { }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">ContactosApi</span> <span class="hljs-title function_">api</span>(<span class="hljs-type">Context</span> context) {</span>
+<span class="ln">        <span class="hljs-type">String</span> url = <span class="hljs-type">PreferenceManager</span>.<span class="hljs-title function_">getDefaultSharedPreferences</span>(context)</span>
+<span class="ln">                .<span class="hljs-title function_">getString</span>(<span class="hljs-string">"url"</span>, URL_POR_DEFECTO);</span>
+<span class="ln">        <span class="hljs-keyword">if</span> (!url.<span class="hljs-title function_">endsWith</span>(<span class="hljs-string">"/"</span>)) url += <span class="hljs-string">"/"</span>;             <span class="hljs-comment">// Retrofit exige la barra final</span></span>
+<span class="ln">        <span class="hljs-keyword">if</span> (retrofit == <span class="hljs-literal">null</span> || !url.<span class="hljs-title function_">equals</span>(urlActual)) {</span>
+<span class="ln">            retrofit = <span class="hljs-keyword">new</span> <span class="hljs-type">Retrofit</span>.<span class="hljs-title function_">Builder</span>()</span>
+<span class="ln">                    .<span class="hljs-title function_">baseUrl</span>(url)                          <span class="hljs-comment">// IllegalArgumentException si no es una URL</span></span>
+<span class="ln">                    .<span class="hljs-title function_">addConverterFactory</span>(<span class="hljs-type">GsonConverterFactory</span>.<span class="hljs-title function_">create</span>())</span>
+<span class="ln">                    .<span class="hljs-title function_">build</span>();</span>
+<span class="ln">            urlActual = url;</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="hljs-keyword">return</span> retrofit.<span class="hljs-title function_">create</span>(<span class="hljs-type">ContactosApi</span>.<span class="hljs-keyword">class</span>);</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre>
+</figure>
+<h4 id="retrofit-llamada" data-k="onFailure isSuccessful response.body ProgressBar cargar lista">4. Llamada asíncrona y lista con ProgressBar</h4>
+<p><code>enqueue()</code> hace la petición en segundo plano y llama a <code>onResponse</code>/<code>onFailure</code> en el hilo principal. Desde ahí ya puedes tocar las vistas. <code>onResponse</code> también llega con errores HTTP (404, 500): comprueba <code>isSuccessful()</code>.</p>
+<figure class="snippet">
+  <figcaption><span class="lang programacion">Java</span><span class="fname">ContactListFragment.java</span><span class="kind k-frag">Fragmento</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">cargarContactos</span>() {</span>
+<span class="ln">    progressBar.<span class="hljs-title function_">setVisibility</span>(<span class="hljs-type">View</span>.VISIBLE);</span>
+<span class="ln">    tvVacio.<span class="hljs-title function_">setVisibility</span>(<span class="hljs-type">View</span>.GONE);</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-type">ApiClient</span>.<span class="hljs-title function_">api</span>(<span class="hljs-title function_">requireContext</span>()).<span class="hljs-title function_">listar</span>().<span class="hljs-title function_">enqueue</span>(<span class="hljs-keyword">new</span> <span class="hljs-type">Callback</span>&lt;<span class="hljs-type">List</span>&lt;<span class="hljs-type">Contacto</span>&gt;&gt;() {</span>
+<span class="ln">        <span class="hljs-meta">@Override</span></span>
+<span class="ln">        <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">onResponse</span>(<span class="hljs-meta">@NonNull</span> <span class="hljs-type">Call</span>&lt;<span class="hljs-type">List</span>&lt;<span class="hljs-type">Contacto</span>&gt;&gt; call,</span>
+<span class="ln">                               <span class="hljs-meta">@NonNull</span> <span class="hljs-type">Response</span>&lt;<span class="hljs-type">List</span>&lt;<span class="hljs-type">Contacto</span>&gt;&gt; response) {</span>
+<span class="ln">            <span class="hljs-keyword">if</span> (!<span class="hljs-title function_">isAdded</span>()) <span class="hljs-keyword">return</span>;                     <span class="hljs-comment">// el usuario ya salió del fragmento</span></span>
+<span class="ln">            progressBar.<span class="hljs-title function_">setVisibility</span>(<span class="hljs-type">View</span>.GONE);</span>
+<span class="ln">            <span class="hljs-keyword">if</span> (response.<span class="hljs-title function_">isSuccessful</span>() &amp;&amp; response.<span class="hljs-title function_">body</span>() != <span class="hljs-literal">null</span>) {</span>
+<span class="ln">                adapter.<span class="hljs-title function_">clear</span>();</span>
+<span class="ln">                adapter.<span class="hljs-title function_">addAll</span>(response.<span class="hljs-title function_">body</span>());</span>
+<span class="ln">                tvVacio.<span class="hljs-title function_">setVisibility</span>(response.<span class="hljs-title function_">body</span>().<span class="hljs-title function_">isEmpty</span>() ? <span class="hljs-type">View</span>.VISIBLE : <span class="hljs-type">View</span>.GONE);</span>
+<span class="ln">            } <span class="hljs-keyword">else</span> {</span>
+<span class="ln">                <span class="hljs-type">Toast</span>.<span class="hljs-title function_">makeText</span>(<span class="hljs-title function_">requireContext</span>(), <span class="hljs-string">"Error "</span> + response.<span class="hljs-title function_">code</span>(), <span class="hljs-type">Toast</span>.LENGTH_SHORT).<span class="hljs-title function_">show</span>();</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln"></span>
+<span class="ln">        <span class="hljs-meta">@Override</span></span>
+<span class="ln">        <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">onFailure</span>(<span class="hljs-meta">@NonNull</span> <span class="hljs-type">Call</span>&lt;<span class="hljs-type">List</span>&lt;<span class="hljs-type">Contacto</span>&gt;&gt; call, <span class="hljs-meta">@NonNull</span> <span class="hljs-type">Throwable</span> t) {</span>
+<span class="ln">            <span class="hljs-keyword">if</span> (!<span class="hljs-title function_">isAdded</span>()) <span class="hljs-keyword">return</span>;</span>
+<span class="ln">            progressBar.<span class="hljs-title function_">setVisibility</span>(<span class="hljs-type">View</span>.GONE);</span>
+<span class="ln">            tvVacio.<span class="hljs-title function_">setVisibility</span>(<span class="hljs-type">View</span>.VISIBLE);</span>
+<span class="ln">            <span class="hljs-type">Toast</span>.<span class="hljs-title function_">makeText</span>(<span class="hljs-title function_">requireContext</span>(), <span class="hljs-string">"Sin conexión: "</span> + t.<span class="hljs-title function_">getMessage</span>(), <span class="hljs-type">Toast</span>.LENGTH_LONG).<span class="hljs-title function_">show</span>();</span>
+<span class="ln">        }</span>
+<span class="ln">    });</span>
+<span class="ln">}</span></code></pre>
+</figure>
+<figure class="snippet is-file">
+  <figcaption><span class="lang marcado">XML</span><span class="fname">res/layout/fragment_contact_list.xml</span><span class="kind k-file">Archivo completo</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-meta">&lt;?xml version="1.0" encoding="utf-8"?&gt;</span></span>
+<span class="ln"><span class="hljs-tag">&lt;</span><span class="hljs-name">FrameLayout</span> <span class="hljs-attr">xmlns:android</span>=<span class="hljs-string">"http://schemas.android.com/apk/res/android"</span></span>
+<span class="ln">    <span class="hljs-attr">android:layout_width</span>=<span class="hljs-string">"match_parent"</span></span>
+<span class="ln">    <span class="hljs-attr">android:layout_height</span>=<span class="hljs-string">"match_parent"</span><span class="hljs-tag">&gt;</span></span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-tag">&lt;</span><span class="hljs-name">ListView</span></span>
+<span class="ln">        <span class="hljs-attr">android:id</span>=<span class="hljs-string">"@+id/lvContactos"</span></span>
+<span class="ln">        <span class="hljs-attr">android:layout_width</span>=<span class="hljs-string">"match_parent"</span></span>
+<span class="ln">        <span class="hljs-attr">android:layout_height</span>=<span class="hljs-string">"match_parent"</span> <span class="hljs-tag">/&gt;</span></span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-tag">&lt;</span><span class="hljs-name">ProgressBar</span></span>
+<span class="ln">        <span class="hljs-attr">android:id</span>=<span class="hljs-string">"@+id/progressBar"</span></span>
+<span class="ln">        <span class="hljs-attr">android:layout_width</span>=<span class="hljs-string">"wrap_content"</span></span>
+<span class="ln">        <span class="hljs-attr">android:layout_height</span>=<span class="hljs-string">"wrap_content"</span></span>
+<span class="ln">        <span class="hljs-attr">android:layout_gravity</span>=<span class="hljs-string">"center"</span></span>
+<span class="ln">        <span class="hljs-attr">android:visibility</span>=<span class="hljs-string">"gone"</span> <span class="hljs-tag">/&gt;</span></span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-tag">&lt;</span><span class="hljs-name">TextView</span></span>
+<span class="ln">        <span class="hljs-attr">android:id</span>=<span class="hljs-string">"@+id/tvVacio"</span></span>
+<span class="ln">        <span class="hljs-attr">android:layout_width</span>=<span class="hljs-string">"wrap_content"</span></span>
+<span class="ln">        <span class="hljs-attr">android:layout_height</span>=<span class="hljs-string">"wrap_content"</span></span>
+<span class="ln">        <span class="hljs-attr">android:layout_gravity</span>=<span class="hljs-string">"center"</span></span>
+<span class="ln">        <span class="hljs-attr">android:text</span>=<span class="hljs-string">"No hay contactos"</span></span>
+<span class="ln">        <span class="hljs-attr">android:visibility</span>=<span class="hljs-string">"gone"</span> <span class="hljs-tag">/&gt;</span></span>
+<span class="ln"><span class="hljs-tag">&lt;/</span><span class="hljs-name">FrameLayout</span><span class="hljs-tag">&gt;</span></span></code></pre>
+</figure>
+<h4 id="retrofit-borrar" data-k="DELETE eliminar contacto confirmar borrar">5. Borrar con confirmación y volver</h4>
+<figure class="snippet">
+  <figcaption><span class="lang programacion">Java</span><span class="fname">ContactDetailFragment.java</span><span class="kind k-frag">Fragmento</span></figcaption>
+  <pre><code><span class="ln">btnEliminar.<span class="hljs-title function_">setOnClickListener</span>(v -&gt; <span class="hljs-keyword">new</span> <span class="hljs-type">AlertDialog</span>.<span class="hljs-title function_">Builder</span>(<span class="hljs-title function_">requireContext</span>())</span>
+<span class="ln">        .<span class="hljs-title function_">setTitle</span>(<span class="hljs-string">"Eliminar contacto"</span>)</span>
+<span class="ln">        .<span class="hljs-title function_">setMessage</span>(<span class="hljs-string">"¿Seguro que quieres eliminarlo?"</span>)</span>
+<span class="ln">        .<span class="hljs-title function_">setPositiveButton</span>(<span class="hljs-string">"Eliminar"</span>, (d, w) -&gt; <span class="hljs-title function_">eliminar</span>(id))</span>
+<span class="ln">        .<span class="hljs-title function_">setNegativeButton</span>(<span class="hljs-string">"Cancelar"</span>, <span class="hljs-literal">null</span>)</span>
+<span class="ln">        .<span class="hljs-title function_">show</span>());</span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">eliminar</span>(<span class="hljs-keyword">int</span> id) {</span>
+<span class="ln">    <span class="hljs-type">ApiClient</span>.<span class="hljs-title function_">api</span>(<span class="hljs-title function_">requireContext</span>()).<span class="hljs-title function_">borrar</span>(id).<span class="hljs-title function_">enqueue</span>(<span class="hljs-keyword">new</span> <span class="hljs-type">Callback</span>&lt;<span class="hljs-type">Void</span>&gt;() {</span>
+<span class="ln">        <span class="hljs-meta">@Override</span></span>
+<span class="ln">        <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">onResponse</span>(<span class="hljs-meta">@NonNull</span> <span class="hljs-type">Call</span>&lt;<span class="hljs-type">Void</span>&gt; call, <span class="hljs-meta">@NonNull</span> <span class="hljs-type">Response</span>&lt;<span class="hljs-type">Void</span>&gt; response) {</span>
+<span class="ln">            <span class="hljs-keyword">if</span> (!<span class="hljs-title function_">isAdded</span>()) <span class="hljs-keyword">return</span>;</span>
+<span class="ln">            <span class="hljs-keyword">if</span> (response.<span class="hljs-title function_">isSuccessful</span>()) {</span>
+<span class="ln">                <span class="hljs-type">Toast</span>.<span class="hljs-title function_">makeText</span>(<span class="hljs-title function_">requireContext</span>(), <span class="hljs-string">"Contacto eliminado"</span>, <span class="hljs-type">Toast</span>.LENGTH_SHORT).<span class="hljs-title function_">show</span>();</span>
+<span class="ln">                <span class="hljs-title function_">getParentFragmentManager</span>().<span class="hljs-title function_">popBackStack</span>();     <span class="hljs-comment">// vuelve a la lista</span></span>
+<span class="ln">            } <span class="hljs-keyword">else</span> {</span>
+<span class="ln">                <span class="hljs-type">Toast</span>.<span class="hljs-title function_">makeText</span>(<span class="hljs-title function_">requireContext</span>(), <span class="hljs-string">"Error "</span> + response.<span class="hljs-title function_">code</span>(), <span class="hljs-type">Toast</span>.LENGTH_SHORT).<span class="hljs-title function_">show</span>();</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln"></span>
+<span class="ln">        <span class="hljs-meta">@Override</span></span>
+<span class="ln">        <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">onFailure</span>(<span class="hljs-meta">@NonNull</span> <span class="hljs-type">Call</span>&lt;<span class="hljs-type">Void</span>&gt; call, <span class="hljs-meta">@NonNull</span> <span class="hljs-type">Throwable</span> t) {</span>
+<span class="ln">            <span class="hljs-keyword">if</span> (<span class="hljs-title function_">isAdded</span>()) <span class="hljs-type">Toast</span>.<span class="hljs-title function_">makeText</span>(<span class="hljs-title function_">requireContext</span>(), <span class="hljs-string">"Sin conexión"</span>, <span class="hljs-type">Toast</span>.LENGTH_SHORT).<span class="hljs-title function_">show</span>();</span>
+<span class="ln">        }</span>
+<span class="ln">    });</span>
+<span class="ln">}</span></code></pre>
+</figure>
+<aside class="note key"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg><b>jsonplaceholder no borra de verdad</b><p>El servicio público responde <code>200</code> al <code>DELETE</code>, pero el contacto sigue ahí al recargar. Para ver el borrado real, usa json-server: modifica <code>db.json</code>.</p></aside>
+<h3 id="examen-contactos" data-k="enunciado app contactos ContactListFragment ContactDetailFragment SettingsFragment">Receta: el examen «Gestor de Contactos»</h3>
+<p>El enunciado pide una actividad que contenga tres fragmentos, un cliente Retrofit y la URL en SharedPreferences. Cada requisito enlaza a su receta:</p>
+<div class="table-scroll">
+<table data-busqueda="mapa">
+<thead><tr><th scope="col">Requisito del enunciado</th><th scope="col">Receta</th></tr></thead>
+<tbody>
+<tr><td>MainActivity contenedora con Toolbar «Gestor de Contactos»</td><td><a href="#fragmento-contenedor">Contenedor de fragmentos</a> · <a href="#menu-opciones">Toolbar y menú</a></td></tr>
+<tr><td>OptionsMenu: Actualizar, Contacts, Settings, Acerca de</td><td><a href="#menu-opciones">Menú de opciones</a></td></tr>
+<tr><td>«Actualizar» solo si la lista está visible</td><td><a href="#fragmento-visible">Fragmento visible</a></td></tr>
+<tr><td>Menú en español e inglés</td><td><a href="#idiomas">Idiomas</a></td></tr>
+<tr><td>SettingsFragment con diálogo para la URL (host y puerto)</td><td><a href="#preferencias-fragment">PreferenceFragmentCompat</a> o <a href="#dialogos">diálogo propio</a> + <a href="#sharedpreferences">SharedPreferences</a></td></tr>
+<tr><td>Cliente Retrofit con callbacks y URL configurable</td><td><a href="#retrofit-cliente">Cliente</a> · <a href="#retrofit-interfaz">Interfaz</a></td></tr>
+<tr><td>ContactListFragment: GET al crearse, ListView con nombre, teléfono e icono</td><td><a href="#retrofit-llamada">Llamada y lista</a> · <a href="#adapter-propio">Adapter propio</a></td></tr>
+<tr><td>ProgressBar y «No hay contactos»</td><td><a href="#retrofit-llamada">Layout de la lista</a></td></tr>
+<tr><td>Pulsar un contacto → detalle con su ID en un Bundle</td><td><a href="#fragmento-argumentos">Argumentos</a> · <a href="#back-stack">Pila de retroceso</a></td></tr>
+<tr><td>Detalle: GET por id, botón Llamar</td><td><a href="#intents-implicitos">Intent ACTION_DIAL</a></td></tr>
+<tr><td>Detalle: DELETE con AlertDialog y volver a la lista</td><td><a href="#retrofit-borrar">Borrar con confirmación</a></td></tr>
+<tr><td>Botón «Volver» y «Atrás» correcto</td><td><a href="#back-stack">popBackStack / addToBackStack</a></td></tr>
+<tr><td>Diálogo «Acerca de»</td><td><a href="#dialogos">AlertDialog</a></td></tr>
+<tr><td>Servicio caído: simularlo en local</td><td><a href="#json-server">json-server</a></td></tr>
+</tbody>
+</table>
+</div>
+<p>Esqueleto de la actividad que une las piezas (ejemplo de referencia; el contenedor se llama <code>contenedor</code>):</p>
+<figure class="snippet is-file">
+  <figcaption><span class="lang programacion">Java</span><span class="fname">MainActivity.java</span><span class="kind k-file">Archivo completo</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-type">MainActivity</span> <span class="hljs-keyword">extends</span> <span class="hljs-type">AppCompatActivity</span></span>
+<span class="ln">        <span class="hljs-keyword">implements</span> <span class="hljs-type">ContactListFragment</span>.<span class="hljs-type">OnContactoSeleccionado</span> {</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-meta">@Override</span></span>
+<span class="ln">    <span class="hljs-keyword">protected</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">onCreate</span>(<span class="hljs-type">Bundle</span> savedInstanceState) {</span>
+<span class="ln">        <span class="hljs-keyword">super</span>.<span class="hljs-title function_">onCreate</span>(savedInstanceState);</span>
+<span class="ln">        <span class="hljs-title function_">setContentView</span>(R.layout.activity_main);</span>
+<span class="ln">        <span class="hljs-title function_">setSupportActionBar</span>(<span class="hljs-title function_">findViewById</span>(R.id.toolbar));</span>
+<span class="ln">        <span class="hljs-keyword">if</span> (savedInstanceState == <span class="hljs-literal">null</span>) {</span>
+<span class="ln">            <span class="hljs-title function_">mostrar</span>(<span class="hljs-keyword">new</span> <span class="hljs-title function_">ContactListFragment</span>(), <span class="hljs-literal">false</span>);</span>
+<span class="ln">        }</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-meta">@Override</span></span>
+<span class="ln">    <span class="hljs-keyword">public</span> <span class="hljs-keyword">boolean</span> <span class="hljs-title function_">onCreateOptionsMenu</span>(<span class="hljs-type">Menu</span> menu) {</span>
+<span class="ln">        <span class="hljs-title function_">getMenuInflater</span>().<span class="hljs-title function_">inflate</span>(R.menu.menu_main, menu);   <span class="hljs-comment">// títulos con @string → traducibles</span></span>
+<span class="ln">        <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-meta">@Override</span></span>
+<span class="ln">    <span class="hljs-keyword">public</span> <span class="hljs-keyword">boolean</span> <span class="hljs-title function_">onOptionsItemSelected</span>(<span class="hljs-meta">@NonNull</span> <span class="hljs-type">MenuItem</span> item) {</span>
+<span class="ln">        <span class="hljs-keyword">int</span> id = item.<span class="hljs-title function_">getItemId</span>();</span>
+<span class="ln">        <span class="hljs-keyword">if</span> (id == R.id.action_actualizar) {</span>
+<span class="ln">            <span class="hljs-type">Fragment</span> actual = <span class="hljs-title function_">getSupportFragmentManager</span>().<span class="hljs-title function_">findFragmentById</span>(R.id.contenedor);</span>
+<span class="ln">            <span class="hljs-keyword">if</span> (actual <span class="hljs-keyword">instanceof</span> <span class="hljs-type">ContactListFragment</span>) {</span>
+<span class="ln">                ((<span class="hljs-type">ContactListFragment</span>) actual).<span class="hljs-title function_">cargarContactos</span>();</span>
+<span class="ln">            }</span>
+<span class="ln">            <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;</span>
+<span class="ln">        } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (id == R.id.action_contactos) {</span>
+<span class="ln">            <span class="hljs-title function_">mostrar</span>(<span class="hljs-keyword">new</span> <span class="hljs-title function_">ContactListFragment</span>(), <span class="hljs-literal">false</span>);</span>
+<span class="ln">            <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;</span>
+<span class="ln">        } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (id == R.id.action_settings) {</span>
+<span class="ln">            <span class="hljs-title function_">mostrar</span>(<span class="hljs-keyword">new</span> <span class="hljs-title function_">SettingsFragment</span>(), <span class="hljs-literal">true</span>);</span>
+<span class="ln">            <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;</span>
+<span class="ln">        } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (id == R.id.action_acerca) {</span>
+<span class="ln">            <span class="hljs-keyword">new</span> <span class="hljs-type">AlertDialog</span>.<span class="hljs-title function_">Builder</span>(<span class="hljs-keyword">this</span>)</span>
+<span class="ln">                    .<span class="hljs-title function_">setTitle</span>(R.string.app_name)</span>
+<span class="ln">                    .<span class="hljs-title function_">setMessage</span>(<span class="hljs-string">"Gestor de Contactos v1.0"</span>)</span>
+<span class="ln">                    .<span class="hljs-title function_">setPositiveButton</span>(android.R.string.ok, <span class="hljs-literal">null</span>)</span>
+<span class="ln">                    .<span class="hljs-title function_">show</span>();</span>
+<span class="ln">            <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="hljs-keyword">return</span> <span class="hljs-keyword">super</span>.<span class="hljs-title function_">onOptionsItemSelected</span>(item);</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-meta">@Override</span></span>
+<span class="ln">    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">onContactoSeleccionado</span>(<span class="hljs-keyword">int</span> contactoId) {</span>
+<span class="ln">        <span class="hljs-title function_">mostrar</span>(<span class="hljs-type">ContactDetailFragment</span>.<span class="hljs-title function_">newInstance</span>(contactoId), <span class="hljs-literal">true</span>);</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">mostrar</span>(<span class="hljs-type">Fragment</span> fragmento, <span class="hljs-keyword">boolean</span> apilar) {</span>
+<span class="ln">        <span class="hljs-type">FragmentTransaction</span> t = <span class="hljs-title function_">getSupportFragmentManager</span>().<span class="hljs-title function_">beginTransaction</span>()</span>
+<span class="ln">                .<span class="hljs-title function_">setReorderingAllowed</span>(<span class="hljs-literal">true</span>)</span>
+<span class="ln">                .<span class="hljs-title function_">replace</span>(R.id.contenedor, fragmento);</span>
+<span class="ln">        <span class="hljs-keyword">if</span> (apilar) t.<span class="hljs-title function_">addToBackStack</span>(<span class="hljs-literal">null</span>);</span>
+<span class="ln">        t.<span class="hljs-title function_">commit</span>();</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre>
+</figure>
+<p>Para la fila de la lista, sigue el patrón de <a href="#adapter-propio">ProductoAdapter</a> con dos <code>TextView</code> (nombre, teléfono) y un <code>ImageView</code> con <code>android:src="@android:drawable/sym_contact_card"</code>.</p>
 </section>
 
 <!-- FIN DE LOS BLOQUES -->

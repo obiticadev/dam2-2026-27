@@ -17,3 +17,5 @@ Ruling: capturas con transform en lugar de scroll — chrome-headless-shell pint
 Ruling: el usuario pide commit + push por bloque desde ahora; el primero agrupa bloques 0–6. Solo se versiona temario/UT03 (chuleta, plan, diseño, registro); recursos/UT03 y la plantilla quedan fuera porque no son de este trabajo. Push directo a main, como el historial del repo — coste: revertir si se quería rama.
 - Bloque 7 (Permisos, sensores, multimedia): completo — probar.py 89/89 a la primera; validador 0 errores, 0 avisos.
 Ruling: el usuario pide subir todo el repo local en cada commit (git add -A). Revisado antes: sin .env, claves ni ficheros >5 MB (recursos/UT03 ocupa 6,7 MB) — coste: si hubiera algo privado en recursos, quedaría publicado.
+- Bloque 8 (Web services + receta del examen): completo — probar.py 102/102; validador 0/0.
+Ruling: la consulta «retrofit» abre «3. Cliente con URL configurable» y no «Retrofit paso a paso»: la regla RANK.CHILD de la plantilla deja que un hijo sustituya al padre y todos los pasos nombran Retrofit. No se toca RANK (global) por un caso — coste: el lector ve primero el paso 3 y tiene los demás en la lista.
