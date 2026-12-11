@@ -401,6 +401,10 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
 <tr><td>Pestañas o deslizar entre pantallas</td><td><a href="#viewpager-tabs">ViewPager2 + TabLayout</a></td></tr>
 <tr><td>Menú lateral con hamburguesa</td><td><a href="#navigation-drawer">NavigationDrawer</a></td></tr>
 <tr><td>Pantalla de ajustes</td><td><a href="#preferencias-fragment">PreferenceFragmentCompat</a></td></tr>
+<tr><td>Usar cámara, micrófono, ubicación o contactos</td><td><a href="#permisos-ejecucion">Pedir permisos</a></td></tr>
+<tr><td>SecurityException o «permission denied»</td><td><a href="#permisos-ejecucion">Permisos en ejecución</a></td></tr>
+<tr><td>Leer el acelerómetro, la luz o la proximidad</td><td><a href="#sensores">Sensores</a></td></tr>
+<tr><td>Reproducir sonido o vídeo, grabar audio</td><td><a href="#multimedia">Multimedia</a></td></tr>
 </tbody>
 </table>
 </div>
@@ -2279,6 +2283,225 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
   <pre><code><span class="ln"><span class="hljs-comment">// Leer el valor desde cualquier sitio (androidx.preference.PreferenceManager)</span></span>
 <span class="ln"><span class="hljs-type">SharedPreferences</span> prefs = <span class="hljs-type">PreferenceManager</span>.<span class="hljs-title function_">getDefaultSharedPreferences</span>(context);</span>
 <span class="ln"><span class="hljs-type">String</span> url = prefs.<span class="hljs-title function_">getString</span>(<span class="hljs-string">"url"</span>, <span class="hljs-string">"http://10.0.2.2:3000/"</span>);</span></code></pre>
+</figure>
+</section>
+
+<section class="block" style="--h:#b45309">
+<h2 id="permisos-sensores"><span class="num">7</span>Permisos, sensores y multimedia</h2>
+<h3 id="permisos-tipos" data-k="privacidad">Tipos de permisos</h3>
+<p>Los permisos protegen <em>datos restringidos</em> (contactos, ubicación) y <em>acciones restringidas</em> (grabar audio, llamar). Siguen tres principios: control (el usuario decide qué comparte), transparencia (sabe para qué se usa) y minimización (pide solo lo que necesita la tarea).</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Cómo se concede</th><th scope="col">Ejemplos</th></tr></thead>
+<tbody>
+<tr><td>En la instalación (normales)</td><td>Basta con declararlo en el manifest</td><td><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>VIBRATE</code></td></tr>
+<tr><td>En tiempo de ejecución (peligrosos)</td><td>Manifest + pedirlo con un diálogo del sistema</td><td><code>CAMERA</code>, <code>RECORD_AUDIO</code>, <code>ACCESS_FINE_LOCATION</code>, <code>READ_CONTACTS</code>, <code>CALL_PHONE</code>, <code>POST_NOTIFICATIONS</code> (API 33+)</td></tr>
+<tr><td>De firma</td><td>Solo si la app está firmada con el mismo certificado que la que define el permiso</td><td>Permisos entre apps de un mismo fabricante</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="permisos-ejecucion" data-k="RequestPermission shouldShowRequestPermissionRationale uses-feature solicitar permiso">Pedir un permiso en tiempo de ejecución</h3>
+<p>1) Declararlo en el manifest. 2) Antes de usarlo, comprobar si ya está concedido. 3) Si no, pedirlo y actuar según la respuesta. Ejemplo de referencia con la cámara:</p>
+<figure class="snippet">
+  <figcaption><span class="lang marcado">XML</span><span class="fname">AndroidManifest.xml</span><span class="kind k-frag">Fragmento</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-tag">&lt;</span><span class="hljs-name">manifest</span> <span class="hljs-attr">xmlns:android</span>=<span class="hljs-string">"http://schemas.android.com/apk/res/android"</span><span class="hljs-tag">&gt;</span></span>
+<span class="ln">    <span class="hljs-tag">&lt;</span><span class="hljs-name">uses</span>-permission <span class="hljs-attr">android:name</span>=<span class="hljs-string">"android.permission.CAMERA"</span> <span class="hljs-tag">/&gt;</span></span>
+<span class="ln">    <span class="hljs-tag">&lt;</span><span class="hljs-name">uses</span>-permission <span class="hljs-attr">android:name</span>=<span class="hljs-string">"android.permission.INTERNET"</span> <span class="hljs-tag">/&gt;</span></span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-comment">&lt;!-- hardware opcional: la app se puede instalar en móviles sin cámara --&gt;</span></span>
+<span class="ln">    <span class="hljs-tag">&lt;</span><span class="hljs-name">uses</span>-feature <span class="hljs-attr">android:name</span>=<span class="hljs-string">"android.hardware.camera"</span> <span class="hljs-attr">android:required</span>=<span class="hljs-string">"false"</span> <span class="hljs-tag">/&gt;</span></span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-tag">&lt;</span><span class="hljs-name">application</span> ...<span class="hljs-tag">&gt;</span></span>
+<span class="ln"><span class="hljs-tag">&lt;/</span><span class="hljs-name">manifest</span><span class="hljs-tag">&gt;</span></span></code></pre>
+</figure>
+<figure class="snippet">
+  <figcaption><span class="lang programacion">Java</span><span class="fname">MainActivity.java</span><span class="kind k-frag">Fragmento</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-comment">// import android.Manifest;   ← el de Android, no el de tu paquete</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> <span class="hljs-type">ActivityResultLauncher</span>&lt;<span class="hljs-type">String</span>&gt; pedirPermiso =</span>
+<span class="ln">        <span class="hljs-title function_">registerForActivityResult</span>(<span class="hljs-keyword">new</span> <span class="hljs-type">ActivityResultContracts</span>.<span class="hljs-title function_">RequestPermission</span>(), concedido -&gt; {</span>
+<span class="ln">            <span class="hljs-keyword">if</span> (concedido) {</span>
+<span class="ln">                <span class="hljs-title function_">abrirCamara</span>();</span>
+<span class="ln">            } <span class="hljs-keyword">else</span> {</span>
+<span class="ln">                <span class="hljs-type">Toast</span>.<span class="hljs-title function_">makeText</span>(<span class="hljs-keyword">this</span>, <span class="hljs-string">"Sin permiso no puedo usar la cámara"</span>, <span class="hljs-type">Toast</span>.LENGTH_LONG).<span class="hljs-title function_">show</span>();</span>
+<span class="ln">            }</span>
+<span class="ln">        });</span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">usarCamara</span>() {</span>
+<span class="ln">    <span class="hljs-keyword">if</span> (<span class="hljs-type">ContextCompat</span>.<span class="hljs-title function_">checkSelfPermission</span>(<span class="hljs-keyword">this</span>, <span class="hljs-type">Manifest</span>.permission.CAMERA)</span>
+<span class="ln">            == <span class="hljs-type">PackageManager</span>.PERMISSION_GRANTED) {</span>
+<span class="ln">        <span class="hljs-title function_">abrirCamara</span>();                                         <span class="hljs-comment">// ya lo tenía</span></span>
+<span class="ln">    } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (<span class="hljs-title function_">shouldShowRequestPermissionRationale</span>(<span class="hljs-type">Manifest</span>.permission.CAMERA)) {</span>
+<span class="ln">        <span class="hljs-keyword">new</span> <span class="hljs-type">AlertDialog</span>.<span class="hljs-title function_">Builder</span>(<span class="hljs-keyword">this</span>)                          <span class="hljs-comment">// lo rechazó antes: explica por qué</span></span>
+<span class="ln">                .<span class="hljs-title function_">setMessage</span>(<span class="hljs-string">"La cámara se usa para la foto de perfil"</span>)</span>
+<span class="ln">                .<span class="hljs-title function_">setPositiveButton</span>(<span class="hljs-string">"Entendido"</span>, (d, w) -&gt; pedirPermiso.<span class="hljs-title function_">launch</span>(<span class="hljs-type">Manifest</span>.permission.CAMERA))</span>
+<span class="ln">                .<span class="hljs-title function_">show</span>();</span>
+<span class="ln">    } <span class="hljs-keyword">else</span> {</span>
+<span class="ln">        pedirPermiso.<span class="hljs-title function_">launch</span>(<span class="hljs-type">Manifest</span>.permission.CAMERA);       <span class="hljs-comment">// diálogo del sistema</span></span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre>
+</figure>
+<p>Para varios a la vez, usa <code>ActivityResultContracts.RequestMultiplePermissions()</code>. Lanzas un <code>String[]</code> y recibes un <code>Map&lt;String, Boolean&gt;</code>. Guía oficial: <em>developer.android.com/training/permissions/requesting</em>.</p>
+<aside class="note err"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20Z"/><path d="M12 10v5M12 18v.5"/></svg><b>Si el usuario lo deniega dos veces</b><p>Android ya no vuelve a mostrar el diálogo y <code>launch()</code> devuelve <code>false</code> sin preguntar. Explícalo y ofrece abrir los ajustes de la app (<code>Settings.ACTION_APPLICATION_DETAILS_SETTINGS</code>). La app no debe cerrarse: debe seguir funcionando sin esa parte.</p></aside>
+<h3 id="sensores" data-k="SensorManager onSensorChanged registerListener unregisterListener giroscopio luz proximidad">Sensores</h3>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Miden</th><th scope="col">Constantes <code>Sensor.TYPE_…</code></th></tr></thead>
+<tbody>
+<tr><td>Movimiento</td><td>Aceleración y rotación en 3 ejes</td><td><code>ACCELEROMETER</code>, <code>GRAVITY</code>, <code>GYROSCOPE</code>, <code>ROTATION_VECTOR</code></td></tr>
+<tr><td>Ambientales</td><td>Temperatura, presión, luz, humedad</td><td><code>AMBIENT_TEMPERATURE</code>, <code>PRESSURE</code>, <code>LIGHT</code> (lux), <code>RELATIVE_HUMIDITY</code></td></tr>
+<tr><td>Posición</td><td>Orientación y campo magnético</td><td><code>MAGNETIC_FIELD</code>, <code>PROXIMITY</code> (cm)</td></tr>
+</tbody>
+</table>
+</div>
+<div class="ficha">
+<p class="ficha-t">Clases</p>
+<dl>
+<dt><code>SensorManager</code></dt><dd>Da acceso a los sensores: <code>getDefaultSensor(tipo)</code>, <code>getSensorList(Sensor.TYPE_ALL)</code>.</dd>
+<dt><code>Sensor</code></dt><dd>Un sensor concreto y sus capacidades (nombre, rango, consumo).</dd>
+<dt><code>SensorEvent</code></dt><dd>Lectura en bruto: <code>event.values[]</code> (x, y, z…).</dd>
+<dt><code>SensorEventListener</code></dt><dd><code>onSensorChanged()</code> (nuevo valor) y <code>onAccuracyChanged()</code> (cambia la precisión).</dd>
+</dl>
+</div>
+<p>Ejemplo de referencia: muestra el acelerómetro y solo escucha mientras la pantalla está visible.</p>
+<figure class="snippet is-file">
+  <figcaption><span class="lang programacion">Java</span><span class="fname">MainActivity.java</span><span class="kind k-file">Archivo completo</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-type">MainActivity</span> <span class="hljs-keyword">extends</span> <span class="hljs-type">AppCompatActivity</span> <span class="hljs-keyword">implements</span> <span class="hljs-type">SensorEventListener</span> {</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-keyword">private</span> <span class="hljs-type">SensorManager</span> sensorManager;</span>
+<span class="ln">    <span class="hljs-keyword">private</span> <span class="hljs-type">Sensor</span> acelerometro;</span>
+<span class="ln">    <span class="hljs-keyword">private</span> <span class="hljs-type">TextView</span> tvValores;</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-meta">@Override</span></span>
+<span class="ln">    <span class="hljs-keyword">protected</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">onCreate</span>(<span class="hljs-type">Bundle</span> savedInstanceState) {</span>
+<span class="ln">        <span class="hljs-keyword">super</span>.<span class="hljs-title function_">onCreate</span>(savedInstanceState);</span>
+<span class="ln">        <span class="hljs-title function_">setContentView</span>(R.layout.activity_main);</span>
+<span class="ln">        tvValores = <span class="hljs-title function_">findViewById</span>(R.id.tvValores);</span>
+<span class="ln"></span>
+<span class="ln">        sensorManager = (<span class="hljs-type">SensorManager</span>) <span class="hljs-title function_">getSystemService</span>(<span class="hljs-type">Context</span>.SENSOR_SERVICE);</span>
+<span class="ln">        acelerometro = sensorManager.<span class="hljs-title function_">getDefaultSensor</span>(<span class="hljs-type">Sensor</span>.TYPE_ACCELEROMETER);</span>
+<span class="ln">        <span class="hljs-keyword">if</span> (acelerometro == <span class="hljs-literal">null</span>) {</span>
+<span class="ln">            tvValores.<span class="hljs-title function_">setText</span>(<span class="hljs-string">"Este dispositivo no tiene acelerómetro"</span>);</span>
+<span class="ln">        }</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-meta">@Override</span></span>
+<span class="ln">    <span class="hljs-keyword">protected</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">onResume</span>() {</span>
+<span class="ln">        <span class="hljs-keyword">super</span>.<span class="hljs-title function_">onResume</span>();</span>
+<span class="ln">        <span class="hljs-keyword">if</span> (acelerometro != <span class="hljs-literal">null</span>) {</span>
+<span class="ln">            sensorManager.<span class="hljs-title function_">registerListener</span>(<span class="hljs-keyword">this</span>, acelerometro, <span class="hljs-type">SensorManager</span>.SENSOR_DELAY_NORMAL);</span>
+<span class="ln">        }</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-meta">@Override</span></span>
+<span class="ln">    <span class="hljs-keyword">protected</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">onPause</span>() {</span>
+<span class="ln">        <span class="hljs-keyword">super</span>.<span class="hljs-title function_">onPause</span>();</span>
+<span class="ln">        sensorManager.<span class="hljs-title function_">unregisterListener</span>(<span class="hljs-keyword">this</span>);          <span class="hljs-comment">// si no, sigue leyendo y gasta batería</span></span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-meta">@Override</span></span>
+<span class="ln">    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">onSensorChanged</span>(<span class="hljs-type">SensorEvent</span> event) {</span>
+<span class="ln">        <span class="hljs-keyword">float</span> x = event.values[<span class="hljs-number">0</span>], y = event.values[<span class="hljs-number">1</span>], z = event.values[<span class="hljs-number">2</span>];</span>
+<span class="ln">        tvValores.<span class="hljs-title function_">setText</span>(<span class="hljs-type">String</span>.<span class="hljs-title function_">format</span>(<span class="hljs-type">Locale</span>.<span class="hljs-title function_">getDefault</span>(), <span class="hljs-string">"x=%.2f  y=%.2f  z=%.2f"</span>, x, y, z));</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-meta">@Override</span></span>
+<span class="ln">    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">onAccuracyChanged</span>(<span class="hljs-type">Sensor</span> sensor, <span class="hljs-keyword">int</span> accuracy) { }</span>
+<span class="ln">}</span></code></pre>
+</figure>
+<aside class="note go"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M13 8l4 4-4 4"/></svg><b>Probar en el emulador</b><p><em>Extended controls (⋯) › Virtual sensors</em>: mueve el móvil virtual o cambia la luz y la proximidad. Documentación: <em>developer.android.com/develop/sensors-and-location/sensors/sensors_overview</em>.</p></aside>
+<h3 id="multimedia" data-k="MediaPlayer sonido musica res/raw play pause">Multimedia: reproducir audio</h3>
+<div class="ficha">
+<p class="ficha-t">Clases</p>
+<dl>
+<dt><code>MediaPlayer</code></dt><dd>Reproduce audio y vídeo; <code>MediaController</code> pone los controles.</dd>
+<dt><code>VideoView</code></dt><dd>Vista que muestra un vídeo.</dd>
+<dt><code>MediaRecorder</code></dt><dd>Graba audio.</dd>
+<dt><code>AudioManager</code> / <code>VolumeShaper</code></dt><dd>Fuentes, salida y volumen / fundidos de volumen.</dd>
+</dl>
+</div>
+<p>Los ficheros de la app van en <code>res/raw/</code>: nombre en minúsculas, sin espacios ni guiones. Ejemplo de referencia:</p>
+<figure class="snippet">
+  <figcaption><span class="lang programacion">Java</span><span class="fname">MainActivity.java</span><span class="kind k-frag">Fragmento</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-keyword">private</span> <span class="hljs-type">MediaPlayer</span> player;</span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-comment">// en onCreate</span></span>
+<span class="ln">btnPlay.<span class="hljs-title function_">setOnClickListener</span>(v -&gt; {</span>
+<span class="ln">    <span class="hljs-keyword">if</span> (player == <span class="hljs-literal">null</span>) {</span>
+<span class="ln">        player = <span class="hljs-type">MediaPlayer</span>.<span class="hljs-title function_">create</span>(<span class="hljs-keyword">this</span>, R.raw.cancion);      <span class="hljs-comment">// res/raw/cancion.mp3</span></span>
+<span class="ln">        player.<span class="hljs-title function_">setOnCompletionListener</span>(mp -&gt; <span class="hljs-title function_">liberar</span>());</span>
+<span class="ln">    }</span>
+<span class="ln">    player.<span class="hljs-title function_">start</span>();</span>
+<span class="ln">});</span>
+<span class="ln">btnPausa.<span class="hljs-title function_">setOnClickListener</span>(v -&gt; {</span>
+<span class="ln">    <span class="hljs-keyword">if</span> (player != <span class="hljs-literal">null</span> &amp;&amp; player.<span class="hljs-title function_">isPlaying</span>()) player.<span class="hljs-title function_">pause</span>();</span>
+<span class="ln">});</span>
+<span class="ln">btnStop.<span class="hljs-title function_">setOnClickListener</span>(v -&gt; <span class="hljs-title function_">liberar</span>());</span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">liberar</span>() {</span>
+<span class="ln">    <span class="hljs-keyword">if</span> (player != <span class="hljs-literal">null</span>) {</span>
+<span class="ln">        player.<span class="hljs-title function_">release</span>();                                       <span class="hljs-comment">// libera el decodificador</span></span>
+<span class="ln">        player = <span class="hljs-literal">null</span>;</span>
+<span class="ln">    }</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-meta">@Override</span></span>
+<span class="ln"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">onStop</span>() {</span>
+<span class="ln">    <span class="hljs-keyword">super</span>.<span class="hljs-title function_">onStop</span>();</span>
+<span class="ln">    <span class="hljs-title function_">liberar</span>();</span>
+<span class="ln">}</span></code></pre>
+</figure>
+<figure class="snippet">
+  <figcaption><span class="lang programacion">Java</span><span class="fname">MainActivity.java</span><span class="kind k-frag">Fragmento</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-comment">// Volumen de la música con el control del sistema en pantalla</span></span>
+<span class="ln"><span class="hljs-type">AudioManager</span> am = <span class="hljs-title function_">getSystemService</span>(<span class="hljs-type">AudioManager</span>.<span class="hljs-keyword">class</span>);</span>
+<span class="ln">am.<span class="hljs-title function_">adjustStreamVolume</span>(<span class="hljs-type">AudioManager</span>.STREAM_MUSIC, <span class="hljs-type">AudioManager</span>.ADJUST_RAISE, <span class="hljs-type">AudioManager</span>.FLAG_SHOW_UI);</span></code></pre>
+</figure>
+<h4 id="multimedia-video" data-k="VideoView MediaController ver video">Reproducir un vídeo</h4>
+<figure class="snippet">
+  <figcaption><span class="lang marcado">XML</span><span class="fname">res/layout/activity_video.xml</span><span class="kind k-frag">Fragmento</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-tag">&lt;</span><span class="hljs-name">VideoView</span></span>
+<span class="ln">    <span class="hljs-attr">android:id</span>=<span class="hljs-string">"@+id/video"</span></span>
+<span class="ln">    <span class="hljs-attr">android:layout_width</span>=<span class="hljs-string">"match_parent"</span></span>
+<span class="ln">    <span class="hljs-attr">android:layout_height</span>=<span class="hljs-string">"wrap_content"</span> <span class="hljs-tag">/&gt;</span></span></code></pre>
+</figure>
+<figure class="snippet">
+  <figcaption><span class="lang programacion">Java</span><span class="fname">VideoActivity.java</span><span class="kind k-frag">Fragmento</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-type">VideoView</span> video = <span class="hljs-title function_">findViewById</span>(R.id.video);</span>
+<span class="ln">video.<span class="hljs-title function_">setVideoURI</span>(<span class="hljs-type">Uri</span>.<span class="hljs-title function_">parse</span>(<span class="hljs-string">"android.resource://"</span> + <span class="hljs-title function_">getPackageName</span>() + <span class="hljs-string">"/"</span> + R.raw.video));</span>
+<span class="ln"><span class="hljs-comment">// o en línea: video.setVideoURI(Uri.parse("https://…/video.mp4"));   (necesita INTERNET)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-type">MediaController</span> controles = <span class="hljs-keyword">new</span> <span class="hljs-title function_">MediaController</span>(<span class="hljs-keyword">this</span>);</span>
+<span class="ln">controles.<span class="hljs-title function_">setAnchorView</span>(video);</span>
+<span class="ln">video.<span class="hljs-title function_">setMediaController</span>(controles);                    <span class="hljs-comment">// play/pausa/barra al tocar el vídeo</span></span>
+<span class="ln">video.<span class="hljs-title function_">setOnPreparedListener</span>(mp -&gt; video.<span class="hljs-title function_">start</span>());</span></code></pre>
+</figure>
+<h4 id="multimedia-grabar" data-k="MediaRecorder RECORD_AUDIO microfono grabar">Grabar audio</h4>
+<p>Necesita el permiso <code>RECORD_AUDIO</code> <a href="#permisos-ejecucion">pedido en ejecución</a>. Ejemplo de referencia:</p>
+<figure class="snippet">
+  <figcaption><span class="lang programacion">Java</span><span class="fname">MainActivity.java</span><span class="kind k-frag">Fragmento</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-keyword">private</span> <span class="hljs-type">MediaRecorder</span> grabadora;</span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">empezarGrabacion</span>() {</span>
+<span class="ln">    grabadora = <span class="hljs-type">Build</span>.VERSION.SDK_INT &gt;= <span class="hljs-type">Build</span>.VERSION_CODES.S</span>
+<span class="ln">            ? <span class="hljs-keyword">new</span> <span class="hljs-title function_">MediaRecorder</span>(<span class="hljs-keyword">this</span>) : <span class="hljs-keyword">new</span> <span class="hljs-title function_">MediaRecorder</span>();</span>
+<span class="ln">    grabadora.<span class="hljs-title function_">setAudioSource</span>(<span class="hljs-type">MediaRecorder</span>.<span class="hljs-type">AudioSource</span>.MIC);</span>
+<span class="ln">    grabadora.<span class="hljs-title function_">setOutputFormat</span>(<span class="hljs-type">MediaRecorder</span>.<span class="hljs-type">OutputFormat</span>.MPEG_4);</span>
+<span class="ln">    grabadora.<span class="hljs-title function_">setAudioEncoder</span>(<span class="hljs-type">MediaRecorder</span>.<span class="hljs-type">AudioEncoder</span>.AAC);</span>
+<span class="ln">    grabadora.<span class="hljs-title function_">setOutputFile</span>(<span class="hljs-keyword">new</span> <span class="hljs-title function_">File</span>(<span class="hljs-title function_">getFilesDir</span>(), <span class="hljs-string">"nota.m4a"</span>).<span class="hljs-title function_">getAbsolutePath</span>());</span>
+<span class="ln">    <span class="hljs-keyword">try</span> {</span>
+<span class="ln">        grabadora.<span class="hljs-title function_">prepare</span>();</span>
+<span class="ln">        grabadora.<span class="hljs-title function_">start</span>();</span>
+<span class="ln">    } <span class="hljs-keyword">catch</span> (<span class="hljs-type">IOException</span> e) {</span>
+<span class="ln">        <span class="hljs-type">Log</span>.<span class="hljs-title function_">e</span>(<span class="hljs-string">"Grabar"</span>, <span class="hljs-string">"No se pudo preparar"</span>, e);</span>
+<span class="ln">    }</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">pararGrabacion</span>() {</span>
+<span class="ln">    grabadora.<span class="hljs-title function_">stop</span>();</span>
+<span class="ln">    grabadora.<span class="hljs-title function_">release</span>();</span>
+<span class="ln">    grabadora = <span class="hljs-literal">null</span>;</span>
+<span class="ln">}</span></code></pre>
 </figure>
 </section>
 

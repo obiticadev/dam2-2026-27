@@ -15,3 +15,5 @@ Ruling: capturas con transform en lugar de scroll — chrome-headless-shell pint
 - Bloque 5 (Almacenamiento): completo — probar.py 59/59; regresión «la lista no se actualiza» → room corregida con data-k en actualizar-lista.
 - Bloque 6 (Fragmentos y navegación): completo — probar.py 78/78 tras data-k en 3 apartados («pasar datos a otra actividad» se iba a argumentos de fragmento). Validador: 1 ERROR pendiente (#permisos-ejecucion, llega en bloque 7).
 Ruling: el usuario pide commit + push por bloque desde ahora; el primero agrupa bloques 0–6. Solo se versiona temario/UT03 (chuleta, plan, diseño, registro); recursos/UT03 y la plantilla quedan fuera porque no son de este trabajo. Push directo a main, como el historial del repo — coste: revertir si se quería rama.
+- Bloque 7 (Permisos, sensores, multimedia): completo — probar.py 89/89 a la primera; validador 0 errores, 0 avisos.
+Ruling: el usuario pide subir todo el repo local en cada commit (git add -A). Revisado antes: sin .env, claves ni ficheros >5 MB (recursos/UT03 ocupa 6,7 MB) — coste: si hubiera algo privado en recursos, quedaría publicado.

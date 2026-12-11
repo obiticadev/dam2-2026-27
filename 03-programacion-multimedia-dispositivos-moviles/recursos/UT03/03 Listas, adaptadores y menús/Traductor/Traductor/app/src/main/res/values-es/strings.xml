@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Traductor</string>
+    <string name="Hola">Hola</string>
+    <string name="Adios">Adios</string>
+    <string name="Español">Español</string>
+    <string name="Registro">Registro</string>
+    <string name="Ingles">Ingles</string>
+</resources>
