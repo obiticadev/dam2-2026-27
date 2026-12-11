@@ -20,3 +20,10 @@ Ruling: el usuario pide subir todo el repo local en cada commit (git add -A). Re
 - Bloque 8 (Web services + receta del examen): completo — probar.py 102/102; validador 0/0.
 Ruling: la consulta «retrofit» abre «3. Cliente con URL configurable» y no «Retrofit paso a paso»: la regla RANK.CHILD de la plantilla deja que un hijo sustituya al padre y todos los pasos nombran Retrofit. No se toca RANK (global) por un caso — coste: el lector ve primero el paso 3 y tiene los demás en la lista.
 - Bloque 9 (Ejercicios → receta, formulario de registro): completo — probar.py 107/107; validador 0/0. RED: 4 de 5 consultas fallaban antes.
+
+## Revisión final (revisor independiente)
+Veredicto: lista con correcciones; 0 críticos, 6 importantes, 9 menores.
+- Final: corregidos los 6 importantes — pila del esqueleto del examen (popBackStack antes de secciones sin apilar); Room: «sube version» ahora exige fallbackToDestructiveMigration; orden real de onSaveInstanceState (después de onStop en targetSdk 28+); código de referencia reetiquetado de «Archivo completo» a «Fragmento» (solo quedan como archivo 8 ficheros de clase) y XML estático de fragmentos marcado como referencia; añadidos «La lista de contactos montada» y «El detalle del contacto montado»; URL por defecto única (jsonplaceholder) y ApiClient tolera «host:puerto» y URLs mal escritas.
+- Final: corregidos menores — launch() es void (lo recibe el callback), finishOnTaskLaunch, comentario de bias, tvMensaje declarado, listFiles dentro de if (dir != null), XML del ListView marcado como referencia, nota de insets en el Drawer, nota de imports que confunden, aviso de json-server v1, resaltado de etiquetas XML con guion (test_xml_etiqueta_con_guion RED→GREEN).
+- Pruebas: 4 consultas nuevas RED→GREEN; regresión «gestor de contactos examen» corregida con data-k. Suite: test_build 10/10, probar.py 111/111, validador 0 errores 0 avisos.
+Ruling: el aviso de json-server v1 se basa en un recuerdo no verificado del revisor; se deja como «si da 404, instala 0.17.4» en vez de afirmarlo — coste: nota innecesaria si v1 funciona con ids numéricos.
