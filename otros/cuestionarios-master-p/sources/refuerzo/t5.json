@@ -1,0 +1,651 @@
+{
+  "id": "t5",
+  "title": "T5 · Informe y divulgación de resultados",
+  "pdf": "2026 Invest Educativa -  Tema 5 AV.pdf",
+  "pageCount": 18,
+  "coverage": [
+    {
+      "topic": "Trazabilidad y evaluación del informe",
+      "existing": "Daypo define la función del informe y enumera sus propósitos y componentes metodológicos.",
+      "reinforcement": "Distinguir entre describir decisiones y justificarlas; detectar información insuficiente sobre selección, variables, obtención y análisis de datos."
+    },
+    {
+      "topic": "Articulación del documento",
+      "existing": "Daypo identifica IMRyD, la sección preliminar y la diferencia entre resultados y discusión.",
+      "reinforcement": "Relacionar título, justificación, problema, objetivos, método y conclusiones; reconocer los componentes obligatorios y opcionales de la introducción."
+    },
+    {
+      "topic": "Interpretación y alcance",
+      "existing": "Daypo pregunta por hipótesis, honestidad, limitaciones y opiniones sin respaldo.",
+      "reinforcement": "Separar evidencias de decisiones propuestas, contrastar resultados con el marco teórico y explicitar preguntas abiertas sin presentarlas como respuestas."
+    },
+    {
+      "topic": "Revisión de la redacción",
+      "existing": "Daypo enumera precisión, objetividad y errores frecuentes de estilo.",
+      "reinforcement": "Revisar términos inconsistentes, vaguedades, oraciones enrevesadas y atribuciones bibliográficas sin imponer reglas de estilo no desarrolladas en el tema."
+    },
+    {
+      "topic": "Adecuación de la comunicación",
+      "existing": "Daypo define tipos de informe y reconoce canales y formatos divulgativos.",
+      "reinforcement": "Combinar productos para diferentes públicos, adaptar una memoria a una revista y seleccionar aportaciones clave conservando el alcance de las evidencias."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t5-a",
+      "title": "T5 · Refuerzo A · Conexiones y criterios de calidad",
+      "route": "investigacion/refuerzo/t5-a",
+      "mode": "conceptos",
+      "questions": [
+        {
+          "id": "mp-ref-t5-a-01",
+          "type": "0",
+          "question": "¿Qué relación debe existir entre la descripción de una decisión metodológica y su justificación en el informe?",
+          "answers": [
+            "La descripción debe reservarse para los anexos y la justificación sustituirla en el texto.",
+            "Deben permitir conocer tanto la actuación realizada como las razones de haberla elegido.",
+            "La justificación debe centrarse en la utilidad del resultado, sin revisar la decisión adoptada.",
+            "Deben explicar únicamente las decisiones que produjeron resultados favorables."
+          ],
+          "key": "1211",
+          "explanation": "El informe documenta qué se hizo y por qué, además de mostrar cómo se recogieron y analizaron los datos. Justificar una decisión por el atractivo de su resultado no explica las razones de haber escogido ese procedimiento.",
+          "pages": [4],
+          "topic": "Documentación y justificación"
+        },
+        {
+          "id": "mp-ref-t5-a-02",
+          "type": "0",
+          "question": "¿Qué criterio permite distinguir una justificación educativa de una mera presentación del tema?",
+          "answers": [
+            "La justificación anticipa el orden de las secciones; la presentación expone las conclusiones.",
+            "La justificación enumera los instrumentos; la presentación describe las variables.",
+            "La justificación resume la muestra; la presentación desarrolla las técnicas de análisis.",
+            "La justificación explica la relevancia educativa; la presentación sitúa el tema y su contexto."
+          ],
+          "key": "1112",
+          "explanation": "La introducción debe incorporar tema y contexto, pero también explicar la relevancia educativa de investigar ese problema. Anticipar las partes del informe cumple otra función de la introducción y no sustituye esa justificación.",
+          "pages": [10],
+          "topic": "Justificación y contexto"
+        },
+        {
+          "id": "mp-ref-t5-a-03",
+          "type": "0",
+          "question": "Al revisar una introducción, ¿qué criterio respeta la distinción que hace el tema entre contenidos necesarios y posibles?",
+          "answers": [
+            "Comprobar tema, contexto, justificación, problema y avance del informe, sin exigir que los objetivos aparezcan allí.",
+            "Exigir preguntas e hipótesis en la introducción, aunque el problema se explique más adelante.",
+            "Aceptar solo el tema y el contexto cuando los objetivos se desarrollen en un apartado independiente.",
+            "Sustituir el avance del informe por la descripción de instrumentos si aparecen hipótesis."
+          ],
+          "key": "2111",
+          "explanation": "El tema distingue lo que la introducción debe incluir de lo que puede incluir: preguntas, hipótesis y objetivos pertenecen a este segundo grupo. Que los objetivos no figuren en ella no autoriza a prescindir de la justificación o del problema de investigación.",
+          "pages": [10],
+          "topic": "Contenido necesario y opcional"
+        },
+        {
+          "id": "mp-ref-t5-a-04",
+          "type": "0",
+          "question": "¿Cómo se relacionan la flexibilidad estructural del informe y la posibilidad de evaluar el estudio?",
+          "answers": [
+            "La flexibilidad permite eliminar la explicación del método si se amplía la discusión.",
+            "La evaluación exige reproducir siempre el mismo índice, con independencia del destinatario.",
+            "Puede variar la organización, pero debe mantenerse la información que permite comprender y evaluar las etapas.",
+            "La organización puede decidirse por razones estéticas, aunque se pierda la relación entre apartados."
+          ],
+          "key": "1121",
+          "explanation": "El material afirma que no hay una única estructura válida y, a la vez, exige dar cuenta de las etapas del estudio. La flexibilidad organizativa no equivale a prescindir de información necesaria para su evaluación.",
+          "pages": [2, 8],
+          "topic": "Flexibilidad y suficiencia"
+        },
+        {
+          "id": "mp-ref-t5-a-05",
+          "type": "0",
+          "question": "¿Por qué indicar únicamente el número de participantes deja incompleta la información sobre la muestra?",
+          "answers": [
+            "Porque el número debe reemplazarse por una valoración de la relevancia educativa.",
+            "Porque el número corresponde a la introducción y no puede aparecer en el método.",
+            "Porque también deben explicarse sus características y el procedimiento de selección.",
+            "Porque el número basta para el método, pero debe repetirse en cada conclusión."
+          ],
+          "key": "1121",
+          "explanation": "La descripción de la muestra comprende características, tamaño y método de selección. Un tamaño concreto informa de cuántas personas participaron, pero no de quiénes eran ni de cómo llegaron a formar parte del estudio.",
+          "pages": [11],
+          "topic": "Descripción de la muestra"
+        },
+        {
+          "id": "mp-ref-t5-a-06",
+          "type": "0",
+          "question": "¿Qué distinción evita confundir la obtención de información con su análisis?",
+          "answers": [
+            "Explicar con qué y cómo se recogieron los datos, y después qué técnicas se emplearon para examinarlos.",
+            "Explicar primero las conclusiones y considerar que estas describen también la recogida.",
+            "Nombrar el instrumento y asumir que su denominación identifica cualquier técnica analítica.",
+            "Indicar el enfoque y considerar innecesario distinguir procedimientos e interpretación."
+          ],
+          "key": "2111",
+          "explanation": "El método incluye instrumentos y procedimientos de obtención de información, además de técnicas de análisis. Nombrar un cuestionario no aclara por sí solo cómo se examinaron las respuestas obtenidas.",
+          "pages": [11],
+          "topic": "Obtención y análisis"
+        },
+        {
+          "id": "mp-ref-t5-a-07",
+          "type": "0",
+          "question": "¿Qué aporta definir las variables además de nombrarlas?",
+          "answers": [
+            "Permite reemplazar la descripción de los instrumentos por términos más especializados.",
+            "Permite presentar como equivalentes conceptos relacionados sin aclarar sus diferencias.",
+            "Permite trasladar la explicación del análisis al título del informe.",
+            "Aclara qué significa cada término en el estudio y facilita comprender qué se examinó."
+          ],
+          "key": "1112",
+          "explanation": "El método debe presentar las variables definidas y la redacción requiere precisión terminológica. Una lista de etiquetas no aclara necesariamente qué significa cada una ni autoriza a tratar como iguales conceptos próximos.",
+          "pages": [11, 13],
+          "topic": "Variables y precisión"
+        },
+        {
+          "id": "mp-ref-t5-a-08",
+          "type": "0",
+          "question": "¿Qué criterio conecta una tabla sintética con una presentación completa y precisa de resultados?",
+          "answers": [
+            "Que la tabla reduzca los datos hasta conservar solo los que apoyan la interpretación preferida.",
+            "Que sintetice la información relevante sin sustituir la explicación necesaria para entenderla.",
+            "Que la tabla sustituya el análisis y permita extraer conclusiones sin explicar su significado.",
+            "Que incluya más categorías aunque estas no se definan en ninguna parte del documento."
+          ],
+          "key": "1211",
+          "explanation": "Las tablas y gráficas son recursos para sintetizar datos dentro de una presentación completa y precisa. La síntesis no justifica seleccionar únicamente resultados favorables ni dejar sin explicar las categorías utilizadas.",
+          "pages": [12],
+          "topic": "Síntesis de resultados"
+        },
+        {
+          "id": "mp-ref-t5-a-09",
+          "type": "0",
+          "question": "¿Qué relación entre hipótesis y resultados debe quedar explícita cuando se han formulado hipótesis?",
+          "answers": [
+            "La valoración de si se aceptan debe relacionarse con los datos presentados y su interpretación.",
+            "La aceptación debe mantenerse si la hipótesis justificaba inicialmente la relevancia del estudio.",
+            "La valoración debe depender de cuántas referencias respaldaban la expectativa inicial.",
+            "La aceptación debe decidirse por la utilidad que tendría aplicar la intervención estudiada."
+          ],
+          "key": "2111",
+          "explanation": "Resultados y discusión deben indicar si se aceptan o no las hipótesis dentro de una exposición honesta de los datos. La relevancia de una expectativa o la utilidad deseada de una intervención no sustituyen ese contraste.",
+          "pages": [12],
+          "topic": "Hipótesis y evidencia"
+        },
+        {
+          "id": "mp-ref-t5-a-10",
+          "type": "0",
+          "question": "¿Cuándo la conexión con el marco teórico contribuye realmente a la discusión?",
+          "answers": [
+            "Cuando se repite la revisión bibliográfica sin mencionar los hallazgos del propio estudio.",
+            "Cuando se ordenan las referencias según su extensión para justificar la conclusión.",
+            "Cuando se reemplazan los datos propios por las conclusiones de investigaciones anteriores.",
+            "Cuando se interpreta qué significan los hallazgos al ponerlos en relación con otros estudios."
+          ],
+          "key": "1112",
+          "explanation": "La discusión interpreta el significado de los resultados y los compara con los de otros estudios. Repetir bibliografía sin relacionarla con los hallazgos propios amplía el texto, pero no cumple esa función interpretativa.",
+          "pages": [8, 12],
+          "topic": "Discusión y marco teórico"
+        },
+        {
+          "id": "mp-ref-t5-a-11",
+          "type": "0",
+          "question": "¿Qué diferencia una implicación educativa de un resultado observado?",
+          "answers": [
+            "La implicación describe el procedimiento de recogida; el resultado justifica el contexto.",
+            "La implicación plantea el significado o posible uso educativo de lo hallado; el resultado expone los datos obtenidos.",
+            "La implicación confirma el éxito de la aplicación futura; el resultado recoge las expectativas iniciales.",
+            "La implicación sustituye los datos de la muestra; el resultado recoge las preferencias del equipo."
+          ],
+          "key": "1211",
+          "explanation": "El informe puede servir de base para propuestas didácticas y debe tratar las implicaciones educativas de los resultados. Una posible aplicación deriva de la interpretación, pero no equivale a haber observado ya el éxito de esa aplicación.",
+          "pages": [4, 12],
+          "topic": "Evidencias e implicaciones"
+        },
+        {
+          "id": "mp-ref-t5-a-12",
+          "type": "0",
+          "question": "¿Qué tratamiento de las preguntas nuevas conserva la honestidad de la discusión?",
+          "answers": [
+            "Presentarlas como objetivos ya resueltos para mantener la continuidad del informe.",
+            "Integrarlas entre los resultados sin distinguir su origen ni su grado de respuesta.",
+            "Separar lo que el estudio ha respondido de los interrogantes que sus hallazgos abren.",
+            "Retirarlas del documento porque cualquier pregunta nueva indica un fallo de redacción."
+          ],
+          "key": "1121",
+          "explanation": "La discusión debe expresar claramente las preguntas respondidas y las nuevas que se han planteado. Identificar un interrogante surgido del análisis es informativo, pero no permite presentarlo como un hallazgo ya demostrado.",
+          "pages": [12],
+          "topic": "Preguntas abiertas"
+        },
+        {
+          "id": "mp-ref-t5-a-13",
+          "type": "0",
+          "question": "¿Qué relación entre concisión y claridad se ajusta a los principios de redacción del tema?",
+          "answers": [
+            "La concisión exige eliminar las definiciones incluso cuando los términos resultan ambiguos.",
+            "La claridad se consigue añadiendo explicaciones repetidas aunque no aporten información.",
+            "La concisión exige comprimir todas las relaciones del argumento en una sola oración.",
+            "La economía del lenguaje debe reducir redundancias sin perder información necesaria para comprender."
+          ],
+          "key": "1112",
+          "explanation": "Concisión significa economía del lenguaje y se combina con claridad y precisión. Acortar suprimiendo una definición imprescindible o acumulando todo en una oración enrevesada perjudica esos otros principios.",
+          "pages": [14],
+          "topic": "Concisión y claridad"
+        },
+        {
+          "id": "mp-ref-t5-a-14",
+          "type": "0",
+          "question": "Un informe alterna «satisfacción» y «aprendizaje» como si fueran una misma variable. ¿Qué revisión es prioritaria?",
+          "answers": [
+            "Sustituir ambos términos por sinónimos distintos en cada apartado para evitar repeticiones.",
+            "Definir los conceptos y emplear cada denominación de forma consistente con lo investigado.",
+            "Mantener la alternancia si el texto suena más fluido y los lectores conocen el contexto.",
+            "Conservar el término más favorable en las conclusiones y el otro en la descripción del método."
+          ],
+          "key": "1211",
+          "explanation": "La precisión terminológica requiere significados definidos, no una variación léxica que confunda variables. La fluidez del texto no compensa tratar como equivalentes dos conceptos distintos sin justificación.",
+          "pages": [11, 13, 14],
+          "topic": "Consistencia terminológica"
+        },
+        {
+          "id": "mp-ref-t5-a-15",
+          "type": "0",
+          "question": "¿Qué función cumplen las citas bibliográficas frente a una afirmación atribuida a investigaciones previas?",
+          "answers": [
+            "Permiten tratar la afirmación ajena como resultado propio si coincide con la conclusión.",
+            "Sustituyen la necesidad de explicar el procedimiento usado en el estudio actual.",
+            "Permiten identificar el respaldo bibliográfico de la afirmación en lugar de dejarla sin atribución.",
+            "Garantizan por sí mismas que la muestra propia representa cualquier contexto educativo."
+          ],
+          "key": "1121",
+          "explanation": "El tema señala la ausencia de citas bibliográficas como un error frecuente y exige una comunicación verificable. Atribuir una afirmación a su fuente no demuestra por sí solo que los resultados propios sean aplicables a otros contextos.",
+          "pages": [2, 14],
+          "topic": "Atribución y verificabilidad"
+        },
+        {
+          "id": "mp-ref-t5-a-16",
+          "type": "0",
+          "question": "¿Qué criterio debe prevalecer al elegir el título frente al deseo de destacar el atractivo del estudio?",
+          "answers": [
+            "Que refleje fielmente lo investigado, sin prometer efectos o alcances que el estudio no examinó.",
+            "Que anuncie la aplicación más ambiciosa, aunque esta solo aparezca como posibilidad futura.",
+            "Que anticipe una conclusión favorable para facilitar la difusión posterior.",
+            "Que abarque todo el sector profesional aunque la investigación trate un único contexto."
+          ],
+          "key": "2111",
+          "explanation": "El título debe reflejar el contenido de la investigación con la mayor fidelidad posible. Un uso futuro sugerente puede interesar al lector, pero no debe confundirse con el alcance efectivamente investigado.",
+          "pages": [9],
+          "topic": "Fidelidad del título"
+        },
+        {
+          "id": "mp-ref-t5-a-17",
+          "type": "0",
+          "question": "¿Qué criterio permite combinar un informe extenso y varios productos de difusión sin tratarlos como investigaciones distintas?",
+          "answers": [
+            "Asignar a cada producto una conclusión diferente según lo que prefiera su público.",
+            "Adaptar lenguaje, extensión y aportaciones destacadas manteniendo el respaldo y alcance de los hallazgos.",
+            "Reemplazar las limitaciones por recomendaciones cuando el formato sea visual o breve.",
+            "Conservar todo el detalle técnico en cada producto para evitar cualquier selección."
+          ],
+          "key": "1211",
+          "explanation": "Las buenas prácticas de difusión incluyen adaptar el lenguaje, sintetizar las aportaciones clave y ser transparente con las limitaciones. Seleccionar contenido para otro público no equivale a cambiar la conclusión ni a reproducir todo el informe.",
+          "pages": [16, 17],
+          "topic": "Adaptación entre productos"
+        },
+        {
+          "id": "mp-ref-t5-a-18",
+          "type": "0",
+          "question": "Al convertir parte de una memoria en artículo, ¿qué relación entre selección de contenido y evaluación externa recoge el tema?",
+          "answers": [
+            "La selección de una parte de la memoria evita la revisión por pares del artículo.",
+            "La revisión por pares obliga a publicar íntegra la memoria sin cambiar su organización.",
+            "El artículo puede ser una versión abreviada o segmentada, adaptada a la revista y sometida a revisión por pares.",
+            "La adaptación a la revista convierte los resultados seleccionados en un informe exclusivamente divulgativo."
+          ],
+          "key": "1121",
+          "explanation": "El artículo puede abreviar o segmentar un informe previo, pero debe ajustarse al formato de la revista y pasa por revisión por pares. Seleccionar una parte no elimina esa evaluación ni exige reproducir íntegra la memoria.",
+          "pages": [6],
+          "topic": "Transformación de memoria en artículo"
+        },
+        {
+          "id": "mp-ref-t5-a-19",
+          "type": "0",
+          "question": "¿Por qué puede ser razonable combinar difusión interna y publicación académica de un mismo estudio?",
+          "answers": [
+            "Porque atienden a destinatarios y usos distintos mediante canales que el tema contempla.",
+            "Porque la difusión interna sustituye el método que debe presentar la publicación.",
+            "Porque los resultados dejan de necesitar evidencias cuando se comunican dentro de la institución.",
+            "Porque una publicación académica debe impedir que el centro conozca sus implicaciones."
+          ],
+          "key": "2111",
+          "explanation": "El tema incluye tanto la difusión interna en la institución contratante como revistas y eventos académicos. Su combinación permite atender usos distintos del estudio sin rebajar la exigencia de fundamentar los hallazgos.",
+          "pages": [4, 16],
+          "topic": "Complementariedad de canales"
+        },
+        {
+          "id": "mp-ref-t5-a-20",
+          "type": "0",
+          "question": "¿Qué distingue adaptar el lenguaje al público de alterar el contenido de la investigación?",
+          "answers": [
+            "Adaptar consiste en reemplazar los resultados menos claros por recomendaciones más persuasivas.",
+            "Adaptar consiste en omitir el alcance del estudio cuando el público no tiene formación investigadora.",
+            "Adaptar consiste en utilizar el mismo vocabulario técnico con independencia de los destinatarios.",
+            "Adaptar consiste en hacer comprensible el mensaje sin cambiar lo que permiten afirmar las evidencias."
+          ],
+          "key": "1112",
+          "explanation": "La difusión debe ajustar el lenguaje al público y destacar las aportaciones clave con transparencia. Hacer accesible un hallazgo no permite modificar su respaldo ni retirar la información que delimita su alcance.",
+          "pages": [2, 16],
+          "topic": "Accesibilidad y fidelidad"
+        }
+      ]
+    },
+    {
+      "id": "t5-b",
+      "title": "T5 · Refuerzo B · Revisión de informes de FP y turismo",
+      "route": "investigacion/refuerzo/t5-b",
+      "mode": "aplicacion",
+      "questions": [
+        {
+          "id": "mp-ref-t5-b-01",
+          "type": "0",
+          "question": "Un estudio recoge únicamente opiniones sobre una práctica de cocina. Su título provisional es «La práctica mejora las competencias culinarias». ¿Qué revisión ajusta el título a lo investigado?",
+          "answers": [
+            "«La práctica que transforma el aprendizaje culinario del alumnado de FP».",
+            "«Eficacia demostrada de una nueva práctica para formar profesionales de cocina».",
+            "«Opiniones del alumnado sobre una práctica de cocina en FP».",
+            "«Mejora de las competencias profesionales mediante prácticas culinarias innovadoras»."
+          ],
+          "key": "1121",
+          "explanation": "El título debe reflejar fielmente el contenido, que aquí son opiniones y no una medición de mejora competencial. Presentar esas valoraciones como eficacia demostrada atribuiría al estudio un resultado que no ha examinado.",
+          "pages": [9, 14],
+          "topic": "Revisión del título"
+        },
+        {
+          "id": "mp-ref-t5-b-02",
+          "type": "0",
+          "question": "La introducción describe el instituto, presenta el problema y anticipa los apartados, pero no explica por qué merece estudiarse la formación en atención turística. ¿Qué adición cubre la carencia indicada?",
+          "answers": [
+            "Explicar la relevancia educativa de investigar ese problema en la formación del alumnado.",
+            "Precisar el número de respuestas válidas y la técnica con que se analizaron.",
+            "Añadir un listado de las tablas que aparecerán en el apartado de resultados.",
+            "Describir el procedimiento de selección de participantes con mayor detalle."
+          ],
+          "key": "2111",
+          "explanation": "La introducción debe justificar la relevancia educativa del problema, además de situarlo y anticipar el documento. Los detalles de muestra y análisis son importantes, pero pertenecen al método y no cubren la justificación ausente.",
+          "pages": [10, 11],
+          "topic": "Carencia en la justificación"
+        },
+        {
+          "id": "mp-ref-t5-b-03",
+          "type": "0",
+          "question": "El método de un informe dice: «Participaron 48 estudiantes de Gestión de Alojamientos». Para completar específicamente la descripción de la muestra, ¿qué falta añadir?",
+          "answers": [
+            "Las conclusiones sobre la formación y el posible uso de los resultados por otros centros.",
+            "El orden de los apartados y una explicación de la relevancia del sector hotelero.",
+            "Las referencias del marco teórico y las preguntas surgidas después del análisis.",
+            "Las características pertinentes del alumnado y cómo se seleccionó a los participantes."
+          ],
+          "key": "1112",
+          "explanation": "El fragmento aporta tamaño y una identificación básica del grupo, pero no describe suficientemente sus características ni la selección. Las implicaciones educativas no permiten reconstruir cómo se constituyó la muestra.",
+          "pages": [11],
+          "topic": "Revisión de la muestra"
+        },
+        {
+          "id": "mp-ref-t5-b-04",
+          "type": "0",
+          "question": "Un informe indica: «Se aplicó un cuestionario de satisfacción y se obtuvieron las conclusiones siguientes». No explica cómo se examinaron las respuestas. ¿Qué información debe incorporarse para resolver esa omisión?",
+          "answers": [
+            "La traducción al inglés de las palabras clave del estudio.",
+            "Las técnicas empleadas para analizar las respuestas recogidas.",
+            "La relación de jornadas donde se presentará el informe.",
+            "La extensión prevista para el resumen del documento."
+          ],
+          "key": "1211",
+          "explanation": "Nombrar el instrumento identifica un recurso de recogida, pero el método también debe describir las técnicas de análisis. Añadir elementos preliminares puede completar otras partes del documento, no el salto entre respuestas y conclusiones.",
+          "pages": [11],
+          "topic": "Ausencia de análisis"
+        },
+        {
+          "id": "mp-ref-t5-b-05",
+          "type": "0",
+          "question": "El objetivo es conocer cómo vive el alumnado sus prácticas hoteleras. El método solo analiza horarios de entrada y salida. ¿Qué observación de revisión detecta el problema principal?",
+          "answers": [
+            "Los registros descritos no aportan por sí solos información sobre las experiencias que pretende conocer el objetivo.",
+            "Los registros deben trasladarse a la discusión para que se conviertan en información sobre experiencias.",
+            "El objetivo puede considerarse respondido si los horarios se presentan en tablas suficientemente claras.",
+            "El problema se resuelve añadiendo referencias sobre las ventajas de la formación práctica en hoteles."
+          ],
+          "key": "2111",
+          "explanation": "El método debe ser coherente con los objetivos y permitir obtener información sobre lo que se pretende investigar. Una presentación clara de horarios no aporta por sí sola el contenido de las vivencias del alumnado.",
+          "pages": [11],
+          "topic": "Coherencia objetivo y método"
+        },
+        {
+          "id": "mp-ref-t5-b-06",
+          "type": "0",
+          "question": "Un estudio describe la satisfacción con una visita a un hotel y concluye: «La visita aumenta la inserción laboral». No recoge datos de empleo. ¿Qué modificación conserva la coherencia del informe?",
+          "answers": [
+            "Mantener la conclusión y añadir que la inserción laboral es una prioridad de la FP.",
+            "Trasladar la afirmación al resumen para vincularla más directamente con los resultados.",
+            "Limitar la conclusión a la satisfacción estudiada y plantear la inserción laboral como cuestión por investigar.",
+            "Cambiar el título para incluir la inserción laboral sin modificar el método empleado."
+          ],
+          "key": "1121",
+          "explanation": "Las conclusiones deben estar respaldadas por evidencias y no desalinearse de los objetivos y datos. La relevancia educativa del empleo no convierte una valoración de satisfacción en una medición de inserción laboral.",
+          "pages": [4, 12, 14],
+          "topic": "Alcance de las conclusiones"
+        },
+        {
+          "id": "mp-ref-t5-b-07",
+          "type": "0",
+          "question": "En la discusión aparece: «Se seleccionó al alumnado disponible durante las prácticas y se utilizó una entrevista semiestructurada». ¿Dónde encaja mejor esa descripción para que el informe explique ordenadamente lo realizado?",
+          "answers": [
+            "En la introducción, como justificación de la relevancia educativa del problema.",
+            "En el método, como información sobre selección e instrumento de recogida.",
+            "En la sección preliminar, como parte del significado de las palabras clave.",
+            "En la discusión, como comparación entre los hallazgos y otros estudios."
+          ],
+          "key": "1211",
+          "explanation": "El fragmento explica cómo se escogieron participantes y con qué se obtuvo información, contenidos del método. No interpreta resultados ni los compara con otros trabajos, aunque aparezca ubicado inicialmente en la discusión.",
+          "pages": [11, 12],
+          "topic": "Reubicación de contenido metodológico"
+        },
+        {
+          "id": "mp-ref-t5-b-08",
+          "type": "0",
+          "question": "En el método se lee: «La menor participación observada puede relacionarse con lo descrito por otros estudios sobre prácticas de recepción». ¿Qué revisión mejora la asignación del contenido?",
+          "answers": [
+            "Llevarlo a las palabras clave porque identifica un tema central de la investigación.",
+            "Conservarlo como descripción del instrumento porque menciona la participación.",
+            "Convertirlo en justificación inicial sin volver a relacionarlo con los datos obtenidos.",
+            "Situarlo en la discusión y explicar allí la relación entre el hallazgo y esos estudios."
+          ],
+          "key": "1112",
+          "explanation": "El fragmento propone una interpretación de un hallazgo al conectarlo con investigaciones previas, tarea de la discusión. La mera presencia de la palabra participación no lo convierte en una descripción de muestra o instrumento.",
+          "pages": [8, 11, 12],
+          "topic": "Reubicación de interpretación"
+        },
+        {
+          "id": "mp-ref-t5-b-09",
+          "type": "0",
+          "question": "Una tabla de un informe de FP presenta porcentajes bajo la etiqueta «rendimiento», pero el método solo menciona satisfacción con el taller. ¿Qué debe aclararse antes de interpretar la tabla?",
+          "answers": [
+            "Si la tabla puede trasladarse al resumen para reducir la extensión de resultados.",
+            "Si el título puede ampliarse para abarcar cualquier resultado formativo.",
+            "Si las conclusiones pueden usar ambos términos como sinónimos para evitar repeticiones.",
+            "Qué variable representan los porcentajes y cómo se definió y obtuvo esa información."
+          ],
+          "key": "1112",
+          "explanation": "La presentación precisa de resultados requiere que sus etiquetas se correspondan con variables e instrumentos explicados en el método. Satisfacción y rendimiento no deben intercambiarse solo para conseguir variedad de redacción.",
+          "pages": [11, 12, 13],
+          "topic": "Trazabilidad de una tabla"
+        },
+        {
+          "id": "mp-ref-t5-b-10",
+          "type": "0",
+          "question": "Un informe afirma: «La actividad fue excelente y mejoró muchísimo el aprendizaje». Solo consta que 18 de 24 estudiantes valoraron positivamente la actividad; no se midió aprendizaje. ¿Qué versión respeta los datos disponibles?",
+          "answers": [
+            "«La actividad produjo una mejora educativa muy alta, como muestra la opinión mayoritaria».",
+            "«Dieciocho de los 24 estudiantes valoraron positivamente la actividad; estos datos no miden mejoras de aprendizaje».",
+            "«La satisfacción demuestra que la actividad debe incorporarse de forma estable al currículo».",
+            "«La actividad fue satisfactoria y, por ello, elevó el aprendizaje de la mayor parte del grupo»."
+          ],
+          "key": "1211",
+          "explanation": "La revisión sustituye una valoración imprecisa por el dato disponible y distingue satisfacción de aprendizaje. Una opinión favorable puede informar sobre la recepción de la actividad, pero no demuestra una mejora que no se ha medido.",
+          "pages": [12, 13, 14],
+          "topic": "Reescritura con respaldo"
+        },
+        {
+          "id": "mp-ref-t5-b-11",
+          "type": "0",
+          "question": "Se revisa esta oración: «En lo relativo a la realización de las entrevistas que fueron llevadas a cabo por el equipo, estas tuvieron lugar tras las prácticas». ¿Qué alternativa mejora la concisión sin cambiar la información?",
+          "answers": [
+            "«El equipo realizó las entrevistas después de las prácticas».",
+            "«Las entrevistas confirmaron el valor educativo de las prácticas».",
+            "«El equipo evaluó las prácticas antes de entrevistar al alumnado».",
+            "«Las entrevistas se realizaron durante las prácticas del equipo»."
+          ],
+          "key": "2111",
+          "explanation": "La alternativa conserva quién realizó las entrevistas y cuándo, eliminando rodeos innecesarios. Las otras versiones alteran la secuencia o incorporan una finalidad o conclusión que la oración original no afirmaba.",
+          "pages": [14],
+          "topic": "Concisión sin pérdida de contenido"
+        },
+        {
+          "id": "mp-ref-t5-b-12",
+          "type": "0",
+          "question": "Un borrador dice: «Según estudios previos, la simulación favorece la preparación profesional», pero no identifica esos estudios. ¿Qué revisión responde al error señalado sin imponer una norma bibliográfica no desarrollada en el tema?",
+          "answers": [
+            "Cambiar «estudios previos» por «la experiencia demuestra» para evitar precisar las fuentes.",
+            "Presentar la afirmación como una conclusión propia sin cambiar los datos del estudio.",
+            "Incorporar las citas bibliográficas que permitan identificar los estudios utilizados.",
+            "Mover la afirmación al final del resumen para que no necesite atribución."
+          ],
+          "key": "1121",
+          "explanation": "La ausencia de citas bibliográficas es un error de redacción señalado expresamente en el tema. Identificar las fuentes resuelve la falta de atribución sin inventar requisitos concretos de formato que el material no desarrolla.",
+          "pages": [14],
+          "topic": "Revisión de una atribución"
+        },
+        {
+          "id": "mp-ref-t5-b-13",
+          "type": "0",
+          "question": "Tras estudiar un único grupo de Servicios en Restauración, el informe propone extender el taller a todos los centros como si su éxito estuviera ya comprobado. ¿Qué revisión mejora la transparencia de la recomendación?",
+          "answers": [
+            "Eliminar la referencia al grupo para que la recomendación resulte aplicable a más centros.",
+            "Presentar la extensión como una posible aplicación, indicando el alcance del estudio y sus limitaciones.",
+            "Reforzar el adjetivo «comprobado» con una descripción más entusiasta de la intervención.",
+            "Trasladar la recomendación al informe ejecutivo sin modificar la afirmación de éxito."
+          ],
+          "key": "1211",
+          "explanation": "El informe puede fundamentar propuestas didácticas, pero debe declarar limitaciones y respaldar sus conclusiones. Estudiar un grupo puede motivar una propuesta de extensión, no presentar su éxito en todos los centros como un resultado ya observado.",
+          "pages": [4, 12, 16],
+          "topic": "Recomendaciones y alcance"
+        },
+        {
+          "id": "mp-ref-t5-b-14",
+          "type": "0",
+          "question": "Una discusión sobre prácticas turísticas termina con cinco preguntas surgidas al analizar las entrevistas, mezcladas con las respuestas a los objetivos. ¿Qué cambio facilita evaluar lo que el estudio ha aportado?",
+          "answers": [
+            "Reformular las cinco preguntas como conclusiones afirmativas para unificar el apartado.",
+            "Llevar las preguntas al título para que parezcan parte del objetivo inicial.",
+            "Eliminar las respuestas a los objetivos y conservar solo las preguntas futuras.",
+            "Distinguir explícitamente las cuestiones respondidas de las nuevas preguntas abiertas."
+          ],
+          "key": "1112",
+          "explanation": "La exposición honesta debe diferenciar las preguntas respondidas de las que se han planteado nuevas. Convertir interrogantes abiertos en afirmaciones aparentaría una evidencia que el estudio todavía no proporciona.",
+          "pages": [12],
+          "topic": "Separación de respuestas y preguntas"
+        },
+        {
+          "id": "mp-ref-t5-b-15",
+          "type": "0",
+          "question": "Un centro quiere comunicar una investigación a sus familias y, a la vez, ofrecer a la dirección una base breve para decidir sobre un programa de prácticas. ¿Qué combinación atiende mejor ambas necesidades?",
+          "answers": [
+            "Una memoria íntegra idéntica para ambos públicos, sin seleccionar aportaciones.",
+            "Un artículo ajustado a una revista para las familias y una transcripción de entrevistas para la dirección.",
+            "Una síntesis divulgativa accesible para las familias y un informe ejecutivo para la dirección.",
+            "Un anexo metodológico para las familias y un póster sin recomendaciones para la dirección."
+          ],
+          "key": "1121",
+          "explanation": "La divulgación se orienta a público no especializado, mientras que el informe ejecutivo se dirige a decisores. Una memoria común puede servir de respaldo, pero no responde por sí sola a las dos necesidades de comunicación descritas.",
+          "pages": [6, 16, 17],
+          "topic": "Selección para dos destinatarios"
+        },
+        {
+          "id": "mp-ref-t5-b-16",
+          "type": "0",
+          "question": "Una revista acepta estudiar un manuscrito procedente de un TFM sobre turismo, pero pide ajustar el formato y centrarlo en uno de sus resultados. ¿Qué actuación es coherente con el tema?",
+          "answers": [
+            "Preparar una versión segmentada adaptada a la revista que mantenga la información necesaria sobre el resultado presentado.",
+            "Enviar la memoria completa sin cambios porque cualquier selección elimina su carácter científico.",
+            "Convertir el resultado en una opinión divulgativa para evitar el proceso de revisión por pares.",
+            "Suprimir la explicación metodológica porque ya figuraba en el TFM del que procede el artículo."
+          ],
+          "key": "2111",
+          "explanation": "Los artículos pueden ser versiones abreviadas o segmentadas de informes y se adaptan al formato de cada revista. Proceder de un TFM no exime de comunicar el estudio de forma comprensible y evaluable en el nuevo producto.",
+          "pages": [2, 6],
+          "topic": "Adaptación de un TFM"
+        },
+        {
+          "id": "mp-ref-t5-b-17",
+          "type": "0",
+          "question": "Un equipo diseña un vídeo-resumen sobre tutorías de prácticas hoteleras y debe reducir mucho el contenido. ¿Qué selección sigue mejor las buenas prácticas de difusión?",
+          "answers": [
+            "Conservar toda la descripción del contexto y omitir los resultados para no simplificarlos.",
+            "Elegir las afirmaciones más contundentes y retirar los límites para facilitar su comprensión.",
+            "Destacar las aportaciones clave con lenguaje accesible e indicar los límites relevantes del estudio.",
+            "Reproducir la terminología del informe sin explicaciones para preservar su nivel académico."
+          ],
+          "key": "1121",
+          "explanation": "El vídeo-resumen es un formato contemplado y debe aplicar síntesis, adaptación al público y transparencia sobre las limitaciones. Brevedad no significa conservar solo mensajes contundentes ni mantener tecnicismos que impidan comprenderlos.",
+          "pages": [16, 17],
+          "topic": "Selección en un vídeo-resumen"
+        },
+        {
+          "id": "mp-ref-t5-b-18",
+          "type": "0",
+          "question": "La entidad que encargó un diagnóstico de la formación hotelera necesita conocer las aplicaciones prácticas. El equipo también desea debatir los hallazgos con investigadores. ¿Qué plan combina canales pertinentes?",
+          "answers": [
+            "Difundir los resultados internamente en la entidad y presentar una comunicación en un evento académico.",
+            "Depositar el informe en un archivo sin comunicarlo a la entidad y dar por atendido el encargo.",
+            "Enviar solo una infografía pública y sustituir con ella la explicación del diagnóstico a la entidad.",
+            "Preparar únicamente una defensa académica y omitir las aplicaciones solicitadas por la entidad."
+          ],
+          "key": "2111",
+          "explanation": "La difusión interna en la institución contratante y los eventos académicos son canales previstos en el material. Combinarlos atiende la necesidad aplicada del encargo y el intercambio académico, sin suponer que un único público cubre ambos usos.",
+          "pages": [6, 16],
+          "topic": "Plan de difusión complementario"
+        },
+        {
+          "id": "mp-ref-t5-b-19",
+          "type": "0",
+          "question": "El resumen de un estudio de FP solo explica por qué es importante la hostelería, aunque el informe ya contiene método y hallazgos. ¿Qué revisión cumple mejor la función del resumen?",
+          "answers": [
+            "Añadir más contexto sectorial y reservar cualquier hallazgo para el documento extenso.",
+            "Reemplazar el texto por palabras clave para facilitar la localización temática.",
+            "Centrarlo en las expectativas del equipo sin mencionar lo que finalmente se investigó.",
+            "Sintetizar la información más importante del estudio, incorporando lo realizado y sus hallazgos principales."
+          ],
+          "key": "1112",
+          "explanation": "El resumen contiene la información más importante del estudio, no solo el contexto que motivó realizarlo. Ampliar la relevancia sectorial puede enriquecer la introducción, pero no corrige la ausencia de una síntesis del trabajo completado.",
+          "pages": [2, 9, 10],
+          "topic": "Revisión del resumen"
+        },
+        {
+          "id": "mp-ref-t5-b-20",
+          "type": "0",
+          "question": "Una introducción presenta tema, contexto, justificación, problema y avance del informe. Los objetivos se desarrollan en un apartado posterior. Un revisor exige añadirlos también a la introducción por considerarlo obligatorio según el tema. ¿Cómo valorar esa exigencia?",
+          "answers": [
+            "Está justificada porque los objetivos deben repetirse en la introducción aunque tengan apartado propio.",
+            "No se deduce del tema: los objetivos pueden aparecer en la introducción, pero no se exige esa ubicación.",
+            "Está justificada porque el avance del informe sustituye al problema cuando los objetivos aparecen después.",
+            "No se deduce del tema porque los objetivos deben figurar únicamente en el método, nunca en la introducción."
+          ],
+          "key": "1211",
+          "explanation": "El tema indica que la introducción puede incluir objetivos, distinguiéndolos de los contenidos que debe incorporar. Por tanto, su ausencia de esa sección no obliga a duplicarlos ni significa que deban excluirse siempre de ella.",
+          "pages": [10],
+          "topic": "Revisión de una exigencia estructural"
+        }
+      ]
+    }
+  ]
+}

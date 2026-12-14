@@ -1,0 +1,69 @@
+{
+  "analyzed": "2026-12-14",
+  "pageNumbering": "Número físico del PDF; la primera página es 1.",
+  "documents": [
+    {
+      "id": "t1",
+      "filename": "Tema 01 - Sesión 02 - 2026.pdf",
+      "pageCount": 56,
+      "sha256": "86cdb79b51275ea8eddc0c9a5bfef232c7d407ea0b0f8f5dbd273ffbe4013d48",
+      "author": "Sergio Asunción Salmeán",
+      "course": "Investigación educativa aplicada a las Ciencias del Turismo",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "t2",
+      "filename": "Tema 02 - Sesión 03 - 2026 - Aula virtual.pdf",
+      "pageCount": 32,
+      "sha256": "e8cd1d893441b657c265f53c0e9dd6b4f973ff71c77b23aa25ac74b805916e89",
+      "author": "Sergio Asunción Salmeán",
+      "course": "Investigación educativa aplicada a las Ciencias del Turismo",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "t3",
+      "filename": "tema 3.pdf",
+      "pageCount": 13,
+      "sha256": "512b443a6b880184b2212af81aaaf4e60c5996b096496299d2311ce669a836a1",
+      "author": "Sergio Asunción Salmeán",
+      "course": "Investigación educativa aplicada a las Ciencias del Turismo",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "t411",
+      "filename": "tema 4.1.1 La encuesta AV.pdf",
+      "pageCount": 17,
+      "sha256": "b1598a976295eac5c07afe74aab2bb73a8f0a7528e4b959280c55b9389ed5777",
+      "author": "Sergio Asunción Salmeán",
+      "course": "Investigación educativa aplicada a las Ciencias del Turismo",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "t412",
+      "filename": "2026 Invest Educ T4.1.2 Técnicas cualitativas.pdf",
+      "pageCount": 17,
+      "sha256": "d0f6cb7906dd593c52bb6baa90d1e5844d3b0fbe7a9cd1d6c0f0827a0d22c92d",
+      "author": "Sergio Asunción Salmeán",
+      "course": "Investigación educativa aplicada a las Ciencias del Turismo",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "t42",
+      "filename": "2026 Invest Educativa tercera parte tema4 - T4.2 Análisis de datos.pdf",
+      "pageCount": 22,
+      "sha256": "7995166f96b0e7e4c28d4785bd1d46af39066a367ed402af3e315299e8df09e3",
+      "author": "Sergio Asunción Salmeán",
+      "course": "Investigación educativa aplicada a las Ciencias del Turismo",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "t5",
+      "filename": "2026 Invest Educativa -  Tema 5 AV.pdf",
+      "pageCount": 18,
+      "sha256": "481b80e5f1fda720c9688a92a1b66ec08bdbdfdbe4a346dea19b6a1a6068416b",
+      "author": "Sergio Asunción Salmeán",
+      "course": "Investigación educativa aplicada a las Ciencias del Turismo",
+      "academicYear": "2026-2027"
+    }
+  ]
+}
