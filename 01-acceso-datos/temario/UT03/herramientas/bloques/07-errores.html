@@ -1,0 +1,211 @@
+<section class="block" style="--h:#b91c1c">
+<h2 id="errores"><span class="num">7</span>Errores y síntomas</h2>
+<p>Busca el texto de la excepción tal como sale en la consola. Los mensajes de Hibernate son aproximados porque cambian entre versiones; los de SQLite están comprobados con SQLite 3.50. En la traza, la causa útil suele estar en la última línea «Caused by:».</p>
+<h3 id="errores-mapa" data-busqueda="entrada">Mensaje → causa</h3>
+<div class="table-scroll">
+<table data-busqueda="mapa">
+<thead><tr><th scope="col">Ves en consola…</th><th scope="col">Consulta</th></tr></thead>
+<tbody>
+<tr><td><code>LazyInitializationException</code>, <code>could not initialize proxy - no Session</code>, <code>failed to lazily initialize a collection</code></td><td><a href="#err-lazy">Sesión cerrada al leer lo perezoso</a></td></tr>
+<tr><td><code>NonUniqueObjectException</code>, <code>A different object with the same identifier value was already associated with the session</code></td><td><a href="#err-nonunique-object">Dos objetos con el mismo id</a></td></tr>
+<tr><td><code>NonUniqueResultException</code>, <code>query did not return a unique result</code></td><td><a href="#err-nonunique-result">Más de una fila</a></td></tr>
+<tr><td><code>NoResultException</code>, <code>No result found for query</code></td><td><a href="#hql-unico">getSingleResult sin filas</a></td></tr>
+<tr><td><code>EntityExistsException</code>, <code>PersistentObjectException</code>, <code>detached entity passed to persist</code></td><td><a href="#err-entity-exists">Objeto ya guardado en otra sesión</a></td></tr>
+<tr><td><code>ConstraintViolationException</code>, <code>UNIQUE constraint failed</code>, <code>FOREIGN KEY constraint failed</code>, <code>NOT NULL constraint failed</code>, <code>Duplicate entry</code></td><td><a href="#err-constraint">Restricción de la base de datos</a></td></tr>
+<tr><td><code>TransientPropertyValueException</code>, <code>TransientObjectException</code>, <code>object references an unsaved transient instance</code></td><td><a href="#err-transient">Relacionado con un objeto sin guardar</a></td></tr>
+<tr><td><code>Unknown entity</code>, <code>Not an entity</code>, <code>Unable to locate persister</code></td><td><a href="#err-unknown-entity">Entidad sin mapping</a></td></tr>
+<tr><td><code>Could not resolve root entity</code>, <code>is not mapped</code></td><td><a href="#err-hql-entidad">Clase mal escrita en HQL</a></td></tr>
+<tr><td><code>Could not resolve attribute</code>, <code>could not resolve property</code></td><td><a href="#err-hql-atributo">Atributo mal escrito en HQL</a></td></tr>
+<tr><td><code>Specified result type did not match Query selection type</code>, <code>ClassCastException</code> con <code>Object[]</code></td><td><a href="#err-tipo-resultado">Tipo de resultado incorrecto</a></td></tr>
+<tr><td><code>Removing a detached instance</code></td><td><a href="#err-remove-detached">remove de un objeto despegado</a></td></tr>
+<tr><td><code>Session/EntityManager is closed</code>, <code>IllegalStateException</code></td><td><a href="#err-sesion-cerrada">Sesión cerrada</a></td></tr>
+<tr><td><code>TransactionRequiredException</code>, <code>Executing an update/delete query</code></td><td><a href="#err-transaccion">Falta la transacción</a></td></tr>
+<tr><td><code>Communications link failure</code>, <code>No suitable driver found</code>, <code>ClassNotFoundException: org.sqlite.JDBC</code></td><td><a href="#err-conexion">No conecta</a></td></tr>
+<tr><td><code>Could not locate cfg.xml resource [hibernate.cfg.xml]</code></td><td><a href="#err-cfg-no-encontrado">No encuentra el hibernate.cfg.xml</a></td></tr>
+<tr><td><code>Unable to determine Dialect</code></td><td><a href="#err-dialecto">Falta el dialecto</a></td></tr>
+<tr><td><code>no such table</code>, <code>Table … doesn't exist</code></td><td><a href="#err-tabla">La tabla no existe</a></td></tr>
+<tr><td><code>database is locked</code>, <code>SQLITE_BUSY</code></td><td><a href="#err-sqlite-locked">SQLite bloqueado</a></td></tr>
+<tr><td><code>No default (no-argument) constructor</code>, <code>InstantiationException</code></td><td><a href="#err-constructor">Falta el constructor vacío</a></td></tr>
+<tr><td><code>mappedBy reference an unknown target entity property</code></td><td><a href="#err-mappedby">mappedBy mal escrito</a></td></tr>
+<tr><td><code>Unknown column 'direccion_Id'</code> o una columna FK que no existe</td><td><a href="#uno-a-uno-uni">Falta @PrimaryKeyJoinColumn o @JoinColumn</a></td></tr>
+<tr><td><code>StackOverflowError</code> al imprimir un objeto</td><td><a href="#err-stackoverflow">toString recursivo</a></td></tr>
+<tr><td><code>NullPointerException</code> al hacer <code>getCorreos().add(…)</code></td><td><a href="#err-null-coleccion">Colección sin inicializar</a></td></tr>
+<tr><td>El programa no termina tras el último mensaje</td><td><a href="#err-no-termina">SessionFactory sin cerrar</a></td></tr>
+<tr><td>Termina sin errores pero la tabla no cambia</td><td><a href="#err-no-guarda">Los cambios no se guardan</a></td></tr>
+<tr><td>Los datos se borran en cada ejecución</td><td><a href="#hbm2ddl">hbm2ddl.auto=create</a></td></tr>
+<tr><td>La FK queda a NULL al guardar hijos</td><td><a href="#lado-propietario">Lado propietario sin rellenar</a></td></tr>
+<tr><td><code>variable used in lambda should be final</code></td><td><a href="#intransaction">Variables en lambdas</a></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="err-lazy" data-k="lazyinitializationexception could not initialize proxy no session failed to lazily initialize a collection of role">LazyInitializationException</h3>
+@@code text consola ref
+org.hibernate.LazyInitializationException: could not initialize proxy [Profesor#1001] - no Session
+org.hibernate.LazyInitializationException: failed to lazily initialize a collection of role:
+    practicas.orm.Profesor.correosElectronicos: could not initialize proxy - no Session
+@@end
+<p><strong>Causa:</strong> lees algo que aún no se ha cargado (un proxy de <code>getReference</code> o una colección <code>LAZY</code>) cuando la sesión ya está cerrada. Ejemplo del apunte 9.2:</p>
+@@code java Main.java frag
+Profesor p;
+try (Session session = sessionFactory.openSession()) {
+    p = session.getReference(Profesor.class, 1001);   // proxy vacío, sin SELECT
+}                                                     // se cierra la sesión: p queda Detached
+System.out.println(p.getNombre());                    // LazyInitializationException
+@@end
+<p><strong>Arreglos</strong>, de más a menos habitual:</p>
+<ol>
+<li>Lee los datos <strong>dentro</strong> de la sesión, como <code>mostrarProfesor</code> del ejercicio 1.</li>
+<li>Para leer datos, usa <code>find</code> en vez de <code>getReference</code>.</li>
+<li>Carga la colección en la propia consulta: <code>select p from Profesor p left join fetch p.correosElectronicos where p.id = :id</code> → <a href="#leer-coleccion">leer los hijos</a>.</li>
+<li>Fuérzala antes de cerrar: <code>Hibernate.initialize(p.getCorreosElectronicos())</code> (referencia, no viene de clase).</li>
+</ol>
+<h3 id="err-nonunique-object" data-k="nonuniqueobjectexception a different object with the same identifier value was already associated with the session mismo id dos instancias">NonUniqueObjectException</h3>
+@@code text consola ref
+org.hibernate.NonUniqueObjectException: A different object with the same identifier value
+    was already associated with the session : [practicas.orm.Profesor#1001]
+@@end
+<p><strong>Causa:</strong> en una misma sesión solo puede haber una instancia por fila, y estás metiendo otra instancia distinta con el mismo id (con <code>persist</code> o <code>lock</code>; en Hibernate 5, también con <code>update</code> o <code>saveOrUpdate</code>):</p>
+@@code java Main.java frag
+Profesor p1 = session.find(Profesor.class, 1001);            // p1 en la caché
+Profesor p2 = new Profesor(1001, "Lluis Modificado");          // otra instancia, mismo id
+session.persist(p2);                                           // NonUniqueObjectException (o EntityExistsException)
+@@end
+<p><strong>Arreglo:</strong> modifica <code>p1</code> con sus setters, o usa <code>Profesor gestionado = session.merge(p2);</code>. <code>merge</code> nunca lanza esta excepción: copia los valores de <code>p2</code> en <code>p1</code> y te devuelve <code>p1</code>. Si es un identificador compuesto, revisa que tenga <code>equals</code> y <code>hashCode</code> → <a href="#equals-hashcode">equals y hashCode</a>.</p>
+<h3 id="err-nonunique-result" data-k="nonuniqueresultexception query did not return a unique result">NonUniqueResultException</h3>
+@@code text consola ref
+org.hibernate.NonUniqueResultException: query did not return a unique result: 2
+@@end
+<p><strong>Causa:</strong> has usado <code>uniqueResult()</code> o <code>getSingleResult()</code> y la consulta devuelve más de una fila; por ejemplo, buscar por <code>ape1 = 'García'</code>, que tienen Ana y Marta.</p>
+<p><strong>Arreglo:</strong> usa <code>getResultList()</code> y recorre la lista, o filtra por algo único (el id). Si la consulta no devuelve ninguna fila, <code>uniqueResult()</code> da <code>null</code> y <code>getSingleResult()</code> lanza <code>NoResultException</code> → <a href="#hql-unico">un único resultado</a>.</p>
+<h3 id="err-entity-exists" data-k="entityexistsexception persistentobjectexception detached passed to">EntityExistsException: detached entity passed to persist</h3>
+@@code text consola ref
+jakarta.persistence.EntityExistsException: detached entity passed to persist: practicas.orm.Profesor
+org.hibernate.PersistentObjectException: detached entity passed to persist: practicas.orm.Profesor
+@@end
+<p><strong>Causa:</strong> <code>persist</code> es solo para objetos nuevos, y le has pasado uno leído en otra sesión (despegado). También salta con un id generado si haces <code>persist</code> de un objeto al que ya le has puesto id.</p>
+<p><strong>Arreglo:</strong> para guardar cambios de un objeto que ya existe, usa <code>obj = sesion.merge(obj)</code> → <a href="#guardar-o-actualizar">merge</a>. Con <code>@GeneratedValue</code>, no asignes tú el id.</p>
+<h3 id="err-constraint" data-k="constraintviolationexception unique constraint failed foreign key constraint failed not null constraint failed duplicate entry clave primaria duplicada sqlite_constraint">ConstraintViolationException: restricción de la base de datos</h3>
+@@code text consola ref
+org.hibernate.exception.ConstraintViolationException: could not execute statement
+  [[SQLITE_CONSTRAINT_PRIMARYKEY] ... (UNIQUE constraint failed: Profesor.Id)]
+  [[SQLITE_CONSTRAINT_FOREIGNKEY] ... (FOREIGN KEY constraint failed)]
+  [[SQLITE_CONSTRAINT_NOTNULL] ... (NOT NULL constraint failed: CorreoElectronico.IdProfesor)]
+MySQL: Duplicate entry '5' for key 'PRIMARY' · Cannot delete or update a parent row: a foreign key constraint fails
+@@end
+<p>Salta en el <code>commit</code> (o en el <code>flush</code>), no en la línea del <code>persist</code>. Hibernate deshace la transacción si haces <code>rollback</code> en el <code>catch</code>.</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Mensaje</th><th scope="col">Causa</th><th scope="col">Arreglo</th></tr></thead>
+<tbody>
+<tr><td><code>UNIQUE constraint failed: Profesor.Id</code></td><td>Insertas un id que ya existe (¿has ejecutado dos veces el alta?).</td><td>Usa otro id, borra el de prueba o usa <code>merge</code>. Con <code>hbm2ddl=create</code> + <code>import.sql</code>, cada ejecución empieza limpia.</td></tr>
+<tr><td><code>FOREIGN KEY constraint failed</code> al insertar</td><td>El hijo apunta a un padre que no existe.</td><td>Guarda antes el padre o usa uno que exista.</td></tr>
+<tr><td><code>FOREIGN KEY constraint failed</code> al borrar</td><td>Borras un padre con hijos sin cascada.</td><td><a href="#borrar-padre-hijos">Borra antes los hijos</a> o pon <code>cascade</code>.</td></tr>
+<tr><td><code>NOT NULL constraint failed: …IdProfesor</code></td><td>No has rellenado el lado propietario: <code>correo.setProfesor(p)</code>.</td><td><a href="#lado-propietario">Rellena los dos lados</a>.</td></tr>
+</tbody>
+</table>
+</div>
+@@nota key | En SQLite las FK solo fallan si las activas | Sin <code>?foreign_keys=on</code> en la URL, SQLite no da los errores de clave ajena: el borrado «funciona» y deja hijos huérfanos → <a href="#sqlite-claves-ajenas">activar las claves ajenas</a>.
+<h3 id="err-transient" data-k="transientpropertyvalueexception transientobjectexception object references an unsaved transient instance save the transient instance before flushing">TransientPropertyValueException: objeto relacionado todavía nuevo</h3>
+@@code text consola ref
+org.hibernate.TransientPropertyValueException: object references an unsaved transient instance -
+    save the transient instance before flushing : practicas.orm.CorreoElectronico.profesor -> practicas.orm.Profesor
+@@end
+<p><strong>Causa:</strong> guardas un objeto que apunta a otro <em>nuevo</em> (creado con <code>new</code>) que no se guarda ni explícitamente ni en cascada. Típico: <code>persist(correo)</code> con un profesor nuevo, o <code>persist(profesor)</code> con módulos nuevos y sin <code>cascade</code>.</p>
+<p><strong>Arreglo:</strong> haz <code>persist</code> del otro objeto antes, añade <code>cascade = CascadeType.PERSIST</code> (o <code>ALL</code>) en la relación desde la que guardas, o, si ya existe en la base de datos, cárgalo con <code>find</code>/<code>getReference</code> en vez de crearlo con <code>new</code>.</p>
+<h3 id="err-unknown-entity" data-k="unknown not an unable to locate persister unknownentitytypeexception falta mapping class">La clase no está registrada como entidad</h3>
+@@code text consola ref
+org.hibernate.UnknownEntityTypeException: Unable to locate persister: practicas.orm.Profesor
+java.lang.IllegalArgumentException: Not an entity: class practicas.orm.Profesor
+@@end
+<p><strong>Causa:</strong> Hibernate no conoce la clase. Puede faltar <code>&lt;mapping class="practicas.orm.Profesor"/&gt;</code> en <code>hibernate.cfg.xml</code>, el paquete del <code>mapping</code> puede estar mal escrito o la clase puede no tener <code>@Entity</code>. Con Hibernate 6 o 7, otra causa es importar <code>javax.persistence.Entity</code> en vez de <code>jakarta.persistence.Entity</code>.</p>
+<h3 id="err-hql-entidad" data-k="could not resolve root entity is not mapped unknownentityexception">HQL: la clase del FROM no existe (is not mapped)</h3>
+@@code text consola ref
+org.hibernate.query.sqm.UnknownEntityException: Could not resolve root entity 'CicloFormativo'
+org.hibernate.hql.internal.ast.QuerySyntaxException: CicloFormativo is not mapped     (Hibernate 5)
+@@end
+<p><strong>Causa:</strong> en el <code>from</code> has escrito el nombre de la <strong>tabla</strong>, o la clase con otra capitalización (<code>from ciclo</code>). Arreglo: <code>from Ciclo c</code>, con el nombre exacto de la clase, y comprueba que está en el <code>mapping</code>. El apunte añade que olvidar el alias (<code>SELECT Ciclo FROM Ciclo</code>) daba <code>NullPointerException</code>.</p>
+<h3 id="err-hql-atributo" data-k="could not resolve attribute could not resolve property unknownpathexception columna en vez de atributo">HQL: Could not resolve attribute</h3>
+@@code text consola ref
+org.hibernate.query.sqm.UnknownPathException: Could not resolve attribute 'nombreCiclo' of 'Ciclo'
+org.hibernate.QueryException: could not resolve property: Nombre of: Profesor     (Hibernate 5)
+@@end
+<p><strong>Causa:</strong> has usado el nombre de la <strong>columna</strong> (<code>nombreCiclo</code>, <code>IdProfesor</code>) o el atributo mal escrito (<code>Nombre</code>). Arreglo: el nombre exacto del atributo Java (<code>c.nombre</code>, <code>c.profesor.id</code>).</p>
+<h3 id="err-tipo-resultado" data-k="specified result type did not match query selection type classcastexception object array cannot be cast">Tipo de resultado incorrecto</h3>
+<p><strong>Causa:</strong> la clase que pasas a <code>createQuery(hql, X.class)</code> no coincide con lo que devuelve el <code>select</code>. Por ejemplo, <code>select p.id, p.nombre …</code> con <code>Profesor.class</code>, o <code>select count(p) …</code> con <code>Integer.class</code>.</p>
+<p><strong>Arreglo:</strong> entidad → <code>Profesor.class</code>; varios valores → <code>Object[].class</code>; <code>count</code> → <code>Long.class</code>; un atributo de texto → <code>String.class</code> → <a href="#hql-resultados">tipos de resultado</a>.</p>
+<h3 id="err-remove-detached" data-k="removing a detached instance illegalargumentexception borrar objeto de otra sesion">Removing a detached instance</h3>
+@@code text consola ref
+java.lang.IllegalArgumentException: Removing a detached instance practicas.orm.Profesor#5
+@@end
+<p><strong>Causa:</strong> <code>remove</code> de un objeto leído en otra sesión. <strong>Arreglo:</strong> <code>s.remove(s.find(Profesor.class, p.getId()))</code> o <code>s.remove(s.merge(p))</code> → <a href="#borrar-por-id">borrar por id</a>.</p>
+<h3 id="err-sesion-cerrada" data-k="session is closed entitymanager is closed illegalstateexception usar sesion despues de close">Session/EntityManager is closed</h3>
+<p><strong>Causa:</strong> usas una sesión después de <code>close()</code>; por ejemplo, la guardas en una variable y la usas fuera de su <em>try-with-resources</em>, o usas la <code>SessionFactory</code> después de cerrarla. <strong>Arreglo:</strong> abre una sesión nueva para cada operación con <code>fabrica.openSession()</code> o <code>inTransaction</code>, y cierra la fábrica solo al final.</p>
+<h3 id="err-transaccion" data-k="transactionrequiredexception executing an update delete query no transaction is in progress sin begintransaction">TransactionRequiredException</h3>
+@@code text consola ref
+jakarta.persistence.TransactionRequiredException: Executing an update/delete query
+@@end
+<p><strong>Causa:</strong> <code>executeUpdate()</code> (o <code>lock</code>) sin transacción activa. <strong>Arreglo:</strong> <code>beginTransaction()</code> antes y <code>commit()</code> después, o ejecútalo dentro de <code>inTransaction</code>/<code>fromTransaction</code>.</p>
+<h3 id="err-conexion" data-k="communications link failure no suitable driver found classnotfoundexception org.sqlite.JDBC access denied no conecta">No conecta con la base de datos</h3>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Mensaje</th><th scope="col">Causa probable</th></tr></thead>
+<tbody>
+<tr><td><code>ClassNotFoundException: org.sqlite.JDBC</code> (o <code>com.mysql.cj.jdbc.Driver</code>)</td><td>Falta el driver en el <code>pom.xml</code>, o Maven no ha actualizado: <em>Maven → Update Project</em>.</td></tr>
+<tr><td><code>No suitable driver found for jdbc:…</code></td><td>URL mal escrita (<code>jdbc:sqlite:</code>, <code>jdbc:mysql://</code>) o driver ausente.</td></tr>
+<tr><td><code>Communications link failure</code></td><td>MySQL no está arrancado, o el host o el puerto son incorrectos.</td></tr>
+<tr><td><code>Access denied for user</code></td><td>Usuario o contraseña incorrectos (MySQL u Oracle).</td></tr>
+<tr><td><code>Unknown database 'orm_profesores'</code></td><td>La base de datos de MySQL no existe: <code>CREATE DATABASE orm_profesores;</code>.</td></tr>
+<tr><td><code>[SQLITE_CANTOPEN] Unable to open the database file</code></td><td>La carpeta de la ruta del <code>.db</code> no existe.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="err-cfg-no-encontrado" data-k="could not locate cfg.xml resource no encontrado configure">Could not locate cfg.xml resource</h3>
+@@code text consola ref
+org.hibernate.internal.util.config.ConfigurationException: Could not locate cfg.xml resource [hibernate.cfg.xml]
+@@end
+<p><strong>Causa:</strong> el fichero de configuración no está en <code>src/main/resources</code>, o su nombre no es exactamente el esperado (mayúsculas, o una extensión <code>.txt</code> oculta). <code>configure()</code> lo busca en la raíz del <em>classpath</em> → <a href="#estructura-maven">estructura</a>.</p>
+<h3 id="err-dialecto" data-k="unable to determine dialect without jdbc metadata hibernate.dialect sqlite falta dialecto">Unable to determine Dialect</h3>
+@@code text consola ref
+org.hibernate.HibernateException: Unable to determine Dialect without JDBC metadata
+    (please set 'jakarta.persistence.jdbc.url' for common cases or 'hibernate.dialect' ...)
+@@end
+<p><strong>Causa:</strong> Hibernate no ha podido conectarse para detectar el motor (revisa la URL), o es SQLite y falta <code>hibernate.dialect</code>. <strong>Arreglo:</strong> pon <code>org.hibernate.community.dialect.SQLiteDialect</code> y la dependencia <code>hibernate-community-dialects</code> → <a href="#pom-sqlite">pom SQLite</a>. Si el error dice <code>ClassNotFoundException</code> del dialecto, falta esa dependencia.</p>
+<h3 id="err-tabla" data-k="no such table table doesnt exist la tabla no existe base de datos vacia">no such table / la tabla no existe</h3>
+@@code text consola ref
+[SQLITE_ERROR] SQL error or missing database (no such table: Profesor)
+MySQL: Table 'orm_profesores.profesor' doesn't exist
+@@end
+<ul>
+<li>Te has conectado a otro <code>.db</code> (ruta relativa distinta) → <a href="#sqlite-ruta">dónde está el fichero</a>.</li>
+<li>No existen las tablas: créalas con el script o pon <code>hbm2ddl.auto=create</code> o <code>update</code> → <a href="#sqlite-datos-iniciales">datos iniciales</a>.</li>
+<li><code>@Table(name=…)</code> no coincide con el nombre real de la tabla.</li>
+</ul>
+<h3 id="err-sqlite-locked" data-k="database is locked sqlite_busy fichero bloqueado db browser escribir cambios">SQLite: database is locked</h3>
+@@code text consola ref
+[SQLITE_BUSY] The database file is locked (database is locked)
+@@end
+<ul>
+<li>DB Browser tiene cambios sin guardar en ese <code>.db</code>: pulsa <em>Escribir cambios</em> o ciérralo.</li>
+<li>Otra ejecución de tu programa sigue viva (no terminó por no cerrar la <code>SessionFactory</code>): párala con el botón rojo de Eclipse.</li>
+<li>Has abierto dos sesiones a la vez y las dos escriben: SQLite admite un solo escritor. Termina (con <code>commit</code> o <code>close</code>) una sesión antes de escribir en otra.</li>
+</ul>
+<h3 id="err-constructor" data-k="no default constructor no-argument instantiationexception">No default constructor / InstantiationException</h3>
+<p><strong>Causa:</strong> la entidad solo tiene constructores con parámetros, y Hibernate necesita uno vacío para crear los objetos que lee. <strong>Arreglo:</strong> <code>public Profesor() {}</code> o <code>protected Profesor() {}</code>.</p>
+<h3 id="err-mappedby" data-k="reference an unknown target entity property a property which does not exist">El atributo indicado en la relación no existe</h3>
+<p><strong>Causa:</strong> el texto de <code>mappedBy</code> no es el nombre exacto del atributo del otro lado. Con <code>mappedBy="Profesor"</code> o <code>"IdProfesor"</code>, Hibernate falla al arrancar. <strong>Arreglo:</strong> el atributo de la otra clase, en minúscula como lo declaraste: <code>mappedBy = "profesor"</code>.</p>
+<h3 id="err-stackoverflow" data-k="stackoverflowerror tostring hashcode recursivo bidireccional bucle infinito imprimir">StackOverflowError al imprimir</h3>
+<p><strong>Causa:</strong> en una relación bidireccional, <code>toString()</code> (o <code>equals</code>/<code>hashCode</code>) de <code>Profesor</code> imprime sus correos, y el <code>toString()</code> de cada correo imprime su profesor: recursión infinita. <strong>Arreglo:</strong> en el hijo, imprime solo el id del padre: <code>profesor.getId()</code>.</p>
+<h3 id="err-null-coleccion" data-k="nullpointerexception coleccion null add set list inicializar new hashset">NullPointerException al añadir a la colección</h3>
+<p><strong>Causa:</strong> la colección del objeto nuevo no está inicializada. <strong>Arreglo:</strong> inicialízala en la declaración: <code>private Set&lt;CorreoElectronico&gt; correosElectronicos = new HashSet&lt;&gt;();</code>.</p>
+<h3 id="err-no-termina" data-k="el programa no termina se queda colgado no acaba hilos pool sessionfactory close">El programa no termina</h3>
+<p><strong>Causa:</strong> la <code>SessionFactory</code> sigue abierta y su pool de conexiones mantiene vivo el programa. <strong>Arreglo:</strong> <code>fabrica.close()</code> al final, o crea la fábrica en un <em>try-with-resources</em>.</p>
+<h3 id="err-no-guarda" data-k="los cambios no se guardan no se actualiza no inserta nada sin error commit olvidado">Termina sin errores pero la tabla no cambia</h3>
+<ul>
+<li>No hay <code>commit()</code>: sin él, al cerrar la sesión se descarta todo.</li>
+<li>El objeto que modificas está <em>detached</em> (es de otra sesión): usa <code>merge</code> → <a href="#actualizar-fuera-sesion">actualizar fuera de sesión</a>.</li>
+<li>Tras <code>merge</code> sigues modificando el original en vez del objeto devuelto → <a href="#guardar-o-actualizar">la trampa de merge</a>.</li>
+<li>Modificas el lado <code>mappedBy</code> de la relación: la FK solo la escribe el lado propietario → <a href="#lado-propietario">lado propietario</a>.</li>
+<li><code>hbm2ddl.auto=create</code> borra los datos al volver a ejecutar → <a href="#hbm2ddl">hbm2ddl.auto</a>.</li>
+<li>Miras otro <code>.db</code>, o tienes DB Browser abierto sin refrescar.</li>
+</ul>
+</section>

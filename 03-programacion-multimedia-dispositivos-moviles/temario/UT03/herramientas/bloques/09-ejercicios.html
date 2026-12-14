@@ -1,0 +1,86 @@
+<section class="block" style="--h:#475569">
+<h2 id="ejercicios"><span class="num">9</span>Ejercicios de la unidad</h2>
+<h3 id="ejercicios-mapa" data-busqueda="entrada" data-k="lista de ejercicios relacion de ejercicios">Ejercicio → receta</h3>
+<p>Cada ejercicio de los PDF de la UT03, con la receta que lo resuelve.</p>
+<div class="table-scroll">
+<table data-busqueda="mapa">
+<thead><tr><th scope="col">PDF</th><th scope="col">Ejercicio</th><th scope="col">Receta</th></tr></thead>
+<tbody>
+<tr><td>3.4 Layouts</td><td>1–2: interfaz con LinearLayout</td><td><a href="#linearlayout">LinearLayout</a></td></tr>
+<tr><td>3.4 Layouts</td><td>3–4: interfaz con RelativeLayout</td><td><a href="#relativelayout">RelativeLayout</a></td></tr>
+<tr><td>3.4 Layouts</td><td>5: interfaz con ConstraintLayout</td><td><a href="#constraintlayout">ConstraintLayout</a></td></tr>
+<tr><td>3.10 Actividades</td><td>1: registrar usuario con formulario, casilla de política y confirmación</td><td><a href="#ejercicio-registro">Formulario de registro</a></td></tr>
+<tr><td>3.10 Actividades</td><td>2: abrir Google Maps en Cibeles y el navegador en android.com</td><td><a href="#intents-implicitos">Intents implícitos</a></td></tr>
+<tr><td>3.10 Actividades</td><td>3: redactar y enviar un correo</td><td><a href="#intent-email">Enviar un correo</a></td></tr>
+<tr><td>3.10 Actividades</td><td>4 y 6: abrir la cámara y cargar la foto en un ImageView</td><td><a href="#intent-camara">Cámara</a></td></tr>
+<tr><td>3.10 Actividades</td><td>5: crear un evento en el calendario</td><td><a href="#intent-calendario">Calendario</a></td></tr>
+<tr><td>3.10 Actividades</td><td>7: evento del calendario que sobrevive al girar</td><td><a href="#guardar-estado">Guardar el estado</a></td></tr>
+<tr><td>5.10 ListView y GridView</td><td>1: tienda de electrodomésticos con estilo según el stock</td><td><a href="#adapter-propio">Adapter propio</a></td></tr>
+<tr><td>5.10 ListView y GridView</td><td>2: banderas en GridView con Toast del país</td><td><a href="#adapter-gridview-imagenes">GridView de imágenes</a></td></tr>
+<tr><td>6.4 Storage</td><td>1: crear, ver, modificar y borrar ficheros en el almacenamiento externo; preferencia interno/externo</td><td><a href="#almacenamiento-externo">Externo</a> · <a href="#almacenamiento-interno">Interno</a> · <a href="#sharedpreferences">SharedPreferences</a></td></tr>
+<tr><td>6.4 Storage</td><td>2: actividad gestora de ficheros (listar, borrar, espacio) invocable desde Ajustes</td><td><a href="#almacenamiento-externo">manageSpaceActivity y espacio</a></td></tr>
+<tr><td>6.6 Room</td><td>1: catálogo de autores y libros (1 autor → N libros), CRUD</td><td><a href="#room">Room</a> · <a href="#adapter-propio">Adapter</a> · <a href="#dialogos">Diálogos</a></td></tr>
+<tr><td>Enunciado</td><td>App «Gestor de Contactos» con Retrofit y fragmentos</td><td><a href="#examen-contactos">Receta del examen</a></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="ejercicio-registro" data-k="formulario CheckBox isChecked DatePicker sexo">Formulario de registro (ejercicio 3.10.1)</h3>
+<p>Ejemplo de referencia. La segunda actividad recibe los datos y decide el mensaje según la casilla, como pide el enunciado. Como el formulario usa <code>EditText</code>, <code>RadioButton</code> y <code>CheckBox</code> con <code>android:id</code>, sus valores sobreviven al giro sin código extra (ver <a href="#guardar-estado">guardar el estado</a>).</p>
+@@code java RegistroActivity.java frag
+EditText etNombre = findViewById(R.id.etNombre);
+EditText etApellidos = findViewById(R.id.etApellidos);
+RadioGroup rgSexo = findViewById(R.id.rgSexo);
+DatePicker dpNacimiento = findViewById(R.id.dpNacimiento);
+CheckBox cbPolitica = findViewById(R.id.cbPolitica);
+
+findViewById(R.id.btnGuardar).setOnClickListener(v -> {
+    int idSexo = rgSexo.getCheckedRadioButtonId();             // -1 si no hay ninguno marcado
+    String sexo = idSexo == -1 ? "" : ((RadioButton) findViewById(idSexo)).getText().toString();
+    String fecha = dpNacimiento.getDayOfMonth() + "/" + (dpNacimiento.getMonth() + 1) + "/" + dpNacimiento.getYear();
+
+    Intent i = new Intent(this, ConfirmacionActivity.class);
+    i.putExtra("nombre", etNombre.getText().toString().trim());
+    i.putExtra("apellidos", etApellidos.getText().toString().trim());
+    i.putExtra("sexo", sexo);
+    i.putExtra("fecha", fecha);
+    i.putExtra("acepta", cbPolitica.isChecked());
+    startActivity(i);
+});
+@@end
+@@code java ConfirmacionActivity.java frag
+Intent i = getIntent();
+TextView tvMensaje = findViewById(R.id.tvMensaje);
+if (i.getBooleanExtra("acepta", false)) {
+    tvMensaje.setText("Registro realizado correctamente para el usuario "
+            + i.getStringExtra("nombre") + " " + i.getStringExtra("apellidos"));
+} else {
+    tvMensaje.setTextColor(Color.RED);
+    tvMensaje.setText("Debe aceptar la política de protección de datos");
+}
+@@end
+@@code xml res/layout/activity_registro.xml frag
+<RadioGroup
+    android:id="@+id/rgSexo"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+    <RadioButton android:id="@+id/rbMujer" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:text="Mujer" />
+    <RadioButton android:id="@+id/rbHombre" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:text="Hombre" />
+</RadioGroup>
+
+<DatePicker
+    android:id="@+id/dpNacimiento"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:datePickerMode="spinner"
+    android:calendarViewShown="false" />
+
+<CheckBox
+    android:id="@+id/cbPolitica"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Acepto la política de protección de datos" />
+@@end
+</section>

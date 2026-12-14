@@ -1,0 +1,6 @@
+borrar eliminar
+modificar actualizar editar
+insertar escribir
+foranea ajena fk
+registros filas
+varios muchos masivo

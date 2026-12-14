@@ -1,0 +1,416 @@
+<section class="block" style="--h:#4f46e5">
+<h2 id="webservices"><span class="num">8</span>Web services (REST)</h2>
+<h3 id="http-librerias" data-k="HttpURLConnection Volley Retrofit comparar librerias http">Qué librería HTTP usar</h3>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Librería</th><th scope="col">Características</th><th scope="col">Cuándo</th></tr></thead>
+<tbody>
+<tr><td><code>HttpURLConnection</code></td><td>Nativa, sin dependencias. Hilos y parseo JSON a mano</td><td>Apps mínimas, poco tráfico</td></tr>
+<tr><td>Volley (Google)</td><td>Cola de peticiones en segundo plano, caché, reintentos, imágenes. JSON con <code>JsonObjectRequest</code>/<code>JSONObject</code>, parseado a mano</td><td>Muchas peticiones pequeñas</td></tr>
+<tr><td>Retrofit (Square)</td><td>Una interfaz con anotaciones (<code>@GET</code>, <code>@POST</code>, <code>@PUT</code>, <code>@DELETE</code>). JSON → objetos Java con Gson, llamadas asíncronas, interceptores</td><td>APIs REST. <strong>La que pide el examen</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>Volley, en corto (ejemplo de referencia; dependencia <code>com.android.volley:volley:1.2.1</code>):</p>
+@@code java MainActivity.java frag
+RequestQueue cola = Volley.newRequestQueue(this);
+JsonArrayRequest peticion = new JsonArrayRequest(Request.Method.GET, baseUrl + "users", null,
+        respuesta -> {
+            for (int i = 0; i < respuesta.length(); i++) {
+                JSONObject o = respuesta.optJSONObject(i);
+                nombres.add(o.optString("name"));
+            }
+            adapter.notifyDataSetChanged();
+        },
+        error -> Toast.makeText(this, "Error: " + error.getMessage(), Toast.LENGTH_SHORT).show());
+cola.add(peticion);
+@@end
+<h3 id="json-server" data-k="servidor local 10.0.2.2 usesCleartextTraffic INTERNET db.json localhost emulador">Preparar el servidor: json-server y la red</h3>
+<p>Si el servicio público no responde, levanta uno local con <em>json-server</em>. Una API REST completa a partir de un fichero JSON. Instalación en Fedora (nota del aula):</p>
+@@code sh terminal frag
+curl -sL https://rpm.nodesource.com/setup_lts.x | sudo bash -
+sudo dnf install nodejs
+npm install -g json-server
+@@end
+@@code json db.json frag
+{
+  "users": [
+    { "id": 1, "name": "Ana López", "phone": "912987654", "email": "ana@example.com" },
+    { "id": 2, "name": "Luis Pérez", "phone": "913123456", "email": "luis@example.com" }
+  ]
+}
+@@end
+<p>Ojo: hoy <code>npm install -g json-server</code> instala la versión 1, en beta, que maneja los <code>id</code> de otra forma. Si <code>GET /users/1</code> devuelve 404, instala la 0.17: <code>npm install -g json-server@0.17.4</code>.</p>
+@@code sh terminal frag
+json-server db.json --port 3000 --host 0.0.0.0     # GET/POST/PUT/DELETE en http://IP:3000/users
+@@end
+<div class="ficha">
+<p class="ficha-t">Desde dónde llamas al servidor</p>
+<dl>
+<dt>Emulador → tu PC</dt><dd><code>http://10.0.2.2:3000/</code>. <code>localhost</code> dentro del emulador es el propio emulador.</dd>
+<dt>Móvil real o PC del profesor</dt><dd>La IP del equipo en la red (<code>ip a</code>), con <code>--host 0.0.0.0</code> y el puerto abierto en el cortafuegos.</dd>
+<dt>Servicio público</dt><dd><code>https://jsonplaceholder.typicode.com/</code></dd>
+</dl>
+</div>
+@@code xml AndroidManifest.xml frag
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- http:// sin s está bloqueado desde Android 9: permítelo para el servidor local -->
+    <application
+        android:usesCleartextTraffic="true"
+        ...>
+</manifest>
+@@end
+@@nota err | Fallos típicos de conexión | <code>CLEARTEXT communication … not permitted</code>: falta <code>usesCleartextTraffic</code> y usas <code>http://</code>. <code>SecurityException: Permission denied (missing INTERNET permission?)</code>: falta el permiso. <code>Failed to connect to localhost</code>: en el emulador usa <code>10.0.2.2</code>. <code>NetworkOnMainThreadException</code>: has hecho la llamada síncrona en el hilo principal; usa <code>enqueue</code>.
+<h3 id="retrofit" data-k="cliente REST api rest consumir servicio">Retrofit paso a paso</h3>
+<p>Pasos: dependencias → modelo → interfaz con las peticiones → cliente <code>Retrofit</code> → llamada asíncrona con <code>enqueue</code>. Ejemplo de referencia con los contactos del examen. Versión de ejemplo: usa la que te proponga Android Studio.</p>
+@@code gradle app/build.gradle.kts frag
+dependencies {
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")   // JSON ↔ objetos Java
+}
+@@end
+<h4 id="retrofit-modelo" data-k="POJO modelo json SerializedName">1. Modelo</h4>
+<p>Los nombres de los atributos coinciden con las claves del JSON. Si no, usa <code>@SerializedName("clave")</code>. Los campos del JSON que no estén en la clase se ignoran.</p>
+@@code java Contacto.java frag
+public class Contacto {
+    private int id;
+    private String name;
+    private String phone;
+    private String email;
+
+    public int getId() { return id; }
+    public String getName() { return name; }
+    public String getPhone() { return phone; }
+    public String getEmail() { return email; }
+
+    @NonNull
+    @Override
+    public String toString() { return name; }
+}
+@@end
+<h4 id="retrofit-interfaz" data-k="@Path @Body @POST @PUT @DELETE endpoints">2. Interfaz de la API</h4>
+@@code java ContactosApi.java frag
+public interface ContactosApi {
+    @GET("users")
+    Call<List<Contacto>> listar();
+
+    @GET("users/{id}")
+    Call<Contacto> obtener(@Path("id") int id);
+
+    @DELETE("users/{id}")
+    Call<Void> borrar(@Path("id") int id);
+
+    @POST("users")
+    Call<Contacto> crear(@Body Contacto contacto);
+
+    @PUT("users/{id}")
+    Call<Contacto> actualizar(@Path("id") int id, @Body Contacto contacto);
+}
+@@end
+<h4 id="retrofit-cliente" data-k="baseUrl url del servidor SharedPreferences">3. Cliente con URL configurable</h4>
+<p>La URL base sale de las preferencias (la pantalla de <a href="#preferencias-fragment">ajustes</a> escribe la clave <code>url</code>). Usa el <em>mismo</em> valor por defecto aquí y en <code>preferencias.xml</code>: el <code>defaultValue</code> del XML no se guarda hasta que se abre Ajustes. Si la URL cambia, el cliente se reconstruye. Si el usuario escribe solo «host:puerto», se antepone <code>http://</code>.</p>
+@@code java ApiClient.java frag
+public final class ApiClient {
+    private static final String URL_POR_DEFECTO = "https://jsonplaceholder.typicode.com/";
+    private static Retrofit retrofit;
+    private static String urlActual;
+
+    private ApiClient() { }
+
+    public static ContactosApi api(Context context) {
+        String url = PreferenceManager.getDefaultSharedPreferences(context)
+                .getString("url", URL_POR_DEFECTO);
+        if (!url.startsWith("http://") && !url.startsWith("https://")) url = "http://" + url;   // "host:puerto"
+        if (!url.endsWith("/")) url += "/";             // Retrofit exige la barra final
+        if (retrofit == null || !url.equals(urlActual)) {
+            Retrofit.Builder builder = new Retrofit.Builder()
+                    .addConverterFactory(GsonConverterFactory.create());
+            try {
+                retrofit = builder.baseUrl(url).build();
+            } catch (IllegalArgumentException e) {      // URL mal escrita en Ajustes
+                url = URL_POR_DEFECTO;
+                retrofit = builder.baseUrl(url).build();
+            }
+            urlActual = url;
+        }
+        return retrofit.create(ContactosApi.class);
+    }
+}
+@@end
+<h4 id="retrofit-llamada" data-k="onFailure isSuccessful response.body ProgressBar cargar lista">4. Llamada asíncrona y lista con ProgressBar</h4>
+<p><code>enqueue()</code> hace la petición en segundo plano y llama a <code>onResponse</code>/<code>onFailure</code> en el hilo principal. Desde ahí ya puedes tocar las vistas. <code>onResponse</code> también llega con errores HTTP (404, 500): comprueba <code>isSuccessful()</code>.</p>
+@@code java ContactListFragment.java frag
+public void cargarContactos() {
+    progressBar.setVisibility(View.VISIBLE);
+    tvVacio.setVisibility(View.GONE);
+
+    ApiClient.api(requireContext()).listar().enqueue(new Callback<List<Contacto>>() {
+        @Override
+        public void onResponse(@NonNull Call<List<Contacto>> call,
+                               @NonNull Response<List<Contacto>> response) {
+            if (!isAdded()) return;                     // el usuario ya salió del fragmento
+            progressBar.setVisibility(View.GONE);
+            if (response.isSuccessful() && response.body() != null) {
+                adapter.clear();
+                adapter.addAll(response.body());
+                tvVacio.setVisibility(response.body().isEmpty() ? View.VISIBLE : View.GONE);
+            } else {
+                Toast.makeText(requireContext(), "Error " + response.code(), Toast.LENGTH_SHORT).show();
+            }
+        }
+
+        @Override
+        public void onFailure(@NonNull Call<List<Contacto>> call, @NonNull Throwable t) {
+            if (!isAdded()) return;
+            progressBar.setVisibility(View.GONE);
+            tvVacio.setVisibility(View.VISIBLE);
+            Toast.makeText(requireContext(), "Sin conexión: " + t.getMessage(), Toast.LENGTH_LONG).show();
+        }
+    });
+}
+@@end
+@@code xml res/layout/fragment_contact_list.xml frag
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ListView
+        android:id="@+id/lvContactos"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tvVacio"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="No hay contactos"
+        android:visibility="gone" />
+</FrameLayout>
+@@end
+<h4 id="retrofit-borrar" data-k="DELETE eliminar contacto confirmar borrar">5. Borrar con confirmación y volver</h4>
+@@code java ContactDetailFragment.java frag
+private void confirmarYEliminar(int id) {
+    new AlertDialog.Builder(requireContext())
+            .setTitle("Eliminar contacto")
+            .setMessage("¿Seguro que quieres eliminarlo?")
+            .setPositiveButton("Eliminar", (d, w) -> eliminar(id))
+            .setNegativeButton("Cancelar", null)
+            .show();
+}
+
+private void eliminar(int id) {
+    ApiClient.api(requireContext()).borrar(id).enqueue(new Callback<Void>() {
+        @Override
+        public void onResponse(@NonNull Call<Void> call, @NonNull Response<Void> response) {
+            if (!isAdded()) return;
+            if (response.isSuccessful()) {
+                Toast.makeText(requireContext(), "Contacto eliminado", Toast.LENGTH_SHORT).show();
+                getParentFragmentManager().popBackStack();     // vuelve a la lista
+            } else {
+                Toast.makeText(requireContext(), "Error " + response.code(), Toast.LENGTH_SHORT).show();
+            }
+        }
+
+        @Override
+        public void onFailure(@NonNull Call<Void> call, @NonNull Throwable t) {
+            if (isAdded()) Toast.makeText(requireContext(), "Sin conexión", Toast.LENGTH_SHORT).show();
+        }
+    });
+}
+@@end
+@@nota key | jsonplaceholder no borra de verdad | El servicio público responde <code>200</code> al <code>DELETE</code>, pero el contacto sigue ahí al recargar. Para ver el borrado real, usa json-server: modifica <code>db.json</code>.
+<h3 id="examen-contactos" data-k="gestor de contactos examen enunciado SettingsFragment">Receta: el examen «Gestor de Contactos»</h3>
+<p>El enunciado pide una actividad que contenga tres fragmentos, un cliente Retrofit y la URL en SharedPreferences. Cada requisito enlaza a su receta:</p>
+<div class="table-scroll">
+<table data-busqueda="mapa">
+<thead><tr><th scope="col">Requisito del enunciado</th><th scope="col">Receta</th></tr></thead>
+<tbody>
+<tr><td>MainActivity contenedora con Toolbar «Gestor de Contactos»</td><td><a href="#fragmento-contenedor">Contenedor de fragmentos</a> · <a href="#menu-opciones">Toolbar y menú</a></td></tr>
+<tr><td>OptionsMenu: Actualizar, Contacts, Settings, Acerca de</td><td><a href="#menu-opciones">Menú de opciones</a></td></tr>
+<tr><td>«Actualizar» solo si la lista está visible</td><td><a href="#fragmento-visible">Fragmento visible</a></td></tr>
+<tr><td>Menú en español e inglés</td><td><a href="#idiomas">Idiomas</a></td></tr>
+<tr><td>SettingsFragment con diálogo para la URL (host y puerto)</td><td><a href="#preferencias-fragment">PreferenceFragmentCompat</a> o <a href="#dialogos">diálogo propio</a> + <a href="#sharedpreferences">SharedPreferences</a></td></tr>
+<tr><td>Cliente Retrofit con callbacks y URL configurable</td><td><a href="#retrofit-cliente">Cliente</a> · <a href="#retrofit-interfaz">Interfaz</a></td></tr>
+<tr><td>ContactListFragment: GET al crearse, ListView con nombre, teléfono e icono</td><td><a href="#examen-lista">Lista montada</a> · <a href="#retrofit-llamada">Llamada</a> · <a href="#adapter-propio">Adapter propio</a></td></tr>
+<tr><td>ProgressBar y «No hay contactos»</td><td><a href="#retrofit-llamada">Layout de la lista</a></td></tr>
+<tr><td>Pulsar un contacto → detalle con su ID en un Bundle</td><td><a href="#fragmento-argumentos">Argumentos</a> · <a href="#back-stack">Pila de retroceso</a></td></tr>
+<tr><td>Detalle: GET por id, botón Llamar</td><td><a href="#examen-detalle">Detalle montado</a> · <a href="#intents-implicitos">ACTION_DIAL</a></td></tr>
+<tr><td>Detalle: DELETE con AlertDialog y volver a la lista</td><td><a href="#retrofit-borrar">Borrar con confirmación</a></td></tr>
+<tr><td>Botón «Volver» y «Atrás» correcto</td><td><a href="#back-stack">popBackStack / addToBackStack</a></td></tr>
+<tr><td>Diálogo «Acerca de»</td><td><a href="#dialogos">AlertDialog</a></td></tr>
+<tr><td>Servicio caído: simularlo en local</td><td><a href="#json-server">json-server</a></td></tr>
+</tbody>
+</table>
+</div>
+<p>Esqueleto de la actividad que une las piezas (ejemplo de referencia; el contenedor se llama <code>contenedor</code>):</p>
+@@code java MainActivity.java frag
+public class MainActivity extends AppCompatActivity
+        implements ContactListFragment.OnContactoSeleccionado {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        setSupportActionBar(findViewById(R.id.toolbar));
+        if (savedInstanceState == null) {
+            mostrar(new ContactListFragment(), false);
+        }
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_main, menu);   // títulos con @string → traducibles
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        int id = item.getItemId();
+        if (id == R.id.action_actualizar) {
+            Fragment actual = getSupportFragmentManager().findFragmentById(R.id.contenedor);
+            if (actual instanceof ContactListFragment) {
+                ((ContactListFragment) actual).cargarContactos();
+            }
+            return true;
+        } else if (id == R.id.action_contactos) {
+            mostrar(new ContactListFragment(), false);
+            return true;
+        } else if (id == R.id.action_settings) {
+            mostrar(new SettingsFragment(), true);
+            return true;
+        } else if (id == R.id.action_acerca) {
+            new AlertDialog.Builder(this)
+                    .setTitle(R.string.app_name)
+                    .setMessage("Gestor de Contactos v1.0")
+                    .setPositiveButton(android.R.string.ok, null)
+                    .show();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    @Override
+    public void onContactoSeleccionado(int contactoId) {
+        mostrar(ContactDetailFragment.newInstance(contactoId), true);
+    }
+
+    private void mostrar(Fragment fragmento, boolean apilar) {
+        FragmentManager fm = getSupportFragmentManager();
+        if (!apilar) {                                      // sección nueva: vacía la pila antes
+            fm.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+        }
+        FragmentTransaction t = fm.beginTransaction()
+                .setReorderingAllowed(true)
+                .replace(R.id.contenedor, fragmento);
+        if (apilar) t.addToBackStack(null);
+        t.commit();
+    }
+}
+@@end
+<h4 id="examen-lista" data-k="ContactListFragment onViewCreated cargar la lista de contactos">La lista de contactos montada</h4>
+<p>Ejemplo de referencia. Une el adapter, la llamada GET y la navegación al detalle mediante la interfaz de <a href="#comunicacion-interfaz">onAttach</a>. Para la fila, sigue el patrón de <a href="#adapter-propio">ProductoAdapter</a> con dos <code>TextView</code> (nombre, teléfono) y un <code>ImageView</code> con <code>android:src="@android:drawable/sym_contact_card"</code>. Aquí se usa una fila de Android de dos líneas para abreviar.</p>
+@@code java ContactListFragment.java frag
+public class ContactListFragment extends Fragment {
+
+    public interface OnContactoSeleccionado { void onContactoSeleccionado(int id); }
+
+    private OnContactoSeleccionado listener;
+    private ArrayAdapter<Contacto> adapter;
+    private ProgressBar progressBar;
+    private TextView tvVacio;
+
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        listener = (OnContactoSeleccionado) context;          // MainActivity lo implementa
+    }
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
+        return inflater.inflate(R.layout.fragment_contact_list, container, false);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        progressBar = view.findViewById(R.id.progressBar);
+        tvVacio = view.findViewById(R.id.tvVacio);
+        ListView lv = view.findViewById(R.id.lvContactos);
+
+        adapter = new ArrayAdapter<Contacto>(requireContext(), android.R.layout.simple_list_item_2,
+                android.R.id.text1, new ArrayList<>()) {
+            @NonNull
+            @Override
+            public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
+                View fila = super.getView(position, convertView, parent);   // text1 = toString() = nombre
+                TextView tvTelefono = fila.findViewById(android.R.id.text2);
+                tvTelefono.setText(getItem(position).getPhone());
+                return fila;
+            }
+        };
+        lv.setAdapter(adapter);
+        lv.setOnItemClickListener((parent, v, position, id) ->
+                listener.onContactoSeleccionado(adapter.getItem(position).getId()));
+
+        cargarContactos();                                    // GET al crearse
+    }
+
+    public void cargarContactos() {
+        // … el código de «4. Llamada asíncrona y lista con ProgressBar»
+    }
+}
+@@end
+<h4 id="examen-detalle" data-k="ContactDetailFragment obtener detalle del contacto por id llamar">El detalle del contacto montado</h4>
+<p>Ejemplo de referencia: recibe el id por <a href="#fragmento-argumentos">argumentos</a>, hace el GET individual, rellena los campos y prepara los botones.</p>
+@@code java ContactDetailFragment.java frag
+@Override
+public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+    super.onViewCreated(view, savedInstanceState);
+    int id = requireArguments().getInt(ARG_ID);
+    TextView tvNombre = view.findViewById(R.id.tvNombre);
+    TextView tvTelefono = view.findViewById(R.id.tvTelefono);
+    TextView tvEmail = view.findViewById(R.id.tvEmail);
+    Button btnLlamar = view.findViewById(R.id.btnLlamar);
+    btnLlamar.setEnabled(false);                              // hasta tener el teléfono
+
+    ApiClient.api(requireContext()).obtener(id).enqueue(new Callback<Contacto>() {
+        @Override
+        public void onResponse(@NonNull Call<Contacto> call, @NonNull Response<Contacto> response) {
+            if (!isAdded()) return;
+            Contacto c = response.body();
+            if (response.isSuccessful() && c != null) {
+                tvNombre.setText(c.getName());
+                tvTelefono.setText(c.getPhone());
+                tvEmail.setText(c.getEmail());
+                btnLlamar.setEnabled(true);
+                btnLlamar.setOnClickListener(v -> startActivity(
+                        new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + c.getPhone()))));
+            } else {
+                Toast.makeText(requireContext(), "Error " + response.code(), Toast.LENGTH_SHORT).show();
+            }
+        }
+
+        @Override
+        public void onFailure(@NonNull Call<Contacto> call, @NonNull Throwable t) {
+            if (isAdded()) Toast.makeText(requireContext(), "Sin conexión", Toast.LENGTH_SHORT).show();
+        }
+    });
+
+    view.findViewById(R.id.btnEliminar).setOnClickListener(v -> confirmarYEliminar(id));   // paso 5
+    view.findViewById(R.id.btnVolver).setOnClickListener(v -> getParentFragmentManager().popBackStack());
+}
+@@end
+</section>

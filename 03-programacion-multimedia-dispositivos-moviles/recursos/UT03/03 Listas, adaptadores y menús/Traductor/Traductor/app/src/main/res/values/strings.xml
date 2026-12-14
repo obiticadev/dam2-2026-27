@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Traductor</string>
+    <string name="Hola">Hellow</string>
+    <string name="Adios">Chao</string>
+    <string name="Español">Spanish</string>
+    <string name="Registro">Register</string>
+    <string name="Ingles">English</string>
+</resources>

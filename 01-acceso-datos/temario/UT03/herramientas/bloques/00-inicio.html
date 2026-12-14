@@ -1,0 +1,91 @@
+<section class="block" style="--h:#0f766e">
+<h2 id="inicio"><span class="num">0</span>Empieza aquí</h2>
+<p>Chuleta práctica de la UT03 de Acceso a Datos: <strong>persistencia de objetos Java en una base de datos relacional con Hibernate</strong>, con anotaciones JPA y configuración nativa (<code>hibernate.cfg.xml</code>). Contiene solo lo necesario para escribir código: montar el proyecto, mapear entidades y relaciones, hacer altas, consultas, modificaciones y bajas de todas las formas vistas, consultar con HQL y salir de cada error típico.</p>
+<p>El código de referencia es el de la <strong>solución publicada de los ejercicios no evaluables</strong>: Hibernate 7.4, paquetes <code>jakarta.persistence</code> y Java 21. Todo se monta sobre <strong>SQLite</strong>, un fichero <code>.db</code> sin servidor, usuario ni contraseña; MySQL y Oracle aparecen como alternativas. Los apuntes 4A, 4B y 4C usan además la API antigua de Hibernate 5 (<code>save</code>, <code>javax</code>), que está traducida en <a href="#api-antigua-moderna">API antigua → moderna</a>. El código que no viene de clase lo indica: <em>ejemplo de referencia (no viene de clase)</em>. Nada de este código se ha podido compilar aquí, porque en este equipo no hay JDK, Maven ni base de datos; se ha revisado a mano contra las fuentes.</p>
+<h3 id="mapa-tareas" data-busqueda="entrada">Mapa de tareas y síntomas</h3>
+<p>Busca lo que te piden o lo que te está pasando y salta a la receta. Arriba, a la derecha, tienes el buscador: admite erratas, palabras sin tilde y nombres de métodos o excepciones.</p>
+<div class="table-scroll">
+<table data-busqueda="mapa">
+<thead><tr><th scope="col">Me piden… / Me pasa…</th><th scope="col">Consulta</th></tr></thead>
+<tbody>
+<tr><td>Montar el proyecto Hibernate desde cero en el examen</td><td><a href="#receta-examen">Receta exprés</a></td></tr>
+<tr><td>Saber qué ficheros crear o entregar</td><td><a href="#cinco-ficheros">Los cinco ficheros</a></td></tr>
+<tr><td>Añadir Hibernate y el driver al proyecto Maven</td><td><a href="#pom-sqlite">pom.xml SQLite</a> · <a href="#pom-mysql">MySQL</a> · <a href="#pom-oracle">Oracle</a></td></tr>
+<tr><td>Configurar la conexión a la base de datos (hibernate.cfg.xml)</td><td><a href="#hibernate-cfg">hibernate.cfg.xml</a> · <a href="#cfg-motores">otros motores</a></td></tr>
+<tr><td>Cargar los datos iniciales del enunciado en SQLite</td><td><a href="#sqlite-datos-iniciales">import.sql o script SQL</a></td></tr>
+<tr><td>No encuentro el fichero .db o la base de datos sale vacía</td><td><a href="#sqlite-ruta">Ruta del fichero .db</a></td></tr>
+<tr><td>En SQLite puedo borrar un padre con hijos sin error</td><td><a href="#sqlite-claves-ajenas">Activar las claves ajenas</a></td></tr>
+<tr><td>Que Hibernate cree las tablas o no toque las existentes</td><td><a href="#hbm2ddl">hbm2ddl.auto</a></td></tr>
+<tr><td>Ver en consola el SQL que genera Hibernate</td><td><a href="#cfg-propiedades">show_sql y format_sql</a></td></tr>
+<tr><td>Crear la SessionFactory una sola vez</td><td><a href="#hibernate-utils">HibernateUtils</a></td></tr>
+<tr><td>Escribir el main con su transacción y su rollback</td><td><a href="#main-esqueleto">Esqueleto del main</a></td></tr>
+<tr><td>Convertir una clase en entidad: @Entity, @Table, @Id, @Column</td><td><a href="#requisitos-entidad">Requisitos</a> · <a href="#anotaciones-basicas">Anotaciones</a></td></tr>
+<tr><td>Que el id lo genere la base de datos (autoincremento)</td><td><a href="#generatedvalue">@GeneratedValue</a></td></tr>
+<tr><td>El enunciado da los ids (no autoincrementales)</td><td><a href="#id-asignado">Id asignado a mano</a></td></tr>
+<tr><td>Atributo que no debe guardarse en la tabla</td><td><a href="#transient">@Transient</a></td></tr>
+<tr><td>Fechas, enumerados o textos largos</td><td><a href="#fechas-tipos">Tipos especiales</a></td></tr>
+<tr><td>Pasar un diagrama UML a anotaciones de relación</td><td><a href="#elegir-relacion">Elegir la relación</a></td></tr>
+<tr><td>Relación uno a uno</td><td><a href="#uno-a-uno-uni">Unidireccional</a> · <a href="#uno-a-uno-bi">Bidireccional</a></td></tr>
+<tr><td>Relación uno a muchos (profesor y sus correos)</td><td><a href="#uno-a-muchos-set">Set</a> · <a href="#uno-a-muchos-list">List ordenada</a></td></tr>
+<tr><td>Relación muchos a muchos con tabla intermedia</td><td><a href="#muchos-a-muchos">@ManyToMany + @JoinTable</a></td></tr>
+<tr><td>La clave ajena queda a NULL al guardar los hijos</td><td><a href="#lado-propietario">Lado propietario</a> · <a href="#metodos-ayudantes">Métodos ayudantes</a></td></tr>
+<tr><td>Guardar o borrar los hijos junto con el padre</td><td><a href="#cascade">cascade</a> · <a href="#orphan-removal">orphanRemoval</a></td></tr>
+<tr><td>Abrir sesión, transacción, commit y rollback</td><td><a href="#transaccion-twr">try-with-resources</a> · <a href="#intransaction">inTransaction</a></td></tr>
+<tr><td>Saber en qué estado está un objeto (transient, persistent, detached)</td><td><a href="#estados-entidad">Estados</a> · <a href="#metodos-contexto">Métodos</a></td></tr>
+<tr><td>Insertar un objeto nuevo</td><td><a href="#crear-simple">Crear con persist</a></td></tr>
+<tr><td>Insertar un padre con sus hijos</td><td><a href="#crear-con-hijos">Crear con cascada</a> · <a href="#crear-sin-cascade">Sin cascada</a></td></tr>
+<tr><td>Leer uno por su id, todos o los hijos de un padre</td><td><a href="#leer-por-id">Por id</a> · <a href="#leer-todos">Todos</a> · <a href="#leer-coleccion">Hijos</a></td></tr>
+<tr><td>Modificar un registro</td><td><a href="#actualizar-gestionado">Cargar y cambiar</a> · <a href="#actualizar-fuera-sesion">Fuera de sesión (merge)</a></td></tr>
+<tr><td>Guardar si es nuevo o actualizar si existe</td><td><a href="#guardar-o-actualizar">merge</a></td></tr>
+<tr><td>Borrar un registro, un hijo o un padre con hijos</td><td><a href="#borrar-por-id">Por id</a> · <a href="#borrar-hijo">Hijo</a> · <a href="#borrar-padre-hijos">Padre con hijos</a></td></tr>
+<tr><td>Buscar con condiciones, ordenar, contar o agrupar</td><td><a href="#hql-reglas">HQL</a> · <a href="#hql-where">WHERE</a> · <a href="#hql-orden">ORDER BY</a> · <a href="#hql-agrupar">GROUP BY</a></td></tr>
+<tr><td>Consulta con un valor que introduce el usuario</td><td><a href="#hql-parametros">Parámetros</a></td></tr>
+<tr><td>Consultar datos de dos entidades relacionadas</td><td><a href="#hql-join">JOIN</a></td></tr>
+<tr><td>Mostrar los resultados de 10 en 10</td><td><a href="#hql-paginacion">Paginación</a></td></tr>
+<tr><td>Modificar o borrar muchas filas con una sentencia</td><td><a href="#hql-update">UPDATE</a> · <a href="#hql-delete">DELETE</a></td></tr>
+<tr><td>Sale una excepción o algo no funciona</td><td><a href="#errores-mapa">Mensaje → causa</a></td></tr>
+<tr><td>Ver los ejercicios de clase resueltos</td><td><a href="#ejercicios-mapa">Ejercicios resueltos</a></td></tr>
+<tr><td>Practicar un ejercicio tipo examen que combina todo el tema</td><td><a href="#examen">Ejercicio integrador</a></td></tr>
+<tr><td>El apunte usa save(), get() o setString() y no compila</td><td><a href="#api-antigua-moderna">API antigua → moderna</a></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="receta-examen" data-busqueda="entrada" data-k="de cero empezar proyecto nuevo pasos orden examen practico">Receta exprés: del proyecto vacío a la primera consulta</h3>
+<p>Orden de trabajo para cualquier ejercicio. Cada paso enlaza con su receta completa.</p>
+<ol>
+<li><strong>Proyecto Maven</strong> simple en Eclipse, con los paquetes <code>modelo</code>, <code>utils</code> y <code>programas</code> → <a href="#estructura-maven">Estructura</a>.</li>
+<li><strong>pom.xml</strong>: <code>hibernate-core</code> + <code>hibernate-community-dialects</code> + <code>sqlite-jdbc</code> → <a href="#pom-sqlite">pom.xml SQLite</a>.</li>
+<li><strong>hibernate.cfg.xml</strong> en <code>src/main/resources</code>: driver <code>org.sqlite.JDBC</code>, URL <code>jdbc:sqlite:fichero.db?foreign_keys=on</code>, dialecto SQLite y una línea <code>&lt;mapping class="paquete.Clase"/&gt;</code> por entidad → <a href="#hibernate-cfg">hibernate.cfg.xml</a>.</li>
+<li><strong>Tablas y datos</strong>: lo más rápido es <code>hbm2ddl.auto=create</code> + <code>import.sql</code> con los <code>INSERT</code> del enunciado. Si creas tú el <code>.db</code> con el SQL del enunciado, quita <code>create</code> → <a href="#sqlite-datos-iniciales">datos iniciales</a>.</li>
+<li><strong>Entidades</strong>: <code>@Entity</code>, <code>@Table</code>, <code>@Id</code>, <code>@Column</code>, constructor sin argumentos, getters y setters.</li>
+<li><strong>Relaciones</strong> según el diagrama UML: <code>@OneToMany(mappedBy=…)</code> + <code>@ManyToOne @JoinColumn</code>, <code>@ManyToMany @JoinTable</code>, etc.</li>
+<li><strong>HibernateUtils</strong> con la <code>SessionFactory</code> única → <a href="#hibernate-utils">HibernateUtils</a>.</li>
+<li><strong>Programa</strong>: cada operación de escritura dentro de una transacción; <code>commit</code> si va bien y <code>rollback</code> si falla → <a href="#main-esqueleto">Esqueleto del main</a>.</li>
+<li><strong>Comprueba</strong> releyendo en una sesión nueva o contando filas; no te fíes del objeto que tienes en memoria.</li>
+</ol>
+@@nota key | La regla que más puntos salva | En HQL y en <code>mappedBy</code> se escriben <strong>nombres de clase y de atributo Java</strong>, nunca nombres de tabla ni de columna. En <code>@Table</code>, <code>@Column</code>, <code>@JoinColumn</code> y <code>@JoinTable</code> se escriben <strong>nombres de la base de datos</strong>.
+<h3 id="api-antigua-moderna" data-k="deprecated obsoleto no compila version hibernate 5 6 7 javax jakarta">API antigua (apuntes) → moderna (solución publicada)</h3>
+<p>Los apuntes mezclan versiones. Si un método del apunte no existe o aparece tachado en tu Hibernate, usa la columna de la derecha. Las dos columnas hacen lo mismo salvo donde se indica.</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Hibernate 5 / apuntes</th><th scope="col">Hibernate 6–7 / solución</th><th scope="col">Ojo</th></tr></thead>
+<tbody>
+<tr><td><code>import javax.persistence.*</code></td><td><code>import jakarta.persistence.*</code></td><td>Con Hibernate 6+ <code>javax</code> no compila.</td></tr>
+<tr><td><code>session.save(obj)</code></td><td><code>session.persist(obj)</code></td><td><code>persist</code> no devuelve el id.</td></tr>
+<tr><td><code>session.get(Clase.class, id)</code></td><td><code>session.find(Clase.class, id)</code></td><td>Los dos devuelven <code>null</code> si no existe.</td></tr>
+<tr><td><code>session.load(Clase.class, id)</code></td><td><code>session.getReference(Clase.class, id)</code></td><td>Proxy sin <code>SELECT</code>.</td></tr>
+<tr><td><code>session.update(obj)</code> / <code>saveOrUpdate(obj)</code></td><td><code>obj = session.merge(obj)</code></td><td><code>merge</code> <strong>devuelve</strong> la copia gestionada.</td></tr>
+<tr><td><code>session.delete(obj)</code></td><td><code>session.remove(obj)</code></td><td>El objeto debe estar gestionado.</td></tr>
+<tr><td><code>Query q = session.createQuery(hql)</code></td><td><code>session.createQuery(hql, Profesor.class)</code></td><td>Con tipo no hace falta el <em>cast</em>.</td></tr>
+<tr><td><code>q.list()</code></td><td><code>q.getResultList()</code> (o <code>list()</code>)</td><td>Lista vacía si no hay resultados.</td></tr>
+<tr><td><code>q.uniqueResult()</code></td><td><code>q.uniqueResult()</code> / <code>getSingleResult()</code></td><td>Sin filas: <code>null</code> frente a <code>NoResultException</code>.</td></tr>
+<tr><td><code>q.setString("x", v)</code>, <code>setInteger</code>…</td><td><code>q.setParameter("x", v)</code></td><td>Un único método para todos los tipos.</td></tr>
+<tr><td><code>session.getNamedQuery("n")</code></td><td><code>session.createNamedQuery("n", Profesor.class)</code></td><td></td></tr>
+<tr><td><code>@IndexColumn(name="idx")</code></td><td><code>@OrderColumn(name="idx")</code></td><td><code>@IndexColumn</code> ya no existe.</td></tr>
+<tr><td><code>ServiceRegistryBuilder</code> + <code>buildSessionFactory(registry)</code></td><td><code>new Configuration().configure().buildSessionFactory()</code></td><td></td></tr>
+<tr><td><code>org.hibernate.dialect.MySQL8Dialect</code>, <code>Oracle10gDialect</code></td><td>Sin <code>dialect</code>: se detecta solo</td><td>Si lo pones: <code>MySQLDialect</code>, <code>OracleDialect</code>.</td></tr>
+<tr><td>Transacción a mano</td><td><code>fabrica.inTransaction(s -&gt; …)</code> / <code>fromTransaction</code></td><td>Solo en Hibernate reciente (la solución usa 7.4); las dos formas valen.</td></tr>
+</tbody>
+</table>
+</div>
+</section>

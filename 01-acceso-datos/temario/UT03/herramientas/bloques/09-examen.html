@@ -1,0 +1,467 @@
+<section class="block" style="--h:#be123c">
+<h2 id="examen"><span class="num">9</span>Ejercicio integrador tipo examen</h2>
+<p>Ejemplo de referencia (no viene de clase): un único ejercicio que junta todo el tema sobre la misma base de datos de los ejercicios de clase, ampliada con direcciones y módulos. Las salidas esperadas se han verificado en SQLite 3.50 ejecutando el SQL equivalente a cada paso; el Java no se ha compilado.</p>
+<h3 id="examen-enunciado" data-busqueda="entrada" data-k="enunciado examen ejercicio completo combinar todo profesor direccion correos modulos">Enunciado</h3>
+<p>Secretaría gestiona profesores con su domicilio, sus correos y los módulos que imparten. Monta el proyecto con SQLite y escribe un programa de consola que haga, en este orden:</p>
+<ol>
+<li><strong>Mapeo.</strong> Cuatro entidades: <code>Profesor</code> (id asignado), <code>Direccion</code> (id <strong>generado</strong> por la base de datos), <code>CorreoElectronico</code> (id asignado) y <code>Modulo</code> (id asignado). Un profesor tiene como mucho una dirección (1:1, FK <code>IdDireccion</code> en <code>Profesor</code>), cero o más correos (1:N) e imparte varios módulos (N:M, tabla <code>ProfesorModulo</code>). Borrar un profesor borra su dirección y sus correos, pero nunca los módulos.</li>
+<li><strong>Alta.</strong> Profesora 5, Elena Soto Gil, con domicilio en Calle Libreros 10 (Alcalá de Henares), los correos 105 <code>elena.soto@centro.example</code> y 106 <code>elena.tutoria@centro.example</code>, y los módulos existentes 1 y 3. Todo con un solo <code>persist</code>.</li>
+<li><strong>Consulta.</strong> En otra sesión, muestra su ficha: id, nombre completo, dirección, correos ordenados por id y módulos.</li>
+<li><strong>Modificación.</strong> En una transacción: cambia la población de su dirección a Madrid y quita el correo 106 de su lista, de modo que desaparezca de la tabla. Después lee el profesor en una sesión, cierra esa sesión, cambia su segundo apellido a Gómez y guárdalo en otra sesión con <code>merge</code>. Muestra la ficha de nuevo.</li>
+<li><strong>Consultas HQL.</strong> (a) Profesores que imparten el módulo cuyo nombre se pasa como parámetro («Acceso a Datos»), ordenados por apellidos y nombre. (b) Número de correos de cada profesor, incluidos los que no tienen ninguno. (c) Módulos con más horas que la media. (d) Segunda página de profesores, con dos por página y ordenados por id. (e) Suma 20 horas a los módulos de menos de 100 horas y muestra cuántos se han modificado.</li>
+<li><strong>Baja y comprobación.</strong> Borra a la profesora 5 y muestra cuántas filas quedan en cada tabla.</li>
+</ol>
+<h3 id="examen-modelo" data-k="tablas del examen esquema sql direccion modulo profesormodulo datos iniciales import.sql examen">Tablas y datos iniciales</h3>
+@@code text - ref
+Direccion(IdDireccion PK generado, calle, poblacion)
+Profesor(Id PK, nombre, ape1, ape2, IdDireccion FK UNIQUE → Direccion)        1:1
+CorreoElectronico(IdCorreo PK, DireccionCorreo, IdProfesor FK → Profesor)      1:N
+Modulo(IdModulo PK, nombre, horas)
+ProfesorModulo(IdProfesor FK, IdModulo FK)  PK compuesta                       N:M
+@@end
+<p>Opción A: <code>hbm2ddl.auto=create</code> y este <code>src/main/resources/import.sql</code> (una sentencia por línea):</p>
+@@code sql import.sql file
+INSERT INTO Direccion (IdDireccion, calle, poblacion) VALUES (1, 'Calle Mayor 1', 'Alcalá de Henares');
+INSERT INTO Direccion (IdDireccion, calle, poblacion) VALUES (2, 'Avenida de Guadalajara 20', 'Alcalá de Henares');
+INSERT INTO Direccion (IdDireccion, calle, poblacion) VALUES (3, 'Calle Real 5', 'Madrid');
+INSERT INTO Profesor (Id, nombre, ape1, ape2, IdDireccion) VALUES (1, 'Ana', 'García', 'López', 1);
+INSERT INTO Profesor (Id, nombre, ape1, ape2, IdDireccion) VALUES (2, 'Luis', 'Martín', 'Pérez', 2);
+INSERT INTO Profesor (Id, nombre, ape1, ape2, IdDireccion) VALUES (3, 'Marta', 'García', 'Alonso', 3);
+INSERT INTO Profesor (Id, nombre, ape1, ape2, IdDireccion) VALUES (4, 'Pablo', 'Ruiz', 'Díaz', NULL);
+INSERT INTO CorreoElectronico (IdCorreo, DireccionCorreo, IdProfesor) VALUES (101, 'ana.garcia@centro.example', 1);
+INSERT INTO CorreoElectronico (IdCorreo, DireccionCorreo, IdProfesor) VALUES (102, 'ana.tutoria@centro.example', 1);
+INSERT INTO CorreoElectronico (IdCorreo, DireccionCorreo, IdProfesor) VALUES (103, 'luis.martin@centro.example', 2);
+INSERT INTO CorreoElectronico (IdCorreo, DireccionCorreo, IdProfesor) VALUES (104, 'marta.garcia@centro.example', 3);
+INSERT INTO Modulo (IdModulo, nombre, horas) VALUES (1, 'Acceso a Datos', 120);
+INSERT INTO Modulo (IdModulo, nombre, horas) VALUES (2, 'Programación de Servicios y Procesos', 60);
+INSERT INTO Modulo (IdModulo, nombre, horas) VALUES (3, 'Desarrollo de Interfaces', 140);
+INSERT INTO Modulo (IdModulo, nombre, horas) VALUES (4, 'Sistemas de Gestión Empresarial', 80);
+INSERT INTO ProfesorModulo (IdProfesor, IdModulo) VALUES (1, 1);
+INSERT INTO ProfesorModulo (IdProfesor, IdModulo) VALUES (1, 3);
+INSERT INTO ProfesorModulo (IdProfesor, IdModulo) VALUES (2, 2);
+INSERT INTO ProfesorModulo (IdProfesor, IdModulo) VALUES (3, 1);
+INSERT INTO ProfesorModulo (IdProfesor, IdModulo) VALUES (4, 4);
+@@end
+<p>Opción B: crear tú las tablas (y quitar <code>hbm2ddl.auto</code>) con este script y después los mismos <code>INSERT</code>:</p>
+@@code sql esquema-examen.sql file
+CREATE TABLE Direccion (
+    IdDireccion INTEGER PRIMARY KEY,          -- en SQLite, INTEGER PRIMARY KEY se autonumera
+    calle VARCHAR(100) NOT NULL,
+    poblacion VARCHAR(50) NOT NULL
+);
+CREATE TABLE Profesor (
+    Id INTEGER PRIMARY KEY,
+    nombre VARCHAR(50) NOT NULL,
+    ape1 VARCHAR(50) NOT NULL,
+    ape2 VARCHAR(50),
+    IdDireccion INTEGER UNIQUE,
+    FOREIGN KEY (IdDireccion) REFERENCES Direccion(IdDireccion)
+);
+CREATE TABLE CorreoElectronico (
+    IdCorreo INTEGER PRIMARY KEY,
+    DireccionCorreo VARCHAR(150) NOT NULL,
+    IdProfesor INTEGER NOT NULL,
+    FOREIGN KEY (IdProfesor) REFERENCES Profesor(Id)
+);
+CREATE TABLE Modulo (
+    IdModulo INTEGER PRIMARY KEY,
+    nombre VARCHAR(80) NOT NULL,
+    horas INTEGER NOT NULL
+);
+CREATE TABLE ProfesorModulo (
+    IdProfesor INTEGER NOT NULL,
+    IdModulo INTEGER NOT NULL,
+    PRIMARY KEY (IdProfesor, IdModulo),
+    FOREIGN KEY (IdProfesor) REFERENCES Profesor(Id),
+    FOREIGN KEY (IdModulo) REFERENCES Modulo(IdModulo)
+);
+@@end
+<p><code>hibernate.cfg.xml</code>: el de <a href="#ej-preparacion">la preparación común</a>, con estos cuatro <code>mapping</code>:</p>
+@@code xml hibernate.cfg.xml frag
+<mapping class="practicas.orm.Direccion"/>
+<mapping class="practicas.orm.Profesor"/>
+<mapping class="practicas.orm.CorreoElectronico"/>
+<mapping class="practicas.orm.Modulo"/>
+@@end
+<h3 id="examen-entidades" data-k="entidades del examen id generado identity direccion modulo profesor onetoone joincolumn orphanremoval manytomany jointable orderby">Entidades</h3>
+@@code java Direccion.java file
+package practicas.orm;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "Direccion")
+public class Direccion {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)   // lo pone SQLite al insertar
+    @Column(name = "IdDireccion")
+    private Integer id;                                    // Integer: null mientras es nueva
+
+    @Column(name = "calle", nullable = false, length = 100)
+    private String calle;
+
+    @Column(name = "poblacion", nullable = false, length = 50)
+    private String poblacion;
+
+    protected Direccion() {}
+
+    public Direccion(String calle, String poblacion) {
+        this.calle = calle;
+        this.poblacion = poblacion;
+    }
+
+    public Integer getId() { return id; }
+    public String getCalle() { return calle; }
+    public String getPoblacion() { return poblacion; }
+    public void setPoblacion(String poblacion) { this.poblacion = poblacion; }
+
+    @Override
+    public String toString() { return calle + ", " + poblacion; }
+}
+@@end
+@@code java Modulo.java file
+package practicas.orm;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "Modulo")
+public class Modulo {
+    @Id
+    @Column(name = "IdModulo")
+    private int id;
+
+    @Column(name = "nombre", nullable = false, length = 80)
+    private String nombre;
+
+    @Column(name = "horas", nullable = false)
+    private int horas;
+
+    protected Modulo() {}
+
+    public Modulo(int id, String nombre, int horas) {
+        this.id = id;
+        this.nombre = nombre;
+        this.horas = horas;
+    }
+
+    public int getId() { return id; }
+    public String getNombre() { return nombre; }
+    public int getHoras() { return horas; }
+}
+@@end
+@@code java Profesor.java file
+package practicas.orm;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.OrderBy;
+import jakarta.persistence.Table;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = "Profesor")
+public class Profesor {
+    @Id
+    @Column(name = "Id")
+    private int id;
+
+    @Column(name = "nombre", nullable = false, length = 50)
+    private String nombre;
+
+    @Column(name = "ape1", nullable = false, length = 50)
+    private String ape1;
+
+    @Column(name = "ape2", length = 50)
+    private String ape2;
+
+    // 1:1 con FK en Profesor. ALL: al guardar o borrar el profesor, también su dirección.
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "IdDireccion", unique = true)
+    private Direccion direccion;
+
+    // 1:N. orphanRemoval: quitar un correo de la lista lo borra de la tabla.
+    @OneToMany(mappedBy = "profesor", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("idCorreo ASC")
+    private List<CorreoElectronico> correosElectronicos = new ArrayList<>();
+
+    // N:M unidireccional. Sin REMOVE: borrar un profesor nunca borra módulos.
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @JoinTable(name = "ProfesorModulo",
+               joinColumns = @JoinColumn(name = "IdProfesor"),
+               inverseJoinColumns = @JoinColumn(name = "IdModulo"))
+    @OrderBy("id ASC")
+    private List<Modulo> modulos = new ArrayList<>();
+
+    protected Profesor() {}
+
+    public Profesor(int id, String nombre, String ape1, String ape2) {
+        this.id = id;
+        this.nombre = nombre;
+        this.ape1 = ape1;
+        this.ape2 = ape2;
+    }
+
+    public void agregarCorreo(int idCorreo, String direccionCorreo) {
+        correosElectronicos.add(new CorreoElectronico(idCorreo, direccionCorreo, this));  // rellena el lado propietario
+    }
+
+    public void quitarCorreo(int idCorreo) {
+        correosElectronicos.removeIf(c -> c.getIdCorreo() == idCorreo);   // orphanRemoval → DELETE
+    }
+
+    public void agregarModulo(Modulo modulo) { modulos.add(modulo); }
+
+    public int getId() { return id; }
+    public Direccion getDireccion() { return direccion; }
+    public void setDireccion(Direccion direccion) { this.direccion = direccion; }
+    public List<CorreoElectronico> getCorreosElectronicos() { return correosElectronicos; }
+    public List<Modulo> getModulos() { return modulos; }
+    public void setApe2(String ape2) { this.ape2 = ape2; }
+
+    public String nombreCompleto() {
+        return nombre + " " + ape1 + (ape2 == null ? "" : " " + ape2);
+    }
+}
+@@end
+<p><code>CorreoElectronico.java</code> es el de <a href="#ej-preparacion">la preparación común</a>, sin cambios.</p>
+@@nota key | Decisiones que puntúan | <code>Direccion.id</code> es <code>Integer</code> porque lo genera la base de datos → <a href="#generatedvalue">@GeneratedValue</a>. La 1:1 lleva la FK en <code>Profesor</code> con <code>@JoinColumn</code>; la variante del apunte por clave primaria compartida está en <a href="#uno-a-uno-uni">8.1</a>. La N:M no lleva <code>REMOVE</code> → <a href="#muchos-a-muchos">CascadeType.ALL en N:M</a>. <code>@OrderBy</code> usa nombres de <strong>atributo</strong>.
+<h3 id="examen-programa" data-k="programa del examen main completo examen.java crud merge hql paginacion update">Programa</h3>
+@@code java Examen.java file
+package practicas.orm;
+
+import org.hibernate.SessionFactory;
+import org.hibernate.cfg.Configuration;
+
+import java.util.List;
+
+public class Examen {
+    public static void main(String[] args) {
+        try (SessionFactory fabrica = new Configuration().configure().buildSessionFactory()) {
+            alta(fabrica);
+            System.out.println("2. Ficha:");
+            mostrar(fabrica, 5);
+            modificar(fabrica);
+            System.out.println("   Ficha tras modificar:");
+            mostrar(fabrica, 5);
+            consultas(fabrica);
+            baja(fabrica);
+            comprobar(fabrica);
+        }
+    }
+
+    // 2. Alta: un solo persist guarda dirección (cascada 1:1), correos (cascada 1:N) y filas de ProfesorModulo.
+    static void alta(SessionFactory fabrica) {
+        fabrica.inTransaction(s -> {
+            Profesor elena = new Profesor(5, "Elena", "Soto", "Gil");
+            elena.setDireccion(new Direccion("Calle Libreros 10", "Alcalá de Henares"));
+            elena.agregarCorreo(105, "elena.soto@centro.example");
+            elena.agregarCorreo(106, "elena.tutoria@centro.example");
+            elena.agregarModulo(s.find(Modulo.class, 1));   // módulos que YA existen: se cargan, no se crean
+            elena.agregarModulo(s.find(Modulo.class, 3));
+            s.persist(elena);
+        });
+        System.out.println("1. Alta de Elena Soto Gil hecha");
+    }
+
+    // 3. Consulta: las colecciones LAZY se recorren DENTRO de la sesión.
+    static void mostrar(SessionFactory fabrica, int id) {
+        fabrica.inTransaction(s -> {
+            Profesor p = s.find(Profesor.class, id);
+            if (p == null) {
+                System.out.println("   No existe el profesor " + id);
+                return;
+            }
+            System.out.println("   " + p.getId() + " | " + p.nombreCompleto() + " | "
+                    + (p.getDireccion() == null ? "sin dirección" : p.getDireccion()));
+            for (CorreoElectronico c : p.getCorreosElectronicos()) {
+                System.out.println("      correo " + c.getIdCorreo() + ": " + c.getDireccionCorreo());
+            }
+            for (Modulo m : p.getModulos()) {
+                System.out.println("      módulo " + m.getId() + ": " + m.getNombre());
+            }
+        });
+    }
+
+    // 4. Modificación: dirty checking + orphanRemoval, y después detached + merge.
+    static void modificar(SessionFactory fabrica) {
+        fabrica.inTransaction(s -> {
+            Profesor p = s.find(Profesor.class, 5);
+            p.getDireccion().setPoblacion("Madrid");   // UPDATE Direccion al confirmar, sin llamar a nada
+            p.quitarCorreo(106);                       // DELETE del correo 106
+        });
+
+        Profesor desconectado = fabrica.fromTransaction(s -> s.find(Profesor.class, 5));
+        desconectado.setApe2("Gómez");                 // sesión cerrada: solo cambia el objeto Java
+        fabrica.inTransaction(s -> s.merge(desconectado));
+        System.out.println("3. Modificado: población, correo 106 y segundo apellido");
+    }
+
+    // 5. Consultas HQL: nombres de clase y de atributo, nunca de tabla o columna.
+    static void consultas(SessionFactory fabrica) {
+        fabrica.inTransaction(s -> {
+            System.out.println("4a. Profesores de Acceso a Datos:");
+            List<Profesor> deModulo = s.createQuery("""
+                    select p from Profesor p join p.modulos m
+                    where m.nombre = :modulo
+                    order by p.ape1, p.ape2, p.nombre""", Profesor.class)
+                    .setParameter("modulo", "Acceso a Datos")
+                    .getResultList();
+            for (Profesor p : deModulo) {
+                System.out.println("   " + p.getId() + " | " + p.nombreCompleto());
+            }
+
+            System.out.println("4b. Correos por profesor:");
+            List<Object[]> filas = s.createQuery("""
+                    select p.id, p.nombre, count(c)
+                    from Profesor p left join p.correosElectronicos c
+                    group by p.id, p.nombre
+                    order by p.id""", Object[].class)
+                    .getResultList();
+            for (Object[] f : filas) {
+                System.out.println("   " + f[0] + " " + f[1] + ": " + f[2]);
+            }
+
+            System.out.println("4c. Módulos con más horas que la media:");
+            List<Modulo> largos = s.createQuery("""
+                    select m from Modulo m
+                    where m.horas > (select avg(m2.horas) from Modulo m2)
+                    order by m.horas desc""", Modulo.class)
+                    .getResultList();
+            for (Modulo m : largos) {
+                System.out.println("   " + m.getNombre() + " (" + m.getHoras() + " h)");
+            }
+
+            System.out.println("4d. Profesores, página 2 de tamaño 2:");
+            int tamanyo = 2, pagina = 1;               // la primera página es la 0
+            List<Profesor> trozo = s.createQuery("select p from Profesor p order by p.id", Profesor.class)
+                    .setFirstResult(pagina * tamanyo)
+                    .setMaxResults(tamanyo)
+                    .getResultList();
+            for (Profesor p : trozo) {
+                System.out.println("   " + p.getId() + " | " + p.nombreCompleto());
+            }
+        });
+
+        int modificados = fabrica.fromTransaction(s ->
+                s.createMutationQuery("update Modulo m set m.horas = m.horas + 20 where m.horas < :minimo")
+                 .setParameter("minimo", 100)
+                 .executeUpdate());
+        System.out.println("4e. Módulos actualizados: " + modificados);
+    }
+
+    // 6. Baja: borra filas de ProfesorModulo, correos, el profesor y su dirección. Los módulos quedan.
+    static void baja(SessionFactory fabrica) {
+        fabrica.inTransaction(s -> {
+            Profesor p = s.find(Profesor.class, 5);
+            if (p != null) {
+                s.remove(p);
+            }
+        });
+        System.out.println("5. Baja de Elena hecha");
+    }
+
+    static void comprobar(SessionFactory fabrica) {
+        fabrica.inTransaction(s -> {
+            long profesores = s.createQuery("select count(p) from Profesor p", Long.class).getSingleResult();
+            long correos = s.createQuery("select count(c) from CorreoElectronico c", Long.class).getSingleResult();
+            long direcciones = s.createQuery("select count(d) from Direccion d", Long.class).getSingleResult();
+            long modulos = s.createQuery("select count(m) from Modulo m", Long.class).getSingleResult();
+            long asignaciones = s.createQuery("select count(m) from Profesor p join p.modulos m", Long.class)
+                    .getSingleResult();
+            System.out.printf("6. Quedan: %d profesores, %d correos, %d direcciones, %d módulos, %d asignaciones%n",
+                    profesores, correos, direcciones, modulos, asignaciones);
+        });
+    }
+}
+@@end
+<h3 id="examen-salida" data-k="salida esperada del examen resultado consola">Salida esperada</h3>
+@@code text consola ref
+1. Alta de Elena Soto Gil hecha
+2. Ficha:
+   5 | Elena Soto Gil | Calle Libreros 10, Alcalá de Henares
+      correo 105: elena.soto@centro.example
+      correo 106: elena.tutoria@centro.example
+      módulo 1: Acceso a Datos
+      módulo 3: Desarrollo de Interfaces
+3. Modificado: población, correo 106 y segundo apellido
+   Ficha tras modificar:
+   5 | Elena Soto Gómez | Calle Libreros 10, Madrid
+      correo 105: elena.soto@centro.example
+      módulo 1: Acceso a Datos
+      módulo 3: Desarrollo de Interfaces
+4a. Profesores de Acceso a Datos:
+   3 | Marta García Alonso
+   1 | Ana García López
+   5 | Elena Soto Gómez
+4b. Correos por profesor:
+   1 Ana: 2
+   2 Luis: 1
+   3 Marta: 1
+   4 Pablo: 0
+   5 Elena: 1
+4c. Módulos con más horas que la media:
+   Desarrollo de Interfaces (140 h)
+   Acceso a Datos (120 h)
+4d. Profesores, página 2 de tamaño 2:
+   3 | Marta García Alonso
+   4 | Pablo Ruiz Díaz
+4e. Módulos actualizados: 2
+5. Baja de Elena hecha
+6. Quedan: 4 profesores, 4 correos, 3 direcciones, 4 módulos, 5 asignaciones
+@@end
+<ul>
+<li>La dirección de Elena recibe <code>IdDireccion = 4</code>, el siguiente al máximo cargado (verificado en SQLite).</li>
+<li>4c: la media es (120 + 60 + 140 + 80) / 4 = 100. 4e cambia Programación de Servicios y Procesos (60 → 80) y Sistemas de Gestión Empresarial (80 → 100).</li>
+<li>En la baja, Hibernate borra primero las filas de <code>ProfesorModulo</code> y los correos, después el profesor y por último su dirección. Al revés fallaría la FK (verificado: <code>FOREIGN KEY constraint failed</code>).</li>
+<li>Con la opción A, cada ejecución empieza de cero. Con la opción B, si una ejecución falla a medias, borra a la profesora 5 antes de repetir, o el alta dará <code>UNIQUE constraint failed</code>.</li>
+</ul>
+<h3 id="examen-checklist" data-k="checklist revisar antes de entregar comprobar examen fallos tipicos">Checklist antes de entregar</h3>
+<ol>
+<li>Cada entidad tiene <code>@Entity</code>, <code>@Id</code>, constructor vacío y su <code>&lt;mapping class&gt;</code>.</li>
+<li>Los imports son <code>jakarta.persistence</code>, no <code>javax</code> (Hibernate 6 y 7).</li>
+<li><code>mappedBy</code>, <code>@OrderBy</code> y HQL usan atributos Java; <code>@Table</code>, <code>@Column</code>, <code>@JoinColumn</code> e <code>import.sql</code> usan nombres de la base de datos.</li>
+<li>El lado propietario está relleno: <code>correo.profesor</code> y la lista de módulos del profesor.</li>
+<li>Los objetos que ya existen (módulos) se cargan con <code>find</code>; no se crean con <code>new</code>.</li>
+<li>Las escrituras van en una transacción (<code>inTransaction</code> o <code>begin</code>/<code>commit</code>/<code>rollback</code>).</li>
+<li>Lo perezoso se lee dentro de la sesión, o con <code>join fetch</code>.</li>
+<li>Tras <code>merge</code>, si sigues trabajando, hazlo con el objeto devuelto.</li>
+<li>En SQLite: <code>?foreign_keys=on</code> en la URL y el <code>.db</code> que crees que es.</li>
+<li>La <code>SessionFactory</code> se cierra al final (<em>try-with-resources</em>).</li>
+</ol>
+<h3 id="examen-variantes" data-k="variantes del examen y si me piden otra cosa cambiar enunciado">Si el enunciado cambia…</h3>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Te piden…</th><th scope="col">Cambia esto</th></tr></thead>
+<tbody>
+<tr><td>La 1:1 por clave primaria compartida (como en los apuntes)</td><td><code>@PrimaryKeyJoinColumn</code> y los mismos ids en las dos tablas → <a href="#uno-a-uno-uni">8.1</a></td></tr>
+<tr><td>Navegar de la dirección al profesor</td><td>En <code>Direccion</code>: <code>@OneToOne(mappedBy = "direccion") private Profesor profesor;</code> → <a href="#uno-a-uno-bi">8.2</a></td></tr>
+<tr><td>Ver los profesores desde el módulo</td><td>En <code>Modulo</code>: <code>@ManyToMany(mappedBy = "modulos") private List&lt;Profesor&gt; profesores;</code> y rellenar los dos lados → <a href="#metodos-ayudantes">métodos ayudantes</a></td></tr>
+<tr><td>Ids generados también en profesores</td><td><code>@GeneratedValue(strategy = GenerationType.IDENTITY)</code> + <code>Integer id</code>, sin id en el constructor → <a href="#generatedvalue">@GeneratedValue</a></td></tr>
+<tr><td>Quitar un módulo a un profesor</td><td><code>p.getModulos().removeIf(m -&gt; m.getId() == 3)</code> dentro de la transacción: borra la fila de <code>ProfesorModulo</code>, no el módulo.</td></tr>
+<tr><td>Borrar un módulo que tiene profesores</td><td>Antes, quítalo de la lista de cada profesor (o borra sus filas de <code>ProfesorModulo</code>) → <a href="#borrar-padre-hijos">borrar un padre con hijos</a></td></tr>
+<tr><td>Ordenar sin distinguir mayúsculas o buscar «que contenga»</td><td><code>lower(...)</code> y <code>like</code> → <a href="#hql-mayusculas">mayúsculas</a> · <a href="#hql-parametros">parámetros</a></td></tr>
+<tr><td>Un solo resultado</td><td><code>uniqueResult()</code> / <code>getSingleResult()</code> → <a href="#hql-unico">un único resultado</a></td></tr>
+<tr><td>Consulta con nombre</td><td><code>@NamedQuery</code> en la entidad + <code>createNamedQuery</code> → <a href="#named-query">named query</a></td></tr>
+<tr><td>MySQL u Oracle en vez de SQLite</td><td>Solo el <code>pom</code> y el <code>hibernate.cfg.xml</code> → <a href="#cfg-motores">otros motores</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>

@@ -1,0 +1,156 @@
+<section class="block" style="--h:#be123c">
+<h2 id="sesion-transacciones"><span class="num">4</span>Sesión, transacciones y estados</h2>
+<h3 id="sessionfactory-session" data-k="abrir y cerrar sesion openSession crear sesion cerrar close fabrica de sesiones equivalente conexion jdbc">SessionFactory y Session</h3>
+<div class="ficha">
+<p class="ficha-t">Quién es quién</p>
+<dl>
+<dt><code>SessionFactory</code></dt><dd>Una por aplicación. Lee <code>hibernate.cfg.xml</code> y fabrica sesiones. Se crea al empezar y se cierra al terminar.</dd>
+<dt><code>Session</code></dt><dd>Una por unidad de trabajo, como una conexión JDBC con caché. Guarda, lee y borra entidades. Se abre, se usa y se cierra.</dd>
+<dt><code>Transaction</code></dt><dd>Agrupa las escrituras: <code>commit()</code> las confirma y <code>rollback()</code> las deshace.</dd>
+</dl>
+</div>
+@@code java Main.java frag
+SessionFactory sessionFactory = new Configuration().configure().buildSessionFactory();  // una vez
+Session session = sessionFactory.openSession();   // por cada unidad de trabajo
+// ... trabajo ...
+session.close();
+sessionFactory.close();                           // al final del programa
+@@end
+<h3 id="transaccion-clasica" data-k="begintransaction gettransaction commit rollback deshacer confirmar">Transacción clásica (apuntes)</h3>
+@@code java Main.java frag
+Session session = sessionFactory.openSession();
+try {
+    session.beginTransaction();
+    session.persist(profesor);
+    session.getTransaction().commit();             // aquí se ejecuta el INSERT
+} catch (Exception e) {
+    if (session.getTransaction() != null) {
+        session.getTransaction().rollback();       // deshace todo lo de la transacción
+    }
+    e.printStackTrace();
+} finally {
+    session.close();
+}
+@@end
+<h3 id="transaccion-twr" data-k="try with resources autocloseable runtimeexception patron solucion publicada isActive">Transacción con try-with-resources (solución publicada)</h3>
+<p>Es el patrón de cada método del ejercicio 1. La sesión se cierra sola al salir del <code>try</code>. <code>tx.isActive()</code> evita llamar a <code>rollback</code> si el <code>commit</code> ya terminó la transacción.</p>
+@@code java Ejercicio1Crud.java frag
+try (Session sesion = fabrica.openSession()) {
+    Transaction tx = sesion.beginTransaction();
+    try {
+        // operaciones
+        tx.commit();
+    } catch (RuntimeException e) {
+        if (tx.isActive()) {
+            tx.rollback();
+        }
+        throw e;
+    }
+}
+@@end
+<p>Las lecturas de la solución también van en una transacción. Fuera de una, <code>find</code> y las consultas funcionan, pero las escrituras no se confirman.</p>
+<h3 id="intransaction" data-k="sessionfactory lambda bloque de codigo transaccion automatica intransaction fromtransaction devuelve">inTransaction y fromTransaction</h3>
+<p>Métodos de <code>SessionFactory</code> (ejercicio 2). Reciben una lambda; Hibernate abre una sesión nueva y una transacción, ejecuta el bloque y lo cierra todo.</p>
+@@code java Ejercicio2Merge.java frag
+fabrica.inTransaction(sesion -> {          // no devuelve nada
+    sesion.persist(profesor);
+});
+
+CorreoElectronico correo = fabrica.fromTransaction(sesion ->   // devuelve lo que devuelva el bloque
+        sesion.find(CorreoElectronico.class, 103));
+@@end
+<div class="ficha">
+<p class="ficha-t">Respuestas del «Averigua» del ejercicio 2</p>
+<dl>
+<dt>¿Quién confirma si el bloque termina bien?</dt><dd>Hibernate hace el <code>commit</code> al acabar el bloque; tú no lo escribes.</dd>
+<dt>¿Y si se lanza una excepción?</dt><dd>Hibernate hace <code>rollback</code> y la excepción llega a tu código.</dd>
+<dt>¿Cuándo se cierra la sesión?</dt><dd>Al salir del bloque, en los dos casos. Cada llamada usa una sesión nueva, así que lo que devuelve <code>fromTransaction</code> ya está <em>detached</em>.</dd>
+<dt>Diferencia</dt><dd><code>inTransaction</code> no devuelve nada (<code>Consumer</code>); <code>fromTransaction</code> devuelve un valor (<code>Function</code>).</dd>
+</dl>
+</div>
+@@nota err | variable used in lambda should be final or effectively final | Dentro de la lambda solo puedes usar variables locales que no reasignes después. Para sacar un resultado usa <code>fromTransaction</code>; para modificar un objeto, llama a sus setters, no reasignes la variable.
+<h3 id="contexto-persistencia" data-k="persistence context primer nivel first level cache sesion memoria snapshot write-behind">Contexto de persistencia (caché de primer nivel)</h3>
+<p>Cada <code>Session</code> tiene su contexto de persistencia: la zona de memoria donde viven las entidades gestionadas. Tiene tres funciones:</p>
+<ul>
+<li><strong>Caché de primer nivel</strong>: una sola copia de cada fila. Si pides dos veces el mismo id en la misma sesión, el segundo <code>find</code> no consulta la base de datos y devuelve <strong>el mismo objeto</strong> (<code>p1 == p2</code>).</li>
+<li><strong><em>Dirty checking</em></strong>: guarda una foto (<em>snapshot</em>) de cada objeto al cargarlo y detecta solo los cambios hechos con setters → <a href="#dirty-checking">Dirty checking</a>.</li>
+<li><strong><em>Write-behind</em></strong>: acumula los <code>INSERT</code>, <code>UPDATE</code> y <code>DELETE</code> y los ejecuta en el <code>flush()</code> o en el <code>commit()</code>, no al llamar al método.</li>
+</ul>
+<h3 id="estados-entidad" data-k="transient persistent detached removed estados objeto transitorio persistido despegado removido nuevo gestionado desvinculado diagrama">Estados de una entidad</h3>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Estado</th><th scope="col">Cómo se llega</th><th scope="col">Hibernate…</th><th scope="col">Sale con</th></tr></thead>
+<tbody>
+<tr><td><strong>Transient</strong> (transitorio)</td><td><code>new Profesor(…)</code></td><td>No lo conoce.</td><td><code>persist()</code>; <code>merge()</code> devuelve una copia nueva.</td></tr>
+<tr><td><strong>Persistent</strong> (persistido o gestionado)</td><td><code>persist</code>, <code>find</code>, <code>getReference</code>, una consulta o lo que devuelve <code>merge</code></td><td>Lo vigila: cada cambio se guarda en el <code>commit</code>.</td><td><code>remove()</code> → Removed; <code>detach()</code>, <code>clear()</code> o <code>close()</code> → Detached.</td></tr>
+<tr><td><strong>Detached</strong> (despegado)</td><td>Se cerró su sesión, o <code>detach</code>/<code>clear</code></td><td>Ya no lo vigila: los cambios no se guardan solos.</td><td><code>merge()</code> devuelve una copia gestionada nueva.</td></tr>
+<tr><td><strong>Removed</strong> (removido)</td><td><code>remove()</code></td><td>Lo borrará en el <code>commit</code>.</td><td><code>persist()</code> antes del <code>commit</code> → Persistent.</td></tr>
+</tbody>
+</table>
+</div>
+@@nota key | Para saber si un cambio se guardará | Si el objeto está <strong>Persistent</strong> en una sesión abierta con transacción, basta con un setter y el <code>commit</code>. Si viene de otra sesión ya cerrada (<strong>Detached</strong>) o lo has creado tú, necesitas <code>merge</code> o <code>persist</code>. Compruébalo con <code>sesion.contains(obj)</code>.
+<h3 id="metodos-contexto" data-k="metodos del ciclo de vida tabla metodos session persist find merge remove detach refresh transicion">Métodos del contexto de persistencia</h3>
+<p>En Hibernate 6 y 7, <code>Session</code> y el <code>EntityManager</code> de JPA tienen los mismos métodos.</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Método</th><th scope="col">Transición</th><th scope="col">Qué hace</th></tr></thead>
+<tbody>
+<tr><td><a href="#crear-simple"><code>persist(e)</code></a></td><td>Transient → Persistent</td><td>Registra un objeto nuevo; <code>INSERT</code> en el <code>commit</code>. Con un objeto Detached lanza <code>EntityExistsException</code>.</td></tr>
+<tr><td><a href="#leer-por-id"><code>find(Clase, id)</code></a></td><td>BD → Persistent</td><td>Mira la caché y, si no está, hace <code>SELECT</code> en el momento. Devuelve <code>null</code> si no existe.</td></tr>
+<tr><td><a href="#getreference"><code>getReference(Clase, id)</code></a></td><td>BD → Persistent (proxy)</td><td>Proxy con solo el id; el <code>SELECT</code> llega al leer un atributo.</td></tr>
+<tr><td><a href="#guardar-o-actualizar"><code>merge(e)</code></a></td><td>Detached o Transient → Persistent</td><td>Copia el estado en una instancia gestionada y <strong>la devuelve</strong> (<code>UPDATE</code> o <code>INSERT</code>).</td></tr>
+<tr><td><a href="#borrar-por-id"><code>remove(e)</code></a></td><td>Persistent → Removed</td><td><code>DELETE</code> en el <code>commit</code>. El objeto debe estar gestionado.</td></tr>
+<tr><td><a href="#detach-clear"><code>detach(e)</code></a></td><td>Persistent → Detached</td><td>Lo saca de la caché; sus cambios pendientes se pierden.</td></tr>
+<tr><td><a href="#refresh"><code>refresh(e)</code></a></td><td>BD → Persistent</td><td>Sobrescribe el objeto con lo que hay en la tabla.</td></tr>
+<tr><td><a href="#flush"><code>flush()</code></a></td><td>—</td><td>Ejecuta ya el SQL pendiente, sin <code>commit</code>.</td></tr>
+<tr><td><a href="#detach-clear"><code>clear()</code></a></td><td>Todos → Detached</td><td>Vacía la caché de la sesión.</td></tr>
+<tr><td><a href="#contains"><code>contains(e)</code></a></td><td>—</td><td><code>true</code> si esa instancia concreta está gestionada.</td></tr>
+<tr><td><a href="#lock"><code>lock(e, modo)</code></a></td><td>—</td><td>Bloquea la fila en la base de datos.</td></tr>
+<tr><td><code>close()</code></td><td>Todos → Detached</td><td>Cierra la sesión y libera la conexión.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="dirty-checking" data-k="actualizar automaticamente setter sin update cambios detectados al hacer commit snapshot">Dirty checking: modificar sin llamar a update</h3>
+<p>Una entidad gestionada se actualiza sola: cambias un atributo con su setter dentro de la transacción y el <code>commit</code> lanza el <code>UPDATE</code>. No hace falta <code>update()</code> ni <code>merge()</code>. Solución del ejercicio 1:</p>
+@@code java Ejercicio1Crud.java frag
+CorreoElectronico tutoria = sesion.find(CorreoElectronico.class, 106);
+// La entidad está gestionada. Hibernate detecta el cambio al confirmar.
+tutoria.setDireccionCorreo("tutoria.soto@centro.example");
+tx.commit();          // UPDATE CorreoElectronico SET DireccionCorreo=... WHERE IdCorreo=106
+@@end
+<p>Si vuelves a poner el valor original antes del <code>commit</code>, el objeto coincide con la foto y Hibernate no lanza ningún <code>UPDATE</code> (simulador, escenario 1).</p>
+<h3 id="getreference" data-k="proxy referencia perezosa load sin select clave ajena asociar sin consultar">getReference: proxy sin SELECT</h3>
+<p>Devuelve un proxy con solo el id y no consulta la base de datos hasta que lees un atributo distinto del id. Úsalo cuando solo necesitas el objeto para <strong>enlazarlo como FK</strong>:</p>
+@@code java Main.java frag
+// Asignar un profesor existente a un correo nuevo sin hacer SELECT de Profesor
+Profesor ref = sesion.getReference(Profesor.class, 2);
+sesion.persist(new CorreoElectronico(107, "luis.otro@centro.example", ref));
+@@end
+@@nota err | Riesgos del proxy | Si lees un atributo cuando la sesión ya está cerrada: <code>LazyInitializationException</code>. Si el id no existe: <code>EntityNotFoundException</code> al leer el atributo, no al llamar a <code>getReference</code>. Para leer datos, usa <code>find</code>.
+<h3 id="refresh" data-k="recargar volver a leer descartar cambios trigger cambio externo otra conexion">refresh: recargar desde la base de datos</h3>
+<p>Lanza un <code>SELECT</code> y sobrescribe el objeto en memoria, descartando los cambios no confirmados. Sirve cuando otra conexión o un <em>trigger</em> ha cambiado la fila sin que la sesión lo sepa.</p>
+@@code java Main.java frag
+Profesor p = sesion.find(Profesor.class, 1001);
+// ... otra conexión hace UPDATE Profesor SET nombre='X' WHERE id=1001 ...
+sesion.refresh(p);        // p.getNombre() ya devuelve 'X'
+@@end
+<p>Si la fila ya no existe, lanza <code>EntityNotFoundException</code>.</p>
+<h3 id="flush" data-k="sincronizar ejecutar sql pendiente antes del commit forzar insert">flush: ejecutar el SQL pendiente ya</h3>
+<p><code>sesion.flush()</code> envía ya los <code>INSERT</code>, <code>UPDATE</code> y <code>DELETE</code> pendientes, pero <strong>no confirma</strong>: un <code>rollback</code> posterior los deshace. Úsalo para que una consulta HQL o SQL vea los cambios, o para que un error de clave salte en ese punto. El <code>commit</code> hace un <code>flush</code> automático.</p>
+<h3 id="detach-clear" data-k="evict expulsar sacar de la sesion vaciar cache liberar memoria detached">detach y clear</h3>
+@@code java Main.java frag
+sesion.detach(p);    // solo p deja de estar gestionado: sus setters ya no se guardan
+sesion.clear();      // todas las entidades de la sesión pasan a Detached
+@@end
+<p><code>detach</code> sirve para modificar un objeto sin que Hibernate lo guarde; <code>clear</code>, para liberar memoria en cargas masivas. Si <code>detach</code> llega antes del <code>flush</code>, los cambios pendientes de ese objeto se pierden.</p>
+<h3 id="contains" data-k="esta gestionado comprobar estado instancia en la sesion contains true false">contains: ¿está gestionado?</h3>
+<p><code>sesion.contains(obj)</code> devuelve <code>true</code> si <em>esa instancia concreta</em> está en el contexto de la sesión. El ejercicio 2 lo usa para ver la trampa de <code>merge</code>:</p>
+@@code java Ejercicio2Merge.java frag
+System.out.println("Antes de merge, contiene el original: " + sesion2.contains(correo));       // false
+CorreoElectronico gestionado = sesion2.merge(correo);
+System.out.println("Después de merge, contiene el original: " + sesion2.contains(correo));     // false
+System.out.println("Después de merge, contiene el devuelto: " + sesion2.contains(gestionado)); // true
+@@end
+<h3 id="lock" data-k="bloquear fila concurrencia select for update lockmodetype pessimistic_write">lock: bloquear la fila</h3>
+<p><code>sesion.lock(obj, LockModeType.PESSIMISTIC_WRITE)</code> bloquea la fila (<code>SELECT … FOR UPDATE</code>) para que otra transacción no la modifique a la vez. Necesita una transacción activa; sin ella, lanza <code>TransactionRequiredException</code>.</p>
+</section>

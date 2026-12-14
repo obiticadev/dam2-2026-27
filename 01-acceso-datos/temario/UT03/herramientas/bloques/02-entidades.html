@@ -1,0 +1,270 @@
+<section class="block" style="--h:#7c3aed">
+<h2 id="entidades"><span class="num">2</span>Mapear entidades</h2>
+<h3 id="requisitos-entidad" data-k="clase persistente pojo bean serializable getters setters constructor vacio constructor sin argumentos">Requisitos de una clase entidad</h3>
+<div class="ficha">
+<p class="ficha-t">Checklist de cada entidad</p>
+<dl>
+<dt><code>@Entity</code> en la clase</dt><dd>Y su <code>&lt;mapping class&gt;</code> en <code>hibernate.cfg.xml</code>.</dd>
+<dt>Un atributo <code>@Id</code></dt><dd>La clave primaria. Sin él, Hibernate falla al arrancar.</dd>
+<dt>Constructor sin argumentos</dt><dd>Público (apuntes) o <code>protected</code> (solución publicada). Hibernate lo usa para crear los objetos que lee. Si añades un constructor con parámetros, escribe también el vacío.</dd>
+<dt>Getters y setters</dt><dd>Los apuntes los exigen para cada atributo persistente. Con las anotaciones en los atributos, Hibernate lee y escribe los campos directamente; los métodos los usa tu programa.</dd>
+<dt><code>implements Serializable</code></dt><dd>Los apuntes lo ponen, aunque dicen que en su ejemplo no hizo falta. Es obligatorio en las clases <code>@Embeddable</code> de clave compuesta.</dd>
+<dt>Colecciones inicializadas</dt><dd><code>private Set&lt;X&gt; xs = new HashSet&lt;&gt;();</code> evita el <code>NullPointerException</code> al hacer <code>add</code>.</dd>
+</dl>
+</div>
+<p>Entidad básica del libro 4A (tabla <code>Profesor(Id, nombre, ape1, ape2)</code>), con imports Jakarta:</p>
+@@code java Profesor.java file
+package modelo;
+
+import java.io.Serializable;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name="Profesor")
+public class Profesor implements Serializable {
+
+    @Id
+    @Column(name="Id")
+    private int id;
+
+    @Column(name="nombre")
+    private String nombre;
+
+    @Column(name="ape1")
+    private String ape1;
+
+    @Column(name="ape2")
+    private String ape2;
+
+    public Profesor() {
+    }
+
+    public Profesor(int id, String nombre, String ape1, String ape2) {
+        this.id = id;
+        this.nombre = nombre;
+        this.ape1 = ape1;
+        this.ape2 = ape2;
+    }
+
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+    public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
+    public String getApe1() { return ape1; }
+    public void setApe1(String ape1) { this.ape1 = ape1; }
+    public String getApe2() { return ape2; }
+    public void setApe2(String ape2) { this.ape2 = ape2; }
+
+    @Override
+    public String toString() {
+        return id + " | " + nombre + " " + ape1 + " " + ape2;
+    }
+}
+@@end
+@@nota key | Cuándo sobra @Table o @Column | Si el nombre de la clase coincide con el de la tabla, <code>@Table</code> es opcional. Si el atributo se llama igual que la columna, <code>@Column</code> también lo es. Pónlos de todas formas cuando difieran: clase <code>Ciclo</code> → tabla <code>CicloFormativo</code>, atributo <code>nombre</code> → columna <code>nombreCiclo</code>.
+<h3 id="anotaciones-basicas" data-k="anotaciones jpa lista tabla import jakarta.persistence @Entity @Table @Id @Column entity">Anotaciones más usadas: @Entity, @Table, @Id, @Column</h3>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Anotación</th><th scope="col">Dónde</th><th scope="col">Qué hace</th></tr></thead>
+<tbody>
+<tr><td><code>@Entity</code></td><td>Clase</td><td>La clase es una entidad persistente.</td></tr>
+<tr><td><code>@Table(name="T")</code></td><td>Clase</td><td>Tabla donde se guarda.</td></tr>
+<tr><td><code>@Id</code></td><td>Atributo</td><td>Clave primaria.</td></tr>
+<tr><td><code>@GeneratedValue(strategy=…)</code></td><td>Atributo <code>@Id</code></td><td>La clave la genera la base de datos o Hibernate → <a href="#generatedvalue">@GeneratedValue</a>.</td></tr>
+<tr><td><code>@Column(name="c")</code></td><td>Atributo</td><td>Columna donde se guarda → <a href="#column-atributos">atributos de @Column</a>.</td></tr>
+<tr><td><code>@Transient</code></td><td>Atributo</td><td>No se guarda.</td></tr>
+<tr><td><code>@Lob</code></td><td>Atributo</td><td>Objeto grande (texto largo o binario).</td></tr>
+<tr><td><code>@Version</code></td><td>Atributo</td><td>Versión para el bloqueo optimista.</td></tr>
+<tr><td><code>@OrderBy("atr")</code></td><td>Colección</td><td>Orden en que se cargan los elementos de una colección.</td></tr>
+<tr><td><code>@OneToOne</code>, <code>@OneToMany</code>, <code>@ManyToOne</code>, <code>@ManyToMany</code></td><td>Atributo de relación</td><td>Multiplicidad de la relación → <a href="#relaciones">Relaciones</a>.</td></tr>
+<tr><td><code>@JoinColumn(name="fk")</code></td><td>Lado con la clave ajena</td><td>Columna de clave ajena.</td></tr>
+<tr><td><code>@JoinTable(…)</code></td><td>Lado propietario N:M</td><td>Tabla intermedia.</td></tr>
+<tr><td><code>@PrimaryKeyJoinColumn</code></td><td>1:1</td><td>La relación usa la clave primaria.</td></tr>
+<tr><td><code>@Embeddable</code> / <code>@EmbeddedId</code></td><td>Clase id / atributo</td><td>Clave compuesta (no entra en el examen).</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="column-atributos" data-k="not null obligatorio tamano varchar longitud columna unica">Atributos de @Column</h3>
+<p>La solución publicada traslada las restricciones de la tabla a la entidad: <code>NOT NULL</code> → <code>nullable = false</code> y <code>VARCHAR(50)</code> → <code>length = 50</code>.</p>
+@@code java Profesor.java frag
+@Column(name = "nombre", nullable = false, length = 50)
+private String nombre;
+
+@Column(name = "ape2", length = 50)        // opcional: admite null
+private String ape2;
+@@end
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Atributo</th><th scope="col">Significado</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td>Nombre de la columna.</td></tr>
+<tr><td><code>nullable = false</code></td><td>Columna <code>NOT NULL</code> (la solución publicada).</td></tr>
+<tr><td><code>length = 50</code></td><td>Tamaño del <code>VARCHAR</code>; por defecto, 255 (la solución publicada).</td></tr>
+<tr><td><code>unique = true</code></td><td>Restricción <code>UNIQUE</code> (referencia, no viene de clase).</td></tr>
+<tr><td><code>insertable = false, updatable = false</code></td><td>Hibernate lee la columna pero no la escribe. Se usa cuando otra anotación ya escribe esa misma columna (clave compuesta del apunte 8.12).</td></tr>
+<tr><td><code>precision</code>, <code>scale</code></td><td>Dígitos de un <code>DECIMAL</code> (referencia).</td></tr>
+</tbody>
+</table>
+</div>
+@@nota key | Solo afectan a las tablas que crea Hibernate | <code>nullable</code>, <code>length</code> y <code>unique</code> se aplican cuando Hibernate crea la tabla (<code>hbm2ddl.auto</code>). Si las tablas ya existen, son documentación: no cambian la tabla.
+<h3 id="transient" data-k="atributo calculado no persistente no se guarda campo">@Transient: atributo sin columna en la tabla</h3>
+<p>Todo atributo de la entidad se guarda salvo los <code>static</code> y los marcados con <code>@Transient</code> (de <code>jakarta.persistence</code>). Sirve para datos calculados o temporales:</p>
+@@code java Profesor.java frag
+@Transient
+private String nombreCompleto;      // no existe columna: no se lee ni se guarda
+@@end
+<h3 id="fechas-tipos" data-k="date localdatetime temporal enum enumerated tipos de datos lob texto largo">Fechas, enumerados y textos largos</h3>
+<p>El <code>Usuario</code> del libro 4B usa <code>java.util.Date</code> con <code>@Column</code> y nada más. Ejemplo de referencia (no viene de clase) con los tipos habituales:</p>
+@@code java Usuario.java ref
+private LocalDate fechaAlta;            // DATE: no necesita anotación
+private LocalDateTime ultimoAcceso;     // TIMESTAMP
+
+@Temporal(TemporalType.DATE)            // solo con java.util.Date: elige DATE, TIME o TIMESTAMP
+private Date creacionFecha;
+
+@Enumerated(EnumType.STRING)            // guarda "ACTIVO" en vez de su posición 0, 1, 2…
+private Estado estado;
+
+@Lob
+private String observaciones;           // texto largo (CLOB/TEXT)
+@@end
+<h3 id="id-asignado" data-k="clave primaria manual asignada a mano sin generar">Clave primaria asignada a mano</h3>
+<p>Es la opción de todos los ejemplos de clase y de los ejercicios: <code>@Id</code> sin <code>@GeneratedValue</code>. El id se pasa en el constructor y debe tener valor antes de <code>persist()</code>:</p>
+@@code java Profesor.java frag
+@Id
+@Column(name = "Id")
+private int id;
+// ...
+Profesor elena = new Profesor(5, "Elena", "Soto", "Gil");   // id 5 elegido por ti
+@@end
+@@nota err | Id repetido | Al insertar un id que ya existe en la tabla, el <code>commit</code> falla con una violación de clave primaria → <a href="#err-constraint">ConstraintViolationException</a>.
+<h3 id="id-tipos" data-k="wrapper primitivo integer int null 0 tipo del identificador">Tipo del id: Long frente a long</h3>
+<p>El apunte 8.10 recomienda <em>wrappers</em> (<code>Long</code>, <code>Integer</code>) con ids generados: un objeto nuevo tiene <code>id == null</code>. Con un primitivo, el valor por defecto es <code>0</code>, y Hibernate puede confundirlo con una fila existente. Con ids asignados a mano, <code>int</code> funciona, como en la solución publicada.</p>
+@@code java Usuario.java frag
+@Id
+@GeneratedValue(strategy = GenerationType.IDENTITY)
+private Long idUsuario;     // Long, no long
+@@end
+<h3 id="generatedvalue" data-k="GenerationType.IDENTITY autonumerico autoincremental generar clave automaticamente estrategia auto identity sequence table">@GeneratedValue: ids generados</h3>
+@@code java Profesor.java frag
+@Id
+@Column(name="Id")
+@GeneratedValue(strategy=GenerationType.IDENTITY)
+private int id;
+
+public Profesor(String nombre, String ape1, String ape2) {   // sin id
+    this.nombre = nombre;
+    this.ape1 = ape1;
+    this.ape2 = ape2;
+}
+@@end
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Estrategia</th><th scope="col">Cómo genera</th><th scope="col">Motor</th></tr></thead>
+<tbody>
+<tr><td><code>AUTO</code></td><td>Hibernate elige según la base de datos. Es el valor por defecto.</td><td>Cualquiera</td></tr>
+<tr><td><code>IDENTITY</code></td><td>Columna autoincremental: el valor lo pone la base de datos al insertar.</td><td>MySQL (<code>AUTO_INCREMENT</code>), SQLite, Oracle 12c+</td></tr>
+<tr><td><code>SEQUENCE</code></td><td>Secuencia de la base de datos.</td><td>Oracle, PostgreSQL. No en MySQL.</td></tr>
+<tr><td><code>TABLE</code></td><td>Tabla que simula una secuencia. Mala estrategia: más consultas.</td><td>Cualquiera</td></tr>
+</tbody>
+</table>
+</div>
+@@nota ok | ¿Qué id le ha tocado? | Tras <code>persist()</code> y el <code>commit()</code> (con <code>IDENTITY</code>, ya tras el <code>persist</code>), el atributo <code>@Id</code> tiene el valor generado: <code>System.out.println(p.getId());</code>. Con <code>IDENTITY</code>, la tabla debe tener la columna autoincremental: <code>Id INT AUTO_INCREMENT PRIMARY KEY</code> en MySQL.
+<h3 id="secuencia-oracle" data-k="sequence generator nombre secuencia nextval oracle postgres">Secuencia (Oracle)</h3>
+<p>Código del apunte. <code>generator</code> nombra la secuencia:</p>
+@@code java Profesor.java frag
+@Id
+@Column(name="Id")
+@GeneratedValue(strategy=GenerationType.SEQUENCE, generator="secuencia_idProfesor")
+private int id;
+@@end
+<p>Forma completa de referencia (no viene de clase): <code>@SequenceGenerator</code> enlaza el nombre lógico con la secuencia real. Con <code>allocationSize = 1</code>, cada id coincide con el siguiente <code>NEXTVAL</code>:</p>
+@@code java Profesor.java ref
+@Id
+@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "secuencia_idProfesor")
+@SequenceGenerator(name = "secuencia_idProfesor", sequenceName = "SECUENCIA_IDPROFESOR", allocationSize = 1)
+private Integer id;
+@@end
+@@code sql - ref
+CREATE SEQUENCE SECUENCIA_IDPROFESOR START WITH 1 INCREMENT BY 1;
+@@end
+<h3 id="equals-hashcode" data-k="igualdad objetos misma fila hashset contains duplicados clave natural login">equals y hashCode</h3>
+<p>Dos objetos leídos en sesiones distintas representan la misma fila, pero <code>equals</code> heredado de <code>Object</code> dice que son distintos. Es <strong>obligatorio</strong> redefinir <code>equals</code> y <code>hashCode</code> en la clase de una clave compuesta y recomendable en entidades que van en un <code>Set</code>. La mejor opción del apunte es comparar por una <strong>clave natural</strong>: un dato único conocido antes de guardar, como el <code>login</code>, el DNI o el email.</p>
+<p>Versión compacta con <code>java.util.Objects</code> (misma lógica que el <code>Usuario</code> del apunte, que compara por <code>login</code>):</p>
+@@code java Usuario.java frag
+@Override
+public boolean equals(Object obj) {
+    if (this == obj) return true;
+    if (obj == null) return false;
+    if (Hibernate.getClass(this) != Hibernate.getClass(obj)) return false;   // ignora los proxies
+    Usuario otro = (Usuario) obj;
+    return Objects.equals(getLogin(), otro.getLogin());
+}
+
+@Override
+public int hashCode() {
+    return Objects.hash(getLogin());
+}
+@@end
+@@nota err | No compares por un id generado | Antes de guardar, todos los objetos nuevos tienen <code>id</code> null o 0 y serían «iguales». Si dos objetos son iguales según <code>equals</code>, deben tener el mismo <code>hashCode</code>, y los datos que usa el hash no deben cambiar mientras el objeto esté en un <code>HashSet</code>.
+<h3 id="clave-compuesta" data-k="identificador varios atributos varias columnas embeddable joincolumns employee company phone">Clave compuesta (no entra en el examen)</h3>
+<p>Cuando la clave primaria tiene dos columnas, se crea una clase <code>@Embeddable</code> <code>Serializable</code>, con <code>equals</code> y <code>hashCode</code>, y la entidad la usa con <code>@EmbeddedId</code>:</p>
+@@code java EmployeeId.java frag
+@Embeddable
+public class EmployeeId implements Serializable {
+    @Column(name = "company_id")
+    private Long companyId;
+
+    @Column(name = "employee_number")
+    private Long employeeNumber;
+
+    public EmployeeId() { }
+    public EmployeeId(Long companyId, Long employeeNumber) {
+        this.companyId = companyId;
+        this.employeeNumber = employeeNumber;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof EmployeeId)) return false;
+        EmployeeId that = (EmployeeId) o;
+        return Objects.equals(companyId, that.companyId) &&
+               Objects.equals(employeeNumber, that.employeeNumber);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(companyId, employeeNumber);
+    }
+}
+@@end
+@@code java Employee.java frag
+@Entity
+@Table(name = "employee")
+public class Employee implements Serializable {
+    @EmbeddedId
+    private EmployeeId id;
+    private String name;
+
+    @ManyToOne
+    @JoinColumn(name = "company_id", insertable = false, updatable = false)
+    private Company company;
+
+    @OneToMany(mappedBy = "employee")
+    private Set<Phone> phones;
+}
+@@end
+@@code java Phone.java frag
+@ManyToOne
+@JoinColumns({
+    @JoinColumn(name = "company_id", referencedColumnName = "company_id"),
+    @JoinColumn(name = "employee_number", referencedColumnName = "employee_number")
+})
+private Employee employee;
+@@end
+<p><code>insertable = false, updatable = false</code> en <code>company</code>: la columna <code>company_id</code> ya la escribe la clave compuesta, y una columna no puede tener dos dueños.</p>
+</section>

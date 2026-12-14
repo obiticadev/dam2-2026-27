@@ -1,0 +1,250 @@
+<section class="block" style="--h:#7c3aed">
+<h2 id="actividades"><span class="num">2</span>Actividades e intents</h2>
+<h3 id="ciclo-vida" data-k="estados de una actividad">Ciclo de vida de una actividad</h3>
+<p>Una actividad es una pantalla. Las actividades se guardan en una <em>pila</em>. Al abrir otra, la anterior se detiene debajo. Con <em>Atrás</em>, la de arriba se destruye y vuelve la anterior. Android llama a estos métodos en cada cambio de estado:</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Método</th><th scope="col">Cuándo</th><th scope="col">Qué hacer ahí</th><th scope="col">Le sigue</th></tr></thead>
+<tbody>
+<tr><td><code>onCreate()</code></td><td>Se crea la actividad</td><td><code>setContentView</code>, <code>findViewById</code>, listeners, adaptadores; restaurar el estado guardado</td><td><code>onStart</code></td></tr>
+<tr><td><code>onStart()</code></td><td>Va a hacerse visible</td><td>Registrar lo que solo tiene sentido si se ve</td><td><code>onResume</code> u <code>onStop</code></td></tr>
+<tr><td><code>onResume()</code></td><td>Recibe el foco: activa</td><td>Arrancar sensores, cámara, animaciones</td><td><code>onPause</code></td></tr>
+<tr><td><code>onPause()</code></td><td>Pierde el foco (por ejemplo, un diálogo encima)</td><td>Guardar datos persistentes y parar lo que gaste CPU. Debe ser rápido</td><td><code>onResume</code> u <code>onStop</code></td></tr>
+<tr><td><code>onStop()</code></td><td>Deja de verse</td><td>Liberar recursos pesados</td><td><code>onRestart</code> u <code>onDestroy</code></td></tr>
+<tr><td><code>onRestart()</code></td><td>Vuelve tras estar detenida</td><td>Poco habitual</td><td><code>onStart</code></td></tr>
+<tr><td><code>onDestroy()</code></td><td>Se destruye (también al girar la pantalla)</td><td>Cerrar conexiones</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<p>Estados: <strong>activa</strong> (primer plano con foco), <strong>pausada</strong> (visible sin foco) y <strong>detenida</strong> (en segundo plano). Si falta memoria, el sistema puede eliminar las pausadas y las detenidas. Para ver el orden en el Logcat (ejemplo de referencia, no viene de clase):</p>
+@@code java MainActivity.java frag
+private static final String TAG = "CicloVida";
+
+@Override protected void onStart()   { super.onStart();   Log.d(TAG, "onStart"); }
+@Override protected void onResume()  { super.onResume();  Log.d(TAG, "onResume"); }
+@Override protected void onPause()   { super.onPause();   Log.d(TAG, "onPause"); }
+@Override protected void onStop()    { super.onStop();    Log.d(TAG, "onStop"); }
+@Override protected void onDestroy() { super.onDestroy(); Log.d(TAG, "onDestroy"); }
+@@end
+<h3 id="manifest-actividad" data-k="declarar actividad intent-filter exported actividad principal LAUNCHER">Declarar actividades en el manifest</h3>
+<p>Toda actividad va en <code>AndroidManifest.xml</code>. Android Studio la añade si la creas con <em>New › Activity</em>. La de arranque lleva el filtro <code>MAIN</code> + <code>LAUNCHER</code> y <code>android:exported="true"</code>. No cambies <code>android:name</code> tras publicar la app: rompe los accesos directos.</p>
+@@code xml AndroidManifest.xml frag
+<application
+    android:label="@string/app_name"
+    android:theme="@style/Theme.MiApp">
+
+    <activity
+        android:name=".MainActivity"
+        android:exported="true">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent-filter>
+    </activity>
+
+    <activity
+        android:name=".DetalleActivity"
+        android:exported="false" />
+</application>
+@@end
+<h3 id="intent-explicito-extras" data-k="pasar datos a otra actividad cambiar de pantalla putExtra getStringExtra">Abrir otra actividad y pasarle datos</h3>
+<p>Un <code>Intent</code> <em>explícito</em> nombra la clase que se abre. Los datos viajan como <em>extras</em> (pares clave-valor), igual que en un <code>Bundle</code>. Código de clase (proyecto <em>MyApplication2</em>):</p>
+@@code java MainActivity.java file
+package com.example.myapplication;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        // Referenciamos el botón definido en el layout (activity_main.xml)
+        Button btnChangeActivity = findViewById(R.id.button6);
+
+        // Configuramos el listener para el evento de clic
+        btnChangeActivity.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(MainActivity.this, MainActivity22.class);
+                intent.putExtra("nombre", "Soy un dato desde el activity 1");
+                startActivity(intent);
+            }
+        });
+    }
+}
+@@end
+<p>Al recibirlos, lee el intent en <code>onCreate()</code>. Si el extra puede faltar, da un valor por defecto:</p>
+@@code java MainActivity22.java frag
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_main22);
+
+    Intent intent = getIntent();
+    String mensaje = intent.getStringExtra("nombre");          // null si no viene
+    int edad = intent.getIntExtra("edad", 0);                  // primitivos: con valor por defecto
+
+    TextView miTextView = findViewById(R.id.textView18);
+    miTextView.setText(mensaje != null ? mensaje : "Sin datos");
+}
+@@end
+@@nota err | En el proyecto de clase | <code>MainActivity22</code> lee el intent <em>dentro</em> del listener de insets. Funciona, pero se repite cada vez que cambian las barras del sistema. Ponlo detrás de ese bloque, como arriba.
+@@nota key | Varios datos | Usa constantes para las claves (<code>public static final String EXTRA_NOMBRE = "nombre";</code>) y comparte la misma en las dos actividades. Para volver atrás desde código: <code>finish()</code>.
+<h3 id="intents-implicitos" data-k="abrir navegador url mapa llamar telefono">Intents implícitos: pedir una acción a otra app</h3>
+<p>Un intent <em>implícito</em> describe una <em>acción</em> y unos <em>datos</em> (URI). Android busca qué app los acepta comparándolos con los <code>&lt;intent-filter&gt;</code> declarados en su manifest. Partes del intent: componente (solo en los explícitos), acción, datos/tipo MIME, categoría y extras. Ejemplos de referencia (no vienen de clase):</p>
+@@code java MainActivity.java frag
+// Google Maps en una ubicación (ejercicio de la Plaza de Cibeles)
+Uri ubicacion = Uri.parse("geo:40.4193,-3.6931?q=Plaza+de+Cibeles,+Madrid");
+startActivity(new Intent(Intent.ACTION_VIEW, ubicacion));
+
+// Navegador con una URL (siempre con http:// o https://)
+startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.android.com")));
+
+// Marcador con el número escrito (no necesita permiso)
+startActivity(new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + telefono)));
+@@end
+@@nota err | ActivityNotFoundException | Si ninguna app acepta el intent (un emulador sin Maps o sin correo), <code>startActivity</code> lanza <code>ActivityNotFoundException</code>. Envuélvelo en <code>try/catch</code> y avisa con un <code>Toast</code>. Desde Android 11, <code>resolveActivity()</code> devuelve <code>null</code> si no declaras <code>&lt;queries&gt;</code>, así que no te fíes solo de él.
+<h4 id="intent-email">Enviar un correo</h4>
+@@code java MainActivity.java frag
+Intent email = new Intent(Intent.ACTION_SENDTO);
+email.setData(Uri.parse("mailto:"));                        // solo apps de correo
+email.putExtra(Intent.EXTRA_EMAIL, new String[]{ etPara.getText().toString() });
+email.putExtra(Intent.EXTRA_SUBJECT, etAsunto.getText().toString());
+email.putExtra(Intent.EXTRA_TEXT, etCuerpo.getText().toString());
+try {
+    startActivity(email);
+} catch (ActivityNotFoundException e) {
+    Toast.makeText(this, "No hay app de correo", Toast.LENGTH_SHORT).show();
+}
+@@end
+<h4 id="intent-camara" data-k="tomar foto ImageView">Abrir la cámara y mostrar la foto</h4>
+<p>Para solo abrir la cámara: <code>startActivity(new Intent(MediaStore.ACTION_IMAGE_CAPTURE))</code>. Para recibir la foto en un <code>ImageView</code>, usa el contrato <code>TakePicturePreview</code>: devuelve una miniatura <code>Bitmap</code> (ejemplo de referencia).</p>
+@@code java MainActivity.java frag
+private ImageView ivFoto;
+
+private final ActivityResultLauncher<Void> hacerFoto =
+        registerForActivityResult(new ActivityResultContracts.TakePicturePreview(), bitmap -> {
+            if (bitmap != null) ivFoto.setImageBitmap(bitmap);   // null si el usuario cancela
+        });
+
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_main);
+    ivFoto = findViewById(R.id.ivFoto);
+    findViewById(R.id.btnFoto).setOnClickListener(v -> hacerFoto.launch(null));
+}
+@@end
+@@nota err | SecurityException con la cámara | Si tu manifest declara <code>android.permission.CAMERA</code>, el intent de cámara falla mientras el usuario no conceda el permiso. Si no lo necesitas, no lo declares, o pídelo antes (ver <a href="#permisos-ejecucion">permisos en tiempo de ejecución</a>).
+<h4 id="intent-calendario">Crear un evento en el calendario</h4>
+@@code java MainActivity.java frag
+Calendar inicio = Calendar.getInstance();
+inicio.set(2026, Calendar.DECEMBER, 15, 10, 0);            // mes empieza en 0: usa las constantes
+Calendar fin = Calendar.getInstance();
+fin.set(2026, Calendar.DECEMBER, 15, 12, 0);
+
+Intent evento = new Intent(Intent.ACTION_INSERT)
+        .setData(CalendarContract.Events.CONTENT_URI)
+        .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, inicio.getTimeInMillis())
+        .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, fin.getTimeInMillis())
+        .putExtra(CalendarContract.Events.TITLE, etTitulo.getText().toString())
+        .putExtra(CalendarContract.Events.EVENT_LOCATION, etLugar.getText().toString());
+startActivity(evento);
+@@end
+<h3 id="resultado-actividad" data-k="devolver datos setResult registerForActivityResult">Recibir un resultado de otra actividad</h3>
+<p>Los apuntes usan <code>startActivityForResult()</code> + <code>onActivityResult()</code>. Ese par está <strong>obsoleto</strong> en AndroidX. Hoy se registra un <em>launcher</em> como atributo de la actividad. Ejemplo de referencia:</p>
+@@code java MainActivity.java frag
+// 1. Atributo: se registra antes de que la actividad arranque
+private final ActivityResultLauncher<Intent> pedirNombre =
+        registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), resultado -> {
+            if (resultado.getResultCode() == RESULT_OK && resultado.getData() != null) {
+                String nombre = resultado.getData().getStringExtra("nombre");
+                tvNombre.setText(nombre);
+            }
+        });
+
+// 2. Lanzar (por ejemplo, en un click)
+pedirNombre.launch(new Intent(this, FormularioActivity.class));
+@@end
+@@code java FormularioActivity.java frag
+// 3. En la actividad que responde
+btnGuardar.setOnClickListener(v -> {
+    Intent datos = new Intent();
+    datos.putExtra("nombre", etNombre.getText().toString());
+    setResult(RESULT_OK, datos);
+    finish();                                   // vuelve a la anterior
+});
+@@end
+<h3 id="guardar-estado" data-k="girar rotar cambio de configuracion onRestoreInstanceState Bundle">Guardar el estado al girar la pantalla</h3>
+<p>Al girar el dispositivo, cambiar el idioma o sacar el teclado, Android <em>destruye y recrea</em> la actividad (<code>onDestroy</code> → <code>onCreate</code>). Las vistas con <code>android:id</code> que guardan su contenido (<code>EditText</code>, <code>CheckBox</code>…) lo conservan solas. Tus variables y los textos puestos por código en un <code>TextView</code> se pierden. Guárdalos en el <code>Bundle</code> (ejemplo de referencia):</p>
+@@code java MainActivity.java frag
+private static final String CLAVE_CONTADOR = "contador";
+private int contador = 0;
+private TextView tvMensaje;
+
+@Override
+protected void onSaveInstanceState(@NonNull Bundle outState) {
+    super.onSaveInstanceState(outState);        // primero: guarda el estado de las vistas
+    outState.putInt(CLAVE_CONTADOR, contador);
+    outState.putString("mensaje", tvMensaje.getText().toString());
+}
+
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_main);
+    tvMensaje = findViewById(R.id.tvMensaje);
+    if (savedInstanceState != null) {           // null la primera vez
+        contador = savedInstanceState.getInt(CLAVE_CONTADOR, 0);
+        tvMensaje.setText(savedInstanceState.getString("mensaje", ""));
+    }
+}
+@@end
+<p><code>onSaveInstanceState()</code> se llama junto a <code>onStop()</code>: después de él en apps con <code>targetSdk</code> 28 o superior y antes en las anteriores. Es para datos temporales de pantalla. Los datos que deben durar van a <a href="#sharedpreferences">SharedPreferences</a> o a <a href="#room">la base de datos</a>, guardados en <code>onPause()</code>. Con mucha información o con fragmentos, usa un <a href="#comunicacion-viewmodel">ViewModel</a>.</p>
+<h3 id="pila-tareas" data-k="launchMode singleTask singleInstance afinidad">Pila de tareas y modos de lanzamiento</h3>
+<p>Por defecto, cada <code>startActivity</code> apila una instancia nueva. Puedes cambiarlo con el atributo <code>android:launchMode</code> del manifest o con <em>flags</em> en el intent. Los flags tienen prioridad.</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Manifest <code>launchMode</code></th><th scope="col">Efecto</th></tr></thead>
+<tbody>
+<tr><td><code>standard</code></td><td>Por defecto: siempre una instancia nueva</td></tr>
+<tr><td><code>singleTop</code></td><td>Si ya está en la cima, se reutiliza (recibe <code>onNewIntent()</code>) en vez de crear otra</td></tr>
+<tr><td><code>singleTask</code></td><td>Una sola instancia en su propia tarea; si existe, se trae al frente</td></tr>
+<tr><td><code>singleInstance</code></td><td>Como singleTask, pero su tarea no admite más actividades</td></tr>
+</tbody>
+</table>
+</div>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Flag del intent</th><th scope="col">Efecto</th></tr></thead>
+<tbody>
+<tr><td><code>FLAG_ACTIVITY_NEW_TASK</code></td><td>Lanza en otra tarea. Los apuntes (3.9) lo equiparan a singleTask</td></tr>
+<tr><td><code>FLAG_ACTIVITY_SINGLE_TOP</code></td><td>Equivale a singleTop</td></tr>
+<tr><td><code>FLAG_ACTIVITY_CLEAR_TOP</code></td><td>Si ya existe en la tarea, borra las de encima y queda en la cima</td></tr>
+</tbody>
+</table>
+</div>
+@@code java MainActivity.java frag
+// Volver a la pantalla principal sin apilar otra copia (ejemplo de referencia)
+Intent inicio = new Intent(this, MainActivity.class);
+inicio.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+startActivity(inicio);
+@@end
+<div class="ficha">
+<p class="ficha-t">Atributos de tarea en <code>&lt;activity&gt;</code></p>
+<dl>
+<dt><code>alwaysRetainTaskState="true"</code></dt><dd>En la raíz: la tarea conserva toda su pila aunque pase mucho tiempo.</dd>
+<dt><code>clearTaskOnLaunch="true"</code></dt><dd>En la raíz: al volver a la tarea, se limpia y se empieza siempre desde la principal.</dd>
+<dt><code>finishOnTaskLaunch="true"</code></dt><dd>Solo esa actividad se elimina cuando el usuario vuelve a lanzar la tarea desde el lanzador.</dd>
+<dt><code>taskAffinity</code></dt><dd>Tarea a la que «prefiere» pertenecer (cadena única). Actúa junto a <code>FLAG_ACTIVITY_NEW_TASK</code>.</dd>
+<dt><code>allowTaskReparenting="true"</code></dt><dd>Puede moverse a la tarea con la que tiene afinidad cuando esta pasa al frente.</dd>
+</dl>
+</div>
+</section>

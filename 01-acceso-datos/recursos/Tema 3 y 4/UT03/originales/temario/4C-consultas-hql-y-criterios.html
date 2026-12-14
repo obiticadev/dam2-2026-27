@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4C · Consultas HQL y por criterios</title>
+<style>body{max-width:1050px;margin:2rem auto;padding:0 1.2rem;font:17px/1.6 system-ui;color:#17212b}img{max-width:100%;height:auto}pre{overflow:auto;padding:1rem;background:#f3f5f7;white-space:pre-wrap}table{border-collapse:collapse;max-width:100%}td,th{border:1px solid #ccc;padding:.4rem}a{color:#145caa}.book_chapter{border-top:1px solid #ddd;margin-top:3rem;padding-top:1rem}footer{margin-top:3rem;font-size:.85em}</style></head>
+<body><main>
+    
+    <div class="text-center pb-3 book_title"><h1>4C Lenguaje de consultas de Hibernate (HQL)</h1></div>
+    
+    
+    <div class="w-100">
+        <div class="py-5"><div class="book_toc_numbered"><a name="toc"></a><h2 class="text-center pb-5">Tabla de contenidos</h2><ul><li><a title="1. Sintáxis HQL" class="font-weight-bold text-decoration-none" href="#ch36562">1. Sintáxis HQL</a></li><li><a title="2. Consultas por criterios" class="font-weight-bold text-decoration-none" href="#ch36561">2. Consultas por criterios</a></li></ul></div></div>
+    </div>
+    <div class="w-100">
+            <div class="pb-5">
+            <div class="book_chapter pt-3" id="ch36562"><h2 class="text-center pb-5">1. Sintáxis HQL</h2><p></p>
+<div>
+<p>El Hibernate Query Languaje (HQL) es el lenguaje de consultas que usa Hibernate para obtener los objetos desde la base de datos. <strong>Su principal particularidad es que las consultas se realizan sobre los objetos java </strong>que forman nuestro modelo de negocio, es decir, las entidades que se persisten en Hibernate. Ésto hace que HQL tenga las siguientes características:</p>
+<ul>
+<li>
+<div>Los tipos de datos son los de Java.</div>
+</li>
+<li>
+<div>Las consultas son independientes del lenguaje de&nbsp;<acronym title="Structured Query Language">SQL</acronym>&nbsp;específico de la base de datos</div>
+</li>
+<li>
+<div>Las consultas son independientes del modelo de tablas de la base de datos.</div>
+</li>
+<li>
+<div>Es posible tratar con las colecciones de Java.</div>
+</li>
+<li>
+<div>Es posible navegar entre los distintos objetos en la propia consulta.</div>
+</li>
+</ul>
+<div>En Hibernate las consultas HQL se lanzan (o se ejecutan) <strong>sobre el modelo de entidades que hemos definido en Hibernate</strong>, esto es, sobre nuestras clases de negocio.</div>
+<div>Las sentencias que se estudian en este capitulo son del lenguaje HQL de Hibernate, en gran parte son compatibles con JPQL (Java Pesistance Query Language),&nbsp;lenguaje de consulta de persistencia de Java.<br>
+<p></p>
+<p>De forma poco ortodoxa se podría ver cómo que nuestro&nbsp;<em>modelo de tablas</em>&nbsp;en HQL son las clases Java y&nbsp;<strong>NO</strong>&nbsp;las tablas de la base de datos. Es decir que cuando hagamos ”<code>SELECT columna FROM nombreTabla</code>” , el ”<code>nombreTabla</code>” será una clase Java y ”<code>columna</code>” será una propiedad Java de dicha clase y&nbsp;<strong>nunca</strong>&nbsp;una tabla de la base de datos ni una columna de una tabla.</p>
+</div>
+</div>
+<h3>Modelo</h3>
+<div>
+<p>En los ejemplos que vamos a realizar van a usarse las siguientes clases Java y tablas, que sólo mostraremos en formato UML. No vamos a poner el código fuente ni los ficheros de hibernate de mapeo ya que aún no han sido explicadas todas la características que usan en lecciones anteriores.</p>
+</div>
+<h4>Modelo de Java</h4>
+<div>
+<p>El modelo de clases Java es el siguiente:</p>
+<p><img class="img-fluid" style="display: block; margin-left: auto; margin-right: auto;" src="../recursos/imagenes/4C-15-image.png" alt="4C 15 image"></p>
+</div>
+<h4>Modelo de Tablas</h4>
+<div>
+<p>El modelo de tablas es el siguiente:</p>
+<p style="text-align: left; padding-left: 320px;">class Profesor &lt;&gt;<br>Profesor : INTEGER id<br>Profesor : VARCHAR nombre<br>Profesor : VARCHAR ape1<br>Profesor : VARCHAR ape2</p>
+<p style="text-align: left; padding-left: 320px;">class <strong>CicloFormativo </strong>&lt;&gt;<br>CicloFormativo: INTEGER IdCiclo<br>CicloFormativo: VARCHAR <strong>nombreCiclo</strong><br>CicloFormativo: INTEGER Horas</p>
+<p>Podemos ver cómo hay un par de diferencias entre el modelo en Java y el modelo de tablas.</p>
+<ul>
+<li>
+<div>Para la clase&nbsp;<code>Ciclo</code>&nbsp;su tabla se llama&nbsp;<code>CiclosFormativos</code></div>
+</li>
+<li>
+<div>En la clase&nbsp;<code>Ciclo</code>&nbsp;su propiedad&nbsp;<code>nombre</code>&nbsp;se almacena en la columna llamada&nbsp;<code>nombreCiclo</code></div>
+</li>
+</ul>
+<h4>Sentencias consulta (SELECT)</h4>
+<p>La sintaxis HQL para las sentencias de consultas es la siguiente:</p>
+<pre><code data-lang="SQL">    [select_clause]
+    from_clause
+    [where_clause]
+    [groupby_clause]
+    [having_clause]
+    [orderby_clause]</code></pre>
+Vemos en la sintaxis que la única clausula obligatoria es&nbsp;<i style="color: inherit; font-family: SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; font-size: inherit;">from_clause. </i></div>
+<div>No obstante, Hibernate recomienda incluir&nbsp; select_clause , por portabilidad con JPQL (java persistence query languagge).&nbsp;</div>
+<div>
+<p>Veamos ahora un sencillo ejemplo de consulta en HQL</p>
+<pre>SELECT c FROM Ciclo c ORDER BY nombre</pre>
+<p>¿Qué diferencias podemos ver entre HQL y&nbsp;<acronym title="Structured Query Language">SQL</acronym>?</p>
+<ul>
+<li>
+<div><code>Ciclo</code>&nbsp;hace referencia a la clase Java<code>ejemplo02.Ciclo</code>&nbsp;y&nbsp;<strong>NO</strong>&nbsp;a la tabla&nbsp;<code>CicloFormativo</code>.Nótese que la clase Java y la tabla tienen distinto nombre .</div>
+</li>
+<li>
+<div>Es necesario definir el alias&nbsp;<code>c</code>&nbsp;de la clase Java&nbsp;<code>Ciclo</code>.</div>
+</li>
+<li>
+<div>Tras la palabra&nbsp;<code>SELECT</code>&nbsp;se usa el alias en vez del ”<code>*</code>”.</div>
+</li>
+<li>
+<div>Al ordenar los objetos se usa la propiedad&nbsp;<code>nombre</code>&nbsp;de la clase&nbsp;<code>Ciclo</code>&nbsp;en vez de la columna&nbsp;<code>nombreCiclo</code>&nbsp;de la tabla&nbsp;<code>CicloFormativo</code>.</div>
+</li>
+</ul>
+<div>Recuerda incluir el alias en la consulta HQL. Si no se hace y se deja la consulta de la siguiente forma:
+<pre><br>SELECT Ciclo FROM Ciclo</pre>
+<p>se producirá la siguiente excepción:</p>
+<pre>java.lang.NullPointerException</pre>
+</div>
+<div>Hibernate soporta&nbsp;<strong>no</strong>&nbsp;incluir la parte del&nbsp;<code>SELECT</code> en la consulta HQL, quedando entonces la consulta de la siguiente forma:
+<pre>  FROM Ciclo</pre>
+<p>pero en la propia documentación se recomienda no hacerlo&nbsp;<sup><a id="fnt__1" href="http://cursohibernate.es/doku.php?id=unidades:05_hibernate_query_language:02_hql#fn__1" name="fnt__1">1)</a></sup>&nbsp;ya que de esa forma se mejora la portabilidad en caso de usar el lenguaje de consultas de JPA&nbsp;<sup><a id="fnt__2" href="http://cursohibernate.es/doku.php?id=unidades:05_hibernate_query_language:02_hql#fn__2" name="fnt__2">2)</a></sup>.</p>
+<p>Se ha hecho mención de esta característica ya que en muchos tutoriales que se encuentran por Internet se hace uso de ella.</p>
+</div>
+</div>
+<h3>Mayúsculas</h3>
+<div>
+<p>Respecto a la sensibilidad de las mayúsculas y minúsculas , el lenguaje HQL <strong>sí es sensible a mayúsculas</strong>, pero con matices.</p>
+<ul>
+<li>
+<div>Las palabras clave del lenguaje&nbsp;<strong>NO</strong>&nbsp;son sensibles a las mayúsculas o minúsculas.</div>
+<ul>
+<li>
+<div>Las siguientes 2 consultas son equivalentes.
+<pre>select count(*) from Ciclo</pre>
+<pre>SELECT COUNT(*) FROM Ciclo</pre>
+</div>
+</li>
+</ul>
+</li>
+<li>
+<div>El nombre de las clases Java y sus propiedades&nbsp;<strong>SI</strong>&nbsp;son sensibles a las mayúsculas o minúsculas.</div>
+<ul>
+<li>
+<div>La siguiente consulta HQL es correcta
+<pre>SELECT c.nombre FROM Ciclo c WHERE nombre='Desarrollo de aplicaciones Web'</pre>
+</div>
+</li>
+<li>
+<div>La siguiente consulta HQL es&nbsp;<strong>errónea</strong>&nbsp;ya que la propiedad&nbsp;<code>nombre</code>&nbsp;está escrita con la “N” en mayúsculas.
+<pre>SELECT c.Nombre FROM Ciclo c WHERE Nombre='Desarrollo de aplicaciones Web'</pre>
+</div>
+</li>
+<li>
+<div>La siguiente consulta HQL es&nbsp;<strong>errónea</strong>&nbsp;ya que el nombre de la clase Java&nbsp;<code>Ciclo</code>&nbsp;está escrita con la “c” en minúsculas.
+<pre>SELECT c.nombre FROM ciclo c WHERE nombre='Desarrollo de aplicaciones Web'</pre>
+</div>
+</li>
+</ul>
+</li>
+<li>
+<div>Al realizar comparaciones con los valores de las propiedades, éstas&nbsp;<strong>NO</strong>&nbsp;son sensibles a las mayúsculas o minúsculas.</div>
+<ul>
+<li>
+<div>Las siguientes 2 consultas retornan los mismos objetos
+<pre>SELECT c.nombre FROM Ciclo c WHERE nombre='Desarrollo de aplicaciones Web'</pre>
+<pre>SELECT c.nombre FROM Ciclo c WHERE nombre='DESARROLLO DE APLICACIONES WEB'</pre>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<h3>Filtrando</h3>
+<div>
+<p>Al igual que en&nbsp;<acronym title="Structured Query Language">SQL</acronym>&nbsp;en HQL también podemos filtrar los resultados mediante la cláusula&nbsp;<code>WHERE</code>. La forma de usarla es muy parecida a&nbsp;<acronym title="Structured Query Language">SQL</acronym>.</p>
+<pre>SELECT p FROM Profesor p WHERE nombre='ISABEL' AND ape1&lt;&gt;'ORELLANA'</pre>
+<p>Al igual que con el nombre de la clase, el nombre de los campos del&nbsp;<code>WHERE</code>&nbsp;siempre hace referencia a las propiedades Java y nunca a los nombres de las columnas.De esa forma seguimos independizando nuestro código Java de la estructura de la base de datos.</p>
+</div>
+<h4>Literales</h4>
+<div>&nbsp;</div>
+<h5>Texto</h5>
+<div>
+<p>El carácter para indicar un literal de texto es la <strong>comilla simple no pudiéndose usar la doble comilla</strong>.</p>
+<pre>SELECT p FROM Profesor p WHERE nombre='juan'</pre>
+<p>Si se quiere usar la comilla dentro de un literal deberemos duplicarla.</p>
+<pre>SELECT p FROM Profesor p WHERE ape1='perez l''andreu'</pre>
+</div>
+<h5>Integer</h5>
+<div>
+<p>Para incluir un número del tipo&nbsp;<code>integer</code>&nbsp;simplemente se escribe dicho número.</p>
+<pre>SELECT tb FROM TiposBasicos tb WHERE inte=4</pre>
+</div>
+<h5><a id="long" name="long"></a>Long</h5>
+<div>
+<p>Para incluir un número del tipo&nbsp;<code>long</code>&nbsp;se escribe dicho número y se añade una&nbsp;<code>L</code>&nbsp;mayúscula al final.</p>
+<pre>SELECT tb FROM TiposBasicos tb WHERE long1=4L</pre>
+</div>
+<h5>double</h5>
+<div>
+<p>Para representar un&nbsp;<code>double</code>&nbsp;se escribe el número separarando la parte decimal con un punto o se puede usar la notación científica.</p>
+<pre>SELECT tb FROM TiposBasicos tb WHERE double1=1.45</pre>
+<pre>SELECT tb FROM TiposBasicos tb WHERE double1=1.7976931348623157E308</pre>
+</div>
+<h5>float</h5>
+<div>
+<p>Para representar un&nbsp;<code>float</code>&nbsp;se escribe el número separarando la parte decimal con un punto o se puede usar la notación científica pero se le añade el carácter&nbsp;<code>F</code>&nbsp;en mayúscula al final.</p>
+<pre>SELECT tb FROM TiposBasicos tb WHERE float1=1.45F</pre>
+<pre>SELECT tb FROM TiposBasicos tb WHERE float1=3.4028235E38F</pre>
+</div>
+<h5>Fecha</h5>
+<div>
+<p>Para indicar una fecha la incluiremos entre comillas simples con el formato&nbsp;<code>yyyy-mm-dd</code></p>
+<pre>SELECT tb FROM TiposBasicos tb WHERE dateDate='2012-07-25'</pre>
+</div>
+<h5>Hora</h5>
+<div>
+<p>Para indicar una hora la incluiremos entre comillas simples con el formato&nbsp;<code>hh:mm:ss</code></p>
+<pre>SELECT tb FROM TiposBasicos tb WHERE dateTime='02:05:10'</pre>
+</div>
+<h5>Fecha y hora</h5>
+<div>
+<p>Para indicar una fecha y hora la incluiremos entre comillas simples con el formato&nbsp;<code>yyyy-mm-dd hh:mm:ss.millis</code>, siendo optativos el último punto y los milisegundos .</p>
+<pre>SELECT tb FROM TiposBasicos tb WHERE dateTime='2012-07-25 02:05:10'</pre>
+</div>
+<h5>Operadores de comparación</h5>
+<div>
+<p>Para comparar los datos en una expresión se pueden usar las siguientes Operadores:</p>
+<ul>
+<li>
+<div>Signo igual ”<code>=</code>”: La expresión será verdadera si los dos datos son iguales. En caso de comparar texto, la comparación&nbsp;<strong>no</strong>&nbsp;es sensible a mayúsculas o minúsculas.</div>
+</li>
+<li>
+<div>Signo mayor que ”<code>&gt;</code>”: La expresión será verdadera si el dato de la izquierda es mayor que el de la derecha.</div>
+</li>
+<li>
+<div>Signo mayor que ”<code>&gt;=</code>”: La expresión será verdadera si el dato de la izquierda es mayor o igual que el de la derecha.</div>
+</li>
+<li>
+<div>Signo mayor que ”<code>&lt;</code>”: La expresión será verdadera si el dato de la izquierda es menor que el de la derecha.</div>
+</li>
+<li>
+<div>Signo mayor que ”<code>&lt;=</code>”: La expresión será verdadera si el dato de la izquierda es menor o igual que el de la derecha.</div>
+</li>
+<li>
+<div>Signo desigual ”<code>&lt;&gt;</code>”: La expresión será verdadera si el dato de la izquierda es distinto al de la derecha.</div>
+</li>
+<li>
+<div>Signo desigual ”<code>!=</code>”: La expresión será verdadera si el dato de la izquierda es distinto al de la derecha.</div>
+</li>
+<li>
+<div>Operador ”<code>between</code>”: La expresión será verdadera si el dato de la izquierda está dentro del rango de la derecha.
+<pre>SELECT tb FROM TiposBasicos tb WHERE inte BETWEEN 1 AND 10</pre>
+</div>
+</li>
+<li>
+<div>Operador ”<code>in</code>”: La expresión será verdadera si el dato de la izquierda está dentro de la lista de valores de la derecha.
+<pre>SELECT tb FROM TiposBasicos tb WHERE inte IN (1,3,5,7)</pre>
+</div>
+</li>
+<li>
+<div>Operador ”<code>like</code>”: La expresión será verdadera si el dato de la izquierda coincide con el patrón de la derecha.Se utilizan los mismos signos que en&nbsp;<acronym title="Structured Query Language">SQL</acronym>&nbsp;”<code>%</code>” y ”<code>_</code>”.
+<pre>SELECT tb FROM TiposBasicos tb WHERE stri LIKE 'H_la%'</pre>
+</div>
+</li>
+<li>
+<div>Operador ”<code>not</code>”: Niega el resultado de una expresión.</div>
+</li>
+<li>
+<div>expresión ”<code>is null</code>”: Comprueba si el dato de la izquierda es&nbsp;<code>null</code>.
+<pre>SELECT tb FROM TiposBasicos tb WHERE dataDate IS NULL</pre>
+</div>
+</li>
+</ul>
+</div>
+<h5>Operadores Lógicos</h5>
+<div>
+<p>Se puede hacer uso de los típicos operadores lógicos como en&nbsp;<acronym title="Structured Query Language">SQL</acronym>:</p>
+<ul>
+<li>
+<div>AND</div>
+</li>
+<li>
+<div>OR</div>
+</li>
+<li>
+<div>NOT
+<pre>SELECT p FROM Profesor p WHERE nombre='ANTONIO' AND (ape1='LARA' OR ape2='RUBIO')</pre>
+</div>
+</li>
+</ul>
+</div>
+<h5>Operadores Aritméticos</h5>
+<div>
+<p>Se puede hacer uso de los típicos operadores aritméticos:</p>
+<ul>
+<li>
+<div>suma +</div>
+</li>
+<li>
+<div>resta -</div>
+</li>
+<li>
+<div>multiplicación *</div>
+</li>
+<li>
+<div>division /
+<pre>SELECT tb FROM TiposBasicos tb WHERE (((inte+1)*4)-10)/2=1</pre>
+</div>
+</li>
+</ul>
+</div>
+<h5>Funciones de agregación</h5>
+<div>
+<p>Las funciones de agregación que soporta HQL son:</p>
+<ul>
+<li>
+<div><code>AVG()</code>: Calcula el valor medio de todos los datos.</div>
+</li>
+<li>
+<div><code>SUM()</code>: Calcula la suma de todos los datos.</div>
+</li>
+<li>
+<div><code>MIN()</code>: Calcula el valor mínimo de todos los datos.</div>
+</li>
+<li>
+<div><code>MAX()</code>: Calcula el valor máximo de todos los datos.</div>
+</li>
+<li>
+<div><code>COUNT()</code>: Cuanta el nº de datos.
+<pre>SELECT AVG(c.horas),SUM(c.horas),MIN(c.horas),MAX(c.horas),COUNT(*) FROM Ciclo c</pre>
+</div>
+</li>
+</ul>
+</div>
+<h5>Funciones sobre escalares</h5>
+<div>
+<p>Algunas de las funciones que soporta HQL sobre datos escalares son:</p>
+<ul>
+<li>
+<div><code>UPPER(s)</code>: Transforma un texto a mayúsculas.</div>
+</li>
+<li>
+<div><code>LOWER(s)</code>: Transforma un texto a minúsculas.</div>
+</li>
+<li>
+<div><code>CONCAT(s1, s2)</code>: Concatena dos textos</div>
+</li>
+<li>
+<div><code>TRIM(s)</code>:Elimina los espacio iniciales y finales de un texto.</div>
+</li>
+<li>
+<div><code>SUBSTRING(s, offset, length)</code>: Retorna un substring de un texto.El&nbsp;<code>offset</code>&nbsp;empieza a contar desde 1 y no desde 0.</div>
+</li>
+<li>
+<div><code>LENGTH(s)</code>: Calcula la longitud de un texto.</div>
+</li>
+<li>
+<div><code>ABS(n)</code>: Calcula el valor absoluto de un número.</div>
+</li>
+<li>
+<div><code>SQRT(n)</code>: Calcula la raíz cuadrada del número</div>
+</li>
+<li>
+<div>Operador ”<code>||</code>” : Permite concatenar texto.
+<pre>SELECT p.nombre || ' ' || p.ape1 || ' ' || p.ape2 FROM Profesor p WHERE Id=1001</pre>
+</div>
+</li>
+</ul>
+</div>
+<h3>Ordenación</h3>
+<div>
+<p>Como en&nbsp;<acronym title="Structured Query Language">SQL</acronym>&nbsp;también es posible ordenar los resultados usando&nbsp;<code>ORDER BY</code>. Su funcionamiento es como en&nbsp;<acronym title="Structured Query Language">SQL</acronym>.</p>
+<pre>SELECT p FROM Profesor p ORDER BY nombre ASC,ape1 DESC</pre>
+<p>Las palabras&nbsp;<code>ASC</code>&nbsp;y&nbsp;<code>DESC</code>&nbsp;son opcionales al igual que en&nbsp;<acronym title="Structured Query Language">SQL</acronym>.</p>
+<p></p>
+<p></p>
+<div>El uso de funciones escalares y funciones de agrupamiento en la cláusula&nbsp;<code>ORDER BY</code>&nbsp;sólo es soportado por Hibernate si es soportado por el lenguaje de&nbsp;<acronym title="Structured Query Language">SQL</acronym>&nbsp;de la base de datos sobre la que se está ejecutando.</div>
+<p></p>
+<p></p>
+<div>No se permite el uso de expresiones aritméticas en la cláusula&nbsp;<code>ORDER BY</code>.</div>
+<p></p>
+<p></p>
+</div>
+<h3>Agrupaciones</h3>
+<div>
+<p>Al igual que en&nbsp;<acronym title="Structured Query Language">SQL</acronym>&nbsp;se pueden realizar agrupaciones mediante las palabras claves&nbsp;<code>GROUP BY</code>&nbsp;y&nbsp;<code>HAVING</code></p>
+<div>
+<pre>SELECT nombre,count(nombre) FROM Profesor p GROUP BY nombre HAVING count(nombre)&gt;1 ORDER BY count(nombre)</pre>
+<p>Los nombres de profesores que se repiten mas de una vez</p>
+</div>
+<p></p>
+<p></p>
+<div>El uso de funciones escalares y funciones de agrupamiento en la cláusula&nbsp;<code>HAVING</code>&nbsp;sólo es soportado por Hibernate si es soportado por el lenguaje de&nbsp;<acronym title="Structured Query Language">SQL</acronym>&nbsp;de la base de datos sobre la que se está ejecutando.</div>
+<p></p>
+<p></p>
+<div>No se permite el uso de expresiones aritméticas en la cláusula&nbsp;<code>GROUP BY</code>.</div>
+<p></p>
+<p></p>
+</div>
+<h2>Subconsultas</h2>
+<div>
+<p>HQL también soporta subconsultas como en&nbsp;<acronym title="Structured Query Language">SQL</acronym>.</p>
+<div>
+<pre>SELECT c.nombre,c.horas FROM Ciclo c WHERE c.horas &gt;  (SELECT  AVG(c2.horas) FROM Ciclo c2)<br>Ciclos que duran más horas que la media de duración de todos los ciclos</pre>
+<h3>Combinaciones (JOIN)</h3>
+<p>En la clausula from podemos incluir múltiples clases, lo que causa un producto cartesiano o una unión "cruzada" (cross join).</p>
+<pre><a>from Profesor as profesor, Ciclo as ciclo</a></pre>
+<p></p>
+<p><a>Para poder relacionar los profesores con los ciclos que imparten tenemos la opción de especificar la condición de combinación, de forma similar a como se hace en SQL</a></p>
+<pre>from Profesores as profesor, Ciclo as ciclo<br>where profesor = ciclo.profesor</pre>
+<p>También podemos utilizar la clausula JOIN&nbsp;</p>
+<p></p>
+<pre>from Profesor as profesor INNER JOIN profesor.ciclo as  ciclo</pre>
+<p>La palabra reservada INNER e opcional, también es posible incluir la clausula <i>on condición.</i></p>
+<p>Ejemplo:</p>
+<p></p>
+<pre>from Profesor as profesor INNER JOIN Ciclo as ciclo on </pre>
+<p></p>
+<p><span style="font-size: 0.9375rem;">Los tipos de uniones soportadas se tomaron prestados de ANSI SQL</span></p>
+<ul>
+<li>inner join</li>
+<li>left outer join</li>
+<li>right outer join</li>
+<li>full join.</li>
+</ul>
+<h3>Parametros nombrados</h3>
+<p>En ejemplos anteriores&nbsp;&nbsp;incluíamos directamente el valor de los parámetros del&nbsp;<code>WHERE</code>. Ëso nos llevaría desde Java a tener un código similar al siguiente:</p>
+<p></p>
+<pre>1: <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Astring+java.sun.com&amp;btnI=I%27m%20Feeling%20Lucky">String</a> nombre="ISIDRO";<br>2: <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Astring+java.sun.com&amp;btnI=I%27m%20Feeling%20Lucky">String</a> ape1="CORTINA";
+3: <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Astring+java.sun.com&amp;btnI=I%27m%20Feeling%20Lucky">String</a> ape2="GARCIA";
+4:
+5: Query query = session.createQuery("SELECT p FROM Profesor p where nombre='" + nombre +
+ "' AND  ape1='" + ape1 + "' AND  ape2='" + ape2 + "' ");
+6: List&lt;Profesor&gt; profesores = query.list();
+7: for (Profesor profesor : profesores) {
+8:     <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Asystem+java.sun.com&amp;btnI=I%27m%20Feeling%20Lucky">System</a>.out.println(profesor.toString());
+9: }</pre>
+<p>Hibernate soporta parámetros nombrados en sus consultas HQL. Esto facilita la escritura de consultas HQL que aceptan la entrada del usuario. A continuación se muestra la sintaxis simple de usar parámetros nombrados:</p>
+<pre>&nbsp;</pre>
+<pre> 1: <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Astring+java.sun.com&amp;btnI=I%27m%20Feeling%20Lucky">String</a> nombre="ISIDRO";
+ 2: <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Astring+java.sun.com&amp;btnI=I%27m%20Feeling%20Lucky">String</a> ape1="CORTINA";
+ 3: <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Astring+java.sun.com&amp;btnI=I%27m%20Feeling%20Lucky">String</a> ape2="GARCIA";
+ 4:
+ 5: Query query = session.createQuery("SELECT p FROM Profesor p where nombre=:nombre +
+ "' AND  ape1=:ape1 + "' AND  ape2=:ape2 ");
+ 6: List&lt;Profesor&gt; profesores = query.setParameter(1,nombre).setParameter(2,ape1).setParameter(3,ape2).list();
+ 7: for (Profesor profesor : profesores) {
+ 8:     <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Asystem+java.sun.com&amp;btnI=I%27m%20Feeling%20Lucky">System</a>.out.println(profesor.toString());
+ 9: }</pre>
+<p></p>
+<p>La asignacion de valores a los parametros se realiza con el metodo setParameter., los metodos setString, setByte, etc. estan obsoletos. También podemos utilizar parámetros con ?.</p>
+<br>
+<p></p>
+<h3>Sentencias de actualizacion (UPDATE)</h3>
+<p>La sintaxis de la sentencia de actualización es la siguiente</p>
+<div>
+<p>update_statement&nbsp;</p>
+</div>
+<div id="hql-update-bnf-example">
+<div>
+<div>
+<div>
+<pre><code data-lang="SQL">    update_clause [where_clause]<br><br></code>update_clause<br><code data-lang="SQL">
+    UPDATE entity_name [[AS] identification_variable]
+    SET update_item {, update_item}*
+
+update_item ::=
+    [identification_variable.]{state_field | single_valued_object_field} = new_value
+
+new_value ::=
+    scalar_expression | simple_entity_expression | NULL</code></pre>
+</div>
+</div>
+</div>
+</div>
+<p>Una sentencia UPDATE se ejecuta utilizando el metodo executeUpdate () de org.hibernate.query.Query o javax.persistence.Query. Similar al metodo executeUpdate () al de&nbsp;JDBC .<br>El valor int devuelto por el método executeUpdate () indica el número de entidades efectuadas por la operación. Esto puede o no correlacionarse con el número de filas actualizadas en la base de datos. Una operación masiva HQL puede dar como resultado que se ejecuten varias sentencias de SQL reales (por ejemplo, para la subclase unida). El número devuelto indica el número de entidades reales afectadas por la declaración.&nbsp;</p>
+<p>Ejemplo:</p>
+<p></p>
+<pre><code data-lang="SQL">    update Profesor set nombre= :newName  
+    where nombre = :oldName
+</code></pre>
+<p>El codigo dentro de un programa java seria:</p>
+<p></p>
+<pre><code data-lang="SQL">int updatedEntities = session.createQuery(
+    "update Profesor" +
+    "set nombre= :newName " +
+    "where nombre= :oldName" )
+.setParameter( "oldName", "Pepe")
+.setParameter( "newName", "Jose")
+.executeUpdate();
+</code></pre>
+<br>
+<h3>Sentencias de borrado (DELETE)</h3>
+<p></p>
+<pre><code data-lang="JAVA">La sintaxis para el borrado es la siguiente:</code></pre>
+<pre>&nbsp;</pre>
+<pre><code data-lang="SQL">delete_statement ::=
+    delete_clause [where_clause]
+
+delete_clause ::=
+    DELETE FROM entity_name [[AS] identification_variable]</code></pre>
+<pre>&nbsp;</pre>
+<p><code data-lang="JAVA">Ejemplo:</code></p>
+<pre><code data-lang="JAVA">DELETE FROM Profesor e WHERE e.nombre= ?</code></pre>
+<p>Dentro de un programa JAVA la operacion de borrado se ejecuta con el metodo&nbsp;<span style="color: inherit; font-family: SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; font-size: inherit;">executeUpdate() de org.hibernate.Query o javax.persistence.Query</span></p>
+<p>Ejemplo:<br><br></p>
+<pre><code data-lang="JAVA">int deletedEntities = session.createQuery(
+    "delete Profesor p " +
+    "where p.nombre= :name" )
+.setParameter( "name", name )
+.executeUpdate();</code></pre>
+<p></p>
+<p></p>
+<p></p>
+<h3>&nbsp;</h3>
+</div>
+</div>
+<h3>Sentencias de inserción (INSERT)</h3>
+<p>La sentencia de insercion de HQL tiene la sintaxis:</p>
+<p></p>
+<pre><code data-lang="SQL">insert_statement ::=
+    insert_clause select_statement
+
+insert_clause ::=
+    INSERT INTO entity_name (attribute_list)
+
+attribute_list ::=
+    state_field[, state_field ]*</code></pre>
+<p><br>La lista de atributos es análoga a la especificación de columna en la instrucción INSERT de SQL.&nbsp;</p>
+<p></p>
+<p></p>
+<p><span lang="es"><i>select_statement </i>puede ser cualquier consulta de selección HQL válida, los tipos de retorno de esta consulta&nbsp; deben coincidir con los tipos de la entidad en la que se realiza la insercion.</span></p>
+<p>Ejemplo:</p>
+<p></p>
+<pre><code data-lang="SQL">int insertedEntities = session.createQuery(
+    "insert into profesor (id, nombre,ape1,ape2) " +
+    "select persona.id, persona.nombre, persona.ape1, persona.ape2 " +
+    "from Person p ")
+.executeUpdate();</code></pre>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p></div>
+            </div>
+            <div class="pb-5">
+            <div class="book_chapter pt-3" id="ch36561"><h2 class="text-center pb-5">2. Consultas por criterios</h2><p>Hibernate tiene el objeto&nbsp;<a style="background-color: #ffffff; font-size: 0.9375rem;" href="http://docs.jboss.org/hibernate/core/4.1/javadocs/org/hibernate/Query.html" target="_blank" rel="noopener"><code>Query</code></a><span style="font-size: 0.9375rem;">&nbsp;que nos da acceso a todas las funcionalidades para poder leer objetos desde la base de datos. Veamos ahora un sencillo ejemplo de cómo funciona y posteriormente explicaremos más funcionalidades de la clase&nbsp;</span><a style="background-color: #ffffff; font-size: 0.9375rem;" href="http://docs.jboss.org/hibernate/core/4.1/javadocs/org/hibernate/Query.html" target="_blank" rel="noopener"><code>Query</code></a><span style="font-size: 0.9375rem;">.</span></p>
+<p></p>
+<div>
+<pre>1: Query query = session.createQuery("SELECT p FROM Profesor p");
+2: List&lt;Profesor&gt; profesores = query.list();
+3: for (Profesor profesor : profesores) {
+4:     <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Asystem+java.sun.com&amp;btnI=I%27m%20Feeling%20Lucky">System</a>.out.println(profesor.toString());
+5: }</pre>
+</div>
+<p>Lanzar una consulta con Hibernate es bastante simple. Usando la&nbsp;<code>session</code>&nbsp;llamamos al método&nbsp;<code>createQuery(String queryString)</code>&nbsp;con la consulta en formato&nbsp;HQL&nbsp;y nos retorna un objeto&nbsp;<code>Query</code>&nbsp;(Línea 1). Después, sobre el objeto&nbsp;<code>Query</code>&nbsp;llamamos al método&nbsp;<code>list()</code>&nbsp;que nos retorna una lista de los objetos que ha retornado (Línea 2).</p>
+<p>Por último en las líneas de la 4 a la 6 podemos ver cómo usar la lista de objetos&nbsp;<code>Profesor</code>&nbsp;aunque este código ya es simplemente el uso de la clase&nbsp;<code>java.util.List</code>&nbsp;que no tiene nada que ver con Hibernate.</p>
+<p></p>
+<p></p>
+<div>
+<p><strong>Modelo</strong></p>
+<div>
+<p>En los ejemplos que vamos a realizar van a usarse las siguientes clases Java y tablas, que solo mostraremos en formato UML. No vamos a poner el código fuente ni los ficheros de hibernate de mapeo ya que no todas la características que usan han sido explicadas en lecciones anteriores.</p>
+</div>
+<p></p>
+<div style="display: inline !important;">
+<p style="display: inline !important;">El modelo de clases Java es el siguiente:</p>
+<p style="display: inline !important;"></p>
+<p style="display: inline !important;"></p>
+<p style="display: inline !important;"><img class="img-fluid" src="../recursos/imagenes/4C-16-profesor.png" alt="4C 16 profesor" width="131" height="132"></p>
+</div>
+<div>
+<p>El modelo de tablas es el siguiente:</p>
+<p><img class="img-fluid" src="../recursos/imagenes/4C-17-tablas.png" alt="4C 17 tablas" width="158" height="140"></p>
+</div>
+<h3><strong>Query</strong></h3>
+<p><a style="color: #495057; font-size: 0.9375rem; background-color: #ffffff;">Pasemos ahora a ver las funcionalidades de la clase&nbsp;</a><code><a href="http://docs.jboss.org/hibernate/core/4.1/javadocs/org/hibernate/Query.html" target="_blank" rel="noopener">Query</a></code></p>
+<h4><a style="color: #495057; font-size: 0.9375rem; background-color: #ffffff;"><strong><strong>&nbsp;List()</strong></strong></a></h4>
+<p></p>
+<ul>
+<li>Lista de Objetos<br>El método&nbsp;<a style="font-size: 0.9375rem; background-color: #ffffff;" href="http://docs.jboss.org/hibernate/core/4.1/javadocs/org/hibernate/Query.html#list()" target="_blank" rel="noopener"><code>list()</code></a><span style="font-size: 0.9375rem;">&nbsp;nos retorna una <strong>lista con todos los objetos que ha retornado la consulta</strong>. En caso de que no se encuentre ningún resultado se retornará una lista sin ningún elemento.</span></li>
+</ul>
+<p></p>
+<p></p>
+</div>
+<div class="editor-indent" style="margin-left: 30px;">
+<div>
+<div>
+<div>
+<pre>1: Query query = session.createQuery("SELECT p FROM Profesor p");
+2: List&lt;Profesor&gt; profesores = query.list();
+3: for (Profesor profesor : profesores) {
+4:     <a style="background-color: #ffffff;" href="http://www.google.com/search?hl=en&amp;q=allinurl%3Asystem+java.sun.com&amp;btnI=I%27m%20Feeling%20Lucky">System</a>.out.println(profesor.toString());
+5: }</pre>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<p></p>
+<ul>
+<li>Lista de Array de Objetos:<br>Las consultas pueden <strong>devolver datos escalares</strong> en vez de clases completas.<br>ej:&nbsp;SELECT p.id,p.nombre FROM Profesor p<br>En la consulta podemos ver cómo en vez de retornar un objeto&nbsp;<code>Profesor</code><span style="font-size: 0.9375rem;">&nbsp;se retorna únicamente el código del profesor y su nombre.<br></span>En estos casos el método&nbsp;<a style="background-color: #ffffff; font-size: 0.9375rem;" href="http://docs.jboss.org/hibernate/core/4.1/javadocs/org/hibernate/Query.html#list()" target="_blank" rel="noopener"><code>list()</code></a><span style="font-size: 0.9375rem;">&nbsp;retorna <strong>una lista con una Array de objetos con tantos elementos como propiedades hayamos puesto en la&nbsp;</strong></span><strong><code>SELECT</code></strong><span style="font-size: 0.9375rem;"><strong>.</strong><br></span>Veamos ahora un ejemplo.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="editor-indent" style="margin-left: 30px;">
+<div>
+<div>
+<div>
+<pre>1: Query query = session.createQuery("SELECT p.id,p.nombre FROM Profesor p");
+2: List&lt;Object[]&gt; listDatos = query.list();
+3: for (<a style="background-color: #ffffff;" href="http://www.google.com/search?hl=en&amp;q=allinurl%3Aobject+java.sun.com&amp;btnI=I%27m%20Feeling%20Lucky">Object</a>[] datos : listDatos) {
+4:     <a style="background-color: #ffffff;" href="http://www.google.com/search?hl=en&amp;q=allinurl%3Asystem+java.sun.com&amp;btnI=I%27m%20Feeling%20Lucky">System</a>.out.println(datos[0] + "--" + datos[1]);
+5: }</pre>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<p><span style="font-size: 0.9375rem;">En la línea 1 vemos cómo se crea el objeto&nbsp;</span><a style="background-color: #ffffff; font-size: 0.9375rem;" href="http://docs.jboss.org/hibernate/core/4.1/javadocs/org/hibernate/Query.html" target="_blank" rel="noopener"><code>Query</code></a><span style="font-size: 0.9375rem;">&nbsp;con la consulta de datos escalares.</span></p>
+<p><span style="font-size: 0.9375rem;">En la línea 2 se ve que el método&nbsp;</span><a style="background-color: #ffffff; font-size: 0.9375rem;" href="http://docs.jboss.org/hibernate/core/4.1/javadocs/org/hibernate/Query.html#list()" target="_blank" rel="noopener"><code>list()</code></a><span style="font-size: 0.9375rem;">&nbsp;retorna una lista de array de Objetos.Es decir 'List&lt;Object[]&gt;'.</span></p>
+<p><span style="font-size: 0.9375rem;">En la línea 4 se inicia el bucle para recorrer cada una de las filas de datos escalares.</span></p>
+<p><span style="font-size: 0.9375rem;">En la línea 5 finalmente se accede a los 2 datos de cada fila mediante&nbsp;</span><code>datos[0]</code><span style="font-size: 0.9375rem;">&nbsp;y&nbsp;</span><code>datos[1]</code><span style="font-size: 0.9375rem;">.</span></p>
+</div>
+</div>
+</div>
+</div>
+<div>
+<h4>&nbsp;</h4>
+<div>
+<p></p>
+<ul>
+<li>Lista de Objeto</li>
+</ul>
+<p></p>
+<p>Hay otro caso cuando hay una única columna en el&nbsp;<code>SELECT</code>&nbsp;de datos escalares. Es ese caso, como el array a retornar dentro de la lista solo tendría un elemento , no se retorna una lista de arrays&nbsp;<code>List&lt;Object[]&gt;</code>&nbsp;sino únicamente una lista de elementos&nbsp;<code>List&lt;Object&gt;</code>.</p>
+<p>Si modificamos la anterior consulta de forma que sólo se retorne el nombre, el código quedará de la siguiente forma:</p>
+</div>
+</div>
+<div class="editor-indent" style="margin-left: 30px;">
+<div>
+<div>
+<div>
+<pre>1: Query query = session.createQuery("SELECT p.nombre FROM Profesor p");
+2: List&lt;Object&gt; listDatos = query.list();
+3: for (<a style="background-color: #ffffff;" href="http://www.google.com/search?hl=en&amp;q=allinurl%3Aobject+java.sun.com&amp;btnI=I%27m%20Feeling%20Lucky">Object</a> datos : listDatos) {
+4:     <a style="background-color: #ffffff;" href="http://www.google.com/search?hl=en&amp;q=allinurl%3Asystem+java.sun.com&amp;btnI=I%27m%20Feeling%20Lucky">System</a>.out.println(datos);
+5: }</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="editor-indent" style="margin-left: 30px;">
+<div>
+<div>
+<div>
+<p><span style="font-size: 0.9375rem;">En la línea 1 ahora la consulta sólo tiene un único dato escalar.</span></p>
+<p><span style="font-size: 0.9375rem;">En la línea 2 el método&nbsp;</span><a style="background-color: #ffffff; font-size: 0.9375rem;" href="http://docs.jboss.org/hibernate/core/4.1/javadocs/org/hibernate/Query.html#list()" target="_blank" rel="noopener"><code>list()</code></a><span style="font-size: 0.9375rem;">&nbsp;ya no retorna un&nbsp;</span><code>List&lt;Object[]</code><span style="font-size: 0.9375rem;">&nbsp;sino un&nbsp;</span><code>List&lt;Object&gt;</code><span style="font-size: 0.9375rem;">.</span></p>
+<p><span style="font-size: 0.9375rem;">En la línea 4 se inicia el bucle para recorrer cada una de las filas de datos escalares pero ahora el tipo es&nbsp;</span><code>Object</code><span style="font-size: 0.9375rem;">en vez de&nbsp;</span><code>Object[]</code><span style="font-size: 0.9375rem;">.</span></p>
+</div>
+</div>
+</div>
+En la línea 5 finalmente se accede al dato sin el índice del array ya que ha dejado de serlo.</div>
+<div>
+<h3>&nbsp;</h3>
+<div>
+<p></p>
+<h4><strong>uniqueResult()</strong></h4>
+<p></p>
+<p>En muchas ocasiones una consulta únicamente retornará cero o un resultado. En ese caso es poco práctico que nos retorne una lista con un único elemento. Para facilitarnos dicha tarea Hibernate dispone del método&nbsp;<a href="http://docs.jboss.org/hibernate/core/4.1/javadocs/org/hibernate/Query.html#uniqueResult()" target="_blank" rel="noopener"><code>uniqueResult()</code></a>.</p>
+<p>Este método retornará directamente el único objeto que ha obtenido la consulta. En caso de que no encuentre ninguno se retornará&nbsp;<code>null</code>.</p>
+</div>
+</div>
+<div class="editor-indent" style="margin-left: 30px;">
+<div>
+<div>
+<div>
+<pre>1: Profesor profesor = (Profesor) session.createQuery("SELECT p FROM Profesor p WHERE id=1001").uniqueResult();
+2: <a style="background-color: #ffffff;" href="http://www.google.com/search?hl=en&amp;q=allinurl%3Asystem+java.sun.com&amp;btnI=I%27m%20Feeling%20Lucky">System</a>.out.println("Profesor con Id 1001=" + profesor.getNombre());</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="editor-indent" style="margin-left: 30px;">
+<div>
+<div>
+<div>
+<p><span style="font-size: 0.9375rem;">Vemos cómo, gracias al método&nbsp;</span><a style="background-color: #ffffff; font-size: 0.9375rem;" href="http://docs.jboss.org/hibernate/core/4.1/javadocs/org/hibernate/Query.html#uniqueResult()" target="_blank" rel="noopener"><code>uniqueResult()</code></a><span style="font-size: 0.9375rem;">&nbsp;, se simplifica el código aunque siempre se debe comprobar si ha retornado o no&nbsp;</span><code>null</code><span style="font-size: 0.9375rem;">.</span></p>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>Al igual que ocurre con&nbsp;<a href="http://docs.jboss.org/hibernate/core/4.1/javadocs/org/hibernate/Query.html#list()" target="_blank" rel="noopener"><code>list()</code></a>&nbsp;el método&nbsp;<a href="http://docs.jboss.org/hibernate/core/4.1/javadocs/org/hibernate/Query.html#uniqueResult()" target="_blank" rel="noopener"><code>uniqueResult()</code></a>&nbsp;puede retornar tanto un objeto de una entidad , un array de objetos escalares&nbsp;<code>Object[]</code>&nbsp;o un único objeto escalar&nbsp;<code>Object</code>.</div>
+</div>
+</div>
+<div>
+<div>
+<div>Si el método&nbsp;<a href="http://docs.jboss.org/hibernate/core/4.1/javadocs/org/hibernate/Query.html#uniqueResult()" target="_blank" rel="noopener"><code>uniqueResult()</code></a>&nbsp;retorna más de un resultado se producirá la excepción:</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<pre>org.hibernate.NonUniqueResultException: query did not return a unique result</pre>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<p></p>
+<h4><strong>Paginación</strong></h4>
+<p></p>
+<p>La paginación es parte fundamental de cualquier aplicación ya que una consulta puede tener miles de resultados y no queremos mostrarlos todos a la vez.</p>
+<p>Para conseguir paginar el resultado de una consulta la clase&nbsp;<a href="http://docs.jboss.org/hibernate/core/4.1/javadocs/org/hibernate/Query.html" target="_blank" rel="noopener"><code>Query</code></a>&nbsp;dispone de los siguientes métodos:</p>
+<ul>
+<li>
+<div><a href="http://docs.jboss.org/hibernate/core/4.1/javadocs/org/hibernate/Query.html#setMaxResults(int)" target="_blank" rel="noopener"><code>setMaxResults(int maxResults)</code></a>: Establece el nº máximo de objetos que van a retornarse.</div>
+</li>
+<li>
+<div><a href="http://docs.jboss.org/hibernate/core/4.1/javadocs/org/hibernate/Query.html#setFirstResult(int)" target="_blank" rel="noopener"><code>setFirstResult(int firstResult)</code></a>: Establece el primer de los objetos que se van a retornar.</div>
+</li>
+</ul>
+<p>Al realizar la paginación son necesarios al menos 2 valores:</p>
+<ul>
+<li>
+<div>El tamaño de la página</div>
+</li>
+<li>
+<div>El nº de la página a mostrar</div>
+</li>
+</ul>
+<p>Con esos 2 valores hemos creado el siguiente código Java que muestra una única página en función del&nbsp;<code>tamanyoPagina</code>&nbsp;y&nbsp;<code>paginaAMostrar</code>.</p>
+</div>
+</div>
+<div class="editor-indent" style="margin-left: 30px;">
+<div>
+<div>
+<div>
+<pre> 1: int tamanyoPagina = 10;
+ 2: int paginaAMostrar = 7;
+ 3:
+ 4: Query query = session.createQuery("SELECT p FROM Profesor p Order By p.id");
+ 5: query.setMaxResults(tamanyoPagina);
+ 6: query.setFirstResult(paginaAMostrar * tamanyoPagina);
+ 7: List&lt;Profesor&gt; profesores = query.list();
+ 8:
+ 9: for (Profesor profesor : profesores) {
+10:     <a style="background-color: #ffffff;" href="http://www.google.com/search?hl=en&amp;q=allinurl%3Asystem+java.sun.com&amp;btnI=I%27m%20Feeling%20Lucky">System</a>.out.println(profesor.toString());
+11: }</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="editor-indent" style="margin-left: 30px;">
+<div>
+<div><span style="font-size: 0.9375rem;">Las líneas 1 y 2 establecen los valores necesarios para poder mostrar la página, que son el tamaño de la página y el nº de la página a mostrar.</span></div>
+</div>
+<div>
+<div><span style="font-size: 0.9375rem;">En la línea 4 se crea la&nbsp;</span><code style="background-color: #ffffff; font-size: 0.9375rem;">Query</code><span style="background-color: #ffffff; font-size: 0.9375rem;">.</span></div>
+</div>
+<div>
+<div><span style="background-color: #ffffff; font-size: 0.9375rem;">En la línea 5 se llama al método&nbsp;</span><code style="background-color: #ffffff; font-size: 0.9375rem;">setMaxResults(int maxResults)</code><span style="background-color: #ffffff; font-size: 0.9375rem;">&nbsp;para indicar que sólo se retornen como máximo tantos objetos como tamaño tiene la página.</span></div>
+</div>
+<div>
+<div><span style="background-color: #ffffff; font-size: 0.9375rem;">En la línea 6 se llama al método&nbsp;</span><code style="background-color: #ffffff; font-size: 0.9375rem;">setFirstResult(int firstResult)</code><span style="background-color: #ffffff; font-size: 0.9375rem;">&nbsp;para indicarle cuál es el primer objeto a retornar. Este valor coincidirá con el primer objeto de la página que se quiere mostrar. Para calcular dicho valor se multiplica el nº de la página a mostrar por el tamaño de página. Para que esta formula funcione el número de página debe empezar por 0,es decir,que la primera página deberá ser la nº 0, la segunda la nº 1, y así sucesivamente.</span></div>
+</div>
+<div>
+<div><span style="background-color: #ffffff; font-size: 0.9375rem;">Por fín, en la línea 7 se obtienen únicamente los resultados de la página solicitada.</span></div>
+</div>
+<div>
+<div><span style="background-color: #ffffff; font-size: 0.9375rem;">Por último en las líneas 9,10 y 11 se muestran los datos.</span></div>
+<div><span style="background-color: #ffffff; font-size: 0.9375rem;">&nbsp;</span></div>
+</div>
+</div>
+<div>
+<div>
+<p style="background-color: #ffffff; font-size: 0.9375rem;">El mayor problema que tiene la paginación es determinar el nº de páginas para poder mostrárselo al usuario, para saber el nº de páginas es necesario conocer el nº de objetos que retorna la consulta y la forma mas rápida y sencilla es mediante una consulta que las cuente.</p>
+<p style="background-color: #ffffff; font-size: 0.9375rem;">El siguiente código Java calcula el nº de páginas de la consulta.</p>
+</div>
+</div>
+<div class="editor-indent" style="margin-left: 30px;">
+<div>
+<div>
+<pre style="background-color: #ffffff; font-size: 0.9375rem;">1: long numTotalObjetos = (<a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Along+java.sun.com&amp;btnI=I%27m%20Feeling%20Lucky">Long</a>) session.createQuery("SELECT count(*) FROM Profesor p").uniqueResult();
+2: int numPaginas =(int) <a style="font-size: 0.9375rem;" href="http://www.google.com/search?hl=en&amp;q=allinurl%3Amath+java.sun.com&amp;btnI=I%27m%20Feeling%20Lucky">Math</a><span style="font-size: 0.9375rem;">.ceil((double)numTotalObjetos / (double)tamanyoPagina);</span></pre>
+</div>
+</div>
+</div>
+<div class="editor-indent" style="margin-left: 30px;">
+<div>
+<div><span style="font-size: 0.9375rem;">En la línea 1 realizamos la consulta de&nbsp;</span><code>count(*^)</code><span style="font-size: 0.9375rem;">&nbsp;para obtener el nº de objetos que retorna la consulta</span></div>
+</div>
+<div>
+<div><span style="font-size: 0.9375rem;">En la línea 2 de divide el nº total de objetos entre el tamaño de la página obteniéndose el nº total de páginas.</span></div>
+</div>
+</div>
+<div>
+<div>
+<p style="background-color: #ffffff; font-size: 0.9375rem;"></p>
+<p style="background-color: #ffffff; font-size: 0.9375rem;"></p>
+<div style="background-color: #ffffff; font-size: 0.9375rem;">Al hacer la división para calcular el nº de páginas es necesario hacer el cast de los 2 valores a&nbsp;<code>double</code>&nbsp;ya que si no Java automáticamente redondea el resultado a un valor entero con lo que el valor que se le pasa a&nbsp;<code>ceil</code>&nbsp;ya no será el correcto.</div>
+<p style="background-color: #ffffff; font-size: 0.9375rem;"></p>
+</div>
+<p></p>
+<h4><strong>Consultas con nombre&nbsp;</strong></h4>
+<p></p>
+<div>
+<p>En cualquier libro sobre arquitectura del software siempre se indica que las <strong>consultas a la base de datos</strong> no deberían escribirse directamente en el código sino que <strong>deberían estar en un fichero externo</strong> para que puedan modificarse fácilmente.</p>
+<p>Hibernate provee una funcionalidad para hacer ésto mismo de una forma sencilla. En cualquier fichero de mapeo de Hibernate se puede incluir el anotaciones <strong>@NamedQuery</strong> and <strong>@NamedQueries</strong> <strong>Annotations</strong>&nbsp;con las consultas HQL que deseamos lanzar.</p>
+<p>En el siguiente ejemplo&nbsp; se ha definido una query nombrada para la clase Profesor:</p>
+<p></p>
+<pre lang="java"><a href="https://www.objectdb.com/api/java/jpa/NamedQuery">@NamedQuery</a>(<a href="https://www.objectdb.com/api/java/jpa/NamedQuery/name">name</a>="Profesores.findAll", <a href="https://www.objectdb.com/api/java/jpa/NamedQuery/query">query</a>="SELECT p FROM Profesor p")</pre>
+<p><span lang="es">La anotación @NamedQuery contiene <strong>cuatro parametros, dos de los cuales son obligatorios y dos opcionales</strong>. Los dos parametros requeridos, <i>name&nbsp;</i>y <i>query&nbsp;</i>definen el nombre de la consulta y la propia cadena de consulta y se muestran arriba. Los dos elementos opcionales, <i>lockMode </i>y <i>hints</i>, proporcionan un reemplazo estático para los métodos <strong>setLockMode </strong>y <strong>setHint</strong>. <i>lockMode , s</i>e utiliza principalmente para manejar la concurrencia, bloquear para hacer un select for update. <i>hints p</i>ermiten configurar aspectos como el tiempo de espera de la consulta (timeout), el tamaño de lote de la búsqueda, etc para mejorar la consulta.</span></p>
+<p>La entidad Profesor quedaría:</p>
+<p></p>
+<pre lang="java"><a href="https://www.objectdb.com/api/java/jpa/Entity">@Entity</a>
+<a href="https://www.objectdb.com/api/java/jpa/NamedQuery">@NamedQuery</a>(<span style="font-size: 13.125px;">name="Profesores.findAll", query="SELECT p FROM Profesor p"</span>) 
+public class Profesor {
+  ...
+}</pre>
+<div>
+<p>Para añadir varias consultas nombradas , tiene que haber una consulta nombrada por cada una de ellas y estas dentro de una anotación envoltorio <a href="https://www.objectdb.com/api/java/jpa/NamedQueries">@NamedQueries</a></p>
+<p></p>
+<pre lang="java"><a href="https://www.objectdb.com/api/java/jpa/Entity">@Entity</a>
+<a href="https://www.objectdb.com/api/java/jpa/NamedQuery">@NamedQueries({</a></pre>
+</div>
+</div>
+</div>
+<div class="editor-indent" style="margin-left: 30px;">
+<div class="editor-indent" style="margin-left: 30px;">
+<div>
+<div>
+<div>
+<pre lang="java"><a href="https://www.objectdb.com/api/java/jpa/NamedQuery">@NamedQuery</a>(name="Profesores.findAll", query="SELECT p FROM Profesor p") 
+@NamedQuery(name="Profesores.ByName", query="SELECT p FROM Profesor p where p.nombre =:nombre and p.ape1=:ape1 and p.ape2=:ape2")
+</pre>
+<pre lang="java">})</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<pre lang="java">public class Profesor {
+  ...
+}</pre>
+</div>
+</div>
+<div>
+<p>Estas anotaciones tienen los siguientes datos:</p>
+<ul>
+<li>
+<div><code>name</code>:Este atributo define el nombre de la consulta.Es el nombre que posteriormente usaremos desde el código Java para acceder a la consulta.</div>
+</li>
+<li>
+<div><code>query</code>&nbsp;es la consulta en formato HQL que ejecutará Hibernate.</div>
+</li>
+<li>
+<div>
+<p>:nombre, :ape1, :ape2 son parametros nombrados, tambien se podrian especificar con parametros posicionales ? como en JDBC:&nbsp;</p>
+<pre lang="java">"SELECT p FROM Profesor p where p.nombre =? and p.ape1=? and p.ape2=?"</pre>
+<p></p>
+</div>
+</li>
+</ul>
+</div>
+<p><a id="codigo_java" name="codigo_java"></a><strong>Código Java</strong></p>
+<p></p>
+<div>
+<p>Para hacer uso de una consulta con nombre usaremos el método&nbsp;<a href="http://docs.jboss.org/hibernate/core/4.1/javadocs/org/hibernate/SharedSessionContract.html#getNamedQuery(java.lang.String)" target="_blank" rel="noopener"><code>getNamedQuery(String queryString)</code></a>&nbsp;en vez de&nbsp;<a href="http://docs.jboss.org/hibernate/core/4.1/javadocs/org/hibernate/SharedSessionContract.html#createQuery(java.lang.String)" target="_blank" rel="noopener"><code>createQuery(String queryString)</code></a>&nbsp;para obtener el objeto&nbsp;<a href="http://docs.jboss.org/hibernate/core/4.1/javadocs/org/hibernate/Query.html" target="_blank" rel="noopener"><code>Query</code></a>. Por lo tanto sólo se ha modificado la línea 1 y el resto del código queda exactamente igual.</p>
+<div>
+<pre>1: Query query = session.getNamedQuery("Profesores.findAll");
+2: List&lt;Profesor&gt; profesores = query.list();
+3: for (Profesor profesor : profesores) {
+4:     <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Asystem+java.sun.com&amp;btnI=I%27m%20Feeling%20Lucky">System</a>.out.println(profesor.toString());
+5: }
+</pre>
+<p><span style="font-size: 0.9375rem;">Como podemos ver el uso de consultas con nombre es muy sencillo al usar Hibernate.</span></p>
+<p></p>
+<pre>1: <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Astring+java.sun.com&amp;btnI=I%27m%20Feeling%20Lucky">String</a> nombre="ISIDRO";
+ 2: <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Astring+java.sun.com&amp;btnI=I%27m%20Feeling%20Lucky">String</a> ape1="CORTINA";
+ 3: <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Astring+java.sun.com&amp;btnI=I%27m%20Feeling%20Lucky">String</a> ape2="GARCIA";
+ 4:
+ 5: Query query = session.getNamedQuery(Profesores.ByName)
+ 6: query.setString("nombre",nombre);
+ 7: query.setString("ape1",ape1);
+ 8: query.setString("ape2",ape2);
+ 9:
+10: List&lt;Profesor&gt; profesores = query.list();
+11: for (Profesor profesor : profesores) {
+12:     <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Asystem+java.sun.com&amp;btnI=I%27m%20Feeling%20Lucky">System</a>.out.println(profesor.toString());
+13: }</pre>
+<br>
+<p></p>
+</div>
+</div>
+<p><a name="modelo"></a><strong><br></strong></p>
+</div>
+<p></p></div>
+            </div>
+    </div>
+</main><footer>Contenido original publicado en el aula, exportado a HTML para lectura local. <a href="https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/mod/book/view.php?id=221732">Fuente</a>.</footer></body></html>

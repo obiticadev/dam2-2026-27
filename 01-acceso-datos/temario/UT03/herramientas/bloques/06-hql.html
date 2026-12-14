@@ -1,0 +1,346 @@
+<section class="block" style="--h:#0e7490">
+<h2 id="hql"><span class="num">6</span>Consultas HQL</h2>
+<p>HQL (<em>Hibernate Query Language</em>) consulta <strong>objetos</strong>: se escribe con nombres de clase y de atributo Java, y devuelve entidades o valores. Ejemplos sobre <code>Profesor(id, nombre, ape1, ape2)</code>, <code>CorreoElectronico(idCorreo, direccionCorreo, profesor)</code> y el <code>Ciclo(idCiclo, nombre, horas)</code> del libro 4C, que se guarda en la tabla <code>CicloFormativo</code> con la columna <code>nombreCiclo</code>.</p>
+<h3 id="hql-reglas" data-k="consulta hql nombre de la clase o de la tabla hibernate query language clase en vez de tabla atributo en vez de columna alias diferencias con sql createQuery">Reglas de HQL frente a SQL</h3>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">En HQL…</th><th scope="col">Bien</th><th scope="col">Mal</th></tr></thead>
+<tbody>
+<tr><td>Después de <code>FROM</code> va el <strong>nombre de la clase</strong></td><td><code>from Ciclo c</code></td><td><code>from CicloFormativo</code> (nombre de la tabla)</td></tr>
+<tr><td>Se usan <strong>atributos Java</strong></td><td><code>order by c.nombre</code></td><td><code>order by c.nombreCiclo</code> (nombre de la columna)</td></tr>
+<tr><td>Hay que declarar un <strong>alias</strong> y seleccionar el alias, no <code>*</code></td><td><code>select c from Ciclo c</code></td><td><code>select * from Ciclo</code>, <code>select Ciclo from Ciclo</code></td></tr>
+<tr><td>Las relaciones se navegan por <strong>atributos</strong></td><td><code>where c.profesor.id = 2</code></td><td><code>where c.IdProfesor = 2</code></td></tr>
+<tr><td>Los textos van entre <strong>comillas simples</strong></td><td><code>'Ana'</code></td><td><code>"Ana"</code></td></tr>
+</tbody>
+</table>
+</div>
+@@code sql - frag
+SELECT c FROM Ciclo c ORDER BY c.nombre
+@@end
+<p><code>from Ciclo</code> sin <code>select</code> también funciona, pero la documentación recomienda escribir el <code>select</code> por compatibilidad con JPQL.</p>
+@@code java Main.java frag
+List<Ciclo> ciclos = sesion.createQuery("select c from Ciclo c order by c.nombre", Ciclo.class)
+                           .getResultList();
+@@end
+<h3 id="hql-mayusculas" data-k="mayusculas minusculas case sensitive distingue comparar texto sin importar mayusculas lower upper collation">Mayúsculas y minúsculas</h3>
+<ul>
+<li>Las palabras clave dan igual: <code>select count(*) from Ciclo</code> = <code>SELECT COUNT(*) FROM Ciclo</code>.</li>
+<li>Los nombres de clase y de atributo <strong>distinguen</strong> mayúsculas: <code>c.Nombre</code> o <code>from ciclo</code> son errores.</li>
+<li>Comparar valores de texto <strong>depende del motor</strong>. El apunte dice que <code>nombre='DESARROLLO…'</code> encuentra «Desarrollo…»; es cierto en MySQL, no en SQLite. Comprobado en SQLite 3.50: <code>'García' = 'garcía'</code> es falso y <code>LIKE</code> no distingue mayúsculas en letras ASCII.</li>
+</ul>
+<p>Para que una búsqueda no distinga mayúsculas en cualquier motor:</p>
+@@code sql - frag
+select p from Profesor p where lower(p.ape1) = lower(:apellido)
+@@end
+<h3 id="hql-select" data-k="sintaxis sentencia select from where group by having order by clausulas orden de las clausulas">Estructura de una consulta</h3>
+@@code text - ref
+[select ...]
+from Clase alias
+[where ...]
+[group by ...]
+[having ...]
+[order by ...]
+@@end
+@@code sql - frag
+select p from Profesor p                                      -- entidades completas
+select p.nombre, p.ape1 from Profesor p                       -- algunos atributos (Object[])
+select p.nombre from Profesor p                               -- un atributo (List<String>)
+select count(p) from Profesor p                               -- un número (Long)
+select distinct c.profesor from CorreoElectronico c           -- profesores con algún correo, sin repetir
+@@end
+<h3 id="hql-where" data-k="filtrar condicion buscar por campo where and or not">Filtrar con WHERE</h3>
+@@code sql - frag
+SELECT p FROM Profesor p WHERE p.nombre = 'ISABEL' AND p.ape1 <> 'ORELLANA'
+SELECT p FROM Profesor p WHERE p.nombre = 'ANTONIO' AND (p.ape1 = 'LARA' OR p.ape2 = 'RUBIO')
+SELECT c FROM CorreoElectronico c WHERE c.profesor.ape1 = 'García'     -- navegando la relación
+@@end
+<p>Los valores que vienen del usuario se pasan siempre como <a href="#hql-parametros">parámetros</a>, nunca concatenados.</p>
+<h3 id="hql-literales" data-k="literal texto comilla simple doble comilla escapar numero long float double fecha hora">Literales</h3>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Cómo se escribe</th></tr></thead>
+<tbody>
+<tr><td>Texto</td><td><code>'juan'</code>; una comilla dentro se duplica: <code>'perez l''andreu'</code></td></tr>
+<tr><td>Entero</td><td><code>4</code></td></tr>
+<tr><td>Long</td><td><code>4L</code></td></tr>
+<tr><td>Double</td><td><code>1.45</code>, <code>1.7976931348623157E308</code></td></tr>
+<tr><td>Float</td><td><code>1.45F</code></td></tr>
+<tr><td>Fecha</td><td><code>'2012-07-25'</code> (aaaa-mm-dd)</td></tr>
+<tr><td>Hora</td><td><code>'02:05:10'</code> (hh:mm:ss)</td></tr>
+<tr><td>Fecha y hora</td><td><code>'2012-07-25 02:05:10'</code> (los milisegundos son opcionales)</td></tr>
+</tbody>
+</table>
+</div>
+@@nota go | Fechas: mejor con un parámetro | Así no dependes del formato del motor (ejemplo de referencia): <code>where u.fechaAlta &gt;= :desde</code> con <code>.setParameter("desde", LocalDate.of(2012, 7, 25))</code>.
+<h3 id="hql-operadores" data-k="operadores comparacion igual distinto mayor menor rango lista patron nulo comodin porcentaje guion bajo">Operadores</h3>
+@@code sql - frag
+WHERE c.horas > 1000                       -- =  >  >=  <  <=  <>  !=
+WHERE tb.inte BETWEEN 1 AND 10             -- rango (incluye los extremos)
+WHERE tb.inte IN (1, 3, 5, 7)              -- lista de valores
+WHERE p.ape1 LIKE 'Gar%'                   -- % = cualquier texto, _ = un carácter
+WHERE p.ape2 IS NULL                       -- IS NOT NULL para lo contrario
+WHERE NOT (p.nombre = 'Ana')
+WHERE (((tb.inte + 1) * 4) - 10) / 2 = 1   -- aritmética: +  -  *  /
+@@end
+<h3 id="hql-funciones" data-k="concatenar nombre y apellidos funciones agregacion contar sumar media maximo minimo upper lower concat trim substring length abs sqrt">Funciones</h3>
+@@code sql - frag
+SELECT AVG(c.horas), SUM(c.horas), MIN(c.horas), MAX(c.horas), COUNT(*) FROM Ciclo c
+SELECT p.nombre || ' ' || p.ape1 || ' ' || p.ape2 FROM Profesor p WHERE p.id = 1001
+SELECT concat(p.nombre, ' ', p.ape1) FROM Profesor p
+SELECT upper(p.ape1), lower(p.nombre), length(p.nombre), trim(p.nombre) FROM Profesor p
+SELECT substring(p.nombre, 1, 3) FROM Profesor p          -- empieza en 1, no en 0
+@@end
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Función</th><th scope="col">Devuelve en Java</th></tr></thead>
+<tbody>
+<tr><td><code>count(…)</code></td><td><code>Long</code> → <code>createQuery(hql, Long.class)</code></td></tr>
+<tr><td><code>sum</code> de enteros</td><td><code>Long</code> (referencia)</td></tr>
+<tr><td><code>avg(…)</code></td><td><code>Double</code> (referencia)</td></tr>
+<tr><td><code>min</code>, <code>max</code></td><td>El tipo del atributo</td></tr>
+<tr><td>Varias en el mismo <code>select</code></td><td><code>Object[]</code> → <a href="#hql-resultados">tipos de resultado</a></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="hql-orden" data-k="ordenar por apellido order by ordenar ascendente descendente asc desc varios campos desempate">Ordenar</h3>
+@@code sql - frag
+SELECT p FROM Profesor p ORDER BY p.nombre ASC, p.ape1 DESC
+select p from Profesor p where p.ape1 = :apellido order by p.ape2 asc, p.nombre asc   -- ejercicio 3
+@@end
+<p><code>ASC</code> es el orden por defecto. El segundo criterio solo desempata. El apunte no permite expresiones aritméticas en <code>ORDER BY</code>.</p>
+<h3 id="hql-agrupar" data-k="agrupar group by having contar por grupo cuantos por profesor repetidos">Agrupar: GROUP BY y HAVING</h3>
+@@code sql - frag
+SELECT p.nombre, count(p.nombre) FROM Profesor p GROUP BY p.nombre HAVING count(p.nombre) > 1 ORDER BY count(p.nombre)
+-- Nombres que se repiten más de una vez
+
+select c.profesor.id, count(c) from CorreoElectronico c group by c.profesor.id
+-- Número de correos de cada profesor (solo los que tienen alguno)
+@@end
+@@code java Main.java ref
+List<Object[]> filas = s.createQuery(
+        "select c.profesor.id, count(c) from CorreoElectronico c group by c.profesor.id", Object[].class)
+        .getResultList();
+for (Object[] f : filas) {
+    System.out.println("Profesor " + f[0] + ": " + f[1] + " correos");
+}
+@@end
+<h3 id="hql-subconsultas" data-k="subconsulta consulta dentro de otra mayor que la media exists in select anidado">Subconsultas</h3>
+@@code sql - frag
+SELECT c.nombre, c.horas FROM Ciclo c WHERE c.horas > (SELECT AVG(c2.horas) FROM Ciclo c2)
+-- Ciclos que duran más horas que la media
+
+select p from Profesor p where p.id not in (select c.profesor.id from CorreoElectronico c)
+-- Profesores sin ningún correo (referencia)
+@@end
+<h3 id="hql-join" data-k="consulta con dos tablas join entre entidades combinar entidades relacionadas inner left outer join on producto cartesiano navegar relacion join fetch cargar coleccion">JOIN: combinar entidades relacionadas</h3>
+<p>En HQL se une <strong>por el atributo de la relación</strong>; la condición de la FK no hace falta.</p>
+@@code sql - frag
+-- 1. Navegación implícita por un atributo @ManyToOne (join automático)
+select c from CorreoElectronico c where c.profesor.nombre = 'Ana'
+
+-- 2. Join explícito por una colección (@OneToMany / @ManyToMany)
+select p.nombre, c.direccionCorreo from Profesor p join p.correosElectronicos c
+select distinct p from Profesor p join p.modulos m where m.nombre = 'Entornos de desarrollo'
+
+-- 3. Left join: también salen los profesores sin correos
+select p.nombre, count(c) from Profesor p left join p.correosElectronicos c group by p.id, p.nombre
+
+-- 4. Join fetch: trae el profesor CON sus correos cargados (evita LazyInitializationException)
+select distinct p from Profesor p left join fetch p.correosElectronicos
+
+-- 5. Estilo SQL (apunte): varias clases en el from + condición en el where
+from Profesor as profesor, Ciclo as ciclo where profesor = ciclo.profesor
+@@end
+<p>Tipos admitidos: <code>inner join</code> (<code>inner</code> es opcional), <code>left outer join</code>, <code>right outer join</code> y <code>full join</code>. Con <code>on</code> se añade una condición extra: <code>left join p.correosElectronicos c on c.direccionCorreo like '%tutoria%'</code>.</p>
+@@nota err | Errata del apunte | Los ejemplos de join de 4C están incompletos: <code>from Profesores …</code> (no existe esa clase) y <code>… INNER JOIN Ciclo as ciclo on</code> sin condición. Las formas de arriba son las correctas.
+<h3 id="hql-parametros" data-k="parametros nombrados posicionales dos puntos interrogacion inyeccion sql valor introducido por el usuario scanner teclado">Parámetros</h3>
+<p>Nunca concatenes valores en la consulta: rompe con las comillas y permite inyección SQL. Usa <strong>parámetros nombrados</strong> (<code>:nombre</code>) o posicionales (<code>?1</code>) y dales valor con <code>setParameter</code>.</p>
+@@code java Main.java frag
+String nombre = "ISIDRO", ape1 = "CORTINA", ape2 = "GARCIA";
+
+List<Profesor> profesores = sesion.createQuery(
+        "select p from Profesor p where p.nombre = :nombre and p.ape1 = :ape1 and p.ape2 = :ape2",
+        Profesor.class)
+    .setParameter("nombre", nombre)
+    .setParameter("ape1", ape1)
+    .setParameter("ape2", ape2)
+    .getResultList();
+@@end
+@@nota err | El ejemplo del apunte no compila | En 4C, los parámetros nombrados tienen comillas descolocadas (<code>nombre=:nombre + "' AND …</code>) y se asignan con <code>setParameter(1, …)</code>. Un <code>:nombre</code> se asigna por su nombre: <code>setParameter("nombre", …)</code>. <code>setString</code> y <code>setInteger</code> están obsoletos.
+<p>Posicionales (JPA usa <code>?1</code>, <code>?2</code>…; el <code>?</code> sin número es la sintaxis antigua):</p>
+@@code java Main.java frag
+sesion.createQuery("select p from Profesor p where p.ape1 = ?1 and p.nombre = ?2", Profesor.class)
+      .setParameter(1, "García")
+      .setParameter(2, "Ana")
+      .getResultList();
+@@end
+<p>Valor leído por teclado (ejercicio 3) y búsqueda «contiene» con <code>LIKE</code>. El <code>%</code> va en el valor, no en la consulta:</p>
+@@code java Ejercicio3Hql.java frag
+Scanner teclado = new Scanner(System.in);
+System.out.print("Introduce el primer apellido: ");
+String apellido = teclado.nextLine().strip();
+
+List<Profesor> profesores = fabrica.fromTransaction(sesion ->
+        sesion.createQuery("select p from Profesor p where p.ape1 = :apellido order by p.ape2 asc, p.nombre asc",
+                           Profesor.class)
+              .setParameter("apellido", apellido)
+              .getResultList());
+
+// contiene un texto, sin distinguir mayúsculas
+sesion.createQuery("select p from Profesor p where lower(p.ape1) like :patron", Profesor.class)
+      .setParameter("patron", "%" + texto.toLowerCase() + "%");
+@@end
+<p>Solución completa con su salida en <a href="#ej3-hql">Ejercicio 3</a>.</p>
+<h3 id="hql-resultados" data-k="tipo de resultado list lista de objetos array de objetos object proyeccion escalar varios campos un campo">Tipos de resultado</h3>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">El select devuelve…</th><th scope="col">Java moderno</th><th scope="col">Apunte (Hibernate 5)</th></tr></thead>
+<tbody>
+<tr><td>Entidades: <code>select p</code></td><td><code>List&lt;Profesor&gt;</code> con <code>createQuery(hql, Profesor.class)</code></td><td><code>List&lt;Profesor&gt; l = query.list();</code></td></tr>
+<tr><td>Varios valores: <code>select p.id, p.nombre</code></td><td><code>List&lt;Object[]&gt;</code> con <code>Object[].class</code></td><td><code>List&lt;Object[]&gt;</code></td></tr>
+<tr><td>Un solo valor: <code>select p.nombre</code></td><td><code>List&lt;String&gt;</code> con <code>String.class</code></td><td><code>List&lt;Object&gt;</code></td></tr>
+<tr><td>Una fila o ninguna</td><td><a href="#hql-unico"><code>uniqueResult()</code> / <code>getSingleResult()</code></a></td><td><code>uniqueResult()</code></td></tr>
+</tbody>
+</table>
+</div>
+@@code java Main.java frag
+// Entidades
+List<Profesor> profesores = sesion.createQuery("select p from Profesor p", Profesor.class).getResultList();
+
+// Varios valores por fila: Object[] con tantas posiciones como columnas del select
+List<Object[]> filas = sesion.createQuery("select p.id, p.nombre from Profesor p", Object[].class).getResultList();
+for (Object[] datos : filas) {
+    System.out.println(datos[0] + "--" + datos[1]);
+}
+
+// Un único valor por fila: lista de ese tipo, sin array
+List<String> nombres = sesion.createQuery("select p.nombre from Profesor p", String.class).getResultList();
+@@end
+<p>Si no hay resultados, <code>getResultList()</code> (y <code>list()</code>) devuelven una lista vacía, nunca <code>null</code>: comprueba <code>profesores.isEmpty()</code>.</p>
+<h3 id="hql-unico" data-k="un unico resultado uniqueresult uniqueResult un solo resultado getsingleresult noresultexception nonuniqueresultexception buscar uno contar">Un único resultado</h3>
+@@code java Main.java frag
+// Apunte (Hibernate 5): null si no hay filas
+Profesor profesor = (Profesor) session.createQuery("SELECT p FROM Profesor p WHERE p.id = 1001").uniqueResult();
+
+// Moderno con tipo
+Profesor p = sesion.createQuery("select p from Profesor p where p.id = :id", Profesor.class)
+                   .setParameter("id", 1001)
+                   .uniqueResult();          // null si no hay ninguno
+if (p == null) { System.out.println("No existe"); }
+
+long total = sesion.createQuery("select count(c) from CorreoElectronico c", Long.class)
+                   .getSingleResult();       // un count siempre devuelve una fila
+@@end
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Método</th><th scope="col">0 filas</th><th scope="col">Más de 1 fila</th></tr></thead>
+<tbody>
+<tr><td><code>uniqueResult()</code> (Hibernate)</td><td><code>null</code></td><td><code>NonUniqueResultException</code></td></tr>
+<tr><td><code>getSingleResult()</code> (JPA)</td><td><code>NoResultException</code> (referencia, no viene de clase)</td><td><code>NonUniqueResultException</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Para buscar por clave primaria no hace falta HQL: <code>sesion.find(Profesor.class, 1001)</code>.</p>
+<h3 id="hql-paginacion" data-k="paginar paginas pagina siguiente limit offset tamano de pagina numero de paginas">Paginación</h3>
+@@code java Main.java frag
+int tamanyoPagina = 10;
+int paginaAMostrar = 7;                         // la primera página es la 0
+
+List<Profesor> profesores = sesion.createQuery("select p from Profesor p order by p.id", Profesor.class)
+        .setFirstResult(paginaAMostrar * tamanyoPagina)   // primera fila de la página
+        .setMaxResults(tamanyoPagina)                     // filas por página
+        .getResultList();
+
+long numTotalObjetos = sesion.createQuery("select count(p) from Profesor p", Long.class).getSingleResult();
+int numPaginas = (int) Math.ceil((double) numTotalObjetos / (double) tamanyoPagina);
+@@end
+<p>Ordena siempre al paginar: sin <code>order by</code>, el contenido de cada página no está garantizado. El <em>cast</em> a <code>double</code> evita que la división entera redondee antes del <code>ceil</code>.</p>
+<h3 id="named-query" data-k="consultas con nombre namedquery namednqueries getnamedquery createnamedquery consulta en la entidad">Consultas con nombre (@NamedQuery)</h3>
+<p>La consulta se declara en la entidad y se usa por su nombre:</p>
+@@code java Profesor.java frag
+@Entity
+@NamedQuery(name = "Profesores.findAll", query = "SELECT p FROM Profesor p")
+@NamedQuery(name = "Profesores.ByName",
+            query = "SELECT p FROM Profesor p where p.nombre = :nombre and p.ape1 = :ape1 and p.ape2 = :ape2")
+public class Profesor {
+    // ...
+}
+@@end
+<p>La anotación se puede repetir desde JPA 2.2; la forma del apunte las agrupa en <code>@NamedQueries({ @NamedQuery(…), @NamedQuery(…) })</code>, con comas entre ellas. Atributos obligatorios: <code>name</code> y <code>query</code>; opcionales: <code>lockMode</code> y <code>hints</code>.</p>
+@@code java Main.java frag
+List<Profesor> todos = sesion.createNamedQuery("Profesores.findAll", Profesor.class).getResultList();
+
+List<Profesor> isidros = sesion.createNamedQuery("Profesores.ByName", Profesor.class)
+        .setParameter("nombre", "ISIDRO")
+        .setParameter("ape1", "CORTINA")
+        .setParameter("ape2", "GARCIA")
+        .getResultList();
+@@end
+@@nota err | Errata del apunte | 4C escribe <code>session.getNamedQuery(Profesores.ByName)</code> sin comillas (es un <code>String</code>: <code>"Profesores.ByName"</code>) y le da valor con <code>setString</code>. En Hibernate 6 y 7 usa <code>createNamedQuery(nombre, Clase.class)</code> y <code>setParameter</code>.
+<h3 id="hql-update" data-k="actualizar muchas filas update set where executeupdate masivo createmutationquery filas afectadas">UPDATE en HQL</h3>
+@@code sql - frag
+update Profesor p set p.nombre = :newName where p.nombre = :oldName
+@@end
+@@code java Main.java frag
+int updatedEntities = fabrica.fromTransaction(s ->
+        s.createMutationQuery("update Profesor p set p.nombre = :newName where p.nombre = :oldName")
+         .setParameter("oldName", "Pepe")
+         .setParameter("newName", "Jose")
+         .executeUpdate());          // número de entidades afectadas
+@@end
+<ul>
+<li>Necesita una transacción activa. Sin ella, lanza <code>TransactionRequiredException</code>.</li>
+<li>Hibernate 5 (apunte): <code>session.createQuery("update …").executeUpdate()</code>. En 6 y 7 la forma propia es <code>createMutationQuery</code>.</li>
+<li>Va directa a la base de datos sin pasar por los objetos de la sesión. Si ya tenías cargado un profesor afectado, haz <code>refresh</code> o léelo en otra sesión.</li>
+</ul>
+@@nota err | Errata del apunte | <code>"update Profesor" + "set nombre= :newName "</code> genera <code>update Profesorset …</code>: falta el espacio entre las dos cadenas. Termina cada trozo con un espacio o escribe la consulta en un bloque de texto <code>"""</code>.
+<h3 id="hql-delete" data-k="eliminar varios registros borrar muchas filas delete from where executeupdate masivo">DELETE en HQL</h3>
+@@code java Main.java frag
+int deletedEntities = fabrica.fromTransaction(s ->
+        s.createMutationQuery("delete from Profesor p where p.nombre = :name")
+         .setParameter("name", name)
+         .executeUpdate());
+@@end
+<p>El apunte también escribe <code>DELETE FROM Profesor e WHERE e.nombre = ?</code> (posicional antiguo). Un <code>delete</code> masivo <strong>no aplica las cascadas</strong> de las entidades: borra antes los hijos o fallará la FK → <a href="#borrar-padre-hijos">borrar un padre con hijos</a>.</p>
+<h3 id="hql-insert" data-k="insertar con hql insert into select copiar filas de otra entidad">INSERT en HQL</h3>
+<p>HQL inserta a partir de un <code>select</code> (copiar datos de otra entidad). Para crear objetos nuevos uno a uno, usa <code>persist</code>.</p>
+@@code java Main.java frag
+int insertedEntities = fabrica.fromTransaction(s ->
+        s.createMutationQuery(
+            "insert into Profesor (id, nombre, ape1, ape2) " +
+            "select p.id, p.nombre, p.ape1, p.ape2 from Persona p")
+         .executeUpdate());
+@@end
+@@nota err | Errata del apunte | 4C escribe <code>insert into profesor</code> (en minúscula: no es la clase) y <code>select persona.id … from Person p</code> (alias distinto del declarado). Las dos entidades se escriben como sus clases y el alias debe ser el mismo en el <code>select</code> y en el <code>from</code>.
+<h3 id="hql-plantilla" data-k="plantilla metodo consulta java completa recorrer resultados mostrar mensaje lista vacia">Plantilla: método de consulta completo</h3>
+<p>Ejemplo de referencia (no viene de clase), con el mismo esquema que la solución del ejercicio 3: consultar en una transacción y mostrar fuera, porque los datos ya están cargados.</p>
+@@code java Consultas.java ref
+static void listarPorApellido(SessionFactory fabrica, String apellido) {
+    String hql = """
+            select p from Profesor p
+            where p.ape1 = :apellido
+            order by p.ape2 asc, p.nombre asc
+            """;
+    List<Profesor> profesores = fabrica.fromTransaction(s ->
+            s.createQuery(hql, Profesor.class)
+             .setParameter("apellido", apellido)
+             .getResultList());
+
+    if (profesores.isEmpty()) {
+        System.out.println("No se han encontrado profesores con el primer apellido " + apellido + ".");
+        return;
+    }
+    for (Profesor p : profesores) {
+        System.out.println(p.getId() + " | " + p.nombreCompleto());
+    }
+    System.out.println("Total: " + profesores.size());
+}
+@@end
+<h3 id="hql-nativa" data-k="sql nativo native query createnativequery consulta sql directa tabla real">SQL nativo (si te lo piden)</h3>
+<p>Ejemplo de referencia (no viene de clase): con <code>createNativeQuery</code> se escribe SQL del motor, con <strong>nombres de tabla y de columna</strong>.</p>
+@@code java Main.java ref
+List<Profesor> l = sesion.createNativeQuery("SELECT * FROM Profesor WHERE ape1 = :a", Profesor.class)
+                         .setParameter("a", "García")
+                         .getResultList();
+@@end
+</section>

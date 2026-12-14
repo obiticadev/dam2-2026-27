@@ -1,0 +1,497 @@
+<section class="block" style="--h:#a16207">
+<h2 id="ejercicios"><span class="num">8</span>Ejercicios de clase resueltos</h2>
+<p>Soluciones de los ejercicios no evaluables (<em>Ejercicios ORM.pdf</em> + <em>Solución.zip</em>) y de las dos entregas, montadas sobre SQLite. El código Java es el de la solución publicada; lo único que cambia frente al ZIP es la configuración (SQLite en vez de MySQL). Las salidas esperadas se han verificado ejecutando en SQLite 3.50 el SQL equivalente; el Java no se ha compilado.</p>
+<h3 id="ejercicios-mapa" data-busqueda="entrada" data-k="ejercicios no evaluables soluciones resueltos ejercicios orm pdf">Qué ejercicio se parece a lo que te piden</h3>
+<div class="table-scroll">
+<table data-busqueda="mapa">
+<thead><tr><th scope="col">Te piden…</th><th scope="col">Ejercicio resuelto</th></tr></thead>
+<tbody>
+<tr><td>Montar el proyecto con las tablas y los datos iniciales del enunciado</td><td><a href="#ej-preparacion">Preparación común</a></td></tr>
+<tr><td>CRUD completo de un padre y sus hijos: crear, leer, modificar y borrar</td><td><a href="#ej1-crud">Ejercicio 1</a></td></tr>
+<tr><td>Modificar un objeto después de cerrar la sesión y guardarlo con merge</td><td><a href="#ej2-merge">Ejercicio 2</a></td></tr>
+<tr><td>Listado filtrado por un valor que introduce el usuario</td><td><a href="#ej3-hql">Ejercicio 3</a></td></tr>
+<tr><td>Entregar los ficheros de configuración y una primera inserción</td><td><a href="#entrega-1">Entrega 1</a></td></tr>
+<tr><td>Hacer las inserciones de las relaciones 8.1 a 8.5</td><td><a href="#entrega-2">Entrega 2</a></td></tr>
+<tr><td>Un ejercicio que lo combina todo</td><td><a href="#examen">Ejercicio integrador</a></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="ej-preparacion" data-k="preparacion comun ejercicios orm tablas profesor correoelectronico datos iniciales orm_profesores">Preparación común a los tres ejercicios</h3>
+<p>Relación uno a muchos del apartado 8.3: un profesor tiene cero o más correos y cada correo pertenece a un único profesor. Los ids se asignan a mano.</p>
+<ol>
+<li><code>pom.xml</code> → <a href="#pom-sqlite">pom SQLite</a> (Hibernate 7.4.15, <code>hibernate-community-dialects</code> y <code>sqlite-jdbc</code>).</li>
+<li>Tablas y datos. Las dos opciones dejan cuatro profesores y cuatro correos:
+<ul>
+<li><strong>A:</strong> <code>hbm2ddl.auto=create</code> + <code>src/main/resources/import.sql</code> con los ocho <code>INSERT</code> de <a href="#sqlite-datos-iniciales">datos iniciales</a>. Cada ejecución empieza con los datos del enunciado.</li>
+<li><strong>B:</strong> crear <code>orm_profesores.db</code> con el SQL del enunciado (sin <code>USE</code>) y quitar <code>hbm2ddl.auto</code>. Los cambios se conservan entre ejecuciones; así lo plantea el enunciado.</li>
+</ul></li>
+<li><code>hibernate.cfg.xml</code> y las dos entidades, abajo.</li>
+</ol>
+@@code xml src/main/resources/hibernate.cfg.xml file
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+    "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+    "https://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+  <session-factory>
+    <property name="hibernate.connection.driver_class">org.sqlite.JDBC</property>
+    <property name="hibernate.connection.url">jdbc:sqlite:orm_profesores.db?foreign_keys=on</property>
+    <property name="hibernate.dialect">org.hibernate.community.dialect.SQLiteDialect</property>
+    <property name="show_sql">true</property>
+    <!-- Opción A: tablas nuevas + import.sql en cada ejecución. Opción B: borra esta línea. -->
+    <property name="hibernate.hbm2ddl.auto">create</property>
+    <mapping class="practicas.orm.Profesor"/>
+    <mapping class="practicas.orm.CorreoElectronico"/>
+  </session-factory>
+</hibernate-configuration>
+@@end
+<p>La solución escribe las dos entidades al final de <code>Ejercicio1Crud.java</code>, como clases sin <code>public</code> del paquete <code>practicas.orm</code>. Aquí van en ficheros propios y públicas, con el mismo código; así son visibles desde cualquier paquete.</p>
+@@code java src/main/java/practicas/orm/Profesor.java file
+package practicas.orm;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+
+import java.util.HashSet;
+import java.util.Set;
+
+@Entity
+@Table(name = "Profesor")
+public class Profesor {
+    @Id
+    @Column(name = "Id")
+    private int id;
+
+    @Column(name = "nombre", nullable = false, length = 50)
+    private String nombre;
+
+    @Column(name = "ape1", nullable = false, length = 50)
+    private String ape1;
+
+    @Column(name = "ape2", length = 50)
+    private String ape2;
+
+    @OneToMany(mappedBy = "profesor", cascade = CascadeType.ALL)
+    private Set<CorreoElectronico> correosElectronicos = new HashSet<>();
+
+    protected Profesor() {}
+
+    public Profesor(int id, String nombre, String ape1, String ape2) {
+        this.id = id;
+        this.nombre = nombre;
+        this.ape1 = ape1;
+        this.ape2 = ape2;
+    }
+
+    public void agregarCorreo(int idCorreo, String direccion) {
+        // El constructor asigna el profesor (lado propietario de la relación).
+        correosElectronicos.add(new CorreoElectronico(idCorreo, direccion, this));
+    }
+
+    public int getId() { return id; }
+    public Set<CorreoElectronico> getCorreosElectronicos() { return correosElectronicos; }
+
+    public String nombreCompleto() {
+        return nombre + " " + ape1 + (ape2 == null ? "" : " " + ape2);
+    }
+}
+@@end
+@@code java src/main/java/practicas/orm/CorreoElectronico.java file
+package practicas.orm;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "CorreoElectronico")
+public class CorreoElectronico {
+    @Id
+    @Column(name = "IdCorreo")
+    private int idCorreo;
+
+    @Column(name = "DireccionCorreo", nullable = false, length = 150)
+    private String direccionCorreo;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "IdProfesor", nullable = false)
+    private Profesor profesor;
+
+    protected CorreoElectronico() {}
+
+    public CorreoElectronico(int idCorreo, String direccionCorreo, Profesor profesor) {
+        this.idCorreo = idCorreo;
+        this.direccionCorreo = direccionCorreo;
+        this.profesor = profesor;
+    }
+
+    public int getIdCorreo() { return idCorreo; }
+    public String getDireccionCorreo() { return direccionCorreo; }
+    public Profesor getProfesor() { return profesor; }
+
+    public void setDireccionCorreo(String direccionCorreo) {
+        this.direccionCorreo = direccionCorreo;
+    }
+}
+@@end
+@@nota key | Por qué así | <code>mappedBy = "profesor"</code> es el nombre del <strong>atributo</strong> de <code>CorreoElectronico</code>; <code>@JoinColumn(name = "IdProfesor")</code> es la <strong>columna</strong>. El constructor del correo recibe el profesor: así el lado propietario queda relleno y la FK no se guarda a NULL. <code>CascadeType.ALL</code> hace que <code>persist</code> y <code>remove</code> del profesor alcancen a sus correos.
+<h3 id="ej1-crud" data-k="dar de alta un profesor con dos correos y borrarlo solucion ejercicio 1 crud elena soto gil 105 106 ejercicio1crud">Ejercicio 1: CRUD completo (Elena Soto Gil)</h3>
+<p><strong>Enunciado (resumen):</strong> (1) crear a Elena Soto Gil (<code>Id = 5</code>) con los correos 105 <code>elena.soto@centro.example</code> y 106 <code>elena.tutoria@centro.example</code>, persistiendo solo el profesor; (2) en otra sesión, leerla por id y mostrar su nombre y sus correos; (3) cambiar el correo 106 a <code>tutoria.soto@centro.example</code> y releerlo en otra sesión; (4) borrar el profesor 5 y comprobar en otra sesión que no quedan ni el profesor ni sus correos. Cada escritura va en una transacción con <code>rollback</code> si falla.</p>
+@@code java src/main/java/practicas/orm/Ejercicio1Crud.java file
+package practicas.orm;
+
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.cfg.Configuration;
+
+public class Ejercicio1Crud {
+    public static void main(String[] args) {
+        try (SessionFactory fabrica = new Configuration().configure().buildSessionFactory()) {
+            crearProfesor(fabrica);
+            mostrarProfesor(fabrica);
+            actualizarCorreo(fabrica);
+            mostrarCorreoActualizado(fabrica);
+            eliminarProfesor(fabrica);
+            comprobarBaja(fabrica);
+        }
+    }
+
+    private static void crearProfesor(SessionFactory fabrica) {
+        try (Session sesion = fabrica.openSession()) {
+            Transaction tx = sesion.beginTransaction();
+            try {
+                Profesor elena = new Profesor(5, "Elena", "Soto", "Gil");
+                elena.agregarCorreo(105, "elena.soto@centro.example");
+                elena.agregarCorreo(106, "elena.tutoria@centro.example");
+                sesion.persist(elena);  // CascadeType.ALL incluye PERSIST.
+                tx.commit();
+            } catch (RuntimeException e) {
+                if (tx.isActive()) {
+                    tx.rollback();
+                }
+                throw e;
+            }
+        }
+    }
+
+    private static void mostrarProfesor(SessionFactory fabrica) {
+        try (Session sesion = fabrica.openSession()) {
+            Transaction tx = sesion.beginTransaction();
+            try {
+                Profesor elena = sesion.find(Profesor.class, 5);
+                System.out.println("Alta: " + elena.nombreCompleto());
+                for (CorreoElectronico correo : elena.getCorreosElectronicos()) {
+                    System.out.println(correo.getIdCorreo() + " | " + correo.getDireccionCorreo());
+                }
+                tx.commit();
+            } catch (RuntimeException e) {
+                if (tx.isActive()) {
+                    tx.rollback();
+                }
+                throw e;
+            }
+        }
+    }
+
+    private static void actualizarCorreo(SessionFactory fabrica) {
+        try (Session sesion = fabrica.openSession()) {
+            Transaction tx = sesion.beginTransaction();
+            try {
+                CorreoElectronico tutoria = sesion.find(CorreoElectronico.class, 106);
+                // La entidad está gestionada. Hibernate detecta el cambio al confirmar.
+                tutoria.setDireccionCorreo("tutoria.soto@centro.example");
+                tx.commit();
+            } catch (RuntimeException e) {
+                if (tx.isActive()) {
+                    tx.rollback();
+                }
+                throw e;
+            }
+        }
+    }
+
+    private static void mostrarCorreoActualizado(SessionFactory fabrica) {
+        try (Session sesion = fabrica.openSession()) {
+            Transaction tx = sesion.beginTransaction();
+            try {
+                CorreoElectronico actualizado = sesion.find(CorreoElectronico.class, 106);
+                System.out.println("Correo actualizado: " + actualizado.getDireccionCorreo());
+                tx.commit();
+            } catch (RuntimeException e) {
+                if (tx.isActive()) {
+                    tx.rollback();
+                }
+                throw e;
+            }
+        }
+    }
+
+    private static void eliminarProfesor(SessionFactory fabrica) {
+        try (Session sesion = fabrica.openSession()) {
+            Transaction tx = sesion.beginTransaction();
+            try {
+                Profesor elena = sesion.find(Profesor.class, 5);
+                sesion.remove(elena);  // La baja también se propaga a los dos correos.
+                tx.commit();
+            } catch (RuntimeException e) {
+                if (tx.isActive()) {
+                    tx.rollback();
+                }
+                throw e;
+            }
+        }
+    }
+
+    private static void comprobarBaja(SessionFactory fabrica) {
+        try (Session sesion = fabrica.openSession()) {
+            Transaction tx = sesion.beginTransaction();
+            try {
+                boolean bajaProfesor = sesion.find(Profesor.class, 5) == null;
+                boolean bajaCorreo105 = sesion.find(CorreoElectronico.class, 105) == null;
+                boolean bajaCorreo106 = sesion.find(CorreoElectronico.class, 106) == null;
+                System.out.printf("Baja comprobada: profesor 5 = %b, correo 105 = %b, correo 106 = %b%n",
+                        bajaProfesor, bajaCorreo105, bajaCorreo106);
+                tx.commit();
+            } catch (RuntimeException e) {
+                if (tx.isActive()) {
+                    tx.rollback();
+                }
+                throw e;
+            }
+        }
+    }
+}
+@@end
+<p>Salida esperada, sin las líneas de <code>show_sql</code>:</p>
+@@code text consola ref
+Alta: Elena Soto Gil
+105 | elena.soto@centro.example
+106 | elena.tutoria@centro.example
+Correo actualizado: tutoria.soto@centro.example
+Baja comprobada: profesor 5 = true, correo 105 = true, correo 106 = true
+@@end
+<ul>
+<li>Los dos correos pueden salir en otro orden, porque un <code>Set</code> no tiene orden. Si te piden un orden, usa <code>List</code> con <code>@OrderBy("idCorreo")</code> o una consulta HQL con <code>order by</code>.</li>
+<li>El paso 2 lee la colección <code>LAZY</code> <strong>dentro</strong> de la sesión: si se mostrara después de cerrarla, saltaría <a href="#err-lazy">LazyInitializationException</a>.</li>
+<li>Al final quedan los cuatro profesores y los cuatro correos iniciales. Si lo ejecutas dos veces con la opción B y el programa falló a medias, el segundo alta da <code>UNIQUE constraint failed: Profesor.Id</code> → <a href="#err-constraint">restricción</a>.</li>
+</ul>
+<p>Cómo se ve cada paso en <code>show_sql</code> (resumido): <code>insert into Profesor</code> y después dos <code>insert into CorreoElectronico</code> (cascada); <code>select … from Profesor</code> y un segundo <code>select</code> de los correos al recorrer la colección; <code>update CorreoElectronico set DireccionCorreo=…</code> sin haber llamado a ningún método (<a href="#dirty-checking">dirty checking</a>); dos <code>delete from CorreoElectronico</code> antes del <code>delete from Profesor</code>.</p>
+<h3 id="ej2-merge" data-k="solucion ejercicio 2 merge intransaction fromtransaction contains despues de merge correo 103 luis.martin luis.martn errata ejercicio2merge">Ejercicio 2: corregir un correo con merge, inTransaction y fromTransaction</h3>
+<p><strong>Enunciado (resumen):</strong> el correo 103 tiene la errata <code>luis.martn@centro.example</code>. (1) Cárgalo con <code>fromTransaction</code>, muestra la dirección y <code>sesion.contains(correo)</code>, y devuélvelo; (2) cambia la dirección <strong>fuera</strong> de la sesión a <code>luis.martin@centro.example</code>; (3) en <code>inTransaction</code>, muestra <code>contains(correo)</code>, haz <code>gestionado = merge(correo)</code> y muestra <code>contains(correo)</code> y <code>contains(gestionado)</code>; (4) en una tercera sesión, relee el 103 y cuenta los correos.</p>
+<p>Respuestas a «Averigua…»: si el bloque termina bien, Hibernate hace el <code>commit</code>; si lanza una excepción, hace <code>rollback</code> y la relanza; la sesión se cierra al salir del bloque → <a href="#intransaction">inTransaction y fromTransaction</a>.</p>
+@@code java src/main/java/practicas/orm/Ejercicio2Merge.java file
+package practicas.orm;
+
+import org.hibernate.SessionFactory;
+import org.hibernate.cfg.Configuration;
+
+/*
+ * Usa las entidades, el SQL inicial y el hibernate.cfg.xml del ejercicio 1.
+ * Cada llamada a fromTransaction o inTransaction trabaja en una sesión nueva.
+ */
+public class Ejercicio2Merge {
+    public static void main(String[] args) {
+        try (SessionFactory fabrica = new Configuration().configure().buildSessionFactory()) {
+            // 1. El objeto está gestionado dentro de esta primera sesión.
+            CorreoElectronico correo = fabrica.fromTransaction(sesion1 -> {
+                CorreoElectronico encontrado = sesion1.find(CorreoElectronico.class, 103);
+                if (encontrado == null) {
+                    throw new IllegalStateException("Falta el correo 103 en los datos iniciales.");
+                }
+                System.out.println("Dirección inicial: " + encontrado.getDireccionCorreo());
+                System.out.println("Sesión 1 contiene el original: " + sesion1.contains(encontrado));
+                return encontrado;
+            });
+
+            // 2. La primera sesión ya se ha cerrado. Este cambio solo afecta al objeto Java.
+            correo.setDireccionCorreo("luis.martin@centro.example");
+
+            fabrica.inTransaction(sesion2 -> {
+                System.out.println("Antes de merge, contiene el original: " + sesion2.contains(correo));
+                CorreoElectronico gestionado = sesion2.merge(correo);
+
+                // merge copia el estado en la instancia gestionada que devuelve.
+                // El objeto recibido como argumento sigue separado de la sesión.
+                System.out.println("Después de merge, contiene el original: " + sesion2.contains(correo));
+                System.out.println("Después de merge, contiene el devuelto: " + sesion2.contains(gestionado));
+            });
+
+            // 3. Se vuelve a leer de la base de datos tras el commit de la segunda sesión.
+            fabrica.inTransaction(sesion3 -> {
+                CorreoElectronico guardado = sesion3.find(CorreoElectronico.class, 103);
+                System.out.printf("Correo %d | %s | Profesor %d%n", guardado.getIdCorreo(),
+                        guardado.getDireccionCorreo(), guardado.getProfesor().getId());
+                long total = sesion3.createQuery("select count(c) from CorreoElectronico c", Long.class)
+                        .getSingleResult();
+                System.out.println("Total de correos: " + total);
+            });
+        }
+    }
+}
+@@end
+<p>Salida esperada (las dos últimas líneas son las del enunciado):</p>
+@@code text consola ref
+Dirección inicial: luis.martn@centro.example
+Sesión 1 contiene el original: true
+Antes de merge, contiene el original: false
+Después de merge, contiene el original: false
+Después de merge, contiene el devuelto: true
+Correo 103 | luis.martin@centro.example | Profesor 2
+Total de correos: 4
+@@end
+<ul>
+<li>El objeto que se pasa a <code>merge</code> <strong>no</strong> pasa a estar gestionado: lo está el que devuelve. Si después cambias <code>correo</code> en vez de <code>gestionado</code>, ese cambio no se guarda → <a href="#guardar-o-actualizar">la trampa de merge</a>.</li>
+<li><code>correo</code> se usa dentro de la lambda: debe ser <em>efectivamente final</em> (no se le vuelve a asignar nada).</li>
+<li>Con la opción A (<code>create</code> + <code>import.sql</code>), cada ejecución vuelve a empezar con <code>martn</code>. Con la opción B, a partir de la segunda ejecución la dirección inicial ya es <code>luis.martin@…</code>.</li>
+</ul>
+<h4 id="ej2-explicita" data-k="ejercicio 2 sin intransaction con begintransaction commit gestion explicita">La misma solución con transacciones explícitas</h4>
+<p>El enunciado admite hacerlo sin <code>inTransaction</code>. Ejemplo de referencia (no viene de clase) con el mismo comportamiento:</p>
+@@code java Ejercicio2Merge.java ref
+CorreoElectronico correo;
+try (Session s1 = fabrica.openSession()) {
+    correo = s1.find(CorreoElectronico.class, 103);
+    System.out.println("Dirección inicial: " + correo.getDireccionCorreo());
+    System.out.println("Sesión 1 contiene el original: " + s1.contains(correo));
+}                                                    // correo queda Detached
+
+correo.setDireccionCorreo("luis.martin@centro.example");
+
+try (Session s2 = fabrica.openSession()) {
+    Transaction tx = s2.beginTransaction();
+    try {
+        System.out.println("Antes de merge, contiene el original: " + s2.contains(correo));
+        CorreoElectronico gestionado = s2.merge(correo);
+        System.out.println("Después de merge, contiene el original: " + s2.contains(correo));
+        System.out.println("Después de merge, contiene el devuelto: " + s2.contains(gestionado));
+        tx.commit();
+    } catch (RuntimeException e) {
+        if (tx.isActive()) tx.rollback();
+        throw e;
+    }
+}
+@@end
+<h3 id="ej3-hql" data-k="solucion ejercicio 3 hql garcia serrano ejercicio3hql">Ejercicio 3: listado HQL con parámetro (García / Serrano)</h3>
+<p><strong>Enunciado (resumen):</strong> pedir un apellido por teclado; consulta HQL sobre <code>Profesor</code> con <code>ape1 = :apellido</code>, ordenada por <code>ape2</code> y luego por <code>nombre</code>, ascendente; una línea por profesor (id, nombre y apellidos) y el total, o un mensaje con el apellido si no hay ninguno.</p>
+@@code java src/main/java/practicas/orm/Ejercicio3Hql.java file
+package practicas.orm;
+
+import org.hibernate.SessionFactory;
+import org.hibernate.cfg.Configuration;
+
+import java.util.List;
+import java.util.Scanner;
+
+/*
+ * Usa las entidades, el SQL inicial y el hibernate.cfg.xml del ejercicio 1.
+ * Pruebas: García -> Marta García Alonso, Ana García López (en ese orden).
+ *          Serrano -> mensaje de búsqueda sin coincidencias.
+ */
+public class Ejercicio3Hql {
+    public static void main(String[] args) {
+        try (Scanner teclado = new Scanner(System.in);
+             SessionFactory fabrica = new Configuration().configure().buildSessionFactory()) {
+            System.out.print("Introduce el primer apellido: ");
+            String apellido = teclado.nextLine().strip();
+
+            // Profesor es la entidad. ape1, ape2 y nombre son atributos Java.
+            String hql = """
+                    select p from Profesor p
+                    where p.ape1 = :apellido
+                    order by p.ape2 asc, p.nombre asc
+                    """;
+            List<Profesor> profesores = fabrica.fromTransaction(sesion ->
+                    sesion.createQuery(hql, Profesor.class)
+                            .setParameter("apellido", apellido)
+                            .getResultList());
+
+            if (profesores.isEmpty()) {
+                System.out.println("No se han encontrado profesores con el primer apellido " + apellido + ".");
+                return;
+            }
+            for (Profesor profesor : profesores) {
+                System.out.println(profesor.getId() + " | " + profesor.nombreCompleto());
+            }
+            System.out.println("Total de profesores encontrados: " + profesores.size());
+        }
+    }
+}
+@@end
+@@code text consola ref
+Introduce el primer apellido: García
+3 | Marta García Alonso
+1 | Ana García López
+Total de profesores encontrados: 2
+
+Introduce el primer apellido: Serrano
+No se han encontrado profesores con el primer apellido Serrano.
+@@end
+@@nota err | En SQLite «garcía» no encuentra nada | La comparación de textos con <code>=</code> distingue mayúsculas en SQLite (verificado: <code>garcía</code> → 0 filas). En MySQL sí encontraría a las dos. Si te piden que no distinga mayúsculas: <code>where lower(p.ape1) = lower(:apellido)</code> → <a href="#hql-mayusculas">mayúsculas y minúsculas</a>. En <code>show_sql</code> verás algo como <code>… where p1_0.ape1=? order by p1_0.ape2,p1_0.nombre</code>: el valor viaja aparte, como parámetro.
+<p>Variantes que pueden pedir sobre el mismo ejercicio: «que empiece por» → <code>like :patron</code> con <code>apellido + "%"</code>; «solo los nombres» → <code>select p.nombre … , String.class</code>; «cuántos hay» → <code>select count(p) … , Long.class</code>; «con sus correos» → <code>left join fetch p.correosElectronicos</code> → <a href="#hql-parametros">parámetros</a>, <a href="#hql-resultados">resultados</a>, <a href="#hql-join">join</a>.</p>
+<h3 id="entrega-1" data-k="entrega 1 configuracion primera insercion cinco ficheros pom hibernate.cfg.xml clase anotada fichero de conexion fichero de prueba">Entrega 1: configuración y primera inserción</h3>
+<p>Piden cinco ficheros: <code>pom.xml</code>, <code>hibernate.cfg.xml</code>, la clase anotada, el fichero de conexión y el fichero de prueba de inserción (el enunciado escribe <code>pom.xlm</code> por error).</p>
+<ol>
+<li><code>pom.xml</code> → <a href="#pom-sqlite">pom SQLite</a>.</li>
+<li><code>hibernate.cfg.xml</code> → <a href="#hibernate-cfg">hibernate.cfg.xml</a>, con <code>&lt;mapping class="modelo.Profesor"/&gt;</code> y <code>hbm2ddl.auto=create</code> para que cree la tabla.</li>
+<li>Clase anotada → <code>Profesor</code> de <a href="#requisitos-entidad">requisitos de una entidad</a>.</li>
+<li>Fichero de conexión → <a href="#hibernate-utils">HibernateUtils</a>.</li>
+<li>Prueba de inserción, abajo.</li>
+</ol>
+@@code java src/main/java/programas/Main.java ref
+package programas;
+
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+
+import hibernateUtils.HibernateUtils;
+import modelo.Profesor;
+
+public class Main {
+    public static void main(String[] args) {
+        SessionFactory fabrica = HibernateUtils.getSessionFactory();
+        try (Session sesion = fabrica.openSession()) {
+            Transaction tx = sesion.beginTransaction();
+            try {
+                Profesor profesor = new Profesor(101, "Juan", "Perez", "Garcia");
+                sesion.persist(profesor);
+                tx.commit();
+                System.out.println("Insertado el profesor " + profesor.getId());
+            } catch (RuntimeException e) {
+                if (tx.isActive()) tx.rollback();
+                throw e;
+            }
+        } finally {
+            fabrica.close();
+        }
+    }
+}
+@@end
+<p>Comprobación: en consola sale un <code>insert into Profesor (…) values (?,?,?,?)</code> y, en la base de datos, <code>sqlite3 orm_profesores.db "select * from Profesor;"</code> devuelve <code>101|Juan|Perez|Garcia</code>. Ejemplo de referencia: el <code>Profesor</code> del libro 4A con constructor de cuatro argumentos.</p>
+<h3 id="entrega-2" data-k="entrega 2 relaciones apartados 8.1 8.5 inserciones">Entrega 2: inserciones de las relaciones 8.1 a 8.5</h3>
+<p>Para cada apartado: las entidades, sus <code>&lt;mapping class&gt;</code> y un <code>Main</code> que inserte un padre con sus relacionados. Con <code>hbm2ddl.auto=create</code>, Hibernate crea las tablas (incluida la intermedia del 8.5).</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Apartado</th><th scope="col">Entidades y tablas</th><th scope="col">Receta con su Main</th><th scope="col">Comprueba en SQLite</th></tr></thead>
+<tbody>
+<tr><td>8.1 Uno a uno unidireccional</td><td>Profesor, Direccion (mismo Id)</td><td><a href="#uno-a-uno-uni">8.1</a></td><td><code>select * from Direccion;</code></td></tr>
+<tr><td>8.2 Uno a uno bidireccional</td><td>Profesor ⇄ Direccion</td><td><a href="#uno-a-uno-bi">8.2</a></td><td><code>select p.Id, d.calle from Profesor p join Direccion d on d.Id = p.Id;</code></td></tr>
+<tr><td>8.3 Uno a muchos (Set)</td><td>Profesor, CorreoElectronico (FK IdProfesor)</td><td><a href="#uno-a-muchos-set">8.3</a></td><td><code>select * from CorreoElectronico;</code></td></tr>
+<tr><td>8.4 Uno a muchos ordenada (List)</td><td>+ columna de orden <code>idx</code></td><td><a href="#uno-a-muchos-list">8.4</a></td><td><code>select * from CorreoElectronico order by idx;</code></td></tr>
+<tr><td>8.5 Muchos a muchos</td><td>Profesor, Modulo, ProfesorModulo</td><td><a href="#muchos-a-muchos">8.5</a></td><td><code>select * from ProfesorModulo;</code></td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>Cada apartado define <code>Profesor</code> de otra forma: haz un proyecto (o un paquete) por apartado, o deja en <code>hibernate.cfg.xml</code> solo los <code>mapping</code> del apartado que pruebas.</li>
+<li>Rellena los dos lados de la relación antes del <code>persist</code> → <a href="#metodos-ayudantes">métodos ayudantes</a>.</li>
+<li>Para ver las tablas: <code>sqlite3 orm_profesores.db ".tables"</code>, o abre el fichero con DB Browser.</li>
+</ul>
+</section>

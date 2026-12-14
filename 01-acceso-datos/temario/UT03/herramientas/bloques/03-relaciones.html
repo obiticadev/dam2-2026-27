@@ -1,0 +1,335 @@
+<section class="block" style="--h:#b45309">
+<h2 id="relaciones"><span class="num">3</span>Relaciones entre entidades</h2>
+<p>Ejemplos de los apartados 8.1–8.5 del libro 4A (entrega 2), con <code>jakarta.persistence</code> en vez de <code>javax.persistence</code>. Se omiten getters, setters y el resto de atributos de <code>Profesor</code> (<code>id</code>, <code>nombre</code>, <code>ape1</code>, <code>ape2</code>), que son los de <a href="#requisitos-entidad">la entidad básica</a>.</p>
+<h3 id="elegir-relacion" data-k="diagrama uml cardinalidad multiplicidad que relacion es esquema relacional clave ajena">Qué anotaciones poner según el diagrama</h3>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Si en las tablas ves…</th><th scope="col">Relación</th><th scope="col">Lado A</th><th scope="col">Lado B</th></tr></thead>
+<tbody>
+<tr><td>Las dos tablas comparten la clave primaria (<code>Profesor.Id</code> = <code>Direccion.Id</code>)</td><td><a href="#uno-a-uno-uni">1:1</a></td><td><code>@OneToOne(cascade=…)</code> + <code>@PrimaryKeyJoinColumn</code></td><td>Nada si es unidireccional; lo mismo si es bidireccional (versión de clase)</td></tr>
+<tr><td>La tabla hija tiene una FK al padre (<code>CorreoElectronico.IdProfesor</code>)</td><td><a href="#uno-a-muchos-set">1:N</a></td><td>Padre: <code>@OneToMany(mappedBy="profesor")</code> + <code>Set</code></td><td>Hija: <code>@ManyToOne</code> + <code>@JoinColumn(name="IdProfesor")</code></td></tr>
+<tr><td>Lo mismo, más una columna de posición (<code>idx</code>)</td><td><a href="#uno-a-muchos-list">1:N ordenada</a></td><td>Padre: <code>List</code> + <code>@OrderColumn(name="idx")</code></td><td>Igual que arriba</td></tr>
+<tr><td>Tabla intermedia con dos FK (<code>ProfesorModulo(IdProfesor, IdModulo)</code>)</td><td><a href="#muchos-a-muchos">N:M</a></td><td>Propietario: <code>@ManyToMany</code> + <code>@JoinTable(…)</code></td><td>Inverso: <code>@ManyToMany(mappedBy="modulos")</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>En UML, la flecha indica la navegación. Con una flecha (<em>unidireccional</em>), solo una clase tiene el atributo de relación. Sin flecha o con dos (<em>bidireccional</em>), lo tienen las dos y una de ellas lleva <code>mappedBy</code>.</p>
+<h3 id="lado-propietario" data-k="clave foranea propietario inverso owner owning side quien rellena la clave ajena la fk se queda null mappedBy">Lado propietario y mappedBy</h3>
+<div class="ficha">
+<p class="ficha-t">Regla de mappedBy</p>
+<dl>
+<dt>Lado propietario</dt><dd>El que tiene la FK o la tabla intermedia: lleva <code>@JoinColumn</code> o <code>@JoinTable</code>. En 1:N es siempre el lado <code>@ManyToOne</code> (la hija). Hibernate escribe la FK <strong>solo</strong> a partir de este lado.</dd>
+<dt>Lado inverso</dt><dd>Lleva <code>mappedBy="atributo"</code>, que es el <strong>nombre del atributo Java</strong> del otro lado, no el de la columna. No lleva <code>@JoinColumn</code> ni <code>@JoinTable</code>.</dd>
+<dt>En memoria</dt><dd>Rellena <strong>los dos lados</strong>: el propietario, para que se guarde la FK, y el inverso, para que el objeto sea coherente y funcione la cascada desde el padre → <a href="#metodos-ayudantes">métodos ayudantes</a>.</dd>
+</dl>
+</div>
+@@nota err | Añado el correo al profesor y la FK queda a null | Has hecho <code>profesor.getCorreos().add(c)</code> sin <code>c.setProfesor(profesor)</code>. El lado <code>mappedBy</code> no escribe la FK: guarda <code>IdProfesor = NULL</code> o falla si la columna es <code>NOT NULL</code>.
+<h3 id="uno-a-uno-uni" data-k="PrimaryKeyJoinColumn 1:1 direccion domicilio un profesor tiene una direccion 8.1">8.1 Uno a uno unidireccional</h3>
+<p>Cada profesor tiene un domicilio. Solo <code>Profesor</code> conoce su <code>Direccion</code>. Al persistir el profesor se persiste también su dirección, por la cascada.</p>
+@@code text - ref
+Profesor(Id, nombre, ape1, ape2)
+Direccion(Id, calle, numero, poblacion, provincia)
+Profesor.Id = Direccion.Id   (la relación va por la clave primaria)
+@@end
+@@code java Profesor.java frag
+@Entity
+@Table(name="Profesor")
+public class Profesor implements Serializable {
+    // id, nombre, ape1, ape2 ...
+
+    @OneToOne(cascade=CascadeType.ALL)
+    @PrimaryKeyJoinColumn
+    private Direccion direccion;
+}
+@@end
+@@code java Direccion.java frag
+@Entity
+@Table(name="Direccion")
+public class Direccion implements Serializable {
+    @Id
+    @Column(name="Id")
+    private int id;
+
+    @Column(name="calle")
+    private String calle;
+
+    @Column(name="numero")
+    private int numero;
+
+    @Column(name="poblacion")
+    private String poblacion;
+
+    @Column(name="provincia")
+    private String provincia;
+    // sin nada sobre Profesor: la relación es unidireccional
+}
+@@end
+@@code java Main.java frag
+Direccion direccion = new Direccion(1, "Plaza del ayuntamiento", 8, "Xativa", "Valencia");
+Profesor profesor = new Profesor(1, "Juan", "Perez", "García");
+profesor.setDireccion(direccion);
+
+session.beginTransaction();
+session.persist(profesor);              // apunte: session.save(profesor)
+session.getTransaction().commit();      // INSERT en Profesor y en Direccion
+@@end
+@@nota err | Falta la columna direccion_Id | Sin <code>@PrimaryKeyJoinColumn</code>, Hibernate busca en <code>Profesor</code> una columna FK <code>direccion_Id</code>. Con esta anotación, el profesor y su dirección deben tener <strong>el mismo id</strong>.
+<p>El apunte describe además una columna <code>Idprofesor</code> en <code>Direccion</code>, que este mapeo no usa: la unión va por la clave primaria. Si la tabla tiene una FK normal en <code>Profesor</code>, la variante segura es esta. Ejemplo de referencia (no viene de clase):</p>
+@@code java Profesor.java ref
+@OneToOne(cascade = CascadeType.ALL)
+@JoinColumn(name = "IdDireccion")       // columna FK en la tabla Profesor
+private Direccion direccion;
+@@end
+<h3 id="uno-a-uno-bi" data-k="1:1 bidireccional en los dos sentidos direccion conoce profesor 8.2">8.2 Uno a uno bidireccional</h3>
+<p>Versión de clase: <strong>las dos</strong> entidades llevan <code>@OneToOne(cascade=CascadeType.ALL)</code> y <code>@PrimaryKeyJoinColumn</code>.</p>
+@@code java Profesor.java frag
+@OneToOne(cascade=CascadeType.ALL)
+@PrimaryKeyJoinColumn
+private Direccion direccion;
+@@end
+@@code java Direccion.java frag
+@OneToOne(cascade=CascadeType.ALL)
+@PrimaryKeyJoinColumn
+private Profesor profesor;
+@@end
+@@code java Main.java frag
+Direccion direccion1 = new Direccion(3, "Calle de la sarten", 23, "Manises", "Valencia");
+Profesor profesor1 = new Profesor(3, "Sergio", "Mateo", "Ramis");
+profesor1.setDireccion(direccion1);       // los dos lados
+direccion1.setProfesor(profesor1);
+
+Direccion direccion2 = new Direccion(4, "Calle Luis lamarca", 45, "Torrente", "Valencia");
+Profesor profesor2 = new Profesor(4, "Paco", "Moreno", "Díaz");
+profesor2.setDireccion(direccion2);
+direccion2.setProfesor(profesor2);
+
+session.beginTransaction();
+session.persist(profesor1);   // guarda profesor1 y, en cascada, direccion1
+session.persist(direccion2);  // guarda direccion2 y, en cascada, profesor2
+session.getTransaction().commit();
+@@end
+<p>Como es bidireccional, se puede guardar desde cualquiera de los dos lados. El objeto que pasas a <code>persist</code> no debe existir aún en la base de datos.</p>
+<p>Variante JPA estándar, de referencia (no viene de clase): un lado propietario y el otro con <code>mappedBy</code>:</p>
+@@code java Direccion.java ref
+@OneToOne(mappedBy = "direccion")
+private Profesor profesor;
+@@end
+<h3 id="uno-a-muchos-set" data-k="1:N padre hijo maestro detalle correos electronicos set hashset onetomany manytoone 8.3 desordenada ManyToOne JoinColumn">8.3 Uno a muchos (Set, desordenada)</h3>
+<p>Un profesor tiene varios correos y cada correo pertenece a un profesor. La FK <code>IdProfesor</code> está en la tabla hija. Es la relación de los ejercicios ORM.</p>
+@@code text - ref
+Profesor(Id, nombre, ape1, ape2)
+CorreoElectronico(IdCorreo, DireccionCorreo, IdProfesor)   FK IdProfesor → Profesor.Id
+@@end
+@@code java Profesor.java frag
+@OneToMany(mappedBy = "profesor", cascade = CascadeType.ALL)
+private Set<CorreoElectronico> correosElectronicos = new HashSet<>();
+@@end
+@@code java CorreoElectronico.java file
+package modelo;
+
+import java.io.Serializable;
+import jakarta.persistence.*;
+
+@Entity
+@Table(name="CorreoElectronico")
+public class CorreoElectronico implements Serializable {
+
+    @Id
+    @Column(name="IdCorreo")
+    private int idCorreo;
+
+    @Column(name="DireccionCorreo")
+    private String direccionCorreo;
+
+    @ManyToOne
+    @JoinColumn(name="IdProfesor")          // columna FK de la tabla hija
+    private Profesor profesor;
+
+    public CorreoElectronico() {
+    }
+
+    public CorreoElectronico(int idCorreo, String direccionCorreo, Profesor profesor) {
+        this.idCorreo = idCorreo;
+        this.direccionCorreo = direccionCorreo;
+        this.profesor = profesor;            // lado propietario relleno
+    }
+
+    public int getIdCorreo() { return idCorreo; }
+    public String getDireccionCorreo() { return direccionCorreo; }
+    public void setDireccionCorreo(String d) { this.direccionCorreo = d; }
+    public Profesor getProfesor() { return profesor; }
+    public void setProfesor(Profesor profesor) { this.profesor = profesor; }
+}
+@@end
+@@code java Main.java frag
+Profesor profesor = new Profesor(7, "Sara", "Barrrera", "Salas");
+Set<CorreoElectronico> correosElectronicos = new HashSet<>();
+correosElectronicos.add(new CorreoElectronico(3, "sara@yahoo.com", profesor));
+correosElectronicos.add(new CorreoElectronico(2, "sara@hotmail.com", profesor));
+correosElectronicos.add(new CorreoElectronico(1, "sara@gmail.com", profesor));
+profesor.setCorreosElectronicos(correosElectronicos);
+
+session.beginTransaction();
+session.persist(profesor);                // guarda el profesor y sus tres correos
+session.getTransaction().commit();
+@@end
+<ul>
+<li><code>mappedBy = "profesor"</code>: atributo de <code>CorreoElectronico</code> que apunta al padre.</li>
+<li><code>@JoinColumn(name = "IdProfesor")</code>: columna FK de la tabla <code>CorreoElectronico</code>.</li>
+<li>La solución publicada añade <code>@ManyToOne(optional = false)</code> y <code>@JoinColumn(name = "IdProfesor", nullable = false)</code> porque la FK es obligatoria.</li>
+</ul>
+<h3 id="uno-a-muchos-list" data-k="1:N ordenada list arraylist columna orden posicion idx ordercolumn orderby 8.4">8.4 Uno a muchos ordenada (List)</h3>
+<p>Mismo esquema que la 8.3, pero el padre guarda una <code>List</code> que conserva el orden en que añades los hijos. La tabla hija necesita una columna con la posición (<code>idx</code>). <code>CorreoElectronico</code> no cambia.</p>
+<p>Apunte (Hibernate antiguo):</p>
+@@code java Profesor.java frag
+@OneToMany(cascade= CascadeType.ALL, mappedBy="profesor")
+@IndexColumn(name="idx")
+private List<CorreoElectronico> correosElectronicos;
+@@end
+<p>En Hibernate 6 y 7, <code>@IndexColumn</code> ya no existe; su equivalente JPA es <code>@OrderColumn</code>:</p>
+@@code java Profesor.java frag
+@OneToMany(mappedBy = "profesor", cascade = CascadeType.ALL)
+@OrderColumn(name = "idx")               // columna de posición: 0, 1, 2…
+private List<CorreoElectronico> correosElectronicos = new ArrayList<>();
+@@end
+@@code java Main.java frag
+Profesor profesor = new Profesor(9, "Rosa", "Díaz", "Del Toro");
+List<CorreoElectronico> correosElectronicos = new ArrayList<>();
+correosElectronicos.add(new CorreoElectronico(3, "rosa@yahoo.com", profesor));
+correosElectronicos.add(new CorreoElectronico(2, "rosa@hotmail.com", profesor));
+correosElectronicos.add(new CorreoElectronico(1, "rosa@gmail.com", profesor));
+profesor.setCorreosElectronicos(correosElectronicos);
+
+session.beginTransaction();
+session.persist(profesor);
+session.getTransaction().commit();       // idx = 0, 1, 2 en el orden de la lista
+@@end
+@@nota key | Ordenar al leer sin columna extra | Si solo quieres que la colección se cargue ordenada por un atributo, sin columna <code>idx</code>, usa <code>@OrderBy("direccionCorreo ASC")</code> sobre la colección (anotación de la tabla de 4A).
+<h3 id="muchos-a-muchos" data-k="JoinTable N:M n a m tabla intermedia profesormodulo modulos joincolumns manytomany 8.5">8.5 Muchos a muchos</h3>
+<p>Un profesor imparte varios módulos y un módulo lo imparten varios profesores. Se relacionan con la tabla intermedia <code>ProfesorModulo</code>, que no tiene entidad propia.</p>
+@@code text - ref
+Profesor(Id, nombre, ape1, ape2)
+Modulo(IdModulo, nombre)
+ProfesorModulo(IdProfesor, IdModulo)   FK → Profesor.Id, FK → Modulo.IdModulo
+@@end
+@@code java Profesor.java frag
+@ManyToMany(cascade = {CascadeType.ALL})
+@JoinTable(name="ProfesorModulo",
+           joinColumns={@JoinColumn(name="IdProfesor")},          // FK hacia ESTA entidad
+           inverseJoinColumns={@JoinColumn(name="IdModulo")})     // FK hacia la OTRA
+private Set<Modulo> modulos = new HashSet<>();
+@@end
+@@code java Modulo.java frag
+@Entity
+@Table(name="Modulo")
+public class Modulo implements Serializable {
+    @Id
+    @Column(name="IdModulo")
+    private int idModulo;
+
+    @Column(name="nombre")
+    private String nombre;
+
+    @ManyToMany(cascade = {CascadeType.ALL}, mappedBy="modulos")
+    private Set<Profesor> profesores = new HashSet<>();
+
+    public Modulo() { }
+    public Modulo(int idModulo, String nombre) {
+        this.idModulo = idModulo;
+        this.nombre = nombre;
+    }
+    public Set<Profesor> getProfesores() { return profesores; }
+}
+@@end
+@@code java Main.java frag
+Profesor profesor1 = new Profesor(11, "Isabel", "Fuertes", "Gascón");
+Profesor profesor2 = new Profesor(12, "Jose", "Valenciano", "Gimeno");
+Modulo modulo1 = new Modulo(1, "Sistemas Operativos en Red");
+Modulo modulo2 = new Modulo(2, "Entornos de desarrollo");
+Modulo modulo3 = new Modulo(3, "Sistemas Informáticos");
+
+profesor1.getModulos().add(modulo1);      // lado propietario
+profesor1.getModulos().add(modulo2);
+profesor2.getModulos().add(modulo3);
+modulo1.getProfesores().add(profesor1);   // lado inverso
+modulo2.getProfesores().add(profesor1);
+modulo3.getProfesores().add(profesor2);
+
+session.beginTransaction();
+session.persist(profesor1);   // Profesor 11, Modulos 1 y 2, dos filas en ProfesorModulo
+session.persist(profesor2);
+session.getTransaction().commit();
+@@end
+@@nota err | CascadeType.ALL en muchos a muchos borra los módulos | Con <code>ALL</code> (incluye <code>REMOVE</code>), borrar un profesor borra también sus módulos, aunque otros profesores los impartan. Si te piden borrar profesores, usa <code>cascade = {CascadeType.PERSIST, CascadeType.MERGE}</code>. Al borrar el lado propietario, Hibernate borra sus filas de <code>ProfesorModulo</code>.
+<h3 id="metodos-ayudantes" data-k="sincronizar los dos lados agregarCorreo addModulo quitarCorreo relacion bidireccional coherente">Métodos ayudantes: los dos lados a la vez</h3>
+<p>La solución publicada encapsula el alta del hijo en el padre: el constructor del correo recibe <code>this</code> (lado propietario) y se añade al <code>Set</code> (lado inverso).</p>
+@@code java Profesor.java frag
+void agregarCorreo(int idCorreo, String direccion) {
+    // El constructor asigna el profesor (lado propietario de la relación).
+    correosElectronicos.add(new CorreoElectronico(idCorreo, direccion, this));
+}
+@@end
+<p>Ejemplo de referencia (no viene de clase) para quitar un hijo y para N:M:</p>
+@@code java Profesor.java ref
+public void quitarCorreo(CorreoElectronico c) {
+    correosElectronicos.remove(c);
+    c.setProfesor(null);
+}
+
+public void addModulo(Modulo m) {
+    modulos.add(m);
+    m.getProfesores().add(this);
+}
+
+public void removeModulo(Modulo m) {
+    modulos.remove(m);
+    m.getProfesores().remove(this);
+}
+@@end
+<h3 id="cascade" data-k="CascadeType.ALL cascadetype propagar operaciones hijos automaticamente">Cascade: propagar operaciones a los hijos</h3>
+<p><code>cascade</code> hace que una operación sobre el padre se repita en las entidades relacionadas: con <code>persist(profesor)</code> se guardan sus correos.</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Valor</th><th scope="col">Propaga</th></tr></thead>
+<tbody>
+<tr><td><code>PERSIST</code></td><td><code>persist</code>: al guardar el padre nuevo se guardan sus hijos nuevos.</td></tr>
+<tr><td><code>MERGE</code></td><td><code>merge</code>: actualiza o inserta los hijos junto con el padre.</td></tr>
+<tr><td><code>REMOVE</code></td><td><code>remove</code>: al borrar el padre se borran sus hijos (composición: factura → líneas).</td></tr>
+<tr><td><code>REFRESH</code></td><td><code>refresh</code>: recarga los hijos desde la base de datos.</td></tr>
+<tr><td><code>DETACH</code></td><td><code>detach</code>: saca también los hijos de la sesión.</td></tr>
+<tr><td><code>ALL</code></td><td>Todas: <code>{PERSIST, MERGE, REMOVE, REFRESH, DETACH}</code>.</td></tr>
+</tbody>
+</table>
+</div>
+@@code java Factura.java frag
+@OneToMany(mappedBy = "factura", cascade = {CascadeType.PERSIST, CascadeType.REMOVE}, orphanRemoval = true)
+private List<LineaFactura> lineas;
+@@end
+<ul>
+<li><strong><code>ALL</code> sí</strong> cuando el hijo no tiene sentido sin el padre: líneas de factura, correos de un profesor.</li>
+<li><strong><code>ALL</code> no</strong> cuando el otro lado existe por sí mismo: roles de usuario, módulos de profesor. Elige solo <code>PERSIST</code> y <code>MERGE</code>.</li>
+<li>Sin cascada, guarda primero el padre y luego cada hijo con su propio <code>persist</code> → <a href="#crear-sin-cascade">crear sin cascada</a>.</li>
+</ul>
+<h3 id="orphan-removal" data-k="huerfanos quitar de la coleccion borra fila hijo eliminado">orphanRemoval: borrar el hijo al quitarlo de la colección</h3>
+<p>Con <code>orphanRemoval = true</code>, un hijo que sacas de la colección del padre (o al que quitas el padre) se borra de la base de datos en el <code>commit</code>. Sin esta opción, el hijo sigue en la tabla.</p>
+@@code java Profesor.java frag
+@OneToMany(mappedBy = "profesor", cascade = CascadeType.ALL, orphanRemoval = true)
+private Set<CorreoElectronico> correosElectronicos = new HashSet<>();
+@@end
+<h3 id="fetch-lazy" data-k="carga perezosa ansiosa fetchtype lazy loading cuando carga los hijos select">Fetch: cuándo se cargan los relacionados</h3>
+<p>Ejemplo de referencia (no viene de clase); el apunte solo menciona la carga perezosa (<em>lazy loading</em>). Valores por defecto de JPA:</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Anotación</th><th scope="col">Por defecto</th><th scope="col">Efecto</th></tr></thead>
+<tbody>
+<tr><td><code>@ManyToOne</code>, <code>@OneToOne</code></td><td><code>EAGER</code></td><td>Se carga junto con la entidad.</td></tr>
+<tr><td><code>@OneToMany</code>, <code>@ManyToMany</code></td><td><code>LAZY</code></td><td>La colección se carga al recorrerla por primera vez, <strong>con la sesión abierta</strong>.</td></tr>
+</tbody>
+</table>
+</div>
+@@code java Profesor.java ref
+@OneToMany(mappedBy = "profesor", fetch = FetchType.EAGER)   // forzar carga inmediata
+private Set<CorreoElectronico> correosElectronicos = new HashSet<>();
+@@end
+@@nota err | Recorro los correos después de cerrar la sesión | La colección es <code>LAZY</code> y ya no hay sesión: <code>LazyInitializationException</code>. Recórrela dentro de la sesión o cárgala con <code>join fetch</code> → <a href="#err-lazy">LazyInitializationException</a>.
+</section>

@@ -1,0 +1,260 @@
+<section class="block" style="--h:#2563eb">
+<h2 id="ui"><span class="num">1</span>Interfaz y layouts</h2>
+<h3 id="view-viewgroup">View y ViewGroup</h3>
+<p>Toda la interfaz es un árbol. Una <code>View</code> es algo con lo que el usuario interactúa (botón, texto, campo). Un <code>ViewGroup</code> contiene otras vistas y decide dónde va cada una: es el <em>layout</em>. Los layouts se pueden anidar y mezclar.</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Widget</th><th scope="col">Para qué</th></tr></thead>
+<tbody>
+<tr><td><code>TextView</code></td><td>Texto de solo lectura</td></tr>
+<tr><td><code>EditText</code>, <code>AutoCompleteTextView</code></td><td>Entrada de texto (<code>android:inputType="textEmailAddress|phone|number…"</code>)</td></tr>
+<tr><td><code>Button</code>, <code>ImageButton</code>, <code>ToggleButton</code></td><td>Acciones; on/off</td></tr>
+<tr><td><code>CheckBox</code>, <code>RadioGroup</code> + <code>RadioButton</code></td><td>Casilla; opción única</td></tr>
+<tr><td><code>Spinner</code></td><td>Lista desplegable</td></tr>
+<tr><td><code>DatePicker</code>, <code>TimePicker</code></td><td>Fecha y hora</td></tr>
+<tr><td><code>ImageView</code>, <code>ProgressBar</code></td><td>Imagen; indicador de carga</td></tr>
+</tbody>
+</table>
+</div>
+<p>El diseño se hace en XML (<code>res/layout</code>) para separar presentación y lógica, y se carga en <code>onCreate()</code> con <code>setContentView(R.layout.nombre)</code>. Desde Java se llega a cada vista por su id:</p>
+@@code java MainActivity.java frag
+EditText etNombre = findViewById(R.id.etNombre);
+Button btnGuardar = findViewById(R.id.btnGuardar);
+TextView tvSaludo = findViewById(R.id.tvSaludo);
+
+btnGuardar.setOnClickListener(v -> {
+    String nombre = etNombre.getText().toString().trim();
+    if (nombre.isEmpty()) {
+        etNombre.setError("Escribe un nombre");      // aviso junto al campo
+        return;
+    }
+    tvSaludo.setText("Hola, " + nombre);
+    Toast.makeText(this, "Guardado", Toast.LENGTH_SHORT).show();
+});
+@@end
+<h3 id="atributos-comunes" data-k="tamaño de vista">Atributos comunes y unidades</h3>
+<div class="ficha">
+<p class="ficha-t">Atributos que llevan todas las vistas</p>
+<dl>
+<dt><code>android:id="@+id/nombre"</code></dt><dd>Identificador único; <code>@+id</code> lo crea. Desde Java: <code>findViewById(R.id.nombre)</code>.</dd>
+<dt><code>android:layout_width</code> / <code>layout_height</code></dt><dd><code>match_parent</code>: tan grande como el padre. <code>wrap_content</code>: lo justo para su contenido. Valor fijo: <code>120dp</code> o <code>@dimen/x</code>.</dd>
+<dt><code>android:layout_margin…</code> / <code>android:padding…</code></dt><dd>Margen: espacio fuera de la vista. Padding: espacio dentro, entre el borde y el contenido.</dd>
+</dl>
+</div>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Unidad</th><th scope="col">Qué es</th><th scope="col">Úsala para</th></tr></thead>
+<tbody>
+<tr><td><code>dp</code></td><td>Píxel independiente de densidad (1 dp = 1 px a 160 dpi)</td><td>Tamaños, márgenes, padding</td></tr>
+<tr><td><code>sp</code></td><td>Como dp, pero respeta el tamaño de letra elegido por el usuario</td><td>Solo <code>textSize</code></td></tr>
+<tr><td><code>pt</code></td><td>1/72 de pulgada física</td><td>Casi nunca</td></tr>
+<tr><td><code>px</code>, <code>mm</code>, <code>in</code></td><td>Píxel real, milímetros, pulgadas</td><td>No recomendadas</td></tr>
+</tbody>
+</table>
+</div>
+<p>Los colores son hexadecimales: <code>#RGB</code>, <code>#ARGB</code>, <code>#RRGGBB</code> o <code>#AARRGGBB</code>, donde A es la transparencia. En un layout, <code>&lt;requestFocus/&gt;</code> elige qué vista recibe el foco al cargar (solo una por fichero) e <code>&lt;include layout="@layout/otro"/&gt;</code> incrusta otro layout.</p>
+<h3 id="recursos-valores" data-k="dimens.xml strings.xml">Recursos: strings, colors, dimens</h3>
+<p>No escribas textos, colores ni medidas a mano en el layout. Defínelos en <code>res/values</code> y refiérete a ellos con <code>@tipo/nombre</code>. Así se pueden traducir (ver <a href="#idiomas">idiomas</a>) y cambiar en un solo sitio.</p>
+@@code xml res/values/valores.xml frag
+<!-- res/values/strings.xml -->
+<resources>
+    <string name="app_name">MiApp</string>
+    <string name="btn_guardar">Guardar</string>
+    <string name="saludo">Hola, %1$s</string>   <!-- con parámetro -->
+</resources>
+
+<!-- res/values/colors.xml -->
+<resources>
+    <color name="primario">#FF6200EE</color>
+    <color name="texto_gris">#808080</color>
+</resources>
+
+<!-- res/values/dimens.xml -->
+<resources>
+    <dimen name="margen">16dp</dimen>
+    <dimen name="texto_titulo">20sp</dimen>
+</resources>
+@@end
+@@code xml res/layout/activity_main.xml frag
+<TextView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/margen"
+    android:text="@string/btn_guardar"
+    android:textColor="@color/primario"
+    android:textSize="@dimen/texto_titulo" />
+@@end
+@@code java MainActivity.java frag
+String saludo = getString(R.string.saludo, "Ana");           // "Hola, Ana"
+int color = ContextCompat.getColor(this, R.color.primario);
+float margen = getResources().getDimension(R.dimen.margen);  // en píxeles reales
+@@end
+<h3 id="linearlayout" data-k="fila columna peso">LinearLayout</h3>
+<p>Coloca los hijos uno tras otro en una sola dirección, según <code>android:orientation="vertical|horizontal"</code>. Con más hijos de los que caben no hay scroll automático: envuélvelo en un <code>ScrollView</code>.</p>
+<div class="ficha">
+<p class="ficha-t">Atributos clave</p>
+<dl>
+<dt><code>android:layout_weight</code></dt><dd>Reparte el espacio sobrante en proporción al peso. Para repartir todo el ancho, pon <code>layout_width="0dp"</code> en los hijos (o <code>layout_height="0dp"</code> si es vertical).</dd>
+<dt><code>android:layout_gravity</code></dt><dd>Dónde se coloca <em>la vista</em> dentro de su padre: <code>center</code>, <code>start</code>, <code>end</code>, <code>top</code>, <code>bottom</code>, <code>center_horizontal</code>…</dd>
+<dt><code>android:gravity</code></dt><dd>Dónde se coloca <em>el contenido</em> (el texto o los hijos) dentro de la vista.</dd>
+</dl>
+</div>
+@@code xml res/layout/activity_main.xml frag
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <EditText
+        android:id="@+id/etNombre"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Nombre" />
+
+    <!-- fila horizontal: dos botones al 50 % -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnCancelar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Cancelar" />
+
+        <Button
+            android:id="@+id/btnGuardar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Guardar" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvSaludo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:layout_marginTop="24dp" />
+</LinearLayout>
+@@end
+<h3 id="relativelayout" data-k="alinear al padre debajo de">RelativeLayout</h3>
+<p>Cada hijo se coloca respecto al padre o a otro hijo por su id. Sin reglas, todos se amontonan arriba a la izquierda. Es útil para pantallas sencillas. Para diseños adaptables usa <a href="#constraintlayout">ConstraintLayout</a>.</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Respecto al padre (true)</th><th scope="col">Respecto a otra vista (@id/otra)</th></tr></thead>
+<tbody>
+<tr><td><code>layout_alignParentTop</code> / <code>Bottom</code> / <code>Start</code> / <code>End</code></td><td><code>layout_below</code> / <code>layout_above</code></td></tr>
+<tr><td><code>layout_centerInParent</code>, <code>layout_centerHorizontal</code>, <code>layout_centerVertical</code></td><td><code>layout_toStartOf</code> / <code>layout_toEndOf</code></td></tr>
+<tr><td></td><td><code>layout_alignTop</code> / <code>Bottom</code> / <code>Start</code> / <code>End</code>, <code>layout_alignBaseline</code></td></tr>
+</tbody>
+</table>
+</div>
+@@code xml res/layout/activity_login.xml frag
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/tvTitulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_centerHorizontal="true"
+        android:text="Login" />
+
+    <EditText
+        android:id="@+id/etUsuario"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/tvTitulo"
+        android:hint="Usuario" />
+
+    <Button
+        android:id="@+id/btnEntrar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/etUsuario"
+        android:layout_alignParentEnd="true"
+        android:text="Entrar" />
+</RelativeLayout>
+@@end
+<h3 id="constraintlayout" data-k="constraint bias guideline ratio centrar">ConstraintLayout</h3>
+<p>Como RelativeLayout, pero plano: sin anidar ViewGroups. Es la mejor opción para pantallas adaptables y la que genera el editor visual de Android Studio. Un layout de otro tipo se puede convertir desde el <em>Component Tree</em>.</p>
+<div class="ficha">
+<p class="ficha-t">Reglas</p>
+<dl>
+<dt>Mínimo dos constraints</dt><dd>Una horizontal y una vertical por vista. Si faltan, la vista salta arriba a la izquierda al ejecutar.</dd>
+<dt><code>layout_constraintX_toYOf</code></dt><dd>Une el lado X de esta vista al lado Y de <code>parent</code> o de otra vista: <code>Start_toEndOf</code>, <code>Top_toBottomOf</code>…</dd>
+<dt>Centrar</dt><dd>Constraint a los dos lados opuestos. <code>layout_constraintHorizontal_bias</code> (de 0 a 1, por defecto 0.5) la desplaza.</dd>
+<dt>Ratio</dt><dd>Una dimensión a <code>0dp</code> + <code>app:layout_constraintDimensionRatio="16:9"</code>.</dd>
+<dt>Línea base</dt><dd><code>layout_constraintBaseline_toBaselineOf</code> alinea los textos de dos vistas.</dd>
+<dt><code>Guideline</code></dt><dd>Línea guía invisible (en dp o en %) a la que anclar vistas.</dd>
+<dt><code>0dp</code> (match constraint)</dt><dd>Ocupa todo el espacio entre sus constraints. <code>match_parent</code> no se usa dentro de ConstraintLayout.</dd>
+</dl>
+</div>
+@@code xml res/layout/activity_main.xml frag
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- guía vertical al 30 % del ancho -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guia"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.3" />
+
+    <!-- imagen 16:9 a todo el ancho, pegada arriba -->
+    <ImageView
+        android:id="@+id/imagen"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintDimensionRatio="16:9"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/tvEtiqueta"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Nombre:"
+        app:layout_constraintEnd_toStartOf="@id/guia"
+        app:layout_constraintBaseline_toBaselineOf="@id/etNombre" />
+
+    <EditText
+        android:id="@+id/etNombre"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@id/imagen"
+        app:layout_constraintStart_toStartOf="@id/guia"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- botón centrado en horizontal; en vertical, desplazado hacia arriba con bias -->
+    <Button
+        android:id="@+id/btnEnviar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Enviar"
+        app:layout_constraintTop_toBottomOf="@id/etNombre"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_bias="0.2" />
+</androidx.constraintlayout.widget.ConstraintLayout>
+@@end
+@@nota go | En el editor | Usa los botones <em>Align</em>, <em>Baseline</em> y <em>Guidelines</em> para crear constraints. <em>Clear Constraints</em> borra las de la vista seleccionada. El tamaño de pantalla del preview se elige en la barra superior del editor.
+</section>

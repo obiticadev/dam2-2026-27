@@ -1,0 +1,227 @@
+<section class="block" style="--h:#c2410c">
+<h2 id="listas"><span class="num">3</span>Listas y adaptadores</h2>
+<p>Un <code>ListView</code> o un <code>GridView</code> no guarda datos. Le pides a un <em>Adapter</em> que convierta cada dato en una fila. El adapter es el puente entre el array, la lista o la base de datos y la vista.</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Adapter</th><th scope="col">Cuándo</th></tr></thead>
+<tbody>
+<tr><td><code>ArrayAdapter&lt;T&gt;</code></td><td>Array o <code>List</code>. Muestra <code>toString()</code> de cada objeto en un layout de una línea</td></tr>
+<tr><td><code>ArrayAdapter</code> con <code>getView()</code> propio</td><td>Filas con varios datos, imágenes o estilos según el dato</td></tr>
+<tr><td><code>BaseAdapter</code></td><td>Control total: tú implementas <code>getCount</code>, <code>getItem</code>, <code>getItemId</code> y <code>getView</code></td></tr>
+<tr><td><code>CursorAdapter</code> / <code>SimpleCursorAdapter</code></td><td>Resultados de una consulta SQLite (<code>Cursor</code>)</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="listview-arrayadapter" data-k="setOnItemClickListener click en un elemento lista vertical">ListView con ArrayAdapter</h3>
+<p>Código de clase (proyecto <em>Posiciones</em>). <code>android.R.layout.simple_list_item_1</code> es un layout de fila que ya trae Android, con un solo <code>TextView</code>:</p>
+@@code java MainActivity.java frag
+ListView listView = findViewById(R.id.milista);
+String[] elementos = {"Soy el elemento uno", "Soy el elemento dos", "Soy el elemento tres"};
+ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, elementos);
+listView.setAdapter(adapter);
+@@end
+<p>Para reaccionar al pulsar una fila (ejemplo de referencia):</p>
+@@code java MainActivity.java frag
+listView.setOnItemClickListener((parent, view, position, id) -> {
+    String elegido = (String) parent.getItemAtPosition(position);   // o elementos[position]
+    Toast.makeText(this, "Has pulsado: " + elegido, Toast.LENGTH_SHORT).show();
+});
+@@end
+@@code xml res/layout/activity_main.xml frag
+<ListView
+    android:id="@+id/milista"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:divider="#CCCCCC"
+    android:dividerHeight="1dp"
+    android:listSelector="#3300BCD4" />
+@@end
+<p>El XML anterior es un ejemplo de referencia. <code>divider</code> y <code>dividerHeight</code> controlan la línea entre filas, y <code>listSelector</code> el color de la fila pulsada. El scroll aparece solo cuando hay más filas de las que caben. Los apuntes citan <code>ListActivity</code>, hoy obsoleta. Usa una <code>AppCompatActivity</code> con un <code>ListView</code> en su layout.</p>
+<h3 id="gridview" data-k="rejilla columnas celdas">GridView</h3>
+<p>Igual que ListView, pero en rejilla. Código de clase (proyecto <em>Posiciones</em>, <code>MainActivity2</code>):</p>
+@@code xml res/layout/activity_main2.xml frag
+<GridView
+    android:id="@+id/miGridView"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:numColumns="2"
+    android:horizontalSpacing="15dp"
+    android:verticalSpacing="15dp"
+    android:padding="16dp"
+    android:stretchMode="columnWidth" />
+@@end
+@@code java MainActivity2.java frag
+GridView gridView = findViewById(R.id.miGridView);
+String[] valores = {"Dato 1", "Dato 2", "Dato 3", "Dato 4"};
+ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, valores);
+gridView.setAdapter(adapter);
+@@end
+<div class="ficha">
+<p class="ficha-t">Atributos de GridView</p>
+<dl>
+<dt><code>numColumns</code></dt><dd>Número de columnas; las filas salen solas. <code>auto_fit</code> mete tantas como quepan (junto a <code>columnWidth</code>).</dd>
+<dt><code>horizontalSpacing</code> / <code>verticalSpacing</code></dt><dd>Separación entre columnas y entre filas.</dd>
+<dt><code>columnWidth</code> + <code>stretchMode</code></dt><dd>Ancho de columna y cómo se reparte el sobrante (<code>columnWidth</code>, <code>spacingWidth</code>, <code>none</code>).</dd>
+</dl>
+</div>
+@@nota key | Alto de las celdas | Los apuntes mencionan <code>rowHeight</code>, pero <code>GridView</code> no tiene ese atributo. La altura de cada celda la da la vista que devuelve el adapter (ver <a href="#adapter-gridview-imagenes">GridView de imágenes</a>).
+<h3 id="adapter-propio" data-k="adaptador personalizado getView ViewHolder LayoutInflater fila con imagen y texto">Adapter propio: filas con imagen y texto</h3>
+<p>Para filas con varios datos, crea un layout de fila y extiende <code>ArrayAdapter&lt;TuClase&gt;</code>. El <code>ListView</code> llama a <code>getView()</code> por cada fila visible y te pasa en <code>convertView</code> una fila vieja para reutilizarla. El <em>ViewHolder</em> evita repetir <code>findViewById</code>. Ejemplo de referencia del ejercicio de la tienda (con stock: texto gris y círculo rojo; sin stock: texto negro y círculo verde):</p>
+@@code java Producto.java frag
+public class Producto {
+    private final String nombre;
+    private final boolean enStock;
+
+    public Producto(String nombre, boolean enStock) {
+        this.nombre = nombre;
+        this.enStock = enStock;
+    }
+
+    public String getNombre() { return nombre; }
+    public boolean isEnStock() { return enStock; }
+}
+@@end
+@@code xml res/layout/item_producto.xml frag
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="12dp">
+
+    <ImageView
+        android:id="@+id/ivEstado"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:layout_marginEnd="12dp" />
+
+    <TextView
+        android:id="@+id/tvNombre"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textSize="16sp" />
+</LinearLayout>
+@@end
+@@code xml res/drawable/circulo_rojo.xml frag
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="#E53935" />
+    <size android:width="16dp" android:height="16dp" />
+</shape>
+@@end
+<p>Crea <code>circulo_verde.xml</code> igual, con <code>#43A047</code>.</p>
+@@code java ProductoAdapter.java frag
+public class ProductoAdapter extends ArrayAdapter<Producto> {
+
+    public ProductoAdapter(Context context, List<Producto> productos) {
+        super(context, 0, productos);               // 0: el layout lo inflamos nosotros
+    }
+
+    @NonNull
+    @Override
+    public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
+        ViewHolder h;
+        if (convertView == null) {                  // no hay fila para reciclar: se infla
+            convertView = LayoutInflater.from(getContext())
+                    .inflate(R.layout.item_producto, parent, false);
+            h = new ViewHolder();
+            h.ivEstado = convertView.findViewById(R.id.ivEstado);
+            h.tvNombre = convertView.findViewById(R.id.tvNombre);
+            convertView.setTag(h);
+        } else {
+            h = (ViewHolder) convertView.getTag();
+        }
+
+        Producto p = getItem(position);
+        h.tvNombre.setText(p.getNombre());
+        if (p.isEnStock()) {
+            h.tvNombre.setTextColor(Color.GRAY);
+            h.ivEstado.setImageResource(R.drawable.circulo_rojo);
+        } else {
+            h.tvNombre.setTextColor(Color.BLACK);
+            h.ivEstado.setImageResource(R.drawable.circulo_verde);
+        }
+        return convertView;
+    }
+
+    private static class ViewHolder {
+        ImageView ivEstado;
+        TextView tvNombre;
+    }
+}
+@@end
+@@code java MainActivity.java frag
+String[] nombres = {"Lavadora", "Nevera", "Horno", "Microondas", "Lavavajillas"};
+List<Producto> productos = new ArrayList<>();
+for (int i = 0; i < nombres.length; i++) {
+    // posición impar contando desde 1 (1.ª, 3.ª…) = índice par: con stock
+    productos.add(new Producto(nombres[i], i % 2 == 0));
+}
+ListView lv = findViewById(R.id.lvProductos);
+lv.setAdapter(new ProductoAdapter(this, productos));
+@@end
+@@nota err | Cada condición necesita su rama | En <code>getView()</code>, si cambias un color o una imagen en un caso, pon también el valor del otro caso. Las filas se reciclan y, si no, heredan el estilo de otra fila.
+<h4 id="adapter-gridview-imagenes" data-k="banderas imagen en cada celda BaseAdapter">GridView de imágenes con BaseAdapter</h4>
+<p>Ejemplo de referencia para el ejercicio de las banderas: una imagen centrada por celda y un <code>Toast</code> con el país al pulsar.</p>
+@@code java BanderaAdapter.java frag
+public class BanderaAdapter extends BaseAdapter {
+    private final Context context;
+    private final int[] banderas;                    // ids de R.drawable
+
+    public BanderaAdapter(Context context, int[] banderas) {
+        this.context = context;
+        this.banderas = banderas;
+    }
+
+    @Override public int getCount() { return banderas.length; }
+    @Override public Object getItem(int position) { return banderas[position]; }
+    @Override public long getItemId(int position) { return position; }
+
+    @Override
+    public View getView(int position, View convertView, ViewGroup parent) {
+        ImageView iv = (ImageView) convertView;
+        if (iv == null) {
+            float d = context.getResources().getDisplayMetrics().density;   // dp → px
+            iv = new ImageView(context);
+            iv.setLayoutParams(new GridView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (int) (80 * d)));
+            iv.setScaleType(ImageView.ScaleType.FIT_CENTER);              // centrada sin deformar
+            int pad = (int) (4 * d);
+            iv.setPadding(pad, pad, pad, pad);                             // padding de 4dp
+        }
+        iv.setImageResource(banderas[position]);
+        return iv;
+    }
+}
+@@end
+@@code java MainActivity.java frag
+int[] banderas = {R.drawable.espana, R.drawable.francia, R.drawable.italia, R.drawable.portugal};
+String[] paises = {"España", "Francia", "Italia", "Portugal"};
+
+GridView gv = findViewById(R.id.gvBanderas);       // en XML: horizontalSpacing y verticalSpacing = 2dp
+gv.setAdapter(new BanderaAdapter(this, banderas));
+gv.setOnItemClickListener((parent, view, position, id) ->
+        Toast.makeText(this, paises[position], Toast.LENGTH_SHORT).show());
+@@end
+<h3 id="actualizar-lista" data-k="la lista no se actualiza notifyDataSetChanged añadir borrar elementos lista vacia setEmptyView">Añadir, borrar y refrescar elementos</h3>
+<p>Si cambias los datos, el adapter tiene que avisar a la lista. Ejemplo de referencia:</p>
+@@code java MainActivity.java frag
+List<String> datos = new ArrayList<>(Arrays.asList("Uno", "Dos"));
+ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, datos);
+listView.setAdapter(adapter);
+
+datos.add("Tres");                 // cambias la lista…
+adapter.notifyDataSetChanged();    // …y avisas
+
+adapter.remove("Uno");             // add/remove/clear/addAll del adapter ya avisan solos
+adapter.clear();
+adapter.addAll(nuevaLista);        // reemplazar todo el contenido
+
+listView.setEmptyView(findViewById(R.id.tvVacio));   // TextView "No hay elementos" si la lista está vacía
+@@end
+@@nota err | UnsupportedOperationException al añadir | Si creaste el adapter con un <code>String[]</code>, no puedes hacer <code>add()</code> ni <code>remove()</code>: el array tiene tamaño fijo. Usa un <code>ArrayList</code>. Tampoco sirve hacer <code>datos = otraLista</code>: el adapter sigue apuntando a la lista vieja. Usa <code>clear()</code> + <code>addAll()</code>.
+</section>

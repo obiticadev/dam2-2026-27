@@ -1,0 +1,269 @@
+<section class="block" style="--h:#15803d">
+<h2 id="crud"><span class="num">5</span>CRUD de todas las formas</h2>
+<p>Recetas para escribir y leer con objetos. Todas usan la <code>SessionFactory fabrica</code> y las entidades <code>Profesor</code> y <code>CorreoElectronico</code> de los ejercicios (1:N con <code>cascade = ALL</code>). Las consultas por condiciones están en <a href="#hql">HQL</a>.</p>
+<h3 id="crear-simple" data-k="escribir en la base de datos persist insertar guardar alta nuevo registro save insert crear objeto">Crear: guardar un objeto nuevo con <code>persist</code></h3>
+@@code java Main.java frag
+Profesor profesor = new Profesor(101, "Juan", "Perez", "García");   // Transient
+
+try (Session session = fabrica.openSession()) {
+    Transaction tx = session.beginTransaction();
+    try {
+        session.persist(profesor);     // Persistent: INSERT programado
+        tx.commit();                   // aquí se ejecuta el INSERT
+    } catch (RuntimeException e) {
+        if (tx.isActive()) tx.rollback();
+        throw e;
+    }
+}
+@@end
+<p>Con <code>inTransaction</code> queda en una línea: <code>fabrica.inTransaction(s -&gt; s.persist(profesor));</code>. En los apuntes se usa <code>session.save(profesor)</code> (Hibernate 5).</p>
+@@nota err | persist con un id que ya existe | Si la fila ya está en la tabla, el <code>commit</code> falla por clave primaria duplicada (<a href="#err-constraint">ConstraintViolationException</a>). Si en la misma sesión ya hay otro objeto con ese id, falla en el propio <code>persist</code> (<a href="#err-nonunique-object">NonUniqueObjectException</a>). Para «insertar o actualizar», usa <a href="#guardar-o-actualizar">merge</a>.
+<h3 id="crear-con-hijos" data-k="dar de alta un profesor con sus correos alta padre con hijos en cascada profesor dos correos agregarCorreo ejercicio 1 crear">Crear un padre con sus hijos (cascada)</h3>
+<p>Solución del ejercicio 1: se rellenan los dos lados y basta con un <code>persist</code> del padre, porque <code>CascadeType.ALL</code> incluye <code>PERSIST</code>.</p>
+@@code java Ejercicio1Crud.java frag
+private static void crearProfesor(SessionFactory fabrica) {
+    try (Session sesion = fabrica.openSession()) {
+        Transaction tx = sesion.beginTransaction();
+        try {
+            Profesor elena = new Profesor(5, "Elena", "Soto", "Gil");
+            elena.agregarCorreo(105, "elena.soto@centro.example");
+            elena.agregarCorreo(106, "elena.tutoria@centro.example");
+            sesion.persist(elena);  // CascadeType.ALL incluye PERSIST.
+            tx.commit();
+        } catch (RuntimeException e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            throw e;
+        }
+    }
+}
+@@end
+<p><code>agregarCorreo</code> crea el correo con <code>this</code> como profesor y lo añade al <code>Set</code> → <a href="#metodos-ayudantes">métodos ayudantes</a>.</p>
+<h3 id="crear-muchos-a-muchos" data-k="asignar modulo existente a profesor nuevo relacion n:m insertar tabla intermedia">Crear en muchos a muchos con objetos que ya existen</h3>
+<p>Ejemplo de referencia (no viene de clase). El módulo existente se carga con <code>find</code>, porque si lo creas con <code>new</code> y el mismo id, la cascada intentará insertarlo otra vez. El módulo nuevo se inserta por la cascada <code>PERSIST</code>. Cada pareja añadida genera una fila en <code>ProfesorModulo</code>.</p>
+@@code java Main.java ref
+fabrica.inTransaction(sesion -> {
+    Modulo existente = sesion.find(Modulo.class, 1);           // ya está en la tabla
+    Modulo nuevo = new Modulo(4, "Acceso a Datos");            // todavía no existe
+
+    Profesor p = new Profesor(13, "Laura", "Gil", "Ramos");
+    p.addModulo(existente);         // añade en los dos lados
+    p.addModulo(nuevo);
+    sesion.persist(p);              // INSERT Profesor, INSERT Modulo 4, 2 × INSERT ProfesorModulo
+});
+@@end
+<p>Para relacionar dos objetos que ya existen, cárgalos y añádelos en el lado propietario: el <code>commit</code> inserta la fila de la tabla intermedia sin <code>persist</code>, por <em>dirty checking</em>.</p>
+@@code java Main.java ref
+fabrica.inTransaction(sesion -> {
+    Profesor p = sesion.find(Profesor.class, 11);
+    Modulo m = sesion.find(Modulo.class, 3);
+    p.addModulo(m);                 // INSERT INTO ProfesorModulo (IdProfesor, IdModulo) VALUES (11, 3)
+});
+@@end
+<h3 id="crear-sin-cascade" data-k="sin cascade guardar primero el padre luego los hijos orden de insercion anadir hijo a padre existente nuevo correo">Crear sin cascada o añadir un hijo a un padre existente</h3>
+<p>Sin <code>cascade</code>, cada objeto necesita su <code>persist</code>, y el padre va antes que los hijos que apuntan a él. Ejemplo de referencia (no viene de clase): añadir un correo a un profesor que ya existe.</p>
+@@code java Main.java ref
+fabrica.inTransaction(sesion -> {
+    Profesor luis = sesion.find(Profesor.class, 2);                  // padre existente
+    CorreoElectronico c = new CorreoElectronico(107, "luis.tutoria@centro.example", luis);
+    luis.getCorreosElectronicos().add(c);                            // coherencia en memoria
+    sesion.persist(c);                                               // INSERT del hijo
+});
+@@end
+@@nota err | Guardo el hijo y su padre es nuevo | Si haces <code>persist(hijo)</code> y el padre es nuevo y no se guarda en cascada, el <code>commit</code> falla con <a href="#err-transient">TransientPropertyValueException</a>. Guarda antes el padre.
+<h3 id="guardar-o-actualizar" data-k="merge save or update insertar o actualizar segun exista saveOrUpdate devuelve copia gestionada">Guardar o actualizar: merge</h3>
+<p><code>merge(obj)</code> decide si hace <code>INSERT</code> o <code>UPDATE</code>:</p>
+<ol>
+<li>Si el id es <code>null</code> (o 0 con un id generado), lo trata como nuevo: <code>INSERT</code>.</li>
+<li>Si tiene id, lo busca en la caché de la sesión y, si no está, hace un <code>SELECT</code>.</li>
+<li>Si la fila no existe, programa un <code>INSERT</code>. Si existe, copia los valores del objeto sobre la instancia gestionada y programa un <code>UPDATE</code> (solo si algún valor cambió).</li>
+<li><strong>Devuelve la instancia gestionada.</strong> El objeto que pasaste sigue sin gestionar.</li>
+</ol>
+@@code java Main.java frag
+// El ID 1005 NO existe todavía en la tabla Profesor
+Profesor pNuevo = new Profesor(1005, "Carlos", "Ruiz", "Sanz");
+Profesor p1 = session.merge(pNuevo);       // SELECT (no está) → INSERT
+
+// El ID 1001 SÍ existe en la tabla Profesor
+Profesor pEditado = new Profesor(1001, "Lluis", "Gomis", "Actualizado");
+Profesor p2 = session.merge(pEditado);     // SELECT (está) → copia los datos → UPDATE
+tx.commit();
+@@end
+@@nota err | La trampa de merge | Los cambios posteriores hay que hacerlos sobre <strong>lo que devuelve</strong> <code>merge</code>: <code>p = session.merge(p);</code>. Si sigues modificando el objeto original después del <code>merge</code>, esos cambios no se guardan porque no está gestionado.
+<h3 id="leer-por-id" data-k="buscar por clave primaria recuperar un objeto get find consultar uno devuelve null si no existe leer">Leer uno por su id</h3>
+@@code java Ejercicio1Crud.java frag
+private static void mostrarProfesor(SessionFactory fabrica) {
+    try (Session sesion = fabrica.openSession()) {
+        Transaction tx = sesion.beginTransaction();
+        try {
+            Profesor elena = sesion.find(Profesor.class, 5);
+            System.out.println("Alta: " + elena.nombreCompleto());
+            for (CorreoElectronico correo : elena.getCorreosElectronicos()) {
+                System.out.println(correo.getIdCorreo() + " | " + correo.getDireccionCorreo());
+            }
+            tx.commit();
+        } catch (RuntimeException e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            throw e;
+        }
+    }
+}
+@@end
+<p><code>find</code> devuelve <code>null</code> si no existe la fila, así que comprueba el resultado antes de usarlo:</p>
+@@code java Main.java frag
+Profesor p = sesion.find(Profesor.class, id);
+if (p == null) {
+    System.out.println("No existe el profesor " + id);
+    return;
+}
+@@end
+<p>Con <code>fromTransaction</code>, que devuelve el objeto ya despegado (léelo, no lo modifiques):</p>
+@@code java Main.java frag
+Profesor p = fabrica.fromTransaction(s -> s.find(Profesor.class, 5));
+@@end
+<h3 id="leer-todos" data-k="leer de la base de datos todos los registros listado completo listar mostrar todos">Leer todos</h3>
+@@code java Main.java frag
+List<Profesor> profesores = fabrica.fromTransaction(sesion ->
+        sesion.createQuery("select p from Profesor p order by p.id", Profesor.class)
+              .getResultList());
+for (Profesor p : profesores) {
+    System.out.println(p.getId() + " | " + p.nombreCompleto());
+}
+@@end
+<p>Con filtros, parámetros, orden, recuentos o <em>joins</em> → <a href="#hql">HQL</a>.</p>
+<h3 id="leer-coleccion" data-k="mostrar los datos de un objeto relacionado mostrar los correos de un profesor recorrer hijos de un padre coleccion relacionada correos de un profesor modulos de un profesor join fetch">Leer los hijos de un padre</h3>
+<p>Recorre la colección <strong>dentro de la sesión</strong>, como en <code>mostrarProfesor</code>, porque es <code>LAZY</code>. Si necesitas el padre con sus hijos fuera de la sesión, cárgalos juntos con <code>join fetch</code> (ejemplo de referencia, no viene de clase):</p>
+@@code java Main.java ref
+Profesor p = fabrica.fromTransaction(s ->
+        s.createQuery("select p from Profesor p left join fetch p.correosElectronicos where p.id = :id",
+                      Profesor.class)
+         .setParameter("id", 5)
+         .getSingleResult());
+p.getCorreosElectronicos().forEach(c -> System.out.println(c.getDireccionCorreo()));  // ya cargados
+@@end
+<p>La consulta al revés, los correos de un profesor, también vale: <code>select c from CorreoElectronico c where c.profesor.id = :id</code>.</p>
+<h3 id="actualizar-gestionado" data-k="modificar actualizar campo nombre setter update cambiar un dato registro existente">Actualizar: cargar, cambiar y confirmar</h3>
+<p>Método del apartado «Actualizar» del libro 4A. Se carga el objeto, se cambia con su setter y el <code>commit</code> lanza el <code>UPDATE</code> → <a href="#dirty-checking">dirty checking</a>.</p>
+@@code java Main.java frag
+public static void actualizarNombre(SessionFactory sessionFactory, int id, String nuevoNombre) {
+    try (Session session = sessionFactory.openSession()) {
+        Transaction tx = session.beginTransaction();
+        try {
+            Profesor profesor = session.find(Profesor.class, id);
+            if (profesor == null) {
+                throw new IllegalArgumentException("No existe un profesor con ID " + id);
+            }
+            profesor.setNombre(nuevoNombre);
+            tx.commit();
+        } catch (RuntimeException e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            throw e;
+        }
+    }
+}
+@@end
+<h3 id="actualizar-fuera-sesion" data-k="objeto detached modificado despues de cerrar la sesion guardar cambios en otra sesion merge ejercicio 2 modificar objeto fuera de la sesion">Actualizar un objeto que viene de otra sesión</h3>
+<p>Si el objeto se leyó en una sesión ya cerrada, está <em>detached</em> y sus setters no se guardan solos. Hay que llevarlo a una sesión nueva con <code>merge</code>, como en el ejercicio 2 (completo en <a href="#ej2-merge">Ejercicio 2</a>):</p>
+@@code java Ejercicio2Merge.java frag
+CorreoElectronico correo = fabrica.fromTransaction(s -> s.find(CorreoElectronico.class, 103));
+correo.setDireccionCorreo("luis.martin@centro.example");      // solo cambia el objeto Java
+fabrica.inTransaction(s -> s.merge(correo));                  // UPDATE en esta segunda sesión
+@@end
+<h3 id="actualizar-masivo" data-k="actualizar varios registros actualizar muchas filas a la vez">Actualizar muchas filas a la vez</h3>
+<p>Para cambiar todas las filas que cumplen una condición sin cargarlas, usa una sentencia HQL <code>update … set … where …</code> con <code>executeUpdate()</code> → <a href="#hql-update">UPDATE en HQL</a>.</p>
+<h3 id="borrar-por-id" data-k="dar de baja eliminar borrar un registro delete remove por clave primaria baja">Borrar uno por su id</h3>
+<p><code>remove</code> necesita el objeto gestionado: primero <code>find</code>, después <code>remove</code>. Con la cascada, los hijos también se borran (ejercicio 1):</p>
+@@code java Ejercicio1Crud.java frag
+private static void eliminarProfesor(SessionFactory fabrica) {
+    try (Session sesion = fabrica.openSession()) {
+        Transaction tx = sesion.beginTransaction();
+        try {
+            Profesor elena = sesion.find(Profesor.class, 5);
+            sesion.remove(elena);  // La baja también se propaga a los dos correos.
+            tx.commit();
+        } catch (RuntimeException e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            throw e;
+        }
+    }
+}
+@@end
+<p>Si el id puede no existir, comprueba el <code>null</code>: <code>remove(null)</code> lanza <code>IllegalArgumentException</code>.</p>
+@@code java Main.java frag
+fabrica.inTransaction(s -> {
+    Profesor p = s.find(Profesor.class, id);
+    if (p != null) s.remove(p);
+    else System.out.println("No existe el profesor " + id);
+});
+@@end
+@@nota err | Borrar un objeto que viene de otra sesión | <code>remove(detached)</code> lanza <code>IllegalArgumentException</code> («Removing a detached instance»). Vuelve a cargarlo con <code>find</code> en la sesión actual, o haz <code>s.remove(s.merge(obj))</code>.
+<h3 id="borrar-hijo" data-k="quitar un correo de un profesor eliminar hijo orphanremoval borrar elemento de la coleccion">Borrar un hijo de la colección</h3>
+<p>Ejemplo de referencia (no viene de clase). Con <code>orphanRemoval = true</code> basta con quitarlo de la colección:</p>
+@@code java Main.java ref
+fabrica.inTransaction(s -> {
+    Profesor ana = s.find(Profesor.class, 1);
+    ana.getCorreosElectronicos().removeIf(c -> c.getIdCorreo() == 102);   // DELETE del correo 102
+});
+@@end
+<p>Sin <code>orphanRemoval</code>, bórralo con <code>remove</code> y quítalo también de la colección del padre. Si sigue en una colección con cascada, Hibernate puede volver a guardarlo y el <code>DELETE</code> no se hace:</p>
+@@code java Main.java ref
+fabrica.inTransaction(s -> {
+    CorreoElectronico c = s.find(CorreoElectronico.class, 102);
+    c.getProfesor().getCorreosElectronicos().remove(c);
+    s.remove(c);
+});
+@@end
+<p>En N:M, «quitar» significa borrar la fila de la tabla intermedia, no el módulo: <code>p.removeModulo(m)</code> dentro de una transacción.</p>
+<h3 id="borrar-padre-hijos" data-k="borrar profesor y sus correos borrar padre con hijos sin cascade violacion clave ajena foreign key borrar primero hijos">Borrar un padre que tiene hijos</h3>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Mapeo</th><th scope="col">Qué pasa con <code>remove(padre)</code></th><th scope="col">Qué hacer</th></tr></thead>
+<tbody>
+<tr><td><code>cascade = ALL</code> o <code>REMOVE</code></td><td>Borra los hijos y luego el padre.</td><td>Nada más (ejercicio 1).</td></tr>
+<tr><td>Sin cascada de borrado</td><td>Falla por la FK: los hijos siguen apuntando al padre.</td><td>Borra antes los hijos (HQL <code>delete</code>) o desvincúlalos.</td></tr>
+<tr><td>N:M, borrando el lado propietario (Profesor)</td><td>Borra sus filas de <code>ProfesorModulo</code>. Con <code>ALL</code>, borra también los módulos.</td><td>Usa <code>PERSIST, MERGE</code> en N:M.</td></tr>
+<tr><td>N:M, borrando el lado inverso (Modulo)</td><td>Falla por la FK de <code>ProfesorModulo</code>.</td><td>Quita antes el módulo de cada profesor.</td></tr>
+</tbody>
+</table>
+</div>
+@@code java Main.java ref
+// Sin cascada: primero los hijos, después el padre
+fabrica.inTransaction(s -> {
+    s.createMutationQuery("delete from CorreoElectronico c where c.profesor.id = :id")
+     .setParameter("id", 5)
+     .executeUpdate();
+    s.remove(s.find(Profesor.class, 5));
+});
+
+// Borrar un módulo (lado inverso de N:M)
+fabrica.inTransaction(s -> {
+    Modulo m = s.find(Modulo.class, 3);
+    for (Profesor p : new ArrayList<>(m.getProfesores())) {
+        p.removeModulo(m);
+    }
+    s.remove(m);
+});
+@@end
+<h3 id="comprobar-resultado" data-k="numero de registros comprobar que se ha borrado cuantas filas tiene la tabla total verificar resultado contar filas count comprobar baja releer en otra sesion">Comprobar el resultado</h3>
+<p>Relee en una <strong>sesión nueva</strong>: en la misma sesión, la caché devuelve el objeto de memoria. Solución del ejercicio 1:</p>
+@@code java Ejercicio1Crud.java frag
+boolean bajaProfesor = sesion.find(Profesor.class, 5) == null;
+boolean bajaCorreo105 = sesion.find(CorreoElectronico.class, 105) == null;
+boolean bajaCorreo106 = sesion.find(CorreoElectronico.class, 106) == null;
+System.out.printf("Baja comprobada: profesor 5 = %b, correo 105 = %b, correo 106 = %b%n",
+        bajaProfesor, bajaCorreo105, bajaCorreo106);
+@@end
+<p>Contar las filas (ejercicio 2). <code>count</code> devuelve <code>Long</code>:</p>
+@@code java Ejercicio2Merge.java frag
+long total = sesion3.createQuery("select count(c) from CorreoElectronico c", Long.class)
+        .getSingleResult();
+System.out.println("Total de correos: " + total);
+@@end
+</section>

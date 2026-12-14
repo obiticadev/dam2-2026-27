@@ -1,0 +1,210 @@
+<section class="block" style="--h:#b45309">
+<h2 id="permisos-sensores"><span class="num">7</span>Permisos, sensores y multimedia</h2>
+<h3 id="permisos-tipos" data-k="privacidad">Tipos de permisos</h3>
+<p>Los permisos protegen <em>datos restringidos</em> (contactos, ubicación) y <em>acciones restringidas</em> (grabar audio, llamar). Siguen tres principios: control (el usuario decide qué comparte), transparencia (sabe para qué se usa) y minimización (pide solo lo que necesita la tarea).</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Cómo se concede</th><th scope="col">Ejemplos</th></tr></thead>
+<tbody>
+<tr><td>En la instalación (normales)</td><td>Basta con declararlo en el manifest</td><td><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>VIBRATE</code></td></tr>
+<tr><td>En tiempo de ejecución (peligrosos)</td><td>Manifest + pedirlo con un diálogo del sistema</td><td><code>CAMERA</code>, <code>RECORD_AUDIO</code>, <code>ACCESS_FINE_LOCATION</code>, <code>READ_CONTACTS</code>, <code>CALL_PHONE</code>, <code>POST_NOTIFICATIONS</code> (API 33+)</td></tr>
+<tr><td>De firma</td><td>Solo si la app está firmada con el mismo certificado que la que define el permiso</td><td>Permisos entre apps de un mismo fabricante</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="permisos-ejecucion" data-k="RequestPermission shouldShowRequestPermissionRationale uses-feature solicitar permiso">Pedir un permiso en tiempo de ejecución</h3>
+<p>1) Declararlo en el manifest. 2) Antes de usarlo, comprobar si ya está concedido. 3) Si no, pedirlo y actuar según la respuesta. Ejemplo de referencia con la cámara:</p>
+@@code xml AndroidManifest.xml frag
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- hardware opcional: la app se puede instalar en móviles sin cámara -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <application ...>
+</manifest>
+@@end
+@@code java MainActivity.java frag
+// import android.Manifest;   ← el de Android, no el de tu paquete
+
+private final ActivityResultLauncher<String> pedirPermiso =
+        registerForActivityResult(new ActivityResultContracts.RequestPermission(), concedido -> {
+            if (concedido) {
+                abrirCamara();
+            } else {
+                Toast.makeText(this, "Sin permiso no puedo usar la cámara", Toast.LENGTH_LONG).show();
+            }
+        });
+
+private void usarCamara() {
+    if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+            == PackageManager.PERMISSION_GRANTED) {
+        abrirCamara();                                         // ya lo tenía
+    } else if (shouldShowRequestPermissionRationale(Manifest.permission.CAMERA)) {
+        new AlertDialog.Builder(this)                          // lo rechazó antes: explica por qué
+                .setMessage("La cámara se usa para la foto de perfil")
+                .setPositiveButton("Entendido", (d, w) -> pedirPermiso.launch(Manifest.permission.CAMERA))
+                .show();
+    } else {
+        pedirPermiso.launch(Manifest.permission.CAMERA);       // diálogo del sistema
+    }
+}
+@@end
+<p>Para varios a la vez, usa <code>ActivityResultContracts.RequestMultiplePermissions()</code>. Lanzas un <code>String[]</code> y recibes un <code>Map&lt;String, Boolean&gt;</code>. Guía oficial: <em>developer.android.com/training/permissions/requesting</em>.</p>
+@@nota err | Si el usuario lo deniega dos veces | Android ya no vuelve a mostrar el diálogo: <code>launch()</code> no pregunta y el callback recibe <code>false</code> al momento. Explícalo y ofrece abrir los ajustes de la app (<code>Settings.ACTION_APPLICATION_DETAILS_SETTINGS</code>). La app no debe cerrarse: debe seguir funcionando sin esa parte.
+<h3 id="sensores" data-k="SensorManager onSensorChanged registerListener unregisterListener giroscopio luz proximidad">Sensores</h3>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Miden</th><th scope="col">Constantes <code>Sensor.TYPE_…</code></th></tr></thead>
+<tbody>
+<tr><td>Movimiento</td><td>Aceleración y rotación en 3 ejes</td><td><code>ACCELEROMETER</code>, <code>GRAVITY</code>, <code>GYROSCOPE</code>, <code>ROTATION_VECTOR</code></td></tr>
+<tr><td>Ambientales</td><td>Temperatura, presión, luz, humedad</td><td><code>AMBIENT_TEMPERATURE</code>, <code>PRESSURE</code>, <code>LIGHT</code> (lux), <code>RELATIVE_HUMIDITY</code></td></tr>
+<tr><td>Posición</td><td>Orientación y campo magnético</td><td><code>MAGNETIC_FIELD</code>, <code>PROXIMITY</code> (cm)</td></tr>
+</tbody>
+</table>
+</div>
+<div class="ficha">
+<p class="ficha-t">Clases</p>
+<dl>
+<dt><code>SensorManager</code></dt><dd>Da acceso a los sensores: <code>getDefaultSensor(tipo)</code>, <code>getSensorList(Sensor.TYPE_ALL)</code>.</dd>
+<dt><code>Sensor</code></dt><dd>Un sensor concreto y sus capacidades (nombre, rango, consumo).</dd>
+<dt><code>SensorEvent</code></dt><dd>Lectura en bruto: <code>event.values[]</code> (x, y, z…).</dd>
+<dt><code>SensorEventListener</code></dt><dd><code>onSensorChanged()</code> (nuevo valor) y <code>onAccuracyChanged()</code> (cambia la precisión).</dd>
+</dl>
+</div>
+<p>Ejemplo de referencia: muestra el acelerómetro y solo escucha mientras la pantalla está visible.</p>
+@@code java MainActivity.java frag
+public class MainActivity extends AppCompatActivity implements SensorEventListener {
+
+    private SensorManager sensorManager;
+    private Sensor acelerometro;
+    private TextView tvValores;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        tvValores = findViewById(R.id.tvValores);
+
+        sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
+        acelerometro = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
+        if (acelerometro == null) {
+            tvValores.setText("Este dispositivo no tiene acelerómetro");
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (acelerometro != null) {
+            sensorManager.registerListener(this, acelerometro, SensorManager.SENSOR_DELAY_NORMAL);
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        sensorManager.unregisterListener(this);          // si no, sigue leyendo y gasta batería
+    }
+
+    @Override
+    public void onSensorChanged(SensorEvent event) {
+        float x = event.values[0], y = event.values[1], z = event.values[2];
+        tvValores.setText(String.format(Locale.getDefault(), "x=%.2f  y=%.2f  z=%.2f", x, y, z));
+    }
+
+    @Override
+    public void onAccuracyChanged(Sensor sensor, int accuracy) { }
+}
+@@end
+@@nota go | Probar en el emulador | <em>Extended controls (⋯) › Virtual sensors</em>: mueve el móvil virtual o cambia la luz y la proximidad. Documentación: <em>developer.android.com/develop/sensors-and-location/sensors/sensors_overview</em>.
+<h3 id="multimedia" data-k="MediaPlayer sonido musica res/raw play pause">Multimedia: reproducir audio</h3>
+<div class="ficha">
+<p class="ficha-t">Clases</p>
+<dl>
+<dt><code>MediaPlayer</code></dt><dd>Reproduce audio y vídeo; <code>MediaController</code> pone los controles.</dd>
+<dt><code>VideoView</code></dt><dd>Vista que muestra un vídeo.</dd>
+<dt><code>MediaRecorder</code></dt><dd>Graba audio.</dd>
+<dt><code>AudioManager</code> / <code>VolumeShaper</code></dt><dd>Fuentes, salida y volumen / fundidos de volumen.</dd>
+</dl>
+</div>
+<p>Los ficheros de la app van en <code>res/raw/</code>: nombre en minúsculas, sin espacios ni guiones. Ejemplo de referencia:</p>
+@@code java MainActivity.java frag
+private MediaPlayer player;
+
+// en onCreate
+btnPlay.setOnClickListener(v -> {
+    if (player == null) {
+        player = MediaPlayer.create(this, R.raw.cancion);      // res/raw/cancion.mp3
+        player.setOnCompletionListener(mp -> liberar());
+    }
+    player.start();
+});
+btnPausa.setOnClickListener(v -> {
+    if (player != null && player.isPlaying()) player.pause();
+});
+btnStop.setOnClickListener(v -> liberar());
+
+private void liberar() {
+    if (player != null) {
+        player.release();                                       // libera el decodificador
+        player = null;
+    }
+}
+
+@Override
+protected void onStop() {
+    super.onStop();
+    liberar();
+}
+@@end
+@@code java MainActivity.java frag
+// Volumen de la música con el control del sistema en pantalla
+AudioManager am = getSystemService(AudioManager.class);
+am.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_RAISE, AudioManager.FLAG_SHOW_UI);
+@@end
+<h4 id="multimedia-video" data-k="VideoView MediaController ver video">Reproducir un vídeo</h4>
+@@code xml res/layout/activity_video.xml frag
+<VideoView
+    android:id="@+id/video"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content" />
+@@end
+@@code java VideoActivity.java frag
+VideoView video = findViewById(R.id.video);
+video.setVideoURI(Uri.parse("android.resource://" + getPackageName() + "/" + R.raw.video));
+// o en línea: video.setVideoURI(Uri.parse("https://…/video.mp4"));   (necesita INTERNET)
+
+MediaController controles = new MediaController(this);
+controles.setAnchorView(video);
+video.setMediaController(controles);                    // play/pausa/barra al tocar el vídeo
+video.setOnPreparedListener(mp -> video.start());
+@@end
+<h4 id="multimedia-grabar" data-k="MediaRecorder RECORD_AUDIO microfono grabar">Grabar audio</h4>
+<p>Necesita el permiso <code>RECORD_AUDIO</code> <a href="#permisos-ejecucion">pedido en ejecución</a>. Ejemplo de referencia:</p>
+@@code java MainActivity.java frag
+private MediaRecorder grabadora;
+
+private void empezarGrabacion() {
+    grabadora = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+            ? new MediaRecorder(this) : new MediaRecorder();
+    grabadora.setAudioSource(MediaRecorder.AudioSource.MIC);
+    grabadora.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4);
+    grabadora.setAudioEncoder(MediaRecorder.AudioEncoder.AAC);
+    grabadora.setOutputFile(new File(getFilesDir(), "nota.m4a").getAbsolutePath());
+    try {
+        grabadora.prepare();
+        grabadora.start();
+    } catch (IOException e) {
+        Log.e("Grabar", "No se pudo preparar", e);
+    }
+}
+
+private void pararGrabacion() {
+    grabadora.stop();
+    grabadora.release();
+    grabadora = null;
+}
+@@end
+</section>
