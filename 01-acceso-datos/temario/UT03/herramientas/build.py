@@ -1,10 +1,14 @@
-"""Ensambla chuleta-ad.html: resalta y numera el código de los bloques y los inserta en la plantilla.
-Uso: python3 -I build.py   (fuentes en bloques/*.html, sinonimos.txt)"""
+"""Ensambla la chuleta: resalta y numera el código de los bloques y los inserta en la plantilla.
+Produce dos archivos: chuleta-ad.html (para compartir, sin generador) y chuleta-ad-personal.html
+(con el generador de entregables al final, fuera de <article>: no entra en el índice ni en el buscador).
+Uso: python3 -I build.py   (fuentes en bloques/*.html, sinonimos.txt y generador/)"""
 import html, re, sys, pathlib
 
 AQUI = pathlib.Path(__file__).parent
 PLANTILLA = AQUI.parent / 'plantilla/PLANTILLA.html'   # copia local del proyecto de plantilla
 DESTINO = AQUI.parent / 'chuleta-ad.html'
+PERSONAL = AQUI.parent / 'chuleta-ad-personal.html'
+GENERADOR = AQUI / 'generador'
 TITULO = 'Chuleta AD · UT03 ORM Hibernate'
 
 esc = lambda s: html.escape(s, quote=False)
@@ -119,7 +123,19 @@ ICONO = {'key': '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/>', '
 NOTA = re.compile(r'^@@nota (key|err|ok|go) \| (.*?) \| (.*)$', re.M)
 nota = lambda t, b, p: (f'<aside class="note {t}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
                         f'stroke-linecap="round" stroke-linejoin="round">{ICONO[t]}</svg><b>{b}</b><p>{p}</p></aside>')
-expand = lambda s: NOTA.sub(lambda m: nota(*m.groups()), MARCA.sub(lambda m: render_snippet(*m.groups()), s))
+SCRIPT = re.compile(r'^@@script (\S+)$', re.M)
+
+
+def script(ruta, base):
+    """<script> con el contenido de un .js (ruta relativa a base). «</script» se escribe «<\\/script» para no cerrar la etiqueta."""
+    codigo = (base / ruta).read_text(encoding='utf-8').rstrip('\n')
+    return '<script>\n' + re.sub(r'</(script)', r'<\\/\1', codigo, flags=re.I) + '\n</script>'
+
+
+def expand(s, base=AQUI):
+    s = NOTA.sub(lambda m: nota(*m.groups()), MARCA.sub(lambda m: render_snippet(*m.groups()), s))
+    return SCRIPT.sub(lambda m: script(m.group(1), base), s)
+
 
 CSS = ('.snippet pre code{counter-reset:ln}\n.snippet .ln{counter-increment:ln}\n'
        '.snippet .ln::before{content:counter(ln);display:inline-block;width:2.1em;margin-right:1em;padding-right:.5em;'
@@ -127,16 +143,30 @@ CSS = ('.snippet pre code{counter-reset:ln}\n.snippet .ln{counter-increment:ln}\
        '@media print{.snippet .ln::before{color:#888;border-right-color:#ccc}}\n')
 
 
-def assemble(plantilla, bloques, sinonimos):
+def assemble(plantilla, bloques, sinonimos, extra='', css_extra=''):
+    """extra: HTML que va después de </article> (fuera del índice y del buscador); css_extra: su estilo."""
     out = plantilla.replace('<title>Plantilla de chuleta</title>', f'<title>{TITULO}</title>', 1)
-    out = out.replace('</style>', CSS + '</style>', 1)
+    out = out.replace('</style>', CSS + css_extra + '</style>', 1)
     out = re.sub(r'(<!-- INICIO DE LOS BLOQUES[^\n]*-->\n)', lambda m: m.group(1) + bloques + '\n', out, count=1)
+    if extra:
+        if '</article>\n</main>' not in out: raise ValueError('la plantilla no tiene </article> seguido de </main>')
+        out = out.replace('</article>\n</main>', '</article>\n' + extra + '\n</main>', 1)
     return out.replace('const SINONIMOS = ``;', f'const SINONIMOS = `{sinonimos}`;', 1)
 
 
-if __name__ == '__main__':
+def construir():
+    """{nombre de archivo: HTML} de las dos versiones."""
     fuentes = sorted((AQUI / 'bloques').glob('*.html'))
     bloques = '\n'.join(expand(f.read_text(encoding='utf-8')) for f in fuentes)
     sin = (AQUI / 'sinonimos.txt').read_text(encoding='utf-8').strip() if (AQUI / 'sinonimos.txt').exists() else ''
-    DESTINO.write_text(encoding='utf-8', newline='\n', data=assemble(PLANTILLA.read_text(encoding='utf-8'), bloques, sin))
-    print(f'{DESTINO} ← {len(fuentes)} bloques')
+    plantilla = PLANTILLA.read_text(encoding='utf-8')
+    generador = expand((GENERADOR / 'generador.html').read_text(encoding='utf-8')).rstrip('\n')
+    css = (GENERADOR / 'generador.css').read_text(encoding='utf-8')
+    return {DESTINO.name: assemble(plantilla, bloques, sin),
+            PERSONAL.name: assemble(plantilla, bloques, sin, extra=generador, css_extra=css)}
+
+
+if __name__ == '__main__':
+    for nombre, html_ in construir().items():
+        (AQUI.parent / nombre).write_text(encoding='utf-8', newline='\n', data=html_)
+        print(f'{AQUI.parent / nombre} ({len(html_) // 1024} KB)')

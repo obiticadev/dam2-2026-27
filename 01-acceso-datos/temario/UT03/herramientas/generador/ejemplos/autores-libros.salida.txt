@@ -1,0 +1,16 @@
+== Libros ==
+Libro [id=1, titulo=Cien años de soledad, paginas=471, precio=19.9, fechaPublicacion=1967-05-30, disponible=true, idAutor=1]
+Libro [id=2, titulo=El amor en los tiempos del cólera, paginas=368, precio=17.5, fechaPublicacion=1985-09-05, disponible=true, idAutor=1]
+Autor [id=1, nombre=Gabriel García Márquez, pais=Colombia, fechaNacimiento=1927-03-06]
+Libro [id=1, titulo=Cien años de soledad, paginas=471, precio=15.5, fechaPublicacion=1967-05-30, disponible=true, idAutor=1]
+Libro [id=2, titulo=El amor en los tiempos del cólera, paginas=370, precio=17.5, fechaPublicacion=1985-09-05, disponible=true, idAutor=1]
+Cien años de soledad | 15.5
+El amor en los tiempos del cólera | 17.5
+Gabriel García Márquez tiene 2 libros
+Precio medio: 16.5
+Marcados: 2
+Libros: 3
+Eliminado: true
+Libros: 2 | Autor 2: null
+Número: Escribe un número entero.
+Número: Texto: Leído 42 y «ñandú»

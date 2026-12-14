@@ -1,0 +1,27 @@
+Cliente [id=2, nombre=Bea, vip=false, alta=null, idTarjeta=null]
+Cliente [id=1, nombre=Ana, vip=true, alta=2023-01-01, idTarjeta=1]
+Ana: 2 pedidos
+Tarjeta [id=1, numero=1111-2222, idCliente=1]
+Pedido [id=100, fecha=2024-03-01, importe=50.5, idFactura=100]
+Pedido [id=102, fecha=2024-02-10, importe=75.0, idFactura=null]
+Primera fecha: 2024-02-10 | Máximo importe: 75.0
+VIP: 1
+Linea [id=1, producto=Teclado, cantidad=2, idPedido=100]
+Linea [id=2, producto=Ratón, cantidad=1, idPedido=100]
+Linea [id=3, producto=Monitor, cantidad=1, idPedido=102]
+Cambiadas: 2
+Cambiados: 1
+Urgente
+Regalo
+Eliminar etiqueta REG: true
+Etiquetas de 101: 1
+Eliminar tarjeta 1: true
+Cliente [id=1, nombre=Ana, vip=true, alta=2023-01-01, idTarjeta=null]
+Eliminar factura 100: true
+Pedido [id=100, fecha=2024-03-01, importe=50.5, idFactura=null]
+3 1
+Eliminar cliente 3: true
+Tarjetas: 0
+Líneas: 3
+Eliminar línea 3: true
+Líneas: 2

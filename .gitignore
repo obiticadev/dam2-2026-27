@@ -60,3 +60,7 @@ credentials.*
 
 # Los JAR deliberados se conservan; las salidas se regulan por directorio.
 !**/*.jar
+
+# Python: caches regenerables
+__pycache__/
+*.pyc

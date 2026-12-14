@@ -15,3 +15,6 @@
 *.xlsx binary
 *.pptx binary
 *.zip binary
+
+# Dependencias de terceros incluidas para trabajar sin internet (jsdom)
+01-acceso-datos/temario/UT03/herramientas/node_modules/** linguist-vendored -diff

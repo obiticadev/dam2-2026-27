@@ -1,0 +1,28 @@
+Departamento [id=3, nombre=Calidad, presupuesto=5000.0]
+Departamento [id=1, nombre=Desarrollo, presupuesto=120000.5]
+Departamento [id=2, nombre=Sistemas, presupuesto=null]
+Desarrollo: 2 empleados
+  Lucía "Lu" Gómez
+  Óscar Núñez
+Empleado [id=10, nombre=Lucía "Lu" Gómez, salario=2100.0, fechaAlta=2020-02-01, activo=true, telefono=600111222, idDepartamento=1, idDespacho=1]
+Óscar Núñez
+Lucía "Lu" Gómez 2100.0
+Suma: 4000.0 | Máximo: 2100.0
+Modificado: true
+Cambiados: 0
+Proyectos de 10: 1
+Empleados en P-01: 2
+Proyecto [codigo=P-01, titulo=Portal de clientes, inicio=2024-01-08T09:30]
+Eliminar P-02: false
+Proyectos de 10: 1
+Eliminar despacho 2: false
+null
+Empleado [id=11, nombre=Óscar Núñez, salario=1900.0, fechaAlta=2022-09-15, activo=false, telefono=null, idDepartamento=1, idDespacho=null]
+Eliminar 12: false
+En Sistemas: 0
+Despachos: 1 | Departamentos: 3
+3 Calidad
+1 Desarrollo
+2 Sistemas
+Salario: Escribe un número (por ejemplo 12.5).
+Salario: Por encima de 1950.5: 1

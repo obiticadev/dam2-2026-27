@@ -1,5 +1,6 @@
 import sys; sys.path.insert(0, __import__('os').path.dirname(__file__))
-from build import highlight, render_snippet, assemble, expand
+from build import highlight, render_snippet, assemble, expand, construir
+import tempfile, pathlib
 
 def test_escapa_genericos_y_and():
     h = '\n'.join(highlight('java', 'List<String> a = x && y;'))
@@ -73,6 +74,45 @@ def test_text_sin_resaltado():
 def test_java_text_block():
     a, b, c = highlight('java', 'String q = """\n  select p\n  """;')
     assert 'hljs-string' in b and 'hljs-string' in c
+
+def test_script_incrusta_archivo():
+    with tempfile.TemporaryDirectory() as d:
+        pathlib.Path(d, 'a.js').write_text('var x = "<b>";\nif (a < b && c) f();\n', encoding='utf-8')
+        out = expand('<p>x</p>\n@@script a.js\n<p>y</p>', base=pathlib.Path(d))
+        assert out == '<p>x</p>\n<script>\nvar x = "<b>";\nif (a < b && c) f();\n</script>\n<p>y</p>'
+
+def test_script_escapa_cierre_de_script():
+    with tempfile.TemporaryDirectory() as d:
+        pathlib.Path(d, 'a.js').write_text("var s = '</script>'; var t = '</SCRIPT';", encoding='utf-8')
+        out = expand('@@script a.js', base=pathlib.Path(d))
+        assert out.count('</script>') == 1 and out.endswith('</script>')
+        assert "'<\\/script>'" in out and "'<\\/SCRIPT'" in out
+
+def test_script_inexistente_falla():
+    try:
+        expand('@@script no-existe.js', base=pathlib.Path(tempfile.gettempdir()))
+    except FileNotFoundError:
+        return
+    raise AssertionError('debería fallar')
+
+def test_assemble_extra_fuera_del_article():
+    t = '<title>Plantilla de chuleta</title><style>.a{}\n</style>\n<article>\n<!-- INICIO DE LOS BLOQUES: z -->\n<!-- FIN DE LOS BLOQUES -->\n</article>\n</main>\nconst SINONIMOS = ``;'
+    sin = assemble(t, '<section>B</section>', '')
+    con = assemble(t, '<section>B</section>', '', extra='<section class="gen">G</section>', css_extra='.gen{x:y}\n')
+    assert 'class="gen"' not in sin and '.gen{x:y}' not in sin
+    assert con.index('</article>') < con.index('<section class="gen">G</section>') < con.index('</main>')
+    assert con.index('.gen{x:y}') < con.index('</style>')
+
+def test_construir_dos_salidas():
+    salidas = construir()
+    assert set(salidas) == {'chuleta-ad.html', 'chuleta-ad-personal.html'}
+    publica, personal = salidas['chuleta-ad.html'], salidas['chuleta-ad-personal.html']
+    assert 'GeneradorHibernate' not in publica and 'id="generador"' not in publica and '@@' not in publica
+    assert 'GeneradorHibernate' in personal and 'id="generador"' in personal and '@@' not in personal
+    # Lo de dentro de <article> (índice y buscador) es idéntico en las dos
+    art = lambda h: h[h.index('<article>'):h.index('</article>')]
+    assert art(publica) == art(personal)
+    assert personal.index('</article>') < personal.index('id="generador"') < personal.index('</main>')
 
 if __name__ == '__main__':
     fails = 0

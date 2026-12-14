@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "base": { "archivo": "datos/base.db", "esquema": "update" },
+  "entidades": [
+    {
+      "clase": "Profesor",
+      "tabla": "Profesor",
+      "id": { "nombre": "id", "columna": "Id", "tipo": "entero", "generado": false },
+      "campos": [
+        { "nombre": "nombre", "tipo": "texto", "longitud": 50, "obligatorio": true },
+        { "nombre": "ape1", "tipo": "texto", "longitud": 50, "obligatorio": true },
+        { "nombre": "ape2", "tipo": "texto", "longitud": 50 }
+      ],
+      "datos": [
+        { "id": 1, "nombre": "Ana", "ape1": "García", "ape2": "López" },
+        { "id": 2, "nombre": "Luis", "ape1": "Martín", "ape2": "Pérez" },
+        { "id": 3, "nombre": "Marta", "ape1": "García", "ape2": "Alonso" },
+        { "id": 4, "nombre": "Pablo", "ape1": "Ruiz", "ape2": "Díaz" }
+      ],
+      "herramientas": [
+        { "tipo": "insertar" },
+        { "tipo": "buscar" },
+        { "tipo": "listar", "orden": "id" },
+        { "tipo": "modificarCampo", "campo": "ape2" },
+        { "tipo": "actualizar" },
+        { "tipo": "eliminar" },
+        { "tipo": "buscarPorCampo", "campo": "ape1", "operador": "=", "orden": "ape2" },
+        { "tipo": "buscarConRelacionados", "relacion": "correosElectronicos" }
+      ]
+    },
+    {
+      "clase": "CorreoElectronico",
+      "tabla": "CorreoElectronico",
+      "id": { "nombre": "idCorreo", "columna": "IdCorreo", "tipo": "entero", "generado": false },
+      "campos": [
+        { "nombre": "direccionCorreo", "columna": "DireccionCorreo", "tipo": "texto", "longitud": 150, "obligatorio": true }
+      ],
+      "datos": [
+        { "idCorreo": 101, "direccionCorreo": "ana.garcia@centro.example", "IdProfesor": 1 },
+        { "idCorreo": 102, "direccionCorreo": "ana.tutoria@centro.example", "IdProfesor": 1 },
+        { "idCorreo": 103, "direccionCorreo": "luis.martn@centro.example", "IdProfesor": 2 },
+        { "idCorreo": 104, "direccionCorreo": "marta.garcia@centro.example", "IdProfesor": 3 }
+      ],
+      "herramientas": [
+        { "tipo": "buscar" },
+        { "tipo": "listar" },
+        { "tipo": "contar" },
+        { "tipo": "modificarCampo", "campo": "direccionCorreo" },
+        { "tipo": "eliminar" }
+      ]
+    }
+  ],
+  "relaciones": [
+    {
+      "tipo": "1N", "origen": "Profesor", "destino": "CorreoElectronico", "navegacion": "bi", "cascada": true,
+      "coleccion": "Set", "columna": "IdProfesor", "obligatoria": true
+    }
+  ],
+  "teclado": ["texto"],
+  "modo": "base"
+}

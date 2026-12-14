@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "base": { "archivo": "datos/variantes.db", "esquema": "update" },
+  "entidades": [
+    {
+      "clase": "Cliente",
+      "id": { "nombre": "id", "columna": "IdCliente", "tipo": "enteroLargo", "generado": true },
+      "campos": [
+        { "nombre": "nombre", "tipo": "texto", "longitud": 40, "obligatorio": true },
+        { "nombre": "vip", "tipo": "booleano", "obligatorio": true },
+        { "nombre": "alta", "tipo": "fecha" }
+      ],
+      "datos": [
+        { "nombre": "Ana", "vip": "sí", "alta": "2023-01-01", "IdTarjeta": 1 },
+        { "nombre": "Bea", "vip": "no", "alta": "", "IdTarjeta": "" }
+      ],
+      "herramientas": [
+        { "tipo": "insertar" },
+        { "tipo": "buscar" },
+        { "tipo": "listar", "orden": "nombre", "descendente": true },
+        { "tipo": "buscarPorCampo", "campo": "vip", "operador": "=" },
+        { "tipo": "buscarConRelacionados", "relacion": "pedidos" },
+        { "tipo": "eliminar" }
+      ]
+    },
+    {
+      "clase": "Tarjeta",
+      "id": { "nombre": "id", "columna": "IdTarjeta", "tipo": "entero" },
+      "campos": [
+        { "nombre": "numero", "tipo": "texto", "longitud": 20, "obligatorio": true, "unico": true }
+      ],
+      "datos": [ { "id": 1, "numero": "1111-2222" } ],
+      "herramientas": [ { "tipo": "buscar" }, { "tipo": "contar" }, { "tipo": "eliminar" } ]
+    },
+    {
+      "clase": "Pedido",
+      "id": { "nombre": "id", "columna": "IdPedido", "tipo": "entero" },
+      "campos": [
+        { "nombre": "fecha", "tipo": "fecha", "obligatorio": true },
+        { "nombre": "importe", "tipo": "decimal", "obligatorio": true }
+      ],
+      "datos": [
+        { "id": 100, "fecha": "2024-03-01", "importe": "50.5", "IdCliente": 1, "PedidoEtiqueta": "" },
+        { "id": 101, "fecha": "2024-03-05", "importe": "20", "IdCliente": 1, "PedidoEtiqueta": "URG, REG" },
+        { "id": 102, "fecha": "2024-02-10", "importe": "75", "IdCliente": 2, "PedidoEtiqueta": [] }
+      ],
+      "herramientas": [
+        { "tipo": "buscar" },
+        { "tipo": "agregado", "funcion": "min", "campo": "fecha" },
+        { "tipo": "agregado", "funcion": "max", "campo": "importe" },
+        { "tipo": "updateMasivo", "campo": "importe", "condicion": "fecha" },
+        { "tipo": "buscarConRelacionados", "relacion": "etiquetas" }
+      ]
+    },
+    {
+      "clase": "Factura",
+      "id": { "nombre": "id", "columna": "IdFactura", "tipo": "entero" },
+      "campos": [ { "nombre": "total", "tipo": "decimal", "obligatorio": true } ],
+      "datos": [ { "id": 100, "total": 61.1 } ],
+      "herramientas": [ { "tipo": "eliminar" } ]
+    },
+    {
+      "clase": "Linea",
+      "id": { "nombre": "id", "columna": "IdLinea", "tipo": "entero", "generado": true },
+      "campos": [
+        { "nombre": "producto", "tipo": "texto", "longitud": 40 },
+        { "nombre": "cantidad", "tipo": "entero", "obligatorio": true }
+      ],
+      "datos": [
+        { "producto": "Teclado", "cantidad": 2, "IdPedido": 100 },
+        { "producto": "Ratón", "cantidad": 1, "IdPedido": 100 },
+        { "producto": "Monitor", "cantidad": 1, "IdPedido": 102 }
+      ],
+      "herramientas": [
+        { "tipo": "listar" },
+        { "tipo": "contar" },
+        { "tipo": "updateMasivo", "campo": "cantidad", "condicion": "pedido" },
+        { "tipo": "eliminar" }
+      ]
+    },
+    {
+      "clase": "Etiqueta",
+      "id": { "nombre": "codigo", "columna": "Codigo", "tipo": "texto", "longitud": 5 },
+      "campos": [ { "nombre": "nombre", "tipo": "texto", "longitud": 30, "obligatorio": true } ],
+      "datos": [ { "codigo": "URG", "nombre": "Urgente" }, { "codigo": "REG", "nombre": "Regalo" } ],
+      "herramientas": [ { "tipo": "eliminar" } ]
+    }
+  ],
+  "relaciones": [
+    { "tipo": "11", "origen": "Cliente", "destino": "Tarjeta", "navegacion": "bi", "estrategia": "fk", "cascada": true, "columna": "IdTarjeta" },
+    { "tipo": "1N", "origen": "Cliente", "destino": "Pedido", "navegacion": "uno", "cascada": true, "coleccion": "List", "columna": "IdCliente", "obligatoria": true },
+    { "tipo": "11", "origen": "Pedido", "destino": "Factura", "navegacion": "uni", "estrategia": "pk", "cascada": true },
+    { "tipo": "1N", "origen": "Pedido", "destino": "Linea", "navegacion": "muchos", "columna": "IdPedido", "obligatoria": true },
+    { "tipo": "NM", "origen": "Pedido", "destino": "Etiqueta", "navegacion": "bi", "cascada": true, "coleccion": "List", "orden": "nombre", "ordenDescendente": true, "tabla": "PedidoEtiqueta" }
+  ],
+  "teclado": [],
+  "modo": "base"
+}

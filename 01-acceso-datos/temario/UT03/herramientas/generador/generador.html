@@ -1,0 +1,25 @@
+<section class="gen" id="generador" aria-label="Generador de entregables Hibernate">
+<details class="gen-raiz">
+<summary>Generador de entregables Hibernate</summary>
+<div class="gen-cuerpo">
+<p class="gen-intro">Describe las entidades del enunciado y genera los tres entregables: <code>modelo/*.java</code>, <code>hibernate.cfg.xml</code> y <code>programas/Main.java</code>. Los colocas tú en el proyecto. Funciona sin internet y no interpreta texto libre: solo lo que pongas en el formulario.</p>
+<div class="gen-barra">
+<button type="button" data-accion="guardar">Guardar JSON</button>
+<button type="button" data-accion="abrirCarga">Cargar JSON</button>
+<input type="file" accept=".json,application/json" class="gen-archivo-json" hidden>
+<button type="button" data-accion="vaciar">Empezar de cero</button>
+<span class="gen-estado" role="status" aria-live="polite"></span>
+</div>
+<div class="gen-secciones"></div>
+<div class="gen-final">
+<button type="button" class="gen-generar" data-accion="generar">Generar</button>
+<div class="gen-faltas" role="alert"></div>
+</div>
+<div class="gen-resultado"></div>
+</div>
+</details>
+<noscript><p>El generador necesita JavaScript.</p></noscript>
+</section>
+@@script generador/especificacion.js
+@@script generador/generar.js
+@@script generador/interfaz.js

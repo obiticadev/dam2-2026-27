@@ -1,0 +1,15 @@
+Profesor [id=1, nombre=Juan, ape1=Perez, ape2=García, idDireccion=1] | Direccion [id=1, calle=Plaza del ayuntamiento, numero=8, poblacion=Xativa, provincia=Valencia, idProfesor=1]
+Direccion [id=1, calle=Plaza del ayuntamiento, numero=8, poblacion=Xativa, provincia=Valencia, idProfesor=1]
+Dirección de Rosa: null
+rosa@yahoo.com
+rosa@hotmail.com
+rosa@gmail.com
+Módulos de Juan: 2
+Direccion [id=3, calle=Calle de la sarten, numero=23, poblacion=Manises, provincia=Valencia, idProfesor=3]
+Direcciones: 2 | Correos: 4
+Eliminado: true
+Direcciones: 1 | Correos: 3
+Modulo [idModulo=2, nombre=Entornos de desarrollo]
+Modulo [idModulo=1, nombre=Sistemas Operativos en Red]
+Eliminar módulo 3: false
+Módulos de Rosa: 0

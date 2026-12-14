@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "base": { "archivo": "datos/base.db", "esquema": "update" },
+  "entidades": [
+    {
+      "clase": "Autor",
+      "tabla": "Autor",
+      "id": { "nombre": "id", "columna": "IdAutor", "tipo": "entero", "generado": false },
+      "campos": [
+        { "nombre": "nombre", "tipo": "texto", "longitud": 50, "obligatorio": true },
+        { "nombre": "pais", "tipo": "texto", "longitud": 50 },
+        { "nombre": "fechaNacimiento", "tipo": "fecha" }
+      ],
+      "datos": [
+        { "id": 1, "nombre": "Gabriel García Márquez", "pais": "Colombia", "fechaNacimiento": "1927-03-06" }
+      ],
+      "herramientas": [
+        { "tipo": "insertar" },
+        { "tipo": "buscar" },
+        { "tipo": "eliminar" },
+        { "tipo": "buscarConRelacionados", "relacion": "libros" }
+      ]
+    },
+    {
+      "clase": "Libro",
+      "tabla": "Libro",
+      "id": { "nombre": "id", "columna": "IdLibro", "tipo": "entero", "generado": true },
+      "campos": [
+        { "nombre": "titulo", "tipo": "texto", "longitud": 100, "obligatorio": true, "unico": true },
+        { "nombre": "paginas", "tipo": "entero", "obligatorio": true },
+        { "nombre": "precio", "tipo": "decimal", "obligatorio": true },
+        { "nombre": "fechaPublicacion", "tipo": "fecha" },
+        { "nombre": "disponible", "tipo": "booleano", "obligatorio": true }
+      ],
+      "datos": [
+        { "titulo": "Cien años de soledad", "paginas": 471, "precio": 19.9, "fechaPublicacion": "1967-05-30", "disponible": true, "IdAutor": 1 },
+        { "titulo": "El amor en los tiempos del cólera", "paginas": 368, "precio": 17.5, "fechaPublicacion": "1985-09-05", "disponible": true, "IdAutor": 1 }
+      ],
+      "herramientas": [
+        { "tipo": "buscar" },
+        { "tipo": "listar" },
+        { "tipo": "modificarCampo", "campo": "precio" },
+        { "tipo": "actualizar" },
+        { "tipo": "contar" },
+        { "tipo": "buscarPorCampo", "campo": "precio", "operador": "<", "orden": "precio" },
+        { "tipo": "agregado", "funcion": "avg", "campo": "precio" },
+        { "tipo": "updateMasivo", "campo": "disponible", "condicion": "autor" }
+      ]
+    }
+  ],
+  "relaciones": [
+    {
+      "tipo": "1N", "origen": "Autor", "destino": "Libro", "navegacion": "bi", "cascada": true,
+      "coleccion": "List", "columna": "IdAutor", "obligatoria": true
+    }
+  ],
+  "teclado": ["texto", "entero"],
+  "modo": "base"
+}

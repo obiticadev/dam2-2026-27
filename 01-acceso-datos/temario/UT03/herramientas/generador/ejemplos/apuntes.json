@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "base": { "archivo": "datos/apuntes.db", "esquema": "update" },
+  "entidades": [
+    {
+      "clase": "Profesor",
+      "id": { "nombre": "id", "columna": "Id", "tipo": "entero", "generado": false },
+      "campos": [
+        { "nombre": "nombre", "tipo": "texto", "longitud": 50, "obligatorio": true },
+        { "nombre": "ape1", "tipo": "texto", "longitud": 50, "obligatorio": true },
+        { "nombre": "ape2", "tipo": "texto", "longitud": 50 }
+      ],
+      "datos": [
+        { "id": 1, "nombre": "Juan", "ape1": "Perez", "ape2": "García", "ProfesorModulo": [1, 2] },
+        { "id": 2, "nombre": "Rosa", "ape1": "Díaz", "ape2": "Del Toro", "ProfesorModulo": [3] }
+      ],
+      "herramientas": [
+        { "tipo": "insertar" },
+        { "tipo": "buscar" },
+        { "tipo": "buscarConRelacionados", "relacion": "correosElectronicos" },
+        { "tipo": "buscarConRelacionados", "relacion": "modulos" },
+        { "tipo": "eliminar" }
+      ]
+    },
+    {
+      "clase": "Direccion",
+      "id": { "nombre": "id", "columna": "Id", "tipo": "entero", "generado": false },
+      "campos": [
+        { "nombre": "calle", "tipo": "texto", "longitud": 80 },
+        { "nombre": "numero", "tipo": "entero" },
+        { "nombre": "poblacion", "tipo": "texto", "longitud": 50 },
+        { "nombre": "provincia", "tipo": "texto", "longitud": 50 }
+      ],
+      "datos": [
+        { "id": 1, "calle": "Plaza del ayuntamiento", "numero": 8, "poblacion": "Xativa", "provincia": "Valencia" }
+      ],
+      "herramientas": [
+        { "tipo": "buscar" },
+        { "tipo": "contar" }
+      ]
+    },
+    {
+      "clase": "CorreoElectronico",
+      "id": { "nombre": "idCorreo", "columna": "IdCorreo", "tipo": "entero", "generado": false },
+      "campos": [
+        { "nombre": "direccionCorreo", "columna": "DireccionCorreo", "tipo": "texto", "longitud": 150 }
+      ],
+      "datos": [
+        { "idCorreo": 3, "direccionCorreo": "rosa@yahoo.com", "IdProfesor": 2 },
+        { "idCorreo": 2, "direccionCorreo": "rosa@hotmail.com", "IdProfesor": 2 },
+        { "idCorreo": 1, "direccionCorreo": "rosa@gmail.com", "IdProfesor": 2 }
+      ],
+      "herramientas": [
+        { "tipo": "contar" }
+      ]
+    },
+    {
+      "clase": "Modulo",
+      "id": { "nombre": "idModulo", "columna": "IdModulo", "tipo": "entero", "generado": false },
+      "campos": [
+        { "nombre": "nombre", "tipo": "texto", "longitud": 60, "obligatorio": true }
+      ],
+      "datos": [
+        { "idModulo": 1, "nombre": "Sistemas Operativos en Red" },
+        { "idModulo": 2, "nombre": "Entornos de desarrollo" },
+        { "idModulo": 3, "nombre": "Sistemas Informáticos" }
+      ],
+      "herramientas": [
+        { "tipo": "listar", "orden": "nombre" },
+        { "tipo": "eliminar" }
+      ]
+    }
+  ],
+  "relaciones": [
+    {
+      "tipo": "11", "origen": "Profesor", "destino": "Direccion", "navegacion": "bi", "estrategia": "pk", "cascada": true
+    },
+    {
+      "tipo": "1N", "origen": "Profesor", "destino": "CorreoElectronico", "navegacion": "bi", "cascada": true,
+      "coleccion": "List", "ordenColumna": "idx", "columna": "IdProfesor"
+    },
+    {
+      "tipo": "NM", "origen": "Profesor", "destino": "Modulo", "navegacion": "uni", "cascada": false,
+      "coleccion": "Set", "tabla": "ProfesorModulo"
+    }
+  ],
+  "teclado": [],
+  "modo": "base"
+}

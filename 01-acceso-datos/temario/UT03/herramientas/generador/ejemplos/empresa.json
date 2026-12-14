@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "base": { "archivo": "datos/empresa.db", "esquema": "update" },
+  "entidades": [
+    {
+      "clase": "Departamento",
+      "id": { "nombre": "id", "columna": "IdDepartamento", "tipo": "entero", "generado": true },
+      "campos": [
+        { "nombre": "nombre", "tipo": "texto", "longitud": 60, "obligatorio": true, "unico": true },
+        { "nombre": "presupuesto", "tipo": "decimal" }
+      ],
+      "datos": [
+        { "nombre": "Desarrollo", "presupuesto": 120000.5 },
+        { "nombre": "Sistemas", "presupuesto": "" }
+      ],
+      "herramientas": [
+        { "tipo": "insertar" },
+        { "tipo": "listar", "orden": "nombre" },
+        { "tipo": "contar" },
+        { "tipo": "buscarConRelacionados", "relacion": "empleados" }
+      ]
+    },
+    {
+      "clase": "Empleado",
+      "id": { "nombre": "id", "columna": "IdEmpleado", "tipo": "entero", "generado": false },
+      "campos": [
+        { "nombre": "nombre", "tipo": "texto", "longitud": 80, "obligatorio": true },
+        { "nombre": "salario", "tipo": "decimal", "obligatorio": true },
+        { "nombre": "fechaAlta", "tipo": "fecha" },
+        { "nombre": "activo", "tipo": "booleano", "obligatorio": true },
+        { "nombre": "telefono", "tipo": "enteroLargo" }
+      ],
+      "datos": [
+        { "id": 10, "nombre": "Lucía \"Lu\" Gómez", "salario": 2100, "fechaAlta": "2020-02-01", "activo": true, "telefono": 600111222, "IdDepartamento": 1, "IdDespacho": 1, "EmpleadoProyecto": ["P-01", "P-02"] },
+        { "id": 11, "nombre": "Óscar Núñez", "salario": 1850.75, "fechaAlta": "2022-09-15", "activo": true, "telefono": "", "IdDepartamento": 1, "IdDespacho": "", "EmpleadoProyecto": ["P-01"] },
+        { "id": 12, "nombre": "Ana Ruiz", "salario": 2300, "fechaAlta": "", "activo": false, "telefono": "", "IdDepartamento": 2, "IdDespacho": 2, "EmpleadoProyecto": [] }
+      ],
+      "herramientas": [
+        { "tipo": "buscar" },
+        { "tipo": "actualizar" },
+        { "tipo": "modificarCampo", "campo": "salario" },
+        { "tipo": "buscarPorCampo", "campo": "nombre", "operador": "like", "orden": "nombre" },
+        { "tipo": "buscarPorCampo", "campo": "salario", "operador": ">", "orden": "salario", "descendente": true },
+        { "tipo": "agregado", "funcion": "avg", "campo": "salario" },
+        { "tipo": "agregado", "funcion": "max", "campo": "salario" },
+        { "tipo": "agregado", "funcion": "sum", "campo": "salario" },
+        { "tipo": "updateMasivo", "campo": "salario", "condicion": "departamento" },
+        { "tipo": "buscarConRelacionados", "relacion": "proyectos" },
+        { "tipo": "eliminar" }
+      ]
+    },
+    {
+      "clase": "Proyecto",
+      "id": { "nombre": "codigo", "columna": "Codigo", "tipo": "texto", "longitud": 10, "generado": false },
+      "campos": [
+        { "nombre": "titulo", "tipo": "texto", "longitud": 100, "obligatorio": true },
+        { "nombre": "inicio", "tipo": "fechaHora" }
+      ],
+      "datos": [
+        { "codigo": "P-01", "titulo": "Portal de clientes", "inicio": "2024-01-08T09:30" },
+        { "codigo": "P-02", "titulo": "Migración a la nube", "inicio": "" }
+      ],
+      "herramientas": [
+        { "tipo": "buscar" },
+        { "tipo": "listar" },
+        { "tipo": "buscarConRelacionados", "relacion": "empleados" },
+        { "tipo": "eliminar" }
+      ]
+    },
+    {
+      "clase": "Despacho",
+      "id": { "nombre": "id", "columna": "IdDespacho", "tipo": "entero", "generado": false },
+      "campos": [
+        { "nombre": "planta", "tipo": "entero", "obligatorio": true },
+        { "nombre": "puerta", "tipo": "texto", "longitud": 10 }
+      ],
+      "datos": [
+        { "id": 1, "planta": 2, "puerta": "2B" },
+        { "id": 2, "planta": 3, "puerta": "" }
+      ],
+      "herramientas": [
+        { "tipo": "buscar" },
+        { "tipo": "contar" },
+        { "tipo": "eliminar" }
+      ]
+    }
+  ],
+  "relaciones": [
+    {
+      "tipo": "1N", "origen": "Departamento", "destino": "Empleado", "navegacion": "bi", "cascada": false,
+      "coleccion": "List", "orden": "nombre", "columna": "IdDepartamento", "obligatoria": true
+    },
+    {
+      "tipo": "NM", "origen": "Empleado", "destino": "Proyecto", "navegacion": "bi", "cascada": false,
+      "coleccion": "Set", "tabla": "EmpleadoProyecto"
+    },
+    {
+      "tipo": "11", "origen": "Empleado", "destino": "Despacho", "navegacion": "uni", "estrategia": "fk",
+      "cascada": false, "columna": "IdDespacho"
+    }
+  ],
+  "teclado": ["texto", "entero", "decimal"],
+  "modo": "base"
+}

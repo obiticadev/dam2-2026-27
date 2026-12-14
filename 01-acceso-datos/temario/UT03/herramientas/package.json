@@ -1,0 +1,8 @@
+{
+  "name": "chuleta-ad-herramientas",
+  "private": true,
+  "description": "Pruebas de la chuleta sin navegador (jsdom). node_modules va en el repo para que funcione en cualquier equipo sin internet.",
+  "dependencies": {
+    "jsdom": "31.0.0"
+  }
+}

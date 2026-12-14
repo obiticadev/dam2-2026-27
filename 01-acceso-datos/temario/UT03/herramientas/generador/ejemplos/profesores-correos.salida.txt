@@ -1,0 +1,18 @@
+Profesor [id=1, nombre=Ana, ape1=García, ape2=López]
+Profesor [id=2, nombre=Luis, ape1=Martín, ape2=Pérez]
+Profesor [id=3, nombre=Marta, ape1=García, ape2=Alonso]
+Profesor [id=4, nombre=Pablo, ape1=Ruiz, ape2=Díaz]
+Correos: 4
+Apellido: Marta
+Ana
+Serrano: 0
+Elena: 1 correo(s)
+Profesor [id=5, nombre=Elena, ape1=Soto, ape2=Gómez]
+CorreoElectronico [idCorreo=103, direccionCorreo=luis.martin@centro.example, idProfesor=2]
+Profesor [id=1, nombre=Ana María, ape1=García, ape2=López]
+Eliminado: true | Correos: 4
+CorreoElectronico [idCorreo=101, direccionCorreo=ana.garcia@centro.example, idProfesor=1]
+CorreoElectronico [idCorreo=102, direccionCorreo=ana.tutoria@centro.example, idProfesor=1]
+CorreoElectronico [idCorreo=103, direccionCorreo=luis.martin@centro.example, idProfesor=2]
+CorreoElectronico [idCorreo=104, direccionCorreo=marta.garcia@centro.example, idProfesor=3]
+Eliminar correo 999: false
