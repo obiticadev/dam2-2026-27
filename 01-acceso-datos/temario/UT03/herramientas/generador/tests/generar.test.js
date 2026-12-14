@@ -164,7 +164,7 @@ test('Main de autores-libros: las herramientas del proyecto', () => {
     'mediaPrecioLibros', 'cambiarDisponibleLibrosPorAutor', 'leerTexto', 'leerEntero']);
   incluye(main, 'package programas;\n\nimport org.hibernate.Session;\nimport org.hibernate.Transaction;\n\nimport modelo.Autor;\nimport modelo.Libro;\nimport utils.HibernateUtils;\n\nimport java.time.LocalDate;\nimport java.util.List;\nimport java.util.Scanner;\n');
   incluye(main, '    private static final Scanner TECLADO = new Scanner(System.in);');
-  incluye(ms.main, '        try {\n            cargarDatosIniciales();\n            // Escribe aquí el ejercicio llamando a las herramientas de abajo.\n\n            System.out.println("Conexión correcta. Libros en la base: " + contarLibros());\n        } finally {\n            HibernateUtils.getSessionFactory().close();\n        }');
+  incluye(ms.main, '        try {\n            cargarDatosIniciales();\n            // Escribe aquí el ejercicio llamando a las herramientas de abajo.\n        } finally {\n            HibernateUtils.getSessionFactory().close();\n        }');
   incluye(main, '    private static Autor buscarAutor(int id) {');
   incluye(ms.buscarAutor, '                Autor autor = sesion.find(Autor.class, id);\n                tx.commit();\n                return autor;');
   incluye(main, '    private static List<Libro> listarLibros() {');
@@ -185,6 +185,17 @@ test('Main de autores-libros: las herramientas del proyecto', () => {
   incluye(main, '    private static String leerTexto(String mensaje) {');
 });
 
+test('los valores long exactos llegan a Java y un número JSON impreciso se rechaza', () => {
+  const s = ejemplo('empresa');
+  const empleado = s.entidades.find(e => e.clase === 'Empleado');
+  for (const telefono of ['9007199254740993', '-9223372036854775808', '9223372036854775807']) {
+    empleado.datos[0].telefono = telefono;
+    incluye(archivos(s)['src/main/java/programas/Main.java'], telefono + 'L');
+  }
+  empleado.datos[0].telefono = 9007199254740992;
+  assert.match(G.generar(s).errores.find(e => e.ruta.endsWith('.telefono'))?.mensaje || '', /texto/);
+});
+
 test('cargarDatosIniciales: solo si la tabla está vacía, padres antes que hijos', () => {
   const ms = metodos(archivos(ejemplo('autores-libros'))['src/main/java/programas/Main.java']);
   const c = ms.cargarDatosIniciales;
@@ -202,7 +213,7 @@ test('cargarDatosIniciales: solo si la tabla está vacía, padres antes que hijo
   incluye(d, 'Departamento departamento2 = new Departamento("Sistemas", null);');
   incluye(d, 'Empleado empleado1 = new Empleado(10, "Lucía \\"Lu\\" Gómez", 2100.0, LocalDate.of(2020, 2, 1), true, 600111222L);');
   incluye(d, 'Empleado empleado2 = new Empleado(11, "Óscar Núñez", 1850.75, LocalDate.of(2022, 9, 15), true, null);');
-  incluye(d, 'sesion.find(Departamento.class, 1).agregarEmpleado(empleado1);');
+  incluye(d, '$filasDepartamento[0].agregarEmpleado(empleado1);');
   incluye(d, 'empleado1.setDespacho(sesion.find(Despacho.class, 1));');
   incluye(d, 'empleado1.agregarProyecto(sesion.find(Proyecto.class, "P-01"));');
   incluye(d, 'Proyecto proyecto1 = new Proyecto("P-01", "Portal de clientes", LocalDateTime.of(2024, 1, 8, 9, 30));');

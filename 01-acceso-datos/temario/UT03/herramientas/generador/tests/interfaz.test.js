@@ -73,9 +73,8 @@ test('siete secciones desplegables, en orden; Origen abierta', () => {
   assert.deepEqual(secs, ['origen', 'base', 'entidades', 'relaciones', 'datos', 'herramientas', 'modo']);
   assert.equal(p.det('origen').open, true);
   assert.equal(p.det('base').open, false);
-  // SQL, .db y modo completo están, pero desactivados y explicados
-  assert.equal(p.$$('[data-cuerpo="origen"] input[disabled]').length, 2);
-  assert.ok(p.$('[data-cuerpo="origen"]').textContent.includes('fase 2'));
+  // SQL y .db ya se pueden elegir; el modo completo sigue desactivado y explicado
+  assert.deepEqual(p.$$('[data-cuerpo="origen"] input[name="gen-origen"]').map(x => x.disabled), [false, false, false]);
   assert.ok(p.$('[data-cuerpo="modo"]').textContent.includes('fase 3'));
   p.w.close();
 });
@@ -204,7 +203,7 @@ test('construir una especificación entera desde el formulario y generar', async
     ['src/main/java/modelo/Departamento.java', 'src/main/java/modelo/Empleado.java', 'src/main/resources/hibernate.cfg.xml', 'src/main/java/programas/Main.java']);
   const esperado = G.generar(JSON.parse(JSON.stringify(spec)));
   archivos.forEach((a, n) => assert.equal(a.querySelector('pre').textContent, esperado.archivos[n].contenido));
-  assert.ok(archivos[3].textContent.includes('sesion.find(Departamento.class, 1).agregarEmpleado(empleado1);'));
+  assert.ok(archivos[3].textContent.includes('$filasDepartamento[0].agregarEmpleado(empleado1);'));
   // Copiar y Descargar
   pulsar(archivos[1].querySelector('button[data-accion="copiar"]'));
   await esperar(10);
@@ -267,6 +266,31 @@ test('cargar y guardar JSON; renombrar una clase actualiza las relaciones', asyn
   p.w.close();
 });
 
+test('un JSON con estructura incorrecta no sustituye el borrador guardado', () => {
+  const p = abrir('http://localhost/chuleta-ad-personal.html');
+  p.escribir('entidades.0.clase', 'Alumno');
+  const clave = p.w.localStorage.key(0);
+  const guardado = p.w.localStorage.getItem(clave);
+  for (const json of ['{"version":1,"entidades":[null]}', '{"version":1,"entidades":[{"datos":[null]}]}']) {
+    assert.equal(p.GH.interfaz.cargarTexto(json), false);
+    assert.equal(p.w.localStorage.getItem(clave), guardado);
+    assert.equal(p.ruta('entidades.0.clase').value, 'Alumno');
+  }
+  p.w.close();
+});
+
+test('un dato sin campo se conserva y bloquea la generación', () => {
+  const p = abrir();
+  const s = JSON.parse(ejemplo('autores-libros'));
+  s.entidades[0].datos[0].nombe = 'Texto que no se debe perder';
+  assert.equal(p.GH.interfaz.cargarTexto(JSON.stringify(s)), true);
+  p.pulsar(p.boton('generar'));
+  assert.equal(p.GH.interfaz.especificacion().entidades[0].datos[0].nombe, 'Texto que no se debe perder');
+  assert.equal(p.$$('.gen-resultado details.gen-archivo').length, 0);
+  assert.match(p.$('[data-ruta="entidades.0.datos.0"]').textContent, /nombe/);
+  p.w.close();
+});
+
 test('quitar entidad, quitar campo y empezar de cero (con doble pulsación)', () => {
   const p = abrir();
   p.GH.interfaz.cargarTexto(ejemplo('autores-libros'), 'a.json');
@@ -295,5 +319,113 @@ test('se guarda solo en localStorage (para no perderlo al recargar)', () => {
   const k = claves.find(x => x.startsWith('generador-hibernate:'));
   assert.ok(k);
   assert.equal(JSON.parse(p.w.localStorage.getItem(k)).entidades[0].clase, 'Alumno');
+  p.w.close();
+});
+
+/* ---------------------------------------------------------------- importar SQL y .db (fase 2) */
+
+const SQL_PROFESORES = fs.readFileSync(path.join(__dirname, '..', 'ejemplos', 'profesores-correos.sql'), 'utf8');
+function elegirOrigen(p, valor) { p.marcar(p.$(`input[name="gen-origen"][value="${valor}"]`), true); }
+async function subir(p, selector, contenido, nombre) {
+  const input = p.$(selector);
+  assert.ok(input, 'no existe ' + selector);
+  Object.defineProperty(input, 'files', { value: [new p.w.File([contenido], nombre)], configurable: true });
+  p.$('.gen-estado').textContent = '';
+  input.dispatchEvent(new p.w.Event('change', { bubbles: true }));
+  for (let i = 0; i < 100 && !/Leído|No se ha/.test(p.$('.gen-estado').textContent); i++) await esperar(5);
+}
+
+test('SQL: cargar un .sql rellena el formulario, avisa y se puede generar', async () => {
+  const p = abrir();
+  elegirOrigen(p, 'sql');
+  await subir(p, '.gen-archivo-sql', SQL_PROFESORES, 'inicial.sql');
+  assert.match(p.$('.gen-sql').value, /CREATE TABLE Profesor/);
+  p.pulsar(p.boton('importar'));      // el borrador está vacío: no pide confirmación
+  const s = plano(p.GH.interfaz.especificacion());
+  assert.deepEqual(s.entidades.map(e => e.clase), ['Profesor', 'CorreoElectronico']);
+  assert.equal(s.entidades[1].datos.length, 4);
+  assert.equal(s.base.esquema, 'update');
+  assert.equal(p.ruta('entidades.1.clase').value, 'CorreoElectronico');
+  assert.match(p.$('[data-cuerpo="origen"] .gen-avisos').textContent, /navegación y la cascada/);
+  assert.equal(p.det('entidades').open, true, 'se abre Entidades para revisar');
+  p.pulsar(p.boton('generar'));
+  assert.equal(p.$$('.gen-resultado details.gen-archivo').length, 4);
+  assert.deepEqual(p.errores, []);
+  p.w.close();
+});
+
+test('SQL: una importación fallida no sustituye el borrador; con borrador, pide confirmación', () => {
+  const p = abrir();
+  p.escribir('entidades.0.clase', 'Alumno');
+  elegirOrigen(p, 'sql');
+  const t = p.$('.gen-sql');
+  t.value = 'SELECT 1;'; t.dispatchEvent(new p.w.Event('input', { bubbles: true }));
+  p.pulsar(p.boton('importar'));      // si el SQL no vale, se dice ya, sin preguntar
+  assert.match(p.$('.gen-estado').textContent, /CREATE TABLE/);
+  assert.equal(p.GH.interfaz.especificacion().entidades[0].clase, 'Alumno');
+  assert.equal(p.$('.gen-sql').value, 'SELECT 1;', 'el SQL escrito se conserva');
+  // con un SQL válido, la segunda pulsación sí lo sustituye
+  const t2 = p.$('.gen-sql');
+  t2.value = SQL_PROFESORES; t2.dispatchEvent(new p.w.Event('input', { bubbles: true }));
+  const b = p.boton('importar');
+  p.pulsar(b);
+  assert.ok(b.textContent.includes('Seguro'), 'con borrador, la primera pulsación solo pregunta');
+  assert.equal(p.GH.interfaz.especificacion().entidades[0].clase, 'Alumno');
+  p.pulsar(b);
+  assert.equal(p.GH.interfaz.especificacion().entidades[0].clase, 'Profesor');
+  p.w.close();
+});
+
+test('.db: lee el esquema, apunta la URL al archivo, usa update y no importa filas', async () => {
+  const { DatabaseSync } = require('node:sqlite');
+  const os = require('node:os');
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'gen-db-')), 'x.db');
+  const db = new DatabaseSync(f); db.exec(SQL_PROFESORES); db.close();
+  const p = abrir();
+  elegirOrigen(p, 'db');
+  await subir(p, '.gen-archivo-db', new TextEncoder().encode('no soy una base'), 'malo.db');
+  assert.match(p.$('.gen-estado').textContent, /No se ha.*SQLite/);
+  await subir(p, '.gen-archivo-db', fs.readFileSync(f), 'Mi Base.db');
+  assert.match(p.$('.gen-sql').value, /CREATE TABLE CorreoElectronico/);
+  elegirOrigen(p, 'descripcion'); elegirOrigen(p, 'db');      // ir y volver no olvida el archivo
+  p.pulsar(p.boton('importar'));
+  const s = plano(p.GH.interfaz.especificacion());
+  assert.deepEqual(s.base, { archivo: 'datos/Mi_Base.db', esquema: 'update' });
+  assert.ok(s.entidades.every(e => !e.datos.length));
+  assert.match(p.$('[data-cuerpo="origen"] .gen-avisos').textContent, /datos\/Mi_Base\.db/);
+  p.pulsar(p.boton('generar'));
+  const cfg = p.$$('.gen-resultado pre').map(x => x.textContent).find(x => x.includes('hibernate.connection.url'));
+  assert.match(cfg, /jdbc:sqlite:datos\/Mi_Base\.db\?foreign_keys=on/);
+  assert.match(cfg, /hbm2ddl.auto">update</);
+  assert.deepEqual(p.errores, []);
+  p.w.close();
+});
+
+test('revisión final: borrador solo con cambios en Base; .db olvidada al editar el SQL; .sql en Latin-1; .db en modo WAL', async () => {
+  const { DatabaseSync } = require('node:sqlite');
+  const os = require('node:os');
+  const p = abrir();
+  p.escribir('base.archivo', 'datos/otra.db');
+  elegirOrigen(p, 'sql');
+  await subir(p, '.gen-archivo-sql', Buffer.from(SQL_PROFESORES, 'latin1'), 'latin1.sql');
+  assert.match(p.$('.gen-sql').value, /García/, 'un .sql en Latin-1 se lee bien');
+  const b = p.boton('importar');
+  p.pulsar(b);
+  assert.ok(b.textContent.includes('Seguro'), 'cambiar solo Base ya es un borrador');
+  // .db leída, se pasa a SQL y se escribe otro script: al volver a .db no se usa el nombre de la .db anterior
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'gen-db-')), 'x.db');
+  const db = new DatabaseSync(f); db.exec('PRAGMA journal_mode = WAL;' + SQL_PROFESORES); db.close();
+  elegirOrigen(p, 'db');
+  await subir(p, '.gen-archivo-db', fs.readFileSync(f), 'a.db');
+  assert.match(p.$('[data-cuerpo="origen"]').textContent, /Base leída: a\.db/, 'se ve qué .db se ha leído');
+  p.pulsar(p.boton('importar')); p.pulsar(p.boton('importar'));
+  assert.match(p.$('[data-cuerpo="origen"] .gen-avisos').textContent, /WAL/);
+  elegirOrigen(p, 'sql');
+  const t = p.$('.gen-sql'); t.value = 'CREATE TABLE Otra (id INT PRIMARY KEY);'; t.dispatchEvent(new p.w.Event('input', { bubbles: true }));
+  elegirOrigen(p, 'db');
+  assert.doesNotMatch(p.$('[data-cuerpo="origen"]').textContent, /Base leída/);
+  p.pulsar(p.boton('importar')); p.pulsar(p.boton('importar'));
+  assert.equal(p.GH.interfaz.especificacion().base.archivo, 'datos/base.db');
+  assert.deepEqual(p.errores, []);
   p.w.close();
 });

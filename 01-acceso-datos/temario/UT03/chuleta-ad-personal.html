@@ -388,6 +388,9 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
 .gen-metodo{font:.8rem var(--mono);color:var(--muted)}
 .gen-herr{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center;padding:.3rem 0;border-bottom:1px solid var(--hair)}
 .gen-no{color:var(--muted)}
+.gen-sql-etiqueta{display:flex!important;flex-direction:column;align-items:stretch!important;font-size:.82rem;color:var(--muted)}
+.gen-sql{font:.8rem/1.4 var(--mono);color:var(--ink);background:var(--leaf);border:1px solid var(--rule2);border-radius:3px;padding:.3rem .4rem;resize:vertical}
+.gen-avisos{color:var(--muted);font-size:.82rem;border-left:3px solid var(--rule2);margin:.4rem 0;padding-left:1.5rem}
 .gen-final{border-top:1px solid var(--rule);padding-top:.8rem;margin-top:.4rem}
 .gen-generar{font-weight:700!important;padding:.4rem 1.2rem!important;border-color:var(--ink)!important}
 .gen-faltas ul{margin:.4rem 0;padding-left:1.2rem}
@@ -3617,7 +3620,7 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
 <details class="gen-raiz">
 <summary>Generador de entregables Hibernate</summary>
 <div class="gen-cuerpo">
-<p class="gen-intro">Describe las entidades del enunciado y genera los tres entregables: <code>modelo/*.java</code>, <code>hibernate.cfg.xml</code> y <code>programas/Main.java</code>. Los colocas tú en el proyecto. Funciona sin internet y no interpreta texto libre: solo lo que pongas en el formulario.</p>
+<p class="gen-intro">Describe las entidades del enunciado (o impórtalas de un SQL o un <code>.db</code>) y genera los tres entregables: <code>modelo/*.java</code>, <code>hibernate.cfg.xml</code> y <code>programas/Main.java</code>. Los colocas tú en el proyecto. Funciona sin internet y no interpreta texto libre: solo lo que pongas en el formulario.</p>
 <div class="gen-barra">
 <button type="button" data-accion="guardar">Guardar JSON</button>
 <button type="button" data-accion="abrirCarga">Cargar JSON</button>
@@ -3881,9 +3884,10 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
         return { valor: s };
       case 'entero': case 'enteroLargo':
         if (!/^-?\d+$/.test(String(s))) return { error: 'debe ser un número entero' };
+        if (typeof s === 'number' && !Number.isSafeInteger(s)) return { error: 'debe escribirse como texto entre comillas en JSON para conservar todos los dígitos' };
         var lim = tipo === 'entero' ? 2147483647n : 9223372036854775807n, b = BigInt(String(s));
         if (b > lim || b < -lim - 1n) return { error: 'no cabe en un ' + (tipo === 'entero' ? 'int' : 'long') };
-        return { valor: Number(s) };
+        return { valor: tipo === 'enteroLargo' ? String(b) : Number(b) };
       case 'decimal':
         if (!/^-?\d+(\.\d+)?$/.test(String(s))) return { error: 'debe ser un número decimal con punto (12.5)' };
         return { valor: Number(s) };
@@ -4075,7 +4079,7 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
         });
         if (e.id.nombre) {
           if (e.id.generado) {
-            if (!vacio(f[e.id.nombre])) err(pf + '.' + e.id.nombre, 'El id es autonumérico: no se escribe (la fila ' + (j + 1) + ' tendrá el id ' + (j + 1) + ').');
+            if (!vacio(f[e.id.nombre])) err(pf + '.' + e.id.nombre, 'El id es autonumérico: no se escribe. Para relacionar esta fila, usa su número (' + (j + 1) + ').');
           } else {
             var r = convertir(e.id.tipo, f[e.id.nombre], e.id.longitud);
             if (r.error) err(pf + '.' + e.id.nombre, 'El id ' + r.error + '.');
@@ -4099,7 +4103,7 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
           var otra = entidad(n, ref.otra);
           if (!otra) return;
           var ids = idsFilas(otra), v = f[ref.clave];
-          var desc = otra.id.generado ? ' (con id autonumérico, el id es el número de fila)' : '';
+          var desc = otra.id.generado ? ' (con id autonumérico, usa el número de fila)' : '';
           if (ref.lista) {
             if (!Array.isArray(v) && !vacio(v) && typeof v !== 'string') { err(pf + '.' + ref.clave, 'Debe ser una lista de ids de ' + otra.clase + '.'); return; }
             var visto = {};
@@ -4569,10 +4573,27 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
     var orden = E.ordenInsercion(n).filter(function (e) { return e.datos.length; });
     if (!orden.length) return '';
     var l = [];
+    var dependencias = orden.map(function (e) {
+      return E.referenciasDatos(n, e).filter(function (ref) {
+        return E.entidad(n, ref.otra).id.generado && e.datos.some(function (f) {
+          return ref.lista ? E.listaRefs(f[ref.clave]).length > 0 : !E.vacio(f[ref.clave]);
+        });
+      });
+    });
+    var porFila = new Set(dependencias.flat().map(function (ref) { return ref.otra; }));
+    orden.forEach(function (e) {
+      if (porFila.has(e.clase)) l.push(e.clase + '[] $filas' + e.clase + ' = new ' + e.clase + '[' + e.datos.length + '];');
+    });
+    if (l.length) l.push('');
     orden.forEach(function (e, k) {
       var a = alias(e.clase), v = minus(e.clase);
       if (k) l.push('');
       l.push('if (sesion.createQuery(' + cadenaJava('select count(' + a + ') from ' + e.clase + ' ' + a) + ', Long.class).getSingleResult() == 0) {');
+      new Set(dependencias[k].map(function (ref) { return ref.otra; })).forEach(function (clase) {
+        l.push(I + 'if ($filas' + clase + '[0] == null) {',
+          I + I + 'throw new java.lang.IllegalStateException(' + cadenaJava('No se pueden cargar los datos de ' + e.clase + ': ' + clase + ' ya tiene filas y sus referencias usan números de fila del formulario.') + ');',
+          I + '}');
+      });
       e.datos.forEach(function (f, j) {
         var x = v + (j + 1), args = [];
         if (!e.id.generado) args.push(literal(e.id.tipo, E.valorDato(e, e.id.nombre, f[e.id.nombre])));
@@ -4580,7 +4601,10 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
         l.push(I + e.clase + ' ' + x + ' = new ' + e.clase + '(' + args.join(', ') + ');');
         E.referenciasDatos(n, e).forEach(function (ref) {
           var otra = E.entidad(n, ref.otra), r = ref.rel;
-          var buscar = function (id) { return 'sesion.find(' + otra.clase + '.class, ' + literal(otra.id.tipo, otra.id.generado ? Number(id) : E.convertir(otra.id.tipo, id).valor) + ')'; };
+          var buscar = function (id) {
+            if (otra.id.generado) return '$filas' + otra.clase + '[' + (Number(id) - 1) + ']';
+            return 'sesion.find(' + otra.clase + '.class, ' + literal(otra.id.tipo, E.convertir(otra.id.tipo, id).valor) + ')';
+          };
           if (ref.lista) {
             var ag = nombreAgregar(n, e, r.atributoOrigen);
             E.listaRefs(f[ref.clave]).forEach(function (id) { l.push(I + x + '.' + ag + '(' + buscar(id) + ');'); });
@@ -4596,6 +4620,7 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
           }
         });
         l.push(I + 'sesion.persist(' + x + ');');
+        if (porFila.has(e.clase)) l.push(I + '$filas' + e.clase + '[' + j + '] = ' + x + ';');
       });
       l.push('}');
     });
@@ -4626,9 +4651,6 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
     var cuerpoMain = [];
     if (carga) cuerpoMain.push('cargarDatosIniciales();');
     cuerpoMain.push('// Escribe aquí el ejercicio llamando a las herramientas de abajo.');
-    var conContar = null;
-    n.entidades.forEach(function (e) { if (!conContar && e.herramientas.some(function (h) { return h.tipo === 'contar'; })) conContar = e; });
-    if (conContar) cuerpoMain.push('', 'System.out.println(' + cadenaJava('Conexión correcta. ' + plural(conContar.clase) + ' en la base: ') + ' + contar' + plural(conContar.clase) + '());');
 
     var clase = 'public class Main {\n\n' +
       (n.teclado.length ? I + 'private static final Scanner TECLADO = new Scanner(System.in);\n\n' : '') +
@@ -4665,6 +4687,493 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
   GH.cadenaJava = cadenaJava;
   GH.literal = literal;
   GH.generar = generar;
+})(typeof module === 'object' && module.exports ? module.exports : (this.GeneradorHibernate = this.GeneradorHibernate || {}));
+</script>
+<script>
+/* Generador de entregables Hibernate · importar: SQL (SQLite, MySQL, Oracle) → especificación, y .db de SQLite → sus CREATE TABLE.
+   Solo el subconjunto del plan: CREATE TABLE (tipos, PK, FK, NOT NULL, UNIQUE), ALTER TABLE ... ADD restricción e INSERT ... VALUES.
+   Lo demás se avisa. JavaScript clásico: en el navegador usa window.GeneradorHibernate (cargar antes especificacion.js); en Node, require. */
+(function (GH) {
+  'use strict';
+
+  var E = typeof module === 'object' && module.exports && typeof require === 'function' ? require('./especificacion.js') : GH;
+  // Sentencias que no describen entidades ni datos: se saltan sin aviso.
+  var SIN_AVISO = /^(DROP|PRAGMA|BEGIN|COMMIT|ROLLBACK|END|SET|USE|START|LOCK|UNLOCK|CREATE INDEX|CREATE (DATABASE|SCHEMA))\b/;
+  // Código (disparadores, procedimientos, bloques BEGIN ... END): se salta hasta su END, también lo que lleva dentro.
+  var BLOQUE = /^(CREATE (OR REPLACE )?(TEMP |TEMPORARY )?(TRIGGER|PROCEDURE|FUNCTION|PACKAGE)|DECLARE|BEGIN (?!TRANSACTION|WORK|IMMEDIATE|DEFERRED|EXCLUSIVE)\w)/;
+  var ESCAPES_MYSQL = { n: '\n', r: '\r', t: '\t', '0': '\0', b: '\b', Z: '\x1a' };
+  var ACCIONES_ON = /^(DELETE|UPDATE|CASCADE|SET|NULL|DEFAULT|RESTRICT|NO|ACTION|CURRENT_TIMESTAMP)$/;
+
+  /* ---------------------------------------------------------------- léxico */
+
+  /** Fichas: w palabra, q identificador entre comillas, s cadena, n número, p signo. Sin comentarios. */
+  function fichas(sql, mysql) {
+    var res = [], i = 0, m;
+    var re = { esp: /\s+/y, linea: /(--|#)[^\n]*/y, bloque: /\/\*[\s\S]*?\*\//y, palabra: /[\p{L}_][\p{L}\p{N}_$#]*/uy, num: /(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?/y };
+    function prueba(r) { r.lastIndex = i; m = r.exec(sql); if (m) i = r.lastIndex; return m; }
+    while (i < sql.length) {
+      if (prueba(re.esp) || prueba(re.linea) || prueba(re.bloque)) continue;
+      if (prueba(re.palabra)) { res.push({ t: 'w', v: m[0] }); continue; }
+      if (prueba(re.num)) { res.push({ t: 'n', v: m[0] }); continue; }
+      var c = sql[i], cierre = { "'": "'", '"': '"', '`': '`', '[': ']' }[c];
+      if (cierre) {
+        var v = '', j = i + 1;
+        for (;;) {
+          if (j >= sql.length) throw new Error('Falta cerrar una comilla ' + c + ' (cerca de «' + sql.slice(i, i + 30) + '»).');
+          // En MySQL la barra invertida escapa (\' \" \n...); en SQLite y Oracle es un carácter más.
+          if (mysql && c === "'" && sql[j] === '\\' && j + 1 < sql.length) { v += ESCAPES_MYSQL[sql[j + 1]] || sql[j + 1]; j += 2; continue; }
+          if (sql[j] !== cierre) { v += sql[j++]; continue; }
+          if (cierre !== ']' && sql[j + 1] === cierre) { v += cierre; j += 2; continue; }   // '' dentro de una cadena
+          i = j + 1; break;
+        }
+        res.push({ t: c === "'" ? 's' : 'q', v: v });
+        continue;
+      }
+      res.push({ t: 'p', v: c }); i++;
+    }
+    return res;
+  }
+  /** Fichas partidas en sentencias por «;». */
+  function sentencias(f) {
+    var res = [[]];
+    f.forEach(function (x) { if (x.t === 'p' && x.v === ';') res.push([]); else res[res.length - 1].push(x); });
+    return res.map(function (s) { while (s.length && s[0].t === 'p' && s[0].v === '/') s.shift(); return s; }).filter(function (s) { return s.length; });
+  }
+  function kw(x, p) { return !!x && x.t === 'w' && x.v.toUpperCase() === p; }
+  function esNombre(x) { return !!x && (x.t === 'w' || x.t === 'q'); }
+  function texto(f) { return f.map(function (x) { return x.t === 's' ? "'" + x.v + "'" : x.v; }).join(' '); }
+  /** Fichas partidas por las comas de primer nivel. */
+  function partir(f) { var l = lista([{ t: 'p', v: '(' }].concat(f, [{ t: 'p', v: ')' }]), 0); return l.trozos; }
+  /** Índice tras el paréntesis que se abre en f[i]. */
+  function saltarParentesis(f, i) {
+    for (var nivel = 0; i < f.length; i++) {
+      if (f[i].t === 'p' && f[i].v === '(') nivel++;
+      if (f[i].t === 'p' && f[i].v === ')' && --nivel === 0) return i + 1;
+    }
+    throw new Error('Falta cerrar un paréntesis.');
+  }
+  /** Trozos de f[i] = «(» hasta su cierre, separados por comas de primer nivel. {trozos, fin} */
+  function lista(f, i) {
+    var fin = saltarParentesis(f, i), trozos = [[]], nivel = 0;
+    for (var k = i + 1; k < fin - 1; k++) {
+      var x = f[k];
+      if (x.t === 'p' && x.v === '(') nivel++;
+      if (x.t === 'p' && x.v === ')') nivel--;
+      if (!nivel && x.t === 'p' && x.v === ',') trozos.push([]); else trozos[trozos.length - 1].push(x);
+    }
+    return { trozos: trozos.filter(function (t) { return t.length; }), fin: fin };
+  }
+  function nombres(f, i) { return lista(f, i).trozos.map(function (t) { return t[0].v; }); }
+  /** Nombre posiblemente con esquema (esquema.tabla) en f[i]. {nombre, fin} */
+  function nombreCompuesto(f, i) {
+    var n = f[i].v;
+    while (f[i + 1] && f[i + 1].t === 'p' && f[i + 1].v === '.' && esNombre(f[i + 2])) { i += 2; n = f[i].v; }
+    return { nombre: n, fin: i + 1 };
+  }
+
+  /* ---------------------------------------------------------------- nombres y tipos */
+
+  function trozosNombre(s) { return /_/.test(s) || s === s.toUpperCase() ? s.toLowerCase().split('_').filter(Boolean) : [s]; }
+  function nombreJava(col) { return trozosNombre(col).map(function (p, i) { return i ? E.mayus(p) : E.minus(p); }).join(''); }
+  function nombreClase(tabla) { return trozosNombre(tabla).map(E.mayus).join(''); }
+
+  /** Tipo del formulario a partir del SQL. {tipo, longitud?, aviso?} o null si no se admite. */
+  function tipoSql(base, args, siguiente) {
+    var b = base.toLowerCase(), p = args[0], s = args[1] || 0;
+    if (b === 'tinyint' && p === 1 || /^(bool|boolean|bit)$/.test(b)) return { tipo: 'booleano' };
+    if (/^(bigint|int8|long)$/.test(b)) return { tipo: 'enteroLargo' };
+    if (/^(number|numeric|decimal|dec)$/.test(b)) {
+      if (s > 0 || (p === undefined && b !== 'number') || p > 18) return { tipo: 'decimal' };
+      if (p === undefined) return { tipo: 'entero', aviso: 'NUMBER sin precisión se importa como entero: cámbialo a decimal si lleva decimales' };
+      return { tipo: p <= 9 ? 'entero' : 'enteroLargo' };
+    }
+    if (/int/.test(b) && !/^(point|interval)/.test(b)) return { tipo: 'entero' };
+    if (/char|clob|text|string/.test(b)) return p ? { tipo: 'texto', longitud: p } : { tipo: 'texto' };
+    if (/real|floa|doub/.test(b)) return { tipo: 'decimal' };
+    if (b === 'date') return { tipo: 'fecha' };
+    if (b === 'datetime' || b === 'timestamp') return { tipo: 'fechaHora' };
+    return null;
+  }
+
+  /* ---------------------------------------------------------------- SQL → tablas */
+
+  function nuevaTabla(nombre) { return { nombre: nombre, cols: [], pk: [], fks: [], filas: [] }; }
+  function columnaDe(t, nombre) { for (var i = 0; i < t.cols.length; i++) if (t.cols[i].nombre.toLowerCase() === String(nombre).toLowerCase()) return t.cols[i]; return null; }
+
+  /** Restricción de tabla (en CREATE TABLE o ALTER TABLE ... ADD). Devuelve false si no se entiende. */
+  function restriccion(t, f, aviso) {
+    var i = 0;
+    if (kw(f[i], 'CONSTRAINT')) i += 2;
+    if (kw(f[i], 'PRIMARY') && kw(f[i + 1], 'KEY')) { t.pk = nombres(f, indiceParentesis(f, i)); return true; }
+    if (kw(f[i], 'UNIQUE')) {
+      var u = nombres(f, indiceParentesis(f, i));
+      if (u.length === 1 && columnaDe(t, u[0])) columnaDe(t, u[0]).unico = true;
+      else aviso('UNIQUE de varias columnas en ' + t.nombre + ' (' + u.join(', ') + '): no se importa.');
+      return true;
+    }
+    if (kw(f[i], 'FOREIGN') && kw(f[i + 1], 'KEY')) {
+      var k = indiceParentesis(f, i), cols = nombres(f, k);
+      k = lista(f, k).fin;
+      if (!kw(f[k], 'REFERENCES')) return false;
+      t.fks.push(referencia(cols, f, k + 1));
+      return true;
+    }
+    if (/^(CHECK|KEY|INDEX|FULLTEXT|SPATIAL)$/i.test(f[i] && f[i].t === 'w' ? f[i].v : '')) return true;
+    return false;
+  }
+  function indiceParentesis(f, i) { while (i < f.length && !(f[i].t === 'p' && f[i].v === '(')) i++; return i; }
+  /** REFERENCES tabla [(cols)] [ON DELETE CASCADE ...], desde f[i] = tabla. */
+  function referencia(cols, f, i) {
+    var n = nombreCompuesto(f, i), fk = { cols: cols, tabla: n.nombre, refCols: null, cascada: false };
+    i = n.fin;
+    if (f[i] && f[i].v === '(') { fk.refCols = nombres(f, i); i = lista(f, i).fin; }
+    for (;;) {
+      if (kw(f[i], 'ON') && (kw(f[i + 1], 'DELETE') || kw(f[i + 1], 'UPDATE'))) {
+        if (kw(f[i + 1], 'DELETE') && kw(f[i + 2], 'CASCADE')) fk.cascada = true;
+        for (i += 2; f[i] && f[i].t === 'w' && /^(CASCADE|SET|NULL|DEFAULT|RESTRICT|NO|ACTION)$/i.test(f[i].v); i++);
+      } else if (kw(f[i], 'MATCH') || kw(f[i], 'INITIALLY') || (kw(f[i], 'NOT') && kw(f[i + 1], 'DEFERRABLE'))) i += 2;
+      else if (kw(f[i], 'DEFERRABLE')) i++;
+      else break;
+    }
+    fk.fin = i;   // en una columna siguen sus otras restricciones (NOT NULL, UNIQUE...)
+    return fk;
+  }
+
+  function crearTabla(f, aviso) {
+    var i = 2;
+    if (kw(f[i], 'IF')) i += 3;
+    var n = nombreCompuesto(f, i), t = nuevaTabla(n.nombre);
+    if (!f[n.fin] || f[n.fin].v !== '(') return null;
+    lista(f, n.fin).trozos.forEach(function (d) {
+      if (/^(CONSTRAINT|PRIMARY|UNIQUE|FOREIGN|CHECK|KEY|INDEX|FULLTEXT|SPATIAL)$/i.test(d[0].t === 'w' ? d[0].v : '')) {
+        if (!restriccion(t, d, aviso)) aviso('No se entiende en ' + t.nombre + ': «' + texto(d) + '».');
+        return;
+      }
+      columna(t, d, aviso);
+    });
+    return t;
+  }
+
+  function columna(t, d, aviso) {
+    var c = { nombre: d[0].v, obligatorio: false, unico: false, generado: false }, i = 1, base = '', args = [];
+    while (d[i] && d[i].t === 'w' && !/^(CONSTRAINT|PRIMARY|NOT|NULL|UNIQUE|REFERENCES|DEFAULT|CHECK|AUTO_INCREMENT|AUTOINCREMENT|IDENTITY|GENERATED|COLLATE|COMMENT|ON)$/i.test(d[i].v)) {
+      base = base || d[i].v; i++;
+      if (d[i] && d[i].v === '(') { args = lista(d, i).trozos.map(function (x) { return Number(x[0].v); }); i = lista(d, i).fin; }
+    }
+    var tipo = base ? tipoSql(base, args) : null;
+    if (!tipo) aviso('Columna ' + t.nombre + '.' + c.nombre + ': ' + (base ? 'el tipo ' + base + ' no está soportado' : 'no tiene tipo') + '; no se importa.');
+    else { c.tipo = tipo.tipo; if (tipo.longitud) c.longitud = tipo.longitud; if (tipo.aviso) aviso('Columna ' + t.nombre + '.' + c.nombre + ': ' + tipo.aviso + '.'); }
+    for (; i < d.length; i++) {
+      var x = d[i];
+      if (kw(x, 'CONSTRAINT') || kw(x, 'COLLATE') || kw(x, 'COMMENT')) i++;
+      else if (kw(x, 'PRIMARY') && kw(d[i + 1], 'KEY')) { t.pk = [c.nombre]; i++; }
+      else if (kw(x, 'NOT') && kw(d[i + 1], 'NULL')) { c.obligatorio = true; i++; }
+      else if (kw(x, 'NULL') || kw(x, 'ASC') || kw(x, 'DESC') || kw(x, 'KEY')) continue;
+      else if (kw(x, 'UNIQUE')) c.unico = true;
+      else if (kw(x, 'AUTO_INCREMENT') || kw(x, 'AUTOINCREMENT') || kw(x, 'IDENTITY')) { c.generado = true; if (d[i + 1] && d[i + 1].v === '(') i = saltarParentesis(d, i + 1) - 1; }
+      else if (kw(x, 'GENERATED')) {
+        while (i < d.length && !kw(d[i], 'IDENTITY') && d[i].v !== '(') i++;
+        if (kw(d[i], 'IDENTITY')) { c.generado = true; if (d[i + 1] && d[i + 1].v === '(') i = saltarParentesis(d, i + 1) - 1; }
+        else { aviso('Columna ' + t.nombre + '.' + c.nombre + ': es calculada (GENERATED AS); no se importa.'); delete c.tipo; break; }
+      }
+      else if (kw(x, 'DEFAULT')) { i++; if (d[i] && d[i].v === '(') i = saltarParentesis(d, i) - 1; else if (d[i] && d[i].v === '-') i++; }
+      else if (kw(x, 'CHECK')) i = saltarParentesis(d, i + 1) - 1;
+      else if (kw(x, 'ON')) { while (d[i + 1] && d[i + 1].t === 'w' && ACCIONES_ON.test(d[i + 1].v.toUpperCase())) i++; }
+      else if (kw(x, 'REFERENCES')) { var fk = referencia([c.nombre], d, i + 1); t.fks.push(fk); i = fk.fin - 1; }
+      else aviso('Columna ' + t.nombre + '.' + c.nombre + ': no se entiende «' + x.v + '»; se ignora.');
+    }
+    t.cols.push(c);   // también sin tipo: un INSERT sin lista de columnas va por posición
+  }
+
+  /** Valor de un INSERT: {valor} o {error}. */
+  function valorSql(f) {
+    var x = f[0], a = f.length;
+    if (a === 1 && x.t === 's') return { valor: x.v };
+    if (a === 1 && x.t === 'n') return { valor: numero(x.v) };
+    if (a === 2 && x.v === '-' && f[1].t === 'n') return { valor: numero('-' + f[1].v) };
+    if (a === 1 && kw(x, 'NULL')) return { valor: null };
+    if (a === 1 && (kw(x, 'TRUE') || kw(x, 'FALSE'))) return { valor: kw(x, 'TRUE') };
+    if (a === 2 && (kw(x, 'DATE') || kw(x, 'TIMESTAMP')) && f[1].t === 's') return { valor: f[1].v };
+    if ((kw(x, 'TO_DATE') || kw(x, 'TO_TIMESTAMP')) && f[2] && f[2].t === 's' && /^\d{4}-\d{2}-\d{2}/.test(f[2].v)) return { valor: f[2].v };
+    return { error: texto(f) };
+  }
+  function numero(s) { var n = Number(s); return /[.eE]/.test(s) || Number.isSafeInteger(n) ? n : s; }
+
+  function insertar(tablas, f, aviso) {
+    var i = 1;
+    if (kw(f[i], 'IGNORE')) i++;
+    if (!kw(f[i], 'INTO')) return false;
+    var n = nombreCompuesto(f, i + 1), t = tablas[n.nombre.toLowerCase()];
+    i = n.fin;
+    if (!t) { aviso('INSERT en la tabla ' + n.nombre + ', que no está en el script: se ignora.'); return true; }
+    var cols = t.cols.map(function (c) { return c.nombre; });
+    if (f[i] && f[i].v === '(') { cols = nombres(f, i); i = lista(f, i).fin; }
+    if (!kw(f[i], 'VALUES')) { aviso('INSERT en ' + t.nombre + ' sin VALUES (por ejemplo, INSERT ... SELECT): se ignora.'); return true; }
+    i++;
+    while (f[i] && f[i].v === '(') {
+      var l = lista(f, i), fila = {};
+      i = l.fin;
+      if (f[i] && f[i].v === ',') i++;
+      if (l.trozos.length !== cols.length) { aviso('INSERT en ' + t.nombre + ': una fila tiene ' + l.trozos.length + ' valores y hay ' + cols.length + ' columnas; se ignora.'); continue; }
+      l.trozos.forEach(function (v, k) {
+        var r = valorSql(v);
+        if (r.error) aviso('INSERT en ' + t.nombre + ': no se entiende el valor «' + r.error + '» de ' + cols[k] + '; se deja vacío.');
+        else fila[cols[k]] = r.valor;
+      });
+      t.filas.push(fila);
+    }
+    if (i < f.length) aviso('INSERT en ' + t.nombre + ': se ignora lo que sigue a los valores: «' + texto(f.slice(i)).slice(0, 60) + '».');
+    return true;
+  }
+
+  /* ---------------------------------------------------------------- tablas → especificación */
+
+  function importarSql(sql) {
+    var avisos = [], tablas = Object.create(null), orden = [];
+    function aviso(m) { if (avisos.indexOf(m) < 0) avisos.push(m); }
+    var lote;
+    sql = String(sql);
+    try { lote = sentencias(fichas(sql, /`|\bENGINE\s*=|\bAUTO_INCREMENT\b|\bLOCK TABLES\b/i.test(sql))); } catch (e) { return { error: e.message }; }
+    var enBloque = false;
+    lote.forEach(function (f) {
+      if (enBloque) { enBloque = !kw(f[0], 'END') && !kw(f[f.length - 1], 'END'); return; }
+      try { sentencia(f); } catch (e) { aviso('No se entiende (¿sentencia incompleta?): «' + texto(f).slice(0, 80) + '».'); }
+    });
+    function sentencia(f) {
+      var cab = f.slice(0, 4).filter(function (x) { return x.t === 'w'; }).map(function (x) { return x.v.toUpperCase(); }).join(' ');
+      if (BLOQUE.test(cab)) {
+        aviso('Se ignoran los bloques de código (CREATE TRIGGER, procedimientos, BEGIN ... END) y lo que llevan dentro.');
+        enBloque = f.some(function (x) { return kw(x, 'BEGIN') || kw(x, 'DECLARE') || kw(x, 'IS') || kw(x, 'AS'); }) && !kw(f[f.length - 1], 'END');
+        return;
+      }
+      if (/^CREATE UNIQUE INDEX\b/.test(cab)) {
+        var on = 3; while (on < f.length && !kw(f[on], 'ON')) on++;
+        var ti = tablas[nombreCompuesto(f, on + 1).nombre.toLowerCase()], ci = nombres(f, indiceParentesis(f, on));
+        if (ti && ci.length === 1 && columnaDe(ti, ci[0])) columnaDe(ti, ci[0]).unico = true;
+        else aviso('Índice único no importado (solo los de una columna): «' + texto(f).slice(0, 80) + '».');
+        return;
+      }
+      if (/^CREATE (TEMP |TEMPORARY )?TABLE\b/.test(cab)) {
+        if (kw(f[1], 'TEMP') || kw(f[1], 'TEMPORARY')) f.splice(1, 1);
+        var t = crearTabla(f, aviso);
+        if (!t) { aviso('No se entiende: «' + texto(f).slice(0, 80) + '».'); return; }
+        if (/^sqlite_/i.test(t.nombre)) return;
+        if (tablas[t.nombre.toLowerCase()]) return aviso('La tabla ' + t.nombre + ' está repetida: se usa su primer CREATE TABLE.');
+        orden.push(t);
+        tablas[t.nombre.toLowerCase()] = t;
+      } else if (/^ALTER TABLE\b/.test(cab)) {
+        var n = nombreCompuesto(f, 2), ta = tablas[n.nombre.toLowerCase()];
+        partir(f.slice(n.fin)).forEach(function (c) {   // ADD ..., MODIFY ... AUTO_INCREMENT, AUTO_INCREMENT=n (así exporta phpMyAdmin)
+          if (ta && kw(c[0], 'AUTO_INCREMENT')) return;
+          var cm = ta && kw(c[0], 'MODIFY') && columnaDe(ta, kw(c[1], 'COLUMN') ? c[2].v : c[1].v);
+          if (cm && c.some(function (x) { return kw(x, 'AUTO_INCREMENT'); })) { cm.generado = true; return; }
+          if (!ta || !kw(c[0], 'ADD') || !restriccion(ta, c.slice(1), aviso)) aviso('No se importa: «ALTER TABLE ' + n.nombre + ' ' + texto(c).slice(0, 70) + '».');
+        });
+      } else if (/^INSERT\b/.test(cab)) {
+        if (!insertar(tablas, f, aviso)) aviso('No se entiende: «' + texto(f).slice(0, 80) + '».');
+      } else if (!SIN_AVISO.test(cab)) aviso('Se ignora: «' + texto(f).slice(0, 60) + (texto(f).length > 60 ? '…' : '') + '» (solo se importan CREATE TABLE e INSERT).');
+    }
+    if (!orden.length) return { error: 'No hay ningún CREATE TABLE que importar.' };
+    return { spec: especificacion(orden, tablas, aviso), avisos: avisos };
+  }
+
+  function especificacion(orden, tablas, aviso) {
+    var entidades = [], relaciones = [], porTabla = Object.create(null), intermedias = [];
+    function tablaDe(nombre) { return tablas[String(nombre).toLowerCase()]; }
+    function igual(a, b) { return String(a).toLowerCase() === String(b).toLowerCase(); }
+
+    // Tablas intermedias N:M: solo dos columnas, cada una FK a una tabla distinta, y la PK (si la hay) son las dos.
+    orden.forEach(function (t) {
+      var fks = t.fks.filter(function (k) { return k.cols.length === 1; });
+      if (t.cols.length !== 2 || fks.length !== 2 || igual(fks[0].tabla, fks[1].tabla) || igual(fks[0].cols[0], fks[1].cols[0])) return;
+      if (!fks.every(function (k) { return columnaDe(t, k.cols[0]) && tablaDe(k.tabla) && tablaDe(k.tabla).pk.length === 1 && tablaDe(k.tabla) !== t; })) return;
+      if (t.pk.length && t.pk.length !== 2) return;
+      t.intermedia = fks;
+      intermedias.push(t);
+    });
+    orden.forEach(function (t) {
+      if (t.intermedia) return;
+      if (t.pk.length > 1) { aviso('La tabla ' + t.nombre + ' tiene clave compuesta (' + t.pk.join(', ') + ') y no es una tabla intermedia: no se importa (las claves compuestas no están soportadas).'); t.fuera = true; return; }
+      var e = { clase: nombreClase(t.nombre), id: { nombre: '', tipo: 'entero', generado: false }, campos: [], datos: [], herramientas: [] };
+      if (e.clase !== t.nombre) e.tabla = t.nombre;
+      var pk = t.pk.length ? columnaDe(t, t.pk[0]) : null;
+      if (!pk) aviso('La tabla ' + t.nombre + ' no tiene clave primaria: elige el id en Entidades.');
+      else {
+        // Si ningún INSERT escribe el id, lo pone la base (p. ej. INTEGER PRIMARY KEY de SQLite).
+        if (/^entero/.test(pk.tipo) && t.filas.length && t.filas.every(function (f) { return valorDe(f, pk.nombre) === undefined; })) pk.generado = true;
+        e.id = { nombre: nombreJava(pk.nombre), tipo: pk.tipo, generado: pk.generado };
+        if (e.id.nombre !== pk.nombre) e.id.columna = pk.nombre;
+        if (pk.longitud && pk.tipo === 'texto') e.id.longitud = pk.longitud;
+        if (E.TIPOS_ID.indexOf(pk.tipo) < 0) aviso('La clave de ' + t.nombre + ' no es de un tipo admitido para un id (entero, entero largo o texto): elige el tipo en Entidades.');
+      }
+      t.pkCol = pk; t.entidad = e; porTabla[t.nombre.toLowerCase()] = e;
+      entidades.push(e);
+    });
+
+    // Relaciones por FK
+    orden.forEach(function (t) {
+      if (t.intermedia || t.fuera) return;
+      t.relCols = {};
+      t.fks.forEach(function (k) {
+        var col = k.cols.length === 1 && columnaDe(t, k.cols[0]), dest = tablaDe(k.tabla);
+        var donde = t.nombre + '.' + k.cols.join(', ');
+        if (k.cols.length !== 1) return aviso('Clave ajena compuesta en ' + donde + ': no se importa.');
+        if (!col || !col.tipo) return;   // columna inexistente o con tipo no soportado (ya avisada)
+        if (!dest || dest.fuera || dest.intermedia) return aviso('La clave ajena ' + donde + ' apunta a ' + k.tabla + ', que no se importa: queda como campo.');
+        if (dest === t) return aviso('La clave ajena ' + donde + ' apunta a la misma tabla (no soportado): queda como campo.');
+        if (!dest.pkCol || (k.refCols && !igual(k.refCols[0], dest.pkCol.nombre))) return aviso('La clave ajena ' + donde + ' no apunta a la clave primaria de ' + dest.nombre + ': queda como campo.');
+        var r = { origen: dest.entidad.clase, destino: t.entidad.clase, navegacion: 'bi', cascada: false };
+        if (t.pkCol === col) { r.tipo = '11'; r.estrategia = 'pk'; }
+        else if (col.unico) { r.tipo = '11'; r.origen = t.entidad.clase; r.destino = dest.entidad.clase; r.columna = col.nombre; r.obligatoria = col.obligatorio; }
+        else { r.tipo = '1N'; r.cascada = k.cascada; r.columna = col.nombre; r.obligatoria = col.obligatorio; }
+        if (r.columna) t.relCols[col.nombre.toLowerCase()] = dest;
+        relaciones.push(r);
+      });
+    });
+    intermedias.forEach(function (t) {
+      var a = tablaDe(t.intermedia[0].tabla), b = tablaDe(t.intermedia[1].tabla);
+      if (a.fuera || b.fuera || a.intermedia || b.intermedia) return aviso('La tabla intermedia ' + t.nombre + ' enlaza tablas que no se importan.');
+      relaciones.push({ tipo: 'NM', origen: a.entidad.clase, destino: b.entidad.clase, navegacion: 'bi', cascada: false, tabla: t.nombre, columnaOrigen: t.intermedia[0].cols[0], columnaDestino: t.intermedia[1].cols[0] });
+    });
+    if (relaciones.length) aviso('Revisa en Relaciones la navegación y la cascada: el SQL no las indica (se propone en los dos sentidos y sin cascada, salvo ON DELETE CASCADE en 1:N).');
+
+    // Campos
+    orden.forEach(function (t) {
+      if (!t.entidad) return;
+      t.cols.forEach(function (c) {
+        if (!c.tipo || c === t.pkCol || t.relCols[c.nombre.toLowerCase()]) return;
+        var x = { nombre: nombreJava(c.nombre), tipo: c.tipo, obligatorio: c.obligatorio, unico: c.unico };
+        if (x.nombre !== c.nombre) x.columna = c.nombre;
+        if (c.longitud && c.tipo === 'texto') x.longitud = c.longitud;
+        t.entidad.campos.push(x);
+      });
+    });
+
+    // Datos: con id autonumérico, el id no se escribe y las referencias pasan a número de fila.
+    function ref(dest, v) {
+      if (!dest.pkCol.generado) return v;
+      var k = dest.filas.findIndex(function (f) { return String(valorDe(f, dest.pkCol.nombre)) === String(v); });
+      return k >= 0 ? k + 1 : v;
+    }
+    orden.forEach(function (t) {
+      if (!t.entidad) return;
+      t.entidad.datos = t.filas.map(function (f) {
+        var fila = {};
+        Object.keys(f).forEach(function (k) {
+          var c = columnaDe(t, k), v = f[k];
+          if (!c) return aviso('INSERT en ' + t.nombre + ': la columna ' + k + ' no está en la tabla; se ignora.');
+          if (v === null || !c.tipo || (c === t.pkCol && c.generado)) return;
+          var dest = t.relCols[c.nombre.toLowerCase()];
+          if (dest) { fila[c.nombre] = ref(dest, v); return; }
+          if (c.tipo === 'booleano' && (v === 0 || v === 1 || v === '0' || v === '1')) v = Number(v) === 1;
+          fila[c === t.pkCol ? t.entidad.id.nombre : nombreJava(c.nombre)] = v;
+        });
+        return fila;
+      });
+    });
+    intermedias.forEach(function (t) {
+      var r = relaciones.filter(function (x) { return x.tabla === t.nombre; })[0];
+      if (!r) return;
+      var a = tablaDe(t.intermedia[0].tabla), b = tablaDe(t.intermedia[1].tabla);
+      t.filas.forEach(function (f) {
+        var va = valorDe(f, t.intermedia[0].cols[0]), vb = valorDe(f, t.intermedia[1].cols[0]);
+        var k = a.filas.findIndex(function (x) { return String(valorDe(x, a.pkCol.nombre)) === String(va); });
+        // Si los INSERT no escriben el id, la base los numera 1, 2, 3... en el orden de las filas.
+        if (k < 0 && a.pkCol.generado && a.filas.every(function (x) { return valorDe(x, a.pkCol.nombre) === undefined; }) && va >= 1 && va <= a.filas.length) k = va - 1;
+        if (k < 0) return aviso('INSERT en ' + t.nombre + ': no hay fila de ' + a.nombre + ' con id ' + va + '; se ignora.');
+        var fila = a.entidad.datos[k];
+        (fila[t.nombre] = fila[t.nombre] || []).push(ref(b, vb));
+      });
+    });
+
+    var spec = { version: E.VERSION, base: { archivo: 'datos/base.db', esquema: 'update' }, entidades: entidades, relaciones: relaciones, teclado: [], modo: 'base' };
+    // Atributos de relación repetidos (dos FK a la misma tabla, o FK que choca con un campo): se nombran por la columna FK.
+    for (var vuelta = 0; vuelta < 3; vuelta++) {
+      var malos = E.validar(spec).errores.map(function (e) { return /^relaciones\.(\d+)\.(atributoOrigen|atributoDestino)$/.exec(e.ruta); }).filter(Boolean);
+      if (!malos.length) break;
+      malos.forEach(function (m) {
+        var r0 = relaciones[+m[1]];
+        relaciones.forEach(function (r) { if (r.columna && r.tipo === r0.tipo && r.origen === r0.origen && r.destino === r0.destino) renombrar(r, vuelta); });
+      });
+    }
+    return spec;
+  }
+  function renombrar(r, vuelta) {
+    var col = nombreJava(r.columna), corto = nombreJava(r.columna.replace(/^id_?|_?id$/i, '')) || col;
+    var propio = vuelta === 0 ? corto : col;   // local_id → local; si aún choca, localId
+    var otro = (r.tipo === '1N' ? E.minus(E.plural(r.destino)) : E.minus(r.origen)) + E.mayus(propio);
+    if (r.tipo === '1N') { r.atributoDestino = propio; r.atributoOrigen = otro; } else { r.atributoOrigen = propio; r.atributoDestino = otro; }
+  }
+  function valorDe(f, col) { for (var k in f) if (k.toLowerCase() === col.toLowerCase()) return f[k]; return undefined; }
+
+  /* ---------------------------------------------------------------- .db de SQLite */
+
+  /** Lee el esquema de un archivo SQLite (Uint8Array) sin bibliotecas: los CREATE TABLE (y CREATE UNIQUE INDEX) de sqlite_master, en orden. */
+  function leerSqlite(b) {
+    if (!b || b.length < 100 || String.fromCharCode.apply(null, b.subarray(0, 15)) !== 'SQLite format 3') throw new Error('No es un archivo de base de datos SQLite.');
+    var u16 = function (p) { return b[p] << 8 | b[p + 1]; };
+    var u32 = function (p) { return ((b[p] << 24) >>> 0) + (b[p + 1] << 16 | b[p + 2] << 8 | b[p + 3]); };
+    var tam = u16(16) === 1 ? 65536 : u16(16), util = tam - b[20];
+    if (tam < 512 || tam & (tam - 1) || util < 480) throw new Error('La cabecera del archivo SQLite está dañada.');
+    var danado = function () { throw new Error('El archivo SQLite está dañado o incompleto.'); };
+    var decod = new TextDecoder(['utf-8', 'utf-8', 'utf-16le', 'utf-16be'][b[59]] || 'utf-8');   // entero de 4 bytes en 56
+    var visitadas = {}, sqls = [];
+    function varint(p, r) {
+      r = r || b;
+      var v = 0;
+      for (var k = 0; k < 8; k++) { v = v * 128 + (r[p + k] & 0x7f); if (!(r[p + k] & 0x80)) return [v, p + k + 1]; }
+      return [v * 256 + r[p + 8], p + 9];
+    }
+    function contenido(p, total) {
+      // Formato de archivo de SQLite, «B-tree Pages»: lo que no cabe en la página sigue en una cadena de páginas de desbordamiento.
+      var x = util - 35, m = Math.floor((util - 12) * 32 / 255) - 23, local = total;
+      if (total > x) { local = m + (total - m) % (util - 4); if (local > x) local = m; }
+      if (total > b.length || p + local + (local < total ? 4 : 0) > b.length) danado();
+      var trozos = [b.subarray(p, p + local)], resto = total - local, sig = local < total ? u32(p + local) : 0;
+      while (resto > 0 && sig) {
+        var o = (sig - 1) * tam, n = Math.min(resto, util - 4);
+        if (o + 4 + n > b.length) danado();
+        trozos.push(b.subarray(o + 4, o + 4 + n)); resto -= n; sig = u32(o);
+      }
+      if (resto > 0) danado();
+      var res = new Uint8Array(total), q = 0;
+      trozos.forEach(function (t) { res.set(t, q); q += t.length; });
+      return res;
+    }
+    function registro(r) {
+      var h = varint(0, r), tipos = [], vals = [];
+      if (h[0] > r.length) danado();
+      for (var p = h[1]; p < h[0];) { var t = varint(p, r); tipos.push(t[0]); p = t[1]; }
+      var q = h[0];
+      tipos.forEach(function (t) {
+        var n = t >= 12 ? (t - 12 - t % 2) / 2 : [0, 1, 2, 3, 4, 6, 8, 8, 0, 0][t] || 0;
+        vals.push(t >= 13 && t % 2 ? decod.decode(r.subarray(q, q + n)) : null);
+        q += n;
+      });
+      return vals;
+    }
+    function pagina(num) {
+      if (!num || visitadas[num] || num * tam > b.length) throw new Error('El archivo SQLite está dañado o incompleto.');
+      visitadas[num] = true;
+      var o = (num - 1) * tam, h = o + (num === 1 ? 100 : 0), tipo = b[h], n = u16(h + 3);
+      if (tipo !== 13 && tipo !== 5) throw new Error('El archivo SQLite está dañado (página ' + num + ').');
+      for (var i = 0; i < n; i++) {
+        var c = o + u16(h + (tipo === 5 ? 12 : 8) + 2 * i);
+        if (tipo === 5) { pagina(u32(c)); continue; }
+        var tot = varint(c), id = varint(tot[1]);
+        var v = registro(contenido(id[1], tot[0]));
+        if (v[0] === 'table' && v[4] && !/^sqlite_/i.test(v[1] || '')) sqls.push(v[4].trim() + ';');
+        if (v[0] === 'index' && v[4] && /^CREATE\s+UNIQUE\s+INDEX/i.test(v[4].trim())) sqls.push(v[4].trim() + ';');   // una FK única por índice es 1:1
+      }
+      if (tipo === 5) pagina(u32(h + 8));
+    }
+    pagina(1);
+    if (!sqls.length) throw new Error('La base no tiene tablas (si otro programa la tiene abierta, ciérralo y vuelve a cargarla).');
+    return sqls.join('\n');
+  }
+
+  GH.importarSql = importarSql;
+  GH.leerSqlite = leerSqlite;
 })(typeof module === 'object' && module.exports ? module.exports : (this.GeneradorHibernate = this.GeneradorHibernate || {}));
 </script>
 <script>
@@ -4706,6 +5215,7 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
   var validacion = { errores: [], avisos: [] };
   var generado = null;          // último resultado de generar()
   var temporizador = 0;
+  var origen = 'descripcion', sqlTexto = '', dbAportado = '', dbWal = false, avisosImportacion = [];   // importar SQL o .db (no se guardan)
 
   /* ---------------------------------------------------------------- utilidades */
 
@@ -4721,8 +5231,47 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
     for (var i = 0; i < t.length - 1; i++) { if (o[t[i]] === null || typeof o[t[i]] !== 'object') o[t[i]] = typeof t[i + 1] === 'number' ? [] : {}; o = o[t[i]]; }
     o[t[t.length - 1]] = valor;
   }
+  function prepararBorrador(s) {
+    function escalar(v) { return v === null || typeof v !== 'object'; }
+    function registro(v, ruta, compuestos) {
+      if (!v || typeof v !== 'object' || Array.isArray(v)) throw new Error(ruta + ' debe ser un objeto.');
+      Object.keys(v).forEach(function (k) {
+        if (!(compuestos || []).includes(k) && !escalar(v[k])) throw new Error(ruta + '.' + k + ' debe ser un valor simple.');
+      });
+    }
+    function lista(v, ruta) {
+      if (v === undefined) return [];
+      if (!Array.isArray(v)) throw new Error(ruta + ' debe ser una lista.');
+      return v;
+    }
+    registro(s, 'JSON', ['base', 'entidades', 'relaciones', 'teclado']);
+    if (s.base !== undefined) registro(s.base, 'Base');
+    s.entidades = lista(s.entidades, 'Entidades');
+    s.relaciones = lista(s.relaciones, 'Relaciones');
+    s.teclado = lista(s.teclado, 'Teclado');
+    s.relaciones.forEach(function (r, i) { registro(r, 'Relación ' + (i + 1)); });
+    if (!s.teclado.every(escalar)) throw new Error('Teclado debe contener valores simples.');
+    s.entidades.forEach(function (e, i) {
+      var ruta = 'Entidad ' + (i + 1);
+      registro(e, ruta, ['id', 'campos', 'datos', 'herramientas']);
+      if (e.id !== undefined) registro(e.id, ruta + ': id');
+      e.campos = lista(e.campos, ruta + ': campos');
+      e.datos = lista(e.datos, ruta + ': datos');
+      e.herramientas = lista(e.herramientas, ruta + ': herramientas').map(function (h, j) {
+        if (typeof h === 'string') return { tipo: h };
+        registro(h, ruta + ': herramienta ' + (j + 1));
+        return h;
+      });
+      e.campos.forEach(function (c, j) { registro(c, ruta + ': campo ' + (j + 1)); });
+      e.datos.forEach(function (f, j) {
+        var fila = ruta + ': fila ' + (j + 1);
+        registro(f, fila, Object.keys(f || {}).filter(function (k) { return Array.isArray(f[k]) && f[k].every(escalar); }));
+      });
+    });
+    return s;
+  }
   function leerGuardada() {
-    try { var t = localStorage.getItem(CLAVE); if (!t) return null; var s = JSON.parse(t); return s && s.version === GH.VERSION ? s : null; } catch (e) { return null; }
+    try { var s = JSON.parse(localStorage.getItem(CLAVE)); return s && s.version === GH.VERSION ? prepararBorrador(s) : null; } catch (e) { return null; }
   }
   function guardarLocal() { try { localStorage.setItem(CLAVE, JSON.stringify(spec)); } catch (e) { /* sin almacenamiento: no pasa nada */ } }
   function decir(texto) { estado.textContent = texto; }
@@ -4789,11 +5338,19 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
 
   var PINTAR = {
     origen: function () {
-      return '<fieldset><legend>¿De dónde sale la descripción?</legend>' +
-        '<label><input type="radio" name="gen-origen" checked> Descripción del enunciado (rellenar a mano)</label><br>' +
-        '<label class="gen-no"><input type="radio" name="gen-origen" disabled> Script SQL <small>(fase 2: aún no disponible)</small></label><br>' +
-        '<label class="gen-no"><input type="radio" name="gen-origen" disabled> Archivo .db <small>(fase 2: aún no disponible)</small></label></fieldset>' +
-        '<p class="gen-ayuda">Copia del enunciado (o del diagrama UML) las clases, sus atributos con su tipo, las relaciones y, si los hay, los datos iniciales.</p>';
+      var op = function (v, t) { return '<label><input type="radio" name="gen-origen" data-accion="origen" value="' + v + '"' + (origen === v ? ' checked' : '') + '> ' + t + '</label><br>'; };
+      var h = '<fieldset><legend>¿De dónde sale la descripción?</legend>' + op('descripcion', 'Descripción del enunciado (rellenar a mano)') +
+        op('sql', 'Script SQL (pegarlo o cargar un .sql)') + op('db', 'Archivo .db de SQLite (se lee su esquema)') + '</fieldset>';
+      if (origen === 'descripcion') return h + '<p class="gen-ayuda">Copia del enunciado (o del diagrama UML) las clases, sus atributos con su tipo, las relaciones y, si los hay, los datos iniciales.</p>';
+      h += origen === 'sql' ? '<p>' + boton('Cargar .sql', 'abrirSql') + '<input type="file" accept=".sql,.txt,text/plain" class="gen-archivo-sql" hidden></p>'
+        : '<p><label>Archivo .db <input type="file" accept=".db,.sqlite,.sqlite3" class="gen-archivo-db"></label></p>' +
+          (dbAportado ? '<p class="gen-ayuda">Base leída: <code>' + esc(dbAportado) + '</code></p>' : '');
+      h += '<label class="gen-sql-etiqueta">' + (origen === 'db' ? 'Esquema leído del .db' : 'SQL') + '<textarea class="gen-sql" rows="10" spellcheck="false">' + esc(sqlTexto) + '</textarea></label>' +
+        '<p>' + boton('Importar al formulario', 'importar') + '</p>' +
+        '<p class="gen-ayuda">Se importan CREATE TABLE (tipos, claves primarias y ajenas, NOT NULL, UNIQUE) e INSERT como datos iniciales. Sustituye el formulario actual; después revísalo apartado a apartado.' +
+        (origen === 'db' ? ' Del .db solo se lee el esquema: sus filas ya están en la base.' : '') + '</p>';
+      if (avisosImportacion.length) h += '<ul class="gen-avisos">' + avisosImportacion.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>';
+      return h;
     },
     base: function () {
       var b = spec.base || {};
@@ -4844,15 +5401,13 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
       return relacionesHtml(n);
     },
     datos: function () {
-      var n = norm(), h = '<p class="gen-ayuda">Opcional. Se insertan con <code>cargarDatosIniciales()</code> solo si la tabla está vacía. Con id autonumérico no se escribe el id: la fila 1 tendrá el id 1, la 2 el 2… Para enlazar con otra entidad escribe su id; en N:M, varios separados por comas.</p>';
+      var n = norm(), h = '<p class="gen-ayuda">Opcional. Se insertan con <code>cargarDatosIniciales()</code> solo si la tabla está vacía. Para enlazar con otra entidad, escribe su id manual o, si es autonumérico, su número de fila en el formulario. En N:M, sepáralos por comas.</p>';
       (spec.entidades || []).forEach(function (e, i) {
         var en = n.entidades[i];
         var cols = [];
         if (!en.id.generado && en.id.nombre) cols.push({ clave: en.id.nombre, titulo: en.id.nombre + ' (id)', tipo: en.id.tipo });
         en.campos.forEach(function (c) { if (c.nombre) cols.push({ clave: c.nombre, titulo: c.nombre, tipo: c.tipo, obligatorio: c.obligatorio }); });
         GH.referenciasDatos(n, en).forEach(function (r) { cols.push({ clave: r.clave, titulo: r.clave + ' → ' + r.otra + (r.lista ? ' (ids, con comas)' : ''), tipo: 'ref' }); });
-        var validas = {}; cols.forEach(function (c) { validas[c.clave] = true; });
-        (e.datos || []).forEach(function (f) { if (f && typeof f === 'object') Object.keys(f).forEach(function (k) { if (!validas[k]) delete f[k]; }); });
         var filas = (e.datos || []).map(function (f, j) {
           var r = 'entidades.' + i + '.datos.' + j;
           return '<tr data-ruta="' + r + '">' + (en.id.generado ? '<td class="gen-ayuda">' + (j + 1) + '</td>' : '') + cols.map(function (c) {
@@ -5029,7 +5584,7 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
   function buscarControl(ruta) {
     var r = ruta;
     while (r) {
-      var el = raiz.querySelector('[data-ruta="' + r + '"]');
+      var el = /^[\w.$-]+$/.test(r) && raiz.querySelector('[data-ruta="' + r + '"]');
       if (el) return el;
       r = r.indexOf('.') < 0 ? '' : r.slice(0, r.lastIndexOf('.'));
     }
@@ -5099,6 +5654,7 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
 
   raiz.addEventListener('input', function (ev) {
     var el = ev.target;
+    if (el.classList.contains('gen-sql')) { sqlTexto = el.value; if (origen !== 'db') dbAportado = ''; return; }
     if (el === archivoJson || !el.hasAttribute('data-ruta') || el.type === 'checkbox' || el.tagName === 'SELECT') return;
     cambio(el);
     clearTimeout(temporizador);
@@ -5107,6 +5663,8 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
   raiz.addEventListener('change', function (ev) {
     var el = ev.target;
     if (el === archivoJson) { leerArchivo(el); return; }
+    if (el.getAttribute('data-accion') === 'origen') { origen = el.value; pintar(); return; }
+    if (el.classList.contains('gen-archivo-sql') || el.classList.contains('gen-archivo-db')) { leerOrigen(el); return; }
     if (el.getAttribute('data-accion') === 'orden') { cambiarOrden(Number(el.getAttribute('data-k')), el.value); return; }
     if (el.getAttribute('data-accion') === 'simple') { alternarSimple(Number(el.getAttribute('data-i')), el.getAttribute('data-tipo'), el.checked); return; }
     if (el.getAttribute('data-accion') === 'teclado') { alternarTeclado(el.getAttribute('data-tipo'), el.checked); return; }
@@ -5156,7 +5714,7 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
       pintar(); enfocar('entidades.' + i + '.clase');
     },
     quitarEntidad: function (b) {
-      var i = Number(b.getAttribute('data-i')), clase = (spec.entidades[i].clase || '').trim();
+      var i = Number(b.getAttribute('data-i')), clase = norm().entidades[i].clase;
       spec.entidades.splice(i, 1);
       spec.relaciones = (spec.relaciones || []).filter(function (r) { return !clase || (r.origen !== clase && r.destino !== clase); });
       reindexar('entidades.', i); reindexar('datos.', i); reindexar('herramientas.', i);
@@ -5170,7 +5728,7 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
     },
     quitarCampo: function (b) {
       var i = Number(b.getAttribute('data-i')), j = Number(b.getAttribute('data-j')), e = spec.entidades[i];
-      var nombre = (e.campos[j].nombre || '').trim();
+      var nombre = norm().entidades[i].campos[j].nombre;
       e.campos.splice(j, 1);
       (e.datos || []).forEach(function (f) { if (f) delete f[nombre]; });
       pintar();
@@ -5212,9 +5770,11 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
       descargar('especificacion-hibernate.json', JSON.stringify(spec, null, 2) + '\n', 'application/json');
     },
     abrirCarga: function () { archivoJson.value = ''; archivoJson.click(); },
+    abrirSql: function () { var x = raiz.querySelector('.gen-archivo-sql'); x.value = ''; x.click(); },
+    importar: importar,
     vaciar: function (b) {
       if (!confirmarDoble(b, '¿Seguro? Pulsa otra vez')) return;
-      spec = vacia(); comprobado = {}; abiertos = { origen: true, 'entidades.0': true }; generado = null;
+      spec = vacia(); comprobado = {}; abiertos = { origen: true, 'entidades.0': true }; generado = null; avisosImportacion = [];
       resultado.innerHTML = ''; faltas.innerHTML = '';
       guardarLocal(); pintar(); decir('Formulario vacío.');
     },
@@ -5314,7 +5874,7 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
     }
     faltas.innerHTML = '';
     generado = { archivos: r.archivos, json: JSON.stringify(spec) };
-    resultado.innerHTML = '<h3>Resultado</h3><p class="gen-ayuda">Coloca cada archivo en esa ruta del proyecto. Borra los modelos de muestra (Autor, Libro) que no uses. <span class="gen-desfasado" hidden>Has cambiado el formulario: vuelve a pulsar Generar.</span></p>' +
+    resultado.innerHTML = '<h3>Resultado</h3><p class="gen-ayuda">Coloca cada archivo en la ruta indicada del proyecto y completa el cuerpo de <code>main</code> con las llamadas que pide el enunciado. <span class="gen-desfasado" hidden>Has cambiado el formulario: vuelve a pulsar Generar.</span></p>' +
       (r.avisos.length ? r.avisos.map(function (a) { return '<p class="gen-aviso">Aviso: ' + esc(a.mensaje) + '</p>'; }).join('') : '') +
       r.archivos.map(function (a, n) {
         return '<details class="gen-archivo"' + (n === 0 ? ' open' : '') + '><summary><code>' + esc(a.ruta) + '</code></summary><div class="gen-acciones">' +
@@ -5365,12 +5925,50 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
     if (!s || typeof s !== 'object' || Array.isArray(s)) { decir('El JSON debe ser un objeto con la especificación.'); return false; }
     if (s.version !== GH.VERSION) { decir('Versión de formato ' + JSON.stringify(s.version) + ' no soportada (se espera ' + GH.VERSION + ').'); return false; }
     if (!Array.isArray(s.entidades)) s.entidades = [];
-    s.entidades.forEach(function (e) { if (e && typeof e === 'object') { e.campos = e.campos || []; e.datos = e.datos || []; e.herramientas = e.herramientas || []; e.id = e.id || {}; } });
-    s.relaciones = s.relaciones || []; s.teclado = s.teclado || []; s.base = s.base || {};
-    spec = s; comprobado = {}; abiertos = { origen: true }; generado = null; resultado.innerHTML = ''; faltas.innerHTML = '';
+    try { prepararBorrador(s); } catch (e) { decir('No se ha cargado el JSON: ' + e.message); return false; }
+    spec = s; comprobado = {}; abiertos = { origen: true }; generado = null; resultado.innerHTML = ''; faltas.innerHTML = ''; avisosImportacion = [];
     guardarLocal(); pintar();
     decir('Cargado ' + (nombre || 'el JSON') + ': ' + s.entidades.length + ' entidad(es).');
     return true;
+  }
+
+  /** Lee un .sql (texto) o un .db (su esquema) y lo deja en el cuadro de SQL; aún no toca el formulario. */
+  function leerOrigen(input) {
+    var f = input.files && input.files[0], db = input.classList.contains('gen-archivo-db');
+    if (!f) return;
+    var leer = function (codificacion) {
+      var lector = new FileReader();
+      lector.onload = function () {
+        var bytes = db && new Uint8Array(lector.result);
+        // Un .sql guardado en Windows (ANSI) no es UTF-8: se vuelve a leer como Windows-1252.
+        if (!db && codificacion === 'utf-8' && String(lector.result).indexOf('\uFFFD') >= 0) { leer('windows-1252'); return; }
+        try { sqlTexto = db ? GH.leerSqlite(bytes) : String(lector.result); } catch (e) { decir('No se ha leído ' + f.name + ': ' + e.message); return; }
+        dbAportado = db ? f.name : ''; dbWal = db && bytes[18] === 2; avisosImportacion = [];
+        pintar();
+        decir('Leído ' + f.name + ': revisa el SQL y pulsa «Importar al formulario».');
+      };
+      lector.onerror = function () { decir('No se ha podido leer ' + f.name + '.'); };
+      if (db) lector.readAsArrayBuffer(f); else lector.readAsText(f, codificacion);
+    };
+    leer('utf-8');
+  }
+  /** Importa el SQL del cuadro. Si falla, el formulario no cambia; si hay borrador, pide una segunda pulsación. */
+  function importar(b) {
+    var r = GH.importarSql(sqlTexto);
+    if (r.error) { decir('No se ha importado nada: ' + r.error); return; }
+    var hayBorrador = JSON.stringify(spec) !== JSON.stringify(vacia());
+    if (hayBorrador && !confirmarDoble(b, '¿Seguro? Sustituye el formulario: pulsa otra vez')) return;
+    var s = r.spec, avisos = r.avisos.slice();
+    if (origen === 'db' && dbAportado) {
+      var nombre = dbAportado.replace(/[^A-Za-z0-9_.-]/g, '_');
+      s.base = { archivo: 'datos/' + nombre, esquema: 'update' };   // la base aportada nunca se recrea (create)
+      avisos.unshift('Copia ' + dbAportado + ' en el proyecto como datos/' + nombre + '. Sus tablas ya existen: se usa update (añade lo que falte, no borra); validate solo comprueba.');
+      if (dbWal) avisos.unshift('La base está en modo WAL: si otro programa la tenía abierta, puede faltar lo último que se guardó. Ciérralo y vuelve a cargarla.');
+    }
+    if (!cargarTexto(JSON.stringify(s), 'el SQL')) return;
+    avisosImportacion = avisos;
+    pintar(); abrir('entidades');
+    decir('Importadas ' + s.entidades.length + ' entidad(es) y ' + s.relaciones.length + ' relación(es)' + (avisos.length ? ', con ' + avisos.length + ' aviso(s)' : '') + ': revisa el formulario.');
   }
 
   if (spec.entidades.length === 1 && !spec.entidades[0].clase) abiertos['entidades.0'] = true;

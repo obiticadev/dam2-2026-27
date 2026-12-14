@@ -36,6 +36,7 @@
   var validacion = { errores: [], avisos: [] };
   var generado = null;          // último resultado de generar()
   var temporizador = 0;
+  var origen = 'descripcion', sqlTexto = '', dbAportado = '', dbWal = false, avisosImportacion = [];   // importar SQL o .db (no se guardan)
 
   /* ---------------------------------------------------------------- utilidades */
 
@@ -51,8 +52,47 @@
     for (var i = 0; i < t.length - 1; i++) { if (o[t[i]] === null || typeof o[t[i]] !== 'object') o[t[i]] = typeof t[i + 1] === 'number' ? [] : {}; o = o[t[i]]; }
     o[t[t.length - 1]] = valor;
   }
+  function prepararBorrador(s) {
+    function escalar(v) { return v === null || typeof v !== 'object'; }
+    function registro(v, ruta, compuestos) {
+      if (!v || typeof v !== 'object' || Array.isArray(v)) throw new Error(ruta + ' debe ser un objeto.');
+      Object.keys(v).forEach(function (k) {
+        if (!(compuestos || []).includes(k) && !escalar(v[k])) throw new Error(ruta + '.' + k + ' debe ser un valor simple.');
+      });
+    }
+    function lista(v, ruta) {
+      if (v === undefined) return [];
+      if (!Array.isArray(v)) throw new Error(ruta + ' debe ser una lista.');
+      return v;
+    }
+    registro(s, 'JSON', ['base', 'entidades', 'relaciones', 'teclado']);
+    if (s.base !== undefined) registro(s.base, 'Base');
+    s.entidades = lista(s.entidades, 'Entidades');
+    s.relaciones = lista(s.relaciones, 'Relaciones');
+    s.teclado = lista(s.teclado, 'Teclado');
+    s.relaciones.forEach(function (r, i) { registro(r, 'Relación ' + (i + 1)); });
+    if (!s.teclado.every(escalar)) throw new Error('Teclado debe contener valores simples.');
+    s.entidades.forEach(function (e, i) {
+      var ruta = 'Entidad ' + (i + 1);
+      registro(e, ruta, ['id', 'campos', 'datos', 'herramientas']);
+      if (e.id !== undefined) registro(e.id, ruta + ': id');
+      e.campos = lista(e.campos, ruta + ': campos');
+      e.datos = lista(e.datos, ruta + ': datos');
+      e.herramientas = lista(e.herramientas, ruta + ': herramientas').map(function (h, j) {
+        if (typeof h === 'string') return { tipo: h };
+        registro(h, ruta + ': herramienta ' + (j + 1));
+        return h;
+      });
+      e.campos.forEach(function (c, j) { registro(c, ruta + ': campo ' + (j + 1)); });
+      e.datos.forEach(function (f, j) {
+        var fila = ruta + ': fila ' + (j + 1);
+        registro(f, fila, Object.keys(f || {}).filter(function (k) { return Array.isArray(f[k]) && f[k].every(escalar); }));
+      });
+    });
+    return s;
+  }
   function leerGuardada() {
-    try { var t = localStorage.getItem(CLAVE); if (!t) return null; var s = JSON.parse(t); return s && s.version === GH.VERSION ? s : null; } catch (e) { return null; }
+    try { var s = JSON.parse(localStorage.getItem(CLAVE)); return s && s.version === GH.VERSION ? prepararBorrador(s) : null; } catch (e) { return null; }
   }
   function guardarLocal() { try { localStorage.setItem(CLAVE, JSON.stringify(spec)); } catch (e) { /* sin almacenamiento: no pasa nada */ } }
   function decir(texto) { estado.textContent = texto; }
@@ -119,11 +159,19 @@
 
   var PINTAR = {
     origen: function () {
-      return '<fieldset><legend>¿De dónde sale la descripción?</legend>' +
-        '<label><input type="radio" name="gen-origen" checked> Descripción del enunciado (rellenar a mano)</label><br>' +
-        '<label class="gen-no"><input type="radio" name="gen-origen" disabled> Script SQL <small>(fase 2: aún no disponible)</small></label><br>' +
-        '<label class="gen-no"><input type="radio" name="gen-origen" disabled> Archivo .db <small>(fase 2: aún no disponible)</small></label></fieldset>' +
-        '<p class="gen-ayuda">Copia del enunciado (o del diagrama UML) las clases, sus atributos con su tipo, las relaciones y, si los hay, los datos iniciales.</p>';
+      var op = function (v, t) { return '<label><input type="radio" name="gen-origen" data-accion="origen" value="' + v + '"' + (origen === v ? ' checked' : '') + '> ' + t + '</label><br>'; };
+      var h = '<fieldset><legend>¿De dónde sale la descripción?</legend>' + op('descripcion', 'Descripción del enunciado (rellenar a mano)') +
+        op('sql', 'Script SQL (pegarlo o cargar un .sql)') + op('db', 'Archivo .db de SQLite (se lee su esquema)') + '</fieldset>';
+      if (origen === 'descripcion') return h + '<p class="gen-ayuda">Copia del enunciado (o del diagrama UML) las clases, sus atributos con su tipo, las relaciones y, si los hay, los datos iniciales.</p>';
+      h += origen === 'sql' ? '<p>' + boton('Cargar .sql', 'abrirSql') + '<input type="file" accept=".sql,.txt,text/plain" class="gen-archivo-sql" hidden></p>'
+        : '<p><label>Archivo .db <input type="file" accept=".db,.sqlite,.sqlite3" class="gen-archivo-db"></label></p>' +
+          (dbAportado ? '<p class="gen-ayuda">Base leída: <code>' + esc(dbAportado) + '</code></p>' : '');
+      h += '<label class="gen-sql-etiqueta">' + (origen === 'db' ? 'Esquema leído del .db' : 'SQL') + '<textarea class="gen-sql" rows="10" spellcheck="false">' + esc(sqlTexto) + '</textarea></label>' +
+        '<p>' + boton('Importar al formulario', 'importar') + '</p>' +
+        '<p class="gen-ayuda">Se importan CREATE TABLE (tipos, claves primarias y ajenas, NOT NULL, UNIQUE) e INSERT como datos iniciales. Sustituye el formulario actual; después revísalo apartado a apartado.' +
+        (origen === 'db' ? ' Del .db solo se lee el esquema: sus filas ya están en la base.' : '') + '</p>';
+      if (avisosImportacion.length) h += '<ul class="gen-avisos">' + avisosImportacion.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>';
+      return h;
     },
     base: function () {
       var b = spec.base || {};
@@ -174,15 +222,13 @@
       return relacionesHtml(n);
     },
     datos: function () {
-      var n = norm(), h = '<p class="gen-ayuda">Opcional. Se insertan con <code>cargarDatosIniciales()</code> solo si la tabla está vacía. Con id autonumérico no se escribe el id: la fila 1 tendrá el id 1, la 2 el 2… Para enlazar con otra entidad escribe su id; en N:M, varios separados por comas.</p>';
+      var n = norm(), h = '<p class="gen-ayuda">Opcional. Se insertan con <code>cargarDatosIniciales()</code> solo si la tabla está vacía. Para enlazar con otra entidad, escribe su id manual o, si es autonumérico, su número de fila en el formulario. En N:M, sepáralos por comas.</p>';
       (spec.entidades || []).forEach(function (e, i) {
         var en = n.entidades[i];
         var cols = [];
         if (!en.id.generado && en.id.nombre) cols.push({ clave: en.id.nombre, titulo: en.id.nombre + ' (id)', tipo: en.id.tipo });
         en.campos.forEach(function (c) { if (c.nombre) cols.push({ clave: c.nombre, titulo: c.nombre, tipo: c.tipo, obligatorio: c.obligatorio }); });
         GH.referenciasDatos(n, en).forEach(function (r) { cols.push({ clave: r.clave, titulo: r.clave + ' → ' + r.otra + (r.lista ? ' (ids, con comas)' : ''), tipo: 'ref' }); });
-        var validas = {}; cols.forEach(function (c) { validas[c.clave] = true; });
-        (e.datos || []).forEach(function (f) { if (f && typeof f === 'object') Object.keys(f).forEach(function (k) { if (!validas[k]) delete f[k]; }); });
         var filas = (e.datos || []).map(function (f, j) {
           var r = 'entidades.' + i + '.datos.' + j;
           return '<tr data-ruta="' + r + '">' + (en.id.generado ? '<td class="gen-ayuda">' + (j + 1) + '</td>' : '') + cols.map(function (c) {
@@ -359,7 +405,7 @@
   function buscarControl(ruta) {
     var r = ruta;
     while (r) {
-      var el = raiz.querySelector('[data-ruta="' + r + '"]');
+      var el = /^[\w.$-]+$/.test(r) && raiz.querySelector('[data-ruta="' + r + '"]');
       if (el) return el;
       r = r.indexOf('.') < 0 ? '' : r.slice(0, r.lastIndexOf('.'));
     }
@@ -429,6 +475,7 @@
 
   raiz.addEventListener('input', function (ev) {
     var el = ev.target;
+    if (el.classList.contains('gen-sql')) { sqlTexto = el.value; if (origen !== 'db') dbAportado = ''; return; }
     if (el === archivoJson || !el.hasAttribute('data-ruta') || el.type === 'checkbox' || el.tagName === 'SELECT') return;
     cambio(el);
     clearTimeout(temporizador);
@@ -437,6 +484,8 @@
   raiz.addEventListener('change', function (ev) {
     var el = ev.target;
     if (el === archivoJson) { leerArchivo(el); return; }
+    if (el.getAttribute('data-accion') === 'origen') { origen = el.value; pintar(); return; }
+    if (el.classList.contains('gen-archivo-sql') || el.classList.contains('gen-archivo-db')) { leerOrigen(el); return; }
     if (el.getAttribute('data-accion') === 'orden') { cambiarOrden(Number(el.getAttribute('data-k')), el.value); return; }
     if (el.getAttribute('data-accion') === 'simple') { alternarSimple(Number(el.getAttribute('data-i')), el.getAttribute('data-tipo'), el.checked); return; }
     if (el.getAttribute('data-accion') === 'teclado') { alternarTeclado(el.getAttribute('data-tipo'), el.checked); return; }
@@ -486,7 +535,7 @@
       pintar(); enfocar('entidades.' + i + '.clase');
     },
     quitarEntidad: function (b) {
-      var i = Number(b.getAttribute('data-i')), clase = (spec.entidades[i].clase || '').trim();
+      var i = Number(b.getAttribute('data-i')), clase = norm().entidades[i].clase;
       spec.entidades.splice(i, 1);
       spec.relaciones = (spec.relaciones || []).filter(function (r) { return !clase || (r.origen !== clase && r.destino !== clase); });
       reindexar('entidades.', i); reindexar('datos.', i); reindexar('herramientas.', i);
@@ -500,7 +549,7 @@
     },
     quitarCampo: function (b) {
       var i = Number(b.getAttribute('data-i')), j = Number(b.getAttribute('data-j')), e = spec.entidades[i];
-      var nombre = (e.campos[j].nombre || '').trim();
+      var nombre = norm().entidades[i].campos[j].nombre;
       e.campos.splice(j, 1);
       (e.datos || []).forEach(function (f) { if (f) delete f[nombre]; });
       pintar();
@@ -542,9 +591,11 @@
       descargar('especificacion-hibernate.json', JSON.stringify(spec, null, 2) + '\n', 'application/json');
     },
     abrirCarga: function () { archivoJson.value = ''; archivoJson.click(); },
+    abrirSql: function () { var x = raiz.querySelector('.gen-archivo-sql'); x.value = ''; x.click(); },
+    importar: importar,
     vaciar: function (b) {
       if (!confirmarDoble(b, '¿Seguro? Pulsa otra vez')) return;
-      spec = vacia(); comprobado = {}; abiertos = { origen: true, 'entidades.0': true }; generado = null;
+      spec = vacia(); comprobado = {}; abiertos = { origen: true, 'entidades.0': true }; generado = null; avisosImportacion = [];
       resultado.innerHTML = ''; faltas.innerHTML = '';
       guardarLocal(); pintar(); decir('Formulario vacío.');
     },
@@ -644,7 +695,7 @@
     }
     faltas.innerHTML = '';
     generado = { archivos: r.archivos, json: JSON.stringify(spec) };
-    resultado.innerHTML = '<h3>Resultado</h3><p class="gen-ayuda">Coloca cada archivo en esa ruta del proyecto. Borra los modelos de muestra (Autor, Libro) que no uses. <span class="gen-desfasado" hidden>Has cambiado el formulario: vuelve a pulsar Generar.</span></p>' +
+    resultado.innerHTML = '<h3>Resultado</h3><p class="gen-ayuda">Coloca cada archivo en la ruta indicada del proyecto y completa el cuerpo de <code>main</code> con las llamadas que pide el enunciado. <span class="gen-desfasado" hidden>Has cambiado el formulario: vuelve a pulsar Generar.</span></p>' +
       (r.avisos.length ? r.avisos.map(function (a) { return '<p class="gen-aviso">Aviso: ' + esc(a.mensaje) + '</p>'; }).join('') : '') +
       r.archivos.map(function (a, n) {
         return '<details class="gen-archivo"' + (n === 0 ? ' open' : '') + '><summary><code>' + esc(a.ruta) + '</code></summary><div class="gen-acciones">' +
@@ -695,12 +746,50 @@
     if (!s || typeof s !== 'object' || Array.isArray(s)) { decir('El JSON debe ser un objeto con la especificación.'); return false; }
     if (s.version !== GH.VERSION) { decir('Versión de formato ' + JSON.stringify(s.version) + ' no soportada (se espera ' + GH.VERSION + ').'); return false; }
     if (!Array.isArray(s.entidades)) s.entidades = [];
-    s.entidades.forEach(function (e) { if (e && typeof e === 'object') { e.campos = e.campos || []; e.datos = e.datos || []; e.herramientas = e.herramientas || []; e.id = e.id || {}; } });
-    s.relaciones = s.relaciones || []; s.teclado = s.teclado || []; s.base = s.base || {};
-    spec = s; comprobado = {}; abiertos = { origen: true }; generado = null; resultado.innerHTML = ''; faltas.innerHTML = '';
+    try { prepararBorrador(s); } catch (e) { decir('No se ha cargado el JSON: ' + e.message); return false; }
+    spec = s; comprobado = {}; abiertos = { origen: true }; generado = null; resultado.innerHTML = ''; faltas.innerHTML = ''; avisosImportacion = [];
     guardarLocal(); pintar();
     decir('Cargado ' + (nombre || 'el JSON') + ': ' + s.entidades.length + ' entidad(es).');
     return true;
+  }
+
+  /** Lee un .sql (texto) o un .db (su esquema) y lo deja en el cuadro de SQL; aún no toca el formulario. */
+  function leerOrigen(input) {
+    var f = input.files && input.files[0], db = input.classList.contains('gen-archivo-db');
+    if (!f) return;
+    var leer = function (codificacion) {
+      var lector = new FileReader();
+      lector.onload = function () {
+        var bytes = db && new Uint8Array(lector.result);
+        // Un .sql guardado en Windows (ANSI) no es UTF-8: se vuelve a leer como Windows-1252.
+        if (!db && codificacion === 'utf-8' && String(lector.result).indexOf('\uFFFD') >= 0) { leer('windows-1252'); return; }
+        try { sqlTexto = db ? GH.leerSqlite(bytes) : String(lector.result); } catch (e) { decir('No se ha leído ' + f.name + ': ' + e.message); return; }
+        dbAportado = db ? f.name : ''; dbWal = db && bytes[18] === 2; avisosImportacion = [];
+        pintar();
+        decir('Leído ' + f.name + ': revisa el SQL y pulsa «Importar al formulario».');
+      };
+      lector.onerror = function () { decir('No se ha podido leer ' + f.name + '.'); };
+      if (db) lector.readAsArrayBuffer(f); else lector.readAsText(f, codificacion);
+    };
+    leer('utf-8');
+  }
+  /** Importa el SQL del cuadro. Si falla, el formulario no cambia; si hay borrador, pide una segunda pulsación. */
+  function importar(b) {
+    var r = GH.importarSql(sqlTexto);
+    if (r.error) { decir('No se ha importado nada: ' + r.error); return; }
+    var hayBorrador = JSON.stringify(spec) !== JSON.stringify(vacia());
+    if (hayBorrador && !confirmarDoble(b, '¿Seguro? Sustituye el formulario: pulsa otra vez')) return;
+    var s = r.spec, avisos = r.avisos.slice();
+    if (origen === 'db' && dbAportado) {
+      var nombre = dbAportado.replace(/[^A-Za-z0-9_.-]/g, '_');
+      s.base = { archivo: 'datos/' + nombre, esquema: 'update' };   // la base aportada nunca se recrea (create)
+      avisos.unshift('Copia ' + dbAportado + ' en el proyecto como datos/' + nombre + '. Sus tablas ya existen: se usa update (añade lo que falte, no borra); validate solo comprueba.');
+      if (dbWal) avisos.unshift('La base está en modo WAL: si otro programa la tenía abierta, puede faltar lo último que se guardó. Ciérralo y vuelve a cargarla.');
+    }
+    if (!cargarTexto(JSON.stringify(s), 'el SQL')) return;
+    avisosImportacion = avisos;
+    pintar(); abrir('entidades');
+    decir('Importadas ' + s.entidades.length + ' entidad(es) y ' + s.relaciones.length + ' relación(es)' + (avisos.length ? ', con ' + avisos.length + ' aviso(s)' : '') + ': revisa el formulario.');
   }
 
   if (spec.entidades.length === 1 && !spec.entidades[0].clase) abiertos['entidades.0'] = true;

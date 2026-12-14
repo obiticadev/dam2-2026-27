@@ -2,7 +2,7 @@
 <details class="gen-raiz">
 <summary>Generador de entregables Hibernate</summary>
 <div class="gen-cuerpo">
-<p class="gen-intro">Describe las entidades del enunciado y genera los tres entregables: <code>modelo/*.java</code>, <code>hibernate.cfg.xml</code> y <code>programas/Main.java</code>. Los colocas tú en el proyecto. Funciona sin internet y no interpreta texto libre: solo lo que pongas en el formulario.</p>
+<p class="gen-intro">Describe las entidades del enunciado (o impórtalas de un SQL o un <code>.db</code>) y genera los tres entregables: <code>modelo/*.java</code>, <code>hibernate.cfg.xml</code> y <code>programas/Main.java</code>. Los colocas tú en el proyecto. Funciona sin internet y no interpreta texto libre: solo lo que pongas en el formulario.</p>
 <div class="gen-barra">
 <button type="button" data-accion="guardar">Guardar JSON</button>
 <button type="button" data-accion="abrirCarga">Cargar JSON</button>
@@ -22,4 +22,5 @@
 </section>
 @@script generador/especificacion.js
 @@script generador/generar.js
+@@script generador/importar.js
 @@script generador/interfaz.js

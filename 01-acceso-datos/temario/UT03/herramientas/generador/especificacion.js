@@ -243,9 +243,10 @@
         return { valor: s };
       case 'entero': case 'enteroLargo':
         if (!/^-?\d+$/.test(String(s))) return { error: 'debe ser un número entero' };
+        if (typeof s === 'number' && !Number.isSafeInteger(s)) return { error: 'debe escribirse como texto entre comillas en JSON para conservar todos los dígitos' };
         var lim = tipo === 'entero' ? 2147483647n : 9223372036854775807n, b = BigInt(String(s));
         if (b > lim || b < -lim - 1n) return { error: 'no cabe en un ' + (tipo === 'entero' ? 'int' : 'long') };
-        return { valor: Number(s) };
+        return { valor: tipo === 'enteroLargo' ? String(b) : Number(b) };
       case 'decimal':
         if (!/^-?\d+(\.\d+)?$/.test(String(s))) return { error: 'debe ser un número decimal con punto (12.5)' };
         return { valor: Number(s) };
@@ -437,7 +438,7 @@
         });
         if (e.id.nombre) {
           if (e.id.generado) {
-            if (!vacio(f[e.id.nombre])) err(pf + '.' + e.id.nombre, 'El id es autonumérico: no se escribe (la fila ' + (j + 1) + ' tendrá el id ' + (j + 1) + ').');
+            if (!vacio(f[e.id.nombre])) err(pf + '.' + e.id.nombre, 'El id es autonumérico: no se escribe. Para relacionar esta fila, usa su número (' + (j + 1) + ').');
           } else {
             var r = convertir(e.id.tipo, f[e.id.nombre], e.id.longitud);
             if (r.error) err(pf + '.' + e.id.nombre, 'El id ' + r.error + '.');
@@ -461,7 +462,7 @@
           var otra = entidad(n, ref.otra);
           if (!otra) return;
           var ids = idsFilas(otra), v = f[ref.clave];
-          var desc = otra.id.generado ? ' (con id autonumérico, el id es el número de fila)' : '';
+          var desc = otra.id.generado ? ' (con id autonumérico, usa el número de fila)' : '';
           if (ref.lista) {
             if (!Array.isArray(v) && !vacio(v) && typeof v !== 'string') { err(pf + '.' + ref.clave, 'Debe ser una lista de ids de ' + otra.clase + '.'); return; }
             var visto = {};

@@ -328,10 +328,27 @@
     var orden = E.ordenInsercion(n).filter(function (e) { return e.datos.length; });
     if (!orden.length) return '';
     var l = [];
+    var dependencias = orden.map(function (e) {
+      return E.referenciasDatos(n, e).filter(function (ref) {
+        return E.entidad(n, ref.otra).id.generado && e.datos.some(function (f) {
+          return ref.lista ? E.listaRefs(f[ref.clave]).length > 0 : !E.vacio(f[ref.clave]);
+        });
+      });
+    });
+    var porFila = new Set(dependencias.flat().map(function (ref) { return ref.otra; }));
+    orden.forEach(function (e) {
+      if (porFila.has(e.clase)) l.push(e.clase + '[] $filas' + e.clase + ' = new ' + e.clase + '[' + e.datos.length + '];');
+    });
+    if (l.length) l.push('');
     orden.forEach(function (e, k) {
       var a = alias(e.clase), v = minus(e.clase);
       if (k) l.push('');
       l.push('if (sesion.createQuery(' + cadenaJava('select count(' + a + ') from ' + e.clase + ' ' + a) + ', Long.class).getSingleResult() == 0) {');
+      new Set(dependencias[k].map(function (ref) { return ref.otra; })).forEach(function (clase) {
+        l.push(I + 'if ($filas' + clase + '[0] == null) {',
+          I + I + 'throw new java.lang.IllegalStateException(' + cadenaJava('No se pueden cargar los datos de ' + e.clase + ': ' + clase + ' ya tiene filas y sus referencias usan números de fila del formulario.') + ');',
+          I + '}');
+      });
       e.datos.forEach(function (f, j) {
         var x = v + (j + 1), args = [];
         if (!e.id.generado) args.push(literal(e.id.tipo, E.valorDato(e, e.id.nombre, f[e.id.nombre])));
@@ -339,7 +356,10 @@
         l.push(I + e.clase + ' ' + x + ' = new ' + e.clase + '(' + args.join(', ') + ');');
         E.referenciasDatos(n, e).forEach(function (ref) {
           var otra = E.entidad(n, ref.otra), r = ref.rel;
-          var buscar = function (id) { return 'sesion.find(' + otra.clase + '.class, ' + literal(otra.id.tipo, otra.id.generado ? Number(id) : E.convertir(otra.id.tipo, id).valor) + ')'; };
+          var buscar = function (id) {
+            if (otra.id.generado) return '$filas' + otra.clase + '[' + (Number(id) - 1) + ']';
+            return 'sesion.find(' + otra.clase + '.class, ' + literal(otra.id.tipo, E.convertir(otra.id.tipo, id).valor) + ')';
+          };
           if (ref.lista) {
             var ag = nombreAgregar(n, e, r.atributoOrigen);
             E.listaRefs(f[ref.clave]).forEach(function (id) { l.push(I + x + '.' + ag + '(' + buscar(id) + ');'); });
@@ -355,6 +375,7 @@
           }
         });
         l.push(I + 'sesion.persist(' + x + ');');
+        if (porFila.has(e.clase)) l.push(I + '$filas' + e.clase + '[' + j + '] = ' + x + ';');
       });
       l.push('}');
     });
@@ -385,9 +406,6 @@
     var cuerpoMain = [];
     if (carga) cuerpoMain.push('cargarDatosIniciales();');
     cuerpoMain.push('// Escribe aquí el ejercicio llamando a las herramientas de abajo.');
-    var conContar = null;
-    n.entidades.forEach(function (e) { if (!conContar && e.herramientas.some(function (h) { return h.tipo === 'contar'; })) conContar = e; });
-    if (conContar) cuerpoMain.push('', 'System.out.println(' + cadenaJava('Conexión correcta. ' + plural(conContar.clase) + ' en la base: ') + ' + contar' + plural(conContar.clase) + '());');
 
     var clase = 'public class Main {\n\n' +
       (n.teclado.length ? I + 'private static final Scanner TECLADO = new Scanner(System.in);\n\n' : '') +
