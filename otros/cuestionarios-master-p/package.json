@@ -11,7 +11,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "node --test scripts/generar-cuestionarios.test.mjs scripts/refuerzo.test.mjs",
+    "test": "node --test scripts/generar-cuestionarios.test.mjs scripts/refuerzo.test.mjs scripts/dificiles.test.mjs",
     "generate": "node scripts/generar-cuestionarios.mjs",
     "test:cuestionarios": "node scripts/verificar-cuestionarios.mjs"
   },

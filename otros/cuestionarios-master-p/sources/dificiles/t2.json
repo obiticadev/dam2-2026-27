@@ -1,0 +1,854 @@
+{
+  "id": "t2",
+  "title": "T2 · El proceso de investigación y fuentes de información en materia de educación",
+  "pdf": "Tema 02 - Sesión 03 - 2026 - Aula virtual.pdf",
+  "pageCount": 32,
+  "tests": [
+    {
+      "id": "mp-hard-t2",
+      "mode": "eleccion",
+      "title": "T2 · El proceso de investigación y fuentes de información en materia de educación · Nivel difícil",
+      "route": "investigacion/dificil/t2",
+      "questions": [
+        {
+          "id": "mp-hard-t2-01",
+          "type": "0",
+          "question": "Una propuesta declara que la realidad educativa se construye históricamente y pretende transformarla con los participantes. ¿Qué combinación es más coherente con la tabla de paradigmas?",
+          "answers": [
+            "Positivista, hermenéutico e ideográfico.",
+            "Crítico, participativo e intersubjetivo.",
+            "Crítico, estandarizado y exclusivamente deductivo.",
+            "Interpretativo, experimental y nomotético."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "La hermenéutica y el conocimiento contextual no describen la combinación positivista de la tabla.",
+            "Conecta la concepción histórica de realidad con participación y análisis intersubjetivo.",
+            "No recoge los procesos dialécticos ni la participación asociados al paradigma crítico.",
+            "Mezcla la comprensión contextual con elementos de la columna positivista."
+          ],
+          "pages": [
+            8,
+            10
+          ],
+          "topic": "Coherencia paradigmática"
+        },
+        {
+          "id": "mp-hard-t2-02",
+          "type": "0",
+          "question": "Un equipo discute primero si existe una realidad independiente y después cómo podría conocerse. ¿Qué cambio de dimensión está realizando?",
+          "answers": [
+            "De metodológica a ontológica.",
+            "De marco teórico a operacionalización.",
+            "De ontológica a epistemológica.",
+            "De epistemológica a metodológica."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "El orden descrito no comienza por cómo obtener conocimiento.",
+            "No se están traduciendo constructos en indicadores observables.",
+            "Pasa de la concepción de realidad a las posibilidades de conocerla.",
+            "La primera discusión aún no trata del conocimiento, y la segunda no concreta técnicas."
+          ],
+          "pages": [
+            8
+          ],
+          "topic": "Dimensiones"
+        },
+        {
+          "id": "mp-hard-t2-03",
+          "type": "0",
+          "question": "Se quiere comprender qué significa para docentes de FP una reforma, sin buscar leyes generales. ¿Qué decisión contradice más ese propósito?",
+          "answers": [
+            "Explicitar los supuestos desde los que se interpreta.",
+            "Usar entrevistas semidirigidas para explorar significados.",
+            "Exigir que la interpretación sea independiente del contexto.",
+            "Relacionar testimonios con el entorno del centro."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "Hacer explícita la aproximación favorece la coherencia del estudio.",
+            "Es una estrategia flexible compatible con el paradigma interpretativo.",
+            "La comprensión ideográfica depende precisamente de las condiciones y significados situados.",
+            "El contexto forma parte del conocimiento comprensivo perseguido."
+          ],
+          "pages": [
+            4,
+            10
+          ],
+          "topic": "Conocimiento contextual"
+        },
+        {
+          "id": "mp-hard-t2-04",
+          "type": "0",
+          "question": "Un marco teórico cita investigaciones de resultados incompatibles. ¿Qué actuación lo convierte en fundamento y no en un simple inventario?",
+          "answers": [
+            "Trasladar todas las citas al diseño sin valorar su relación.",
+            "Conservar solo las fuentes que anticipan el resultado deseado.",
+            "Contabilizar referencias y adoptar la postura más citada.",
+            "Examinar diferencias y justificar cuáles orientan el estudio."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "El diseño debe apoyarse en un encuadre razonado, no en acumulación indiscriminada.",
+            "Seleccionar por conveniencia sesga la fundamentación.",
+            "La frecuencia de citas no reemplaza la valoración de pertinencia y validez.",
+            "La selección crítica permite encuadrar el problema sin ocultar desacuerdos relevantes."
+          ],
+          "pages": [
+            14,
+            15,
+            17
+          ],
+          "topic": "Fundamentación crítica"
+        },
+        {
+          "id": "mp-hard-t2-05",
+          "type": "0",
+          "question": "Se estudia satisfacción con un software, pero el objetivo general promete comparar adquisición de competencias. ¿Qué cambio restablece la coherencia si se mantiene ese objetivo?",
+          "answers": [
+            "Incorporar indicadores de competencia y una comparación.",
+            "Llamar competencia a la satisfacción en el informe.",
+            "Describir con más detalle el atractivo del software.",
+            "Aumentar preguntas de satisfacción en ambos grupos."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "La evidencia debe permitir responder a la comparación de adquisición que plantea el objetivo.",
+            "Cambiar el nombre no transforma el indicador en medida del constructo requerido.",
+            "El atractivo no permite evaluar por sí solo adquisición de competencias.",
+            "Más medidas del constructo equivocado no subsanan el desajuste."
+          ],
+          "pages": [
+            19,
+            20,
+            30
+          ],
+          "topic": "Objetivos e indicadores"
+        },
+        {
+          "id": "mp-hard-t2-06",
+          "type": "0",
+          "question": "¿Cuál es un objetivo específico que contribuye al objetivo de comparar dos metodologías en competencias de gestión hotelera?",
+          "answers": [
+            "Estudiar la innovación educativa en todas sus dimensiones.",
+            "Confirmar que la metodología preferida es superior.",
+            "Recoger opiniones sobre cualquier herramienta del centro.",
+            "Evaluar competencias con criterios comparables en ambos grupos."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "Amplía el tema sin concretar un paso realizable del objetivo.",
+            "Anticipa la conclusión en lugar de definir una acción para contrastarla.",
+            "Puede apartarse de las metodologías y competencias delimitadas.",
+            "Aporta información necesaria para la comparación prevista."
+          ],
+          "pages": [
+            19,
+            20
+          ],
+          "topic": "Objetivos específicos"
+        },
+        {
+          "id": "mp-hard-t2-07",
+          "type": "0",
+          "question": "Tras revisar bibliografía, se descubre que 'autonomía' reúne dimensiones distintas de las previstas. ¿Qué actuación respeta el proceso presentado?",
+          "answers": [
+            "Mantener indicadores por haberlos escrito en primer lugar.",
+            "Posponer la revisión al final para no alterar la secuencia.",
+            "Revisar el objeto y sus indicadores de forma argumentada.",
+            "Sustituir el objeto por el título del artículo más reciente."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "El proceso no exige conservar decisiones mal fundamentadas.",
+            "El tema rechaza que la investigación deba seguir siempre una secuencia lineal.",
+            "La revisión bibliográfica y la definición del objeto interactúan mediante reflexión.",
+            "La actualización necesita selección crítica, no obediencia al orden cronológico."
+          ],
+          "pages": [
+            22,
+            23,
+            30
+          ],
+          "topic": "Proceso interactivo"
+        },
+        {
+          "id": "mp-hard-t2-08",
+          "type": "0",
+          "question": "Se formula: 'Los docentes con más experiencia valoran más positivamente la diversidad'. ¿Qué tipo de hipótesis recoge la afirmación sin añadir causalidad?",
+          "answers": [
+            "Correlacional entre experiencia y valoración.",
+            "Descriptiva sobre una sola proporción de docentes.",
+            "Estadística nula de independencia entre variables.",
+            "Causal de la valoración sobre los años trabajados."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Plantea una asociación ordenada entre dos variables.",
+            "No se limita a predecir el valor de una variable; relaciona dos.",
+            "La afirmación espera una relación, no ausencia de ella.",
+            "Invierte la dirección y atribuye una causa que no aparece en el enunciado."
+          ],
+          "pages": [
+            27,
+            28
+          ],
+          "topic": "Hipótesis y alcance"
+        },
+        {
+          "id": "mp-hard-t2-09",
+          "type": "0",
+          "question": "Un informe concluye que un código de especialidad es cuantitativo porque se guarda como 101, 102 y 103. ¿Qué comprobación corrige esa clasificación?",
+          "answers": [
+            "Verificar si se asignó antes de recoger los datos.",
+            "Preguntar si las diferencias numéricas expresan magnitud.",
+            "Comprobar si el código contiene suficientes dígitos.",
+            "Calcular la media y comprobar que el programa la admite."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "El momento de asignación no decide el criterio de medición.",
+            "Los números pueden identificar categorías sin propiedades matemáticas de cantidad.",
+            "La longitud del código no le otorga significado cuantitativo.",
+            "Que el software pueda operar no legitima la interpretación matemática."
+          ],
+          "pages": [
+            31
+          ],
+          "topic": "Códigos numéricos"
+        },
+        {
+          "id": "mp-hard-t2-10",
+          "type": "0",
+          "question": "Se asignan dos métodos de enseñanza, pero se comparan también grupos según su experiencia laboral previa. ¿Cuál sería una variable independiente asignada?",
+          "answers": [
+            "La mejora atribuida a la intervención.",
+            "La nota obtenida después del curso.",
+            "La experiencia laboral previa.",
+            "El método de enseñanza aplicado."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "Se plantea como consecuencia, no como característica previa de agrupación.",
+            "Si se estudia como resultado, cumple función dependiente.",
+            "El investigador no la manipula al asignar la intervención.",
+            "En el caso sí se manipula; sería una independiente activa."
+          ],
+          "pages": [
+            31
+          ],
+          "topic": "Activa y asignada"
+        },
+        {
+          "id": "mp-hard-t2-11",
+          "type": "0",
+          "question": "Dos investigadores usan indicadores distintos de implicación estudiantil. ¿Qué inferencia es defendible antes de comparar sus resultados?",
+          "answers": [
+            "Miden lo mismo porque utilizan la misma etiqueta.",
+            "Están estudiando necesariamente fenómenos sin relación.",
+            "Uno de los dos deja de medir una variable latente.",
+            "Hay que examinar cómo operacionaliza cada uno el constructo."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "Una etiqueta común no garantiza que los indicadores capten dimensiones equivalentes.",
+            "La diferencia de indicadores no obliga a negar un constructo compartido.",
+            "Ambos pueden usar indicadores de un constructo no observable directamente.",
+            "Una variable latente admite varias operacionalizaciones; no se presupone equivalencia ni incompatibilidad."
+          ],
+          "pages": [
+            30
+          ],
+          "topic": "Operacionalizaciones"
+        },
+        {
+          "id": "mp-hard-t2-12",
+          "type": "0",
+          "question": "Se observa una relación entre estrés y rendimiento percibido. ¿Qué reformulación cambia una hipótesis correlacional en causal?",
+          "answers": [
+            "A mayor estrés, menor rendimiento percibido.",
+            "La reducción del estrés produce mejora del rendimiento.",
+            "El estrés y el rendimiento percibido están asociados.",
+            "Las dos variables covarían en la muestra estudiada."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Expresa dirección de asociación, no prueba causalidad.",
+            "Añade una relación de causa-efecto, que necesitará un contraste adecuado.",
+            "Conserva una relación sin afirmar qué produce qué.",
+            "Describe variación conjunta sin atribuir un mecanismo causal."
+          ],
+          "pages": [
+            27
+          ],
+          "topic": "Correlación y causa"
+        },
+        {
+          "id": "mp-hard-t2-13",
+          "type": "0",
+          "question": "Una pregunta se acota a docentes de dos centros durante un trimestre. ¿Qué defecto seguiría teniendo '¿Cómo es la educación?' como formulación final?",
+          "answers": [
+            "Incluye un periodo incompatible con una investigación.",
+            "No especifica qué aspecto educativo se observará.",
+            "Necesita expresarse con menos de cinco palabras.",
+            "Debe transformarse en una hipótesis causal."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "El tema contempla delimitar un periodo concreto.",
+            "Acotar población y periodo no sustituye concretar el objeto de la pregunta.",
+            "La advertencia sobre amplitud no prescribe esa longitud ni garantiza precisión.",
+            "No todas las preguntas requieren hipótesis ni pretensión causal."
+          ],
+          "pages": [
+            19,
+            24,
+            26
+          ],
+          "topic": "Delimitación"
+        },
+        {
+          "id": "mp-hard-t2-14",
+          "type": "0",
+          "question": "En un estudio exploratorio se pregunta cómo vive el alumnado una evaluación nueva. ¿Qué exigencia no se deriva del tema?",
+          "answers": [
+            "Justificar el interés y el vacío que aborda el estudio.",
+            "Formular de antemano una relación causal entre variables.",
+            "Delimitar el fenómeno y las personas a quienes se estudiará.",
+            "Elegir una forma de obtener información pertinente."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "El problema y la justificación encuadran la investigación.",
+            "No todas las investigaciones precisan hipótesis de partida.",
+            "Es coherente con concretar el objeto de estudio.",
+            "El diseño debe permitir responder a la pregunta formulada."
+          ],
+          "pages": [
+            19,
+            24,
+            26
+          ],
+          "topic": "Hipótesis no obligatoria"
+        },
+        {
+          "id": "mp-hard-t2-15",
+          "type": "0",
+          "question": "Un estudio define motivación como constructo y registra puntualidad. ¿Cuál es la valoración más prudente?",
+          "answers": [
+            "La puntualidad es un posible indicador que debe justificarse.",
+            "La puntualidad no puede ser indicador por ser observable.",
+            "La motivación se vuelve directamente observable por nombrarla.",
+            "La puntualidad equivale a todas las dimensiones de motivación."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Un comportamiento observable puede operacionalizar parte del constructo, sin agotar su significado.",
+            "Precisamente los indicadores permiten la medición empírica de variables latentes.",
+            "Definirla no elimina su carácter de constructo.",
+            "Un indicador no garantiza cobertura completa de un concepto."
+          ],
+          "pages": [
+            30
+          ],
+          "topic": "Constructo e indicador"
+        },
+        {
+          "id": "mp-hard-t2-16",
+          "type": "0",
+          "question": "Se quiere contrastar si el trabajo cooperativo produce mayor desarrollo social. ¿Qué pareja representa mejor H0 y H1 del ejemplo docente?",
+          "answers": [
+            "Sin cooperación / con cooperación en el horario escolar.",
+            "Mayor satisfacción / mayor rendimiento académico.",
+            "Sin diferencias significativas / mayor desarrollo con cooperación.",
+            "Mayor desarrollo / ausencia de diferencias significativas."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "Son condiciones del estudio, no afirmaciones sobre diferencias en el resultado.",
+            "Introduce resultados distintos del desarrollo social que se quiere estudiar.",
+            "Recoge la oposición entre la nula y la alternativa direccional del ejemplo.",
+            "Intercambia las funciones de las hipótesis del ejemplo."
+          ],
+          "pages": [
+            28
+          ],
+          "topic": "Hipótesis estadísticas"
+        },
+        {
+          "id": "mp-hard-t2-17",
+          "type": "0",
+          "question": "Un proyecto declara un marco interpretativo, pero su única justificación metodológica es 'es el instrumento más rápido'. ¿Qué falta fundamentar?",
+          "answers": [
+            "Cómo permite responder a la pregunta desde ese marco.",
+            "Que la rapidez vuelva objetiva la realidad educativa.",
+            "Que el enfoque interpretativo prohíba todo cuestionario.",
+            "Que el instrumento sea el más utilizado por otros centros."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "La elección debe conectar aproximación, pregunta y obtención de conocimiento.",
+            "Una ventaja operativa no determina supuestos ontológicos.",
+            "El tema ofrece tendencias, no una prohibición mecánica de instrumentos.",
+            "La popularidad no resuelve la coherencia interna del proyecto."
+          ],
+          "pages": [
+            4,
+            8,
+            10,
+            17
+          ],
+          "topic": "Diseño y paradigma"
+        },
+        {
+          "id": "mp-hard-t2-18",
+          "type": "0",
+          "question": "Se afirma que la mayoría de docentes tiene actitud favorable hacia una innovación. ¿Qué evidencia responde de forma más directa a esa hipótesis descriptiva?",
+          "answers": [
+            "La comparación causal de dos métodos de formación.",
+            "La lista de argumentos del investigador a favor.",
+            "La correlación entre edad y antigüedad docente.",
+            "La proporción de docentes con actitud favorable."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "Contesta otra pregunta y añade una pretensión causal.",
+            "Sus argumentos no sustituyen observar la distribución de actitudes.",
+            "Relaciona variables distintas y no estima la actitud planteada.",
+            "La hipótesis predice un valor o predominio de una variable."
+          ],
+          "pages": [
+            27
+          ],
+          "topic": "Hipótesis descriptiva"
+        },
+        {
+          "id": "mp-hard-t2-19",
+          "type": "0",
+          "question": "Un objetivo general dice 'analizar el uso de simulación' y la conclusión declara superioridad frente a ABP sin comparación. ¿Qué problema de coherencia aparece?",
+          "answers": [
+            "La conclusión excede lo que objetivo y datos permiten responder.",
+            "Una comparación requiere necesariamente variables latentes.",
+            "Los objetivos específicos deben redactarse después de concluir.",
+            "Todo objetivo de análisis debe ser una hipótesis nula."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Una superioridad comparativa necesita una pregunta y evidencia comparativas.",
+            "Puede comparar otras variables; ese no es el defecto del caso.",
+            "El tema los presenta como acciones que permiten alcanzar el propósito.",
+            "Objetivos e hipótesis no son piezas intercambiables."
+          ],
+          "pages": [
+            19,
+            20
+          ],
+          "topic": "Alcance de conclusión"
+        },
+        {
+          "id": "mp-hard-t2-20",
+          "type": "0",
+          "question": "Una revisión muestra que dos trabajos usan la palabra 'participación' con indicadores diferentes. ¿Qué debe hacerse antes de sintetizarlos?",
+          "answers": [
+            "Sustituir sus indicadores por la interpretación personal.",
+            "Excluir ambos por no compartir un único indicador.",
+            "Promediar sus resultados al compartir el mismo término.",
+            "Examinar las definiciones y las medidas utilizadas."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "La síntesis debe respetar y valorar las decisiones de los trabajos, no inventarlas.",
+            "Un constructo puede operacionalizarse de varias formas justificadas.",
+            "La coincidencia verbal no establece equivalencia empírica.",
+            "La selección crítica y la operacionalización permiten saber qué se compara."
+          ],
+          "pages": [
+            14,
+            15,
+            30
+          ],
+          "topic": "Síntesis y medida"
+        }
+      ]
+    },
+    {
+      "id": "mp-vf-t2",
+      "mode": "vf",
+      "title": "T2 · El proceso de investigación y fuentes de información en materia de educación · Verdadero/Falso difícil",
+      "route": "investigacion/verdadero-falso/t2",
+      "questions": [
+        {
+          "id": "mp-vf-t2-01",
+          "type": "0",
+          "question": "Una hipótesis correlacional puede plantear asociación negativa sin atribuir causalidad.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Por ejemplo, más estrés y menor rendimiento expresan una relación entre variables.",
+            "La dirección de asociación no convierte la afirmación en causa-efecto."
+          ],
+          "pages": [
+            27
+          ],
+          "topic": "Correlación"
+        },
+        {
+          "id": "mp-vf-t2-02",
+          "type": "0",
+          "question": "Un estudio interpretativo se reconoce de manera suficiente porque usa preguntas abiertas.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Un formato de pregunta no define por sí solo supuestos, finalidad y forma de conocer.",
+            "El paradigma incluye una aproximación global; el instrumento es solo parte del diseño."
+          ],
+          "pages": [
+            4,
+            10,
+            17
+          ],
+          "topic": "Paradigmas"
+        },
+        {
+          "id": "mp-vf-t2-03",
+          "type": "0",
+          "question": "Un resultado de aprendizaje puede ser dependiente en un estudio y tener otra función en un estudio distinto.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "La clasificación metodológica depende de la función en la investigación concreta.",
+            "No es una propiedad fija del nombre de la variable al margen del diseño."
+          ],
+          "pages": [
+            31
+          ],
+          "topic": "Rol de variables"
+        },
+        {
+          "id": "mp-vf-t2-04",
+          "type": "0",
+          "question": "Un indicador observable constituye necesariamente la definición completa de la variable latente.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Se confunde una forma de medir con el significado teórico total del constructo.",
+            "La variable latente puede precisar varias dimensiones e indicadores."
+          ],
+          "pages": [
+            30
+          ],
+          "topic": "Latente y operativa"
+        },
+        {
+          "id": "mp-vf-t2-05",
+          "type": "0",
+          "question": "La relación entre revisión bibliográfica y definición del objeto puede ser de ida y vuelta.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "El esquema presenta reflexión y proceso interactivo, no una cadena irreversible.",
+            "La lectura puede modificar la delimitación del objeto y esta orientar nuevas búsquedas."
+          ],
+          "pages": [
+            22,
+            23
+          ],
+          "topic": "Interactividad"
+        },
+        {
+          "id": "mp-vf-t2-06",
+          "type": "0",
+          "question": "Una hipótesis de investigación debe guiar qué se busca sin considerarse por ello una conclusión ya establecida.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Es una solución tentativa comprobable y fundamentada teóricamente.",
+            "Confundirla con una conclusión haría innecesario el contraste que la define."
+          ],
+          "pages": [
+            26
+          ],
+          "topic": "Hipótesis"
+        },
+        {
+          "id": "mp-vf-t2-07",
+          "type": "0",
+          "question": "Una hipótesis que predice diferencias entre grupos demuestra por su formulación qué variable causa esas diferencias.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Enunciar diferencias no elimina explicaciones alternativas ni constituye prueba causal.",
+            "Una hipótesis de diferencias no equivale por sí misma a una hipótesis causal demostrada."
+          ],
+          "pages": [
+            27
+          ],
+          "topic": "Tipos de hipótesis"
+        },
+        {
+          "id": "mp-vf-t2-08",
+          "type": "0",
+          "question": "Si dos estudios usan el mismo constructo latente, deben haberlo medido con idénticos indicadores.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Se niega la posibilidad de operacionalizaciones diversas que reconoce el tema.",
+            "Un mismo constructo puede medirse mediante indicadores distintos cuya adecuación hay que justificar."
+          ],
+          "pages": [
+            30
+          ],
+          "topic": "Indicadores"
+        },
+        {
+          "id": "mp-vf-t2-09",
+          "type": "0",
+          "question": "Un marco teórico puede justificar por qué adopta una explicación y discute otra sin pretender enumerar toda la literatura.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "La selección crítica fundamenta el estudio, no obliga a reproducir todo el estado de la cuestión.",
+            "Un inventario exhaustivo no es el criterio que convierte las fuentes en encuadre teórico."
+          ],
+          "pages": [
+            14,
+            15
+          ],
+          "topic": "Marco teórico"
+        },
+        {
+          "id": "mp-vf-t2-10",
+          "type": "0",
+          "question": "Acotar población y periodo no garantiza que una pregunta especifique el fenómeno que pretende conocer.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "También debe concretar qué se estudia y formularse con claridad.",
+            "La delimitación temporal y poblacional no resuelve por sí sola la vaguedad del contenido."
+          ],
+          "pages": [
+            19,
+            24
+          ],
+          "topic": "Delimitación"
+        },
+        {
+          "id": "mp-vf-t2-11",
+          "type": "0",
+          "question": "Cambiar el procedimiento de recogida de datos implica necesariamente cambiar la concepción ontológica del estudio.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Se confunden dimensiones relacionadas con equivalentes: una técnica puede cambiar sin redefinir qué es la realidad.",
+            "La ontología trata de la realidad; la metodología, de cómo acceder al conocimiento."
+          ],
+          "pages": [
+            8,
+            17
+          ],
+          "topic": "Dimensiones"
+        },
+        {
+          "id": "mp-vf-t2-12",
+          "type": "0",
+          "question": "Asignar números a categorías permite interpretar la distancia entre sus códigos como cantidad del atributo.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Los números pueden ser meras etiquetas; la operación no les da propiedades de magnitud.",
+            "Debe examinarse el significado de la medida, no su apariencia numérica."
+          ],
+          "pages": [
+            31
+          ],
+          "topic": "Medición"
+        },
+        {
+          "id": "mp-vf-t2-13",
+          "type": "0",
+          "question": "Un título con muchas palabras garantiza que el objeto esté adecuadamente delimitado.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "El número de palabras no acredita población, contexto, periodo ni foco específicos.",
+            "La advertencia docente sobre títulos breves es orientativa; la delimitación es conceptual."
+          ],
+          "pages": [
+            24
+          ],
+          "topic": "Título y objeto"
+        },
+        {
+          "id": "mp-vf-t2-14",
+          "type": "0",
+          "question": "La epistemología trata de cómo puede conocerse la realidad, no de qué ítem concreto debe escribirse.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "La dimensión epistemológica precede y orienta decisiones operativas sin equivaler a cada una.",
+            "El ítem pertenece al plano operativo de obtención de información."
+          ],
+          "pages": [
+            8,
+            17
+          ],
+          "topic": "Epistemología"
+        },
+        {
+          "id": "mp-vf-t2-15",
+          "type": "0",
+          "question": "La coincidencia de una fuente con el resultado esperado permite incorporarla al marco sin examinar su pertinencia.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Se confunde una coincidencia favorable con un criterio de selección crítica.",
+            "La fuente debe valorarse por su adecuación y fundamento, aunque apoye lo que se esperaba."
+          ],
+          "pages": [
+            14,
+            15
+          ],
+          "topic": "Selección crítica"
+        },
+        {
+          "id": "mp-vf-t2-16",
+          "type": "0",
+          "question": "La experiencia profesional previa es una variable activa si el investigador la usa para formar grupos.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Agrupar según un atributo existente no equivale a manipularlo experimentalmente.",
+            "En ese uso es asignada; activa sería una variable que el investigador puede manipular."
+          ],
+          "pages": [
+            31
+          ],
+          "topic": "Variable asignada"
+        },
+        {
+          "id": "mp-vf-t2-17",
+          "type": "0",
+          "question": "El carácter tentativo de una hipótesis permite formularla sin relación con antecedentes teóricos.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Que no sea una conclusión no elimina su necesaria fundamentación.",
+            "El tema pide hipótesis comprobables y teóricamente sustentadas."
+          ],
+          "pages": [
+            26
+          ],
+          "topic": "Fundamentación"
+        },
+        {
+          "id": "mp-vf-t2-18",
+          "type": "0",
+          "question": "En el ejemplo estadístico de cooperación, H0 expresa la ausencia de diferencias significativas en competencias sociales.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Esa es la formulación nula que se opone a la alternativa direccional del ejemplo.",
+            "H0 no representa la preferencia del investigador por la intervención."
+          ],
+          "pages": [
+            28
+          ],
+          "topic": "H0"
+        },
+        {
+          "id": "mp-vf-t2-19",
+          "type": "0",
+          "question": "Una pregunta de comprensión puede orientar una investigación sin hipótesis causal inicial.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "No todos los estudios precisan hipótesis de partida ni buscan causa-efecto.",
+            "Exigirla a cualquier pregunta reduciría indebidamente los enfoques admitidos."
+          ],
+          "pages": [
+            10,
+            26
+          ],
+          "topic": "Comprensión"
+        },
+        {
+          "id": "mp-vf-t2-20",
+          "type": "0",
+          "question": "Un objetivo específico coherente puede consistir en diagnosticar el punto de partida antes de comparar intervenciones.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "El ejemplo incluye diagnóstico, aplicación, evaluación y comparación como pasos articulados.",
+            "Diagnosticar no es ajeno al propósito comparativo cuando ayuda a desarrollarlo."
+          ],
+          "pages": [
+            19,
+            20
+          ],
+          "topic": "Secuencia de objetivos"
+        }
+      ]
+    }
+  ]
+}

@@ -5,8 +5,9 @@ Turismo URJC**, preparado para `https://cuestionarios-master-p.pages.dev`.
 Es una copia independiente de `otros/cuestionarios`: el original no se modifica.
 Reutiliza Astro, Starlight y el plugin local `packages/starlight-quiz`.
 
-**26 test, 722 preguntas, 2 bloques.** Se mantienen los **12 test Daypo
-(442 preguntas)** y se añaden **14 test de refuerzo del temario (280 preguntas)**.
+**40 test, 1002 preguntas, 2 bloques.** Se mantienen los **12 test Daypo
+(442 preguntas)** y los **14 test de refuerzo del temario (280 preguntas)**.
+Se añaden **14 test difíciles (280 preguntas)** con explicación por alternativa.
 Portada con índice, navegación por
 asignatura y un resultado/cronómetro independiente por test. Conserva preguntas
 aleatorias, marcas de revisión y progreso local. Las opciones no se barajan,
@@ -85,6 +86,40 @@ ejercitados y algunos distractores básicos: la dificultad no es uniforme.
 Las preguntas se barajan en cada intento; no se presentan en el orden fijo
 de sus identificadores de autoría.
 
+### Nivel difícil y Verdadero/Falso difícil
+
+Ampliación del **16 de diciembre de 2026**, sin sustituir el banco anterior.
+Cada uno de los siete PDF tiene un test de cuatro opciones (una válida) y
+otro de verdadero/falso: **20 preguntas por test, 280 nuevas en total**.
+T4.1.1, T4.1.2 y T4.2 permanecen separados.
+
+- **840 explicaciones por alternativa:** tras corregir se muestra por qué encaja
+  cada opción o qué la invalida. En afirmaciones falsas se precisa el enunciado
+  o alcance correcto. Antes de enviar permanecen ocultas.
+- Referencias a páginas físicas del PDF tras corregir, sin publicar los archivos.
+- Casos, conexiones, condiciones, interpretación y cálculos; no solo definiciones.
+  La dificultad es editorial, **no una calibración con resultados del alumnado**.
+- Opciones de extensión y precisión comparables. Se revisó que la válida no
+  destaque sistemáticamente por ser la más larga; no se añade relleno.
+- Cinco soluciones por posición en cada test de elección y diez afirmaciones
+  verdaderas/diez falsas en cada V/F, sin secuencia alternante fija.
+- Solo en los nuevos test se ocultan visualmente las etiquetas de acierto/error;
+  se conservan colores, razonamientos y estados textuales accesibles.
+  No se cambian el contenido ni el progreso de los test antiguos.
+
+Bancos editables: `sources/dificiles/*.json`, con `answerExplanations`
+paralelo a `answers`. Mapa por ítem y auditoría de longitud:
+[`docs/cobertura-dificiles.md`](docs/cobertura-dificiles.md).
+Se ha realizado una segunda revisión propia de contenido y referencias;
+no es una revisión independiente del profesorado.
+
+Comprobación de interacción en Chrome headless, con perfil temporal aislado:
+los 14 test nuevos pasan ocultación/aparición de explicaciones, envío con
+acierto/error, colores, estado textual visualmente oculto, teclado sin envío
+automático, navegación, recarga y reinicio. Regresión Daypo de elección,
+múltiple y cuatro huecos comprobada. No se han probado lectores de pantalla
+reales, dispositivos móviles ni el despliegue de Cloudflare.
+
 ## Procedencia y límites
 
 Fuente del banco original: [Mónica Antón (monicaantondiet) en Daypo](https://www.daypo.com/autores.php?t=637939).
@@ -123,13 +158,15 @@ npm run build
 npm run test:cuestionarios
 ```
 
-La compilación genera `dist/`. La verificación contrasta las **722 preguntas**
+La compilación genera `dist/`. La verificación contrasta las **1002 preguntas**
 compiladas, todas sus opciones, claves, explicaciones, citas de repaso, rutas
 canónicas, sitemap y manifiesto con los bancos locales. `npm test` comprueba
 también la distribución de 14 test de veinte preguntas, opciones/claves,
 páginas dentro de cada PDF y ausencia de enunciados idénticos entre bancos.
-Los identificadores `mp-daypo-*` conservan su contenido; los nuevos usan
-`mp-ref-*`.
+Comprueba también los 14 test nuevos, sus 840 explicaciones por alternativa,
+el equilibrio de soluciones y los cálculos fijados en pruebas independientes.
+Los identificadores anteriores `mp-daypo-*` y `mp-ref-*` se conservan;
+la nueva ampliación usa `mp-hard-*` y `mp-vf-*`.
 
 Avisos no bloqueantes de la compilación actual: Starlight advierte de una
 colección `i18n` vacía y de que no existe una página 404 personalizada (genera
@@ -160,9 +197,10 @@ npm run build
 npm run test:cuestionarios
 ```
 
-`generate` sobrescribe la portada, los 26 MDX y el mapa de cobertura a partir de
-`sources/daypo.json` y `sources/refuerzo/*.json`; no descarga nada ni accede a
-Descargas. Los doce MDX Daypo se reproducen sin cambios.
+`generate` sobrescribe la portada, los 40 MDX y los dos mapas de cobertura a partir de
+`sources/daypo.json`, `sources/refuerzo/*.json` y `sources/dificiles/*.json`;
+no descarga nada ni accede a Descargas. Los 26 MDX anteriores se reproducen
+sin cambios.
 Si quieres modificar contenido de forma permanente, cambia
 el banco correspondiente y sus pruebas, no solo el MDX generado.
 `PLANTILLA.mdx` sigue disponible como referencia de autoría y no se publica.

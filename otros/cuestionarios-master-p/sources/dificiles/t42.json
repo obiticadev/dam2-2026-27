@@ -1,0 +1,857 @@
+{
+  "id": "t42",
+  "title": "T4.2 · Análisis de datos",
+  "pdf": "2026 Invest Educativa tercera parte tema4 - T4.2 Análisis de datos.pdf",
+  "pageCount": 22,
+  "tests": [
+    {
+      "id": "mp-hard-t42",
+      "mode": "eleccion",
+      "title": "T4.2 · Análisis de datos · Nivel difícil",
+      "route": "investigacion/dificil/t42",
+      "questions": [
+        {
+          "id": "mp-hard-t42-01",
+          "type": "0",
+          "question": "En 2, 2, 5, 7 y 9, ¿qué resumen distingue correctamente las tres medidas de tendencia central?",
+          "answers": [
+            "Media 6; mediana 5; moda 2.",
+            "Media 5; mediana 5; moda 9.",
+            "Media 5; mediana 5; moda 2.",
+            "Media 5; mediana 2; moda 5."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "Dividir la suma 25 entre cinco da 5, no 6.",
+            "El máximo no es el valor más frecuente.",
+            "La suma es 25, el valor central es 5 y el más repetido es 2.",
+            "Intercambia posición central y frecuencia: el valor repetido no es la mediana."
+          ],
+          "pages": [
+            7
+          ],
+          "topic": "Medidas centrales"
+        },
+        {
+          "id": "mp-hard-t42-02",
+          "type": "0",
+          "question": "En 1, 3, 3 y 5, la suma de desviaciones cuadráticas respecto a la media es 8. Usando el divisor n del temario, ¿qué pareja es correcta?",
+          "answers": [
+            "Varianza 2; desviación típica ≈ 1,41.",
+            "Varianza ≈ 2,67; desviación típica ≈ 1,63.",
+            "Varianza 8; desviación típica ≈ 2,83.",
+            "Varianza 2; desviación típica 4."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "8/4 = 2 y su raíz es aproximadamente 1,41.",
+            "Aplica divisor n−1, no el n solicitado.",
+            "Olvida dividir la suma de cuadrados entre el número de datos.",
+            "La desviación es raíz de la varianza, no su cuadrado."
+          ],
+          "pages": [
+            8,
+            12,
+            13
+          ],
+          "topic": "Divisor y desviación"
+        },
+        {
+          "id": "mp-hard-t42-03",
+          "type": "0",
+          "question": "Las duraciones 4, 5, 5, 6 y 30 minutos tienen un valor muy separado del resto. ¿Qué comparación entre media y mediana es correcta?",
+          "answers": [
+            "Media 5; mediana 10.",
+            "Media 10; mediana 6.",
+            "Media 6; mediana 5.",
+            "Media 10; mediana 5."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "Intercambia el promedio con la posición central.",
+            "Con cinco datos ordenados se toma el tercero, no el cuarto.",
+            "No se puede descartar 30 al calcular la media de todos los datos.",
+            "La suma es 50 y el valor central ordenado es 5."
+          ],
+          "pages": [
+            7
+          ],
+          "topic": "Valor extremo"
+        },
+        {
+          "id": "mp-hard-t42-04",
+          "type": "0",
+          "question": "A = 2, 2, 8, 8; B = 2, 5, 5, 8. Usando varianza con divisor n, ¿qué comparación es correcta?",
+          "answers": [
+            "Igual media y varianza; A tiene mayor rango.",
+            "Igual media; B tiene mayor rango y varianza.",
+            "Igual rango y varianza; B tiene mayor media.",
+            "Igual media y rango; A tiene mayor varianza."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "Los extremos coinciden, pero los valores internos cambian la dispersión.",
+            "B concentra más datos en el centro y conserva los mismos extremos.",
+            "Las sumas son iguales; la varianza sí cambia.",
+            "Ambas medias son 5 y rangos 6; las varianzas son 9 y 4,5."
+          ],
+          "pages": [
+            7,
+            8
+          ],
+          "topic": "Comparar distribuciones"
+        },
+        {
+          "id": "mp-hard-t42-05",
+          "type": "0",
+          "question": "A cada duración registrada se le suman 4 minutos por una corrección fija. ¿Qué cambia en media y desviación típica?",
+          "answers": [
+            "Ambas se multiplican por 4.",
+            "La media aumenta 4; la desviación no cambia.",
+            "La media no cambia; la desviación aumenta 4.",
+            "La media aumenta 4; la desviación aumenta 4."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Sumar una constante no equivale a multiplicar todos los valores.",
+            "Trasladar todos los valores conserva sus distancias respecto a la nueva media.",
+            "La corrección sí modifica el promedio de los datos.",
+            "La desviación no es una medida de posición y no se traslada de ese modo."
+          ],
+          "pages": [
+            7,
+            8
+          ],
+          "topic": "Transformación aditiva"
+        },
+        {
+          "id": "mp-hard-t42-06",
+          "type": "0",
+          "question": "Se duplica cada valor de una distribución cuya varianza con divisor n era 3. ¿Qué varianza resulta al aplicar de nuevo esa fórmula?",
+          "answers": [
+            "3.",
+            "12.",
+            "6.",
+            "9."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "La invariancia corresponde a trasladar los valores, no a escalarlos.",
+            "Las desviaciones se duplican y sus cuadrados se multiplican por cuatro.",
+            "Multiplica la varianza por dos, pero las desviaciones se elevan al cuadrado.",
+            "Elevar la varianza original al cuadrado no describe la transformación."
+          ],
+          "pages": [
+            8,
+            10,
+            12
+          ],
+          "topic": "Transformación de escala"
+        },
+        {
+          "id": "mp-hard-t42-07",
+          "type": "0",
+          "question": "Una columna contiene 0, 4, 6 y una respuesta ausente marcada NA. Si se calcula la media solo de datos observados, ¿qué resultado corresponde?",
+          "answers": [
+            "10/3 ≈ 3,33.",
+            "6/3 = 2,00.",
+            "10/2 = 5,00.",
+            "10/4 = 2,50."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Hay tres datos válidos; el cero es observado y NA no es una puntuación.",
+            "No suma todos los valores observados antes de dividir.",
+            "Elimina el cero válido además del dato ausente.",
+            "Trata la ausencia como si fuera un cuarto dato de valor cero."
+          ],
+          "pages": [
+            5,
+            7
+          ],
+          "topic": "Ausentes y ceros"
+        },
+        {
+          "id": "mp-hard-t42-08",
+          "type": "0",
+          "question": "Dos filas coinciden en todas las respuestas, pero pertenecen a participantes distintos. ¿Qué actuación de limpieza es defendible?",
+          "answers": [
+            "Borrar una por cada combinación idéntica de respuestas.",
+            "Promediar ambas filas y asignarlas a un nuevo participante.",
+            "Mantener cualquier repetición sin revisar identificadores.",
+            "Comprobar procedencia antes de borrar una fila."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "Podría eliminar datos legítimos de personas distintas.",
+            "Crearía una unidad de análisis que no corresponde a las personas observadas.",
+            "También puede haber duplicados reales; es necesario comprobarlos.",
+            "Coincidir en respuestas no prueba duplicación de un registro."
+          ],
+          "pages": [
+            5
+          ],
+          "topic": "Duplicados"
+        },
+        {
+          "id": "mp-hard-t42-09",
+          "type": "0",
+          "question": "Para 1, 1, 4, 4, 4 y 10, ¿qué pareja se obtiene con divisor n para la varianza?",
+          "answers": [
+            "Media 5; desviación típica 3.",
+            "Media 4; desviación típica ≈ 3,29.",
+            "Media 4; desviación típica 3.",
+            "Media 4; desviación típica 9."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "La suma 24 dividida entre seis produce 4.",
+            "Ese valor usa divisor n−1 en vez de n.",
+            "La suma es 24; la suma de cuadrados respecto a 4 es 54 y √(54/6) = 3.",
+            "9 es la varianza, no su raíz."
+          ],
+          "pages": [
+            7,
+            8,
+            13
+          ],
+          "topic": "Cálculo conjunto"
+        },
+        {
+          "id": "mp-hard-t42-10",
+          "type": "0",
+          "question": "Se informa que dos grupos tienen media 7, pero uno concentra notas entre 6 y 8 y otro entre 2 y 12. ¿Qué lectura evita una equivalencia injustificada?",
+          "answers": [
+            "La igualdad de medias no asegura igual dispersión.",
+            "La dispersión mayor prueba que el método causó desigualdad.",
+            "La diferencia de extremos demuestra distinta mediana.",
+            "La igualdad de medias obliga a tener igual rango."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Hace falta examinar cómo se distribuyen los valores alrededor del centro.",
+            "Describir variabilidad no aísla un efecto causal.",
+            "No se deduce la posición central solo de esos límites.",
+            "El rango depende de extremos, no solo del promedio."
+          ],
+          "pages": [
+            7,
+            8,
+            14
+          ],
+          "topic": "Centro y dispersión"
+        },
+        {
+          "id": "mp-hard-t42-11",
+          "type": "0",
+          "question": "En un ejercicio se conocen las desviaciones −3, −1, 1 y 3 respecto a la media. Con divisor n, ¿qué varianza corresponde?",
+          "answers": [
+            "≈ 6,67.",
+            "0.",
+            "20.",
+            "5."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "Divide entre n−1, no entre n como se pide.",
+            "La suma de desviaciones es cero, pero se deben elevar al cuadrado.",
+            "Es la suma de cuadrados sin dividir entre cuatro.",
+            "(9 + 1 + 1 + 9)/4 = 5."
+          ],
+          "pages": [
+            8,
+            10,
+            12
+          ],
+          "topic": "Desviaciones cuadráticas"
+        },
+        {
+          "id": "mp-hard-t42-12",
+          "type": "0",
+          "question": "Un equipo dispone de medias de estrés de dos grupos y quiere valorar si la diferencia observada puede generalizarse. ¿Qué clase de análisis debe distinguir de la descripción?",
+          "answers": [
+            "Contraste inferencial adecuado a los datos y supuestos.",
+            "Un alfa calculado como diferencia de grupos.",
+            "Una correlación asumida como prueba de causalidad.",
+            "Otra media calculada sobre las dos medias grupales."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "El tema presenta pruebas para valorar diferencias; el ejemplo de t no es una regla universal.",
+            "Alfa aborda consistencia interna, no el contraste entre esas medias.",
+            "La pregunta es comparativa y la correlación no garantiza causas.",
+            "Resumir dos promedios no contrasta por sí solo el alcance de su diferencia."
+          ],
+          "pages": [
+            14,
+            15
+          ],
+          "topic": "Descripción e inferencia"
+        },
+        {
+          "id": "mp-hard-t42-13",
+          "type": "0",
+          "question": "Se informa r = 0,70 entre satisfacción y motivación. ¿Qué conclusión no excede el tipo de relación estudiado?",
+          "answers": [
+            "La asociación asegura el mismo resultado en otra población.",
+            "La satisfacción causa el 70 % de la motivación.",
+            "Hay una asociación positiva, no una causa demostrada.",
+            "La motivación aumenta exactamente 0,70 puntos en cada alumno."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "La generalización requiere justificar sus condiciones, no solo observar r.",
+            "Ni el coeficiente se interpreta así ni la asociación prueba causa.",
+            "El tema separa medir asociación de establecer causalidad.",
+            "r no es una pendiente individual de cambio en unidades originales."
+          ],
+          "pages": [
+            14,
+            15
+          ],
+          "topic": "Correlación"
+        },
+        {
+          "id": "mp-hard-t42-14",
+          "type": "0",
+          "question": "Un cuestionario alcanza alta consistencia interna en un piloto. ¿Qué pregunta responde más directamente ese análisis?",
+          "answers": [
+            "Si dos grupos difieren en su promedio de estrés.",
+            "Si los ítems se relacionan en la dirección esperada.",
+            "Si todas las personas comprenden cada término igual.",
+            "Si una metodología produjo el aprendizaje observado."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Eso corresponde a un contraste entre grupos.",
+            "Alfa se presenta como técnica de consistencia, no validación completa.",
+            "La comprensión necesita evidencia específica de interpretación de ítems.",
+            "La consistencia no prueba efectos causales de una intervención."
+          ],
+          "pages": [
+            14,
+            15
+          ],
+          "topic": "Fiabilidad"
+        },
+        {
+          "id": "mp-hard-t42-15",
+          "type": "0",
+          "question": "Al leer entrevistas se identifican 'inseguridad inicial' y 'apoyo del tutor'; después se estudia cómo el apoyo modifica esa inseguridad. ¿Qué transición se describe?",
+          "answers": [
+            "De interpretación a transcripción literal.",
+            "De selectiva a preparación.",
+            "De codificación abierta a axial.",
+            "De axial a abierta."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "No se describe volver del sentido a registrar la conversación.",
+            "No se ha descrito aún integrar una explicación ni volver a transcribir.",
+            "Primero emergen categorías; después se relacionan.",
+            "Invierte el orden: relacionar categorías sigue a identificarlas."
+          ],
+          "pages": [
+            18,
+            21
+          ],
+          "topic": "Abierta y axial"
+        },
+        {
+          "id": "mp-hard-t42-16",
+          "type": "0",
+          "question": "Un análisis ya relacionó categorías y ahora las articula en una explicación del aprendizaje en prácticas. ¿Qué operación del esquema corresponde?",
+          "answers": [
+            "Codificación abierta.",
+            "Preparación de notas.",
+            "Codificación selectiva.",
+            "Limpieza de registros numéricos."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "Esa fase identifica categorías, no la síntesis explicativa descrita.",
+            "Organiza el material antes de ese trabajo analítico.",
+            "Integra una explicación a partir de las relaciones categoriales.",
+            "Pertenece a otro tipo de preparación y no describe la integración de categorías."
+          ],
+          "pages": [
+            18
+          ],
+          "topic": "Integración explicativa"
+        },
+        {
+          "id": "mp-hard-t42-17",
+          "type": "0",
+          "question": "Una palabra aparece con frecuencia en entrevistas, pero se usa con sentidos opuestos según la situación. ¿Qué decisión respeta el análisis cualitativo?",
+          "answers": [
+            "Excluir los usos minoritarios para homogeneizar la categoría.",
+            "Examinar sentidos y contexto antes de unificar códigos.",
+            "Asignarle un único significado por ser la misma palabra.",
+            "Sustituir el contexto por el recuento total del término."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "La baja frecuencia no demuestra irrelevancia interpretativa.",
+            "Comprender implica interpretar significados, no solo contar palabras.",
+            "La identidad literal no garantiza identidad del sentido.",
+            "Los recuentos no reconstruyen por sí solos la significación situada."
+          ],
+          "pages": [
+            17,
+            18
+          ],
+          "topic": "Contexto y significado"
+        },
+        {
+          "id": "mp-hard-t42-18",
+          "type": "0",
+          "question": "Un programa agrupa automáticamente fragmentos, pero nadie explica su relación con el problema y el marco teórico. ¿Qué tarea sigue pendiente?",
+          "answers": [
+            "El aumento automático de representatividad por usar software.",
+            "La eliminación de fragmentos que contradigan las categorías.",
+            "La conversión obligatoria de todo texto a puntuaciones.",
+            "La interpretación razonada de patrones y sentidos."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "La herramienta no transforma el criterio de selección de participantes.",
+            "Las discrepancias deben examinarse, no borrarse para conservar la explicación.",
+            "No es condición del análisis cualitativo del tema.",
+            "El software organiza y facilita; el esquema exige relacionar el análisis con el marco."
+          ],
+          "pages": [
+            17,
+            18
+          ],
+          "topic": "Software e interpretación"
+        },
+        {
+          "id": "mp-hard-t42-19",
+          "type": "0",
+          "question": "Una matriz sitúa cada participante en una fila y cada atributo en una columna, pero usa '0' tanto para ausencia como para puntuación válida. ¿Qué problema debe resolverse primero?",
+          "answers": [
+            "Invertir filas y columnas para volverla cuantitativa.",
+            "Distinguir significado de ausencia y valor observado.",
+            "Eliminar todas las puntuaciones iguales a cero.",
+            "Aplicar inferencia antes de revisar la codificación."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "La disposición descrita ya coincide con el ejemplo docente.",
+            "La estructura correcta no evita una codificación que mezcla información distinta.",
+            "Podría borrar respuestas válidas en lugar de tratar ausencias.",
+            "El análisis apoyaría sus conclusiones en datos ambiguamente preparados."
+          ],
+          "pages": [
+            5
+          ],
+          "topic": "Matriz y codificación"
+        },
+        {
+          "id": "mp-hard-t42-20",
+          "type": "0",
+          "question": "Las puntuaciones ordenadas son 1, 2, 2, 6, 8 y 11. ¿Qué mediana evita confundir la posición central con la frecuencia?",
+          "answers": [
+            "4.",
+            "6.",
+            "2.",
+            "5."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Los dos valores centrales son 2 y 6; su promedio es 4.",
+            "Toma solo el cuarto dato e ignora el tercero.",
+            "Es la moda y uno de los valores centrales, pero no la mediana de estos seis datos.",
+            "Es la media de 30/6, no la mediana."
+          ],
+          "pages": [
+            7
+          ],
+          "topic": "Mediana par"
+        }
+      ]
+    },
+    {
+      "id": "mp-vf-t42",
+      "mode": "vf",
+      "title": "T4.2 · Análisis de datos · Verdadero/Falso difícil",
+      "route": "investigacion/verdadero-falso/t42",
+      "questions": [
+        {
+          "id": "mp-vf-t42-01",
+          "type": "0",
+          "question": "La suma de desviaciones respecto a la media puede usarse sin elevar al cuadrado para obtener la varianza.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Las desviaciones positivas y negativas se compensan; no mide así la dispersión.",
+            "La fórmula docente suma cuadrados y divide entre n."
+          ],
+          "pages": [
+            8,
+            10,
+            12
+          ],
+          "topic": "Cuadrados"
+        },
+        {
+          "id": "mp-vf-t42-02",
+          "type": "0",
+          "question": "Una muestra cualitativa pequeña y estudiada en profundidad persigue comprensión contextual, no automáticamente estimaciones poblacionales.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Así caracteriza el tema este tipo de análisis.",
+            "El tamaño pequeño no se compensa con software para convertirlo en muestra representativa."
+          ],
+          "pages": [
+            17
+          ],
+          "topic": "Comprensión"
+        },
+        {
+          "id": "mp-vf-t42-03",
+          "type": "0",
+          "question": "En 0, 2, 4 y 6, con divisor n, la varianza es 5.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "La media es 3 y la suma de cuadrados 20; 20/4 = 5.",
+            "Dividir entre tres daría otra estimación, no la varianza pedida."
+          ],
+          "pages": [
+            7,
+            8
+          ],
+          "topic": "Cálculo V/F"
+        },
+        {
+          "id": "mp-vf-t42-04",
+          "type": "0",
+          "question": "Añadir una misma constante a todos los valores conserva las desviaciones respecto a la nueva media.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Datos y media se desplazan en la misma cantidad.",
+            "Por ello la varianza y la desviación típica no cambian en esa traslación."
+          ],
+          "pages": [
+            7,
+            8
+          ],
+          "topic": "Traslación"
+        },
+        {
+          "id": "mp-vf-t42-05",
+          "type": "0",
+          "question": "Una alta consistencia interna demuestra que las respuestas son sinceras.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La relación entre ítems no comprueba sinceridad individual.",
+            "Alfa informa de consistencia y no acredita todas las propiedades de los datos."
+          ],
+          "pages": [
+            14,
+            15
+          ],
+          "topic": "Alcance de alfa"
+        },
+        {
+          "id": "mp-vf-t42-06",
+          "type": "0",
+          "question": "Usar un programa de análisis sustituye la necesidad de explicar cómo se interpretaron los datos.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "El listado de software no elimina las fases analíticas ni la relación con el marco.",
+            "La herramienta no es por sí misma la justificación del razonamiento."
+          ],
+          "pages": [
+            17,
+            18
+          ],
+          "topic": "Software"
+        },
+        {
+          "id": "mp-vf-t42-07",
+          "type": "0",
+          "question": "Una categoría emergente debe conservar el mismo sentido aunque el contexto del fragmento indique otro.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Se niega el papel del contexto en comprender significados.",
+            "El código y la interpretación deben revisarse cuando el material no encaja en ese sentido."
+          ],
+          "pages": [
+            17,
+            18
+          ],
+          "topic": "Sentido"
+        },
+        {
+          "id": "mp-vf-t42-08",
+          "type": "0",
+          "question": "Dos participantes con respuestas iguales deben fusionarse necesariamente como un duplicado.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La coincidencia no identifica por sí sola el origen de los registros.",
+            "Hay que comprobar si son dos personas distintas o una duplicación accidental."
+          ],
+          "pages": [
+            5
+          ],
+          "topic": "Limpieza"
+        },
+        {
+          "id": "mp-vf-t42-09",
+          "type": "0",
+          "question": "Un cero observado puede intervenir en la media sin tratarse como dato perdido.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Cero es un valor válido si así se definió la variable.",
+            "La limpieza debe distinguir puntuación y ausencia en lugar de eliminarlos indiscriminadamente."
+          ],
+          "pages": [
+            5,
+            7
+          ],
+          "topic": "Cero"
+        },
+        {
+          "id": "mp-vf-t42-10",
+          "type": "0",
+          "question": "Integrar categorías en una explicación corresponde a la codificación selectiva del esquema.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "La selectiva articula explicación después de identificar y relacionar categorías.",
+            "No se limita a ordenar archivos o transcribir entrevistas."
+          ],
+          "pages": [
+            18
+          ],
+          "topic": "Selectiva"
+        },
+        {
+          "id": "mp-vf-t42-11",
+          "type": "0",
+          "question": "La desviación típica tiene las mismas unidades originales; la varianza usa sus cuadrados.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "La raíz cuadrada revierte el cuadrado de las desviaciones.",
+            "Intercambiarlas llevaría, por ejemplo, a presentar minutos cuadrados como minutos."
+          ],
+          "pages": [
+            8,
+            13
+          ],
+          "topic": "Unidades"
+        },
+        {
+          "id": "mp-vf-t42-12",
+          "type": "0",
+          "question": "En una distribución con todos los valores iguales, la varianza con divisor n es cero.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Cada desviación respecto a la media es cero y lo sigue siendo al elevarla al cuadrado.",
+            "La igualdad total de valores no puede producir dispersión positiva con esa fórmula."
+          ],
+          "pages": [
+            8
+          ],
+          "topic": "Varianza nula"
+        },
+        {
+          "id": "mp-vf-t42-13",
+          "type": "0",
+          "question": "Si se duplica cada valor, la varianza con divisor n también se duplica.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Las desviaciones se duplican pero sus cuadrados se multiplican por cuatro.",
+            "La nueva varianza es cuatro veces la anterior; la desviación típica se duplica."
+          ],
+          "pages": [
+            8,
+            10,
+            12
+          ],
+          "topic": "Escala"
+        },
+        {
+          "id": "mp-vf-t42-14",
+          "type": "0",
+          "question": "En 2, 2, 3 y 9, la media y la mediana valen ambas 4.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La media es 16/4 = 4, pero la mediana es (2+3)/2 = 2,5.",
+            "La igualdad no se deduce de que haya un promedio calculable."
+          ],
+          "pages": [
+            7
+          ],
+          "topic": "Media y mediana"
+        },
+        {
+          "id": "mp-vf-t42-15",
+          "type": "0",
+          "question": "La t de Student del ejemplo no establece que deba usarse para cualquier comparación imaginable.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Es un ejemplo de contraste; la elección depende del tipo de datos y sus supuestos.",
+            "Convertirlo en receta universal excede lo mostrado."
+          ],
+          "pages": [
+            14,
+            15
+          ],
+          "topic": "Elección de prueba"
+        },
+        {
+          "id": "mp-vf-t42-16",
+          "type": "0",
+          "question": "Encontrar correlación positiva demuestra cuál de las dos variables es la causa.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La asociación no determina por sí sola dirección causal.",
+            "El tema advierte expresamente que asociación no significa necesariamente causalidad."
+          ],
+          "pages": [
+            14
+          ],
+          "topic": "Asociación"
+        },
+        {
+          "id": "mp-vf-t42-17",
+          "type": "0",
+          "question": "Relacionar 'apoyo del tutor' con 'inseguridad inicial' es distinto de identificar por primera vez ambas categorías.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Relacionarlas corresponde a codificación axial; identificarlas, a abierta.",
+            "No son nombres intercambiables de una única operación."
+          ],
+          "pages": [
+            18,
+            21
+          ],
+          "topic": "Codificación"
+        },
+        {
+          "id": "mp-vf-t42-18",
+          "type": "0",
+          "question": "Dos conjuntos con el mismo rango tienen necesariamente la misma varianza.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "El rango solo usa extremos; la varianza utiliza todos los valores.",
+            "Pueden compartir extremos y distribuir de forma distinta los valores interiores."
+          ],
+          "pages": [
+            8
+          ],
+          "topic": "Rango"
+        },
+        {
+          "id": "mp-vf-t42-19",
+          "type": "0",
+          "question": "Un promedio de grupo es una descripción; su diferencia respecto a otro no es por sí sola una prueba de generalización.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "El tema distingue resumen de datos y análisis inferencial.",
+            "Hay que valorar el contraste y las condiciones para extrapolar, no solo restar medias."
+          ],
+          "pages": [
+            7,
+            14
+          ],
+          "topic": "Inferencia"
+        },
+        {
+          "id": "mp-vf-t42-20",
+          "type": "0",
+          "question": "La mediana de seis datos ordenados coincide siempre con el cuarto valor.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Debe promediarse el tercero y el cuarto.",
+            "Tomar solo uno de los dos centrales puede dar un valor incorrecto."
+          ],
+          "pages": [
+            7
+          ],
+          "topic": "Mediana"
+        }
+      ]
+    }
+  ]
+}

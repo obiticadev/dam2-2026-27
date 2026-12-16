@@ -1,0 +1,857 @@
+{
+  "id": "t411",
+  "title": "T4.1.1 · Encuesta y cuestionarios",
+  "pdf": "tema 4.1.1 La encuesta AV.pdf",
+  "pageCount": 17,
+  "tests": [
+    {
+      "id": "mp-hard-t411",
+      "mode": "eleccion",
+      "title": "T4.1.1 · Encuesta y cuestionarios · Nivel difícil",
+      "route": "investigacion/dificil/t411",
+      "questions": [
+        {
+          "id": "mp-hard-t411-01",
+          "type": "0",
+          "question": "En un panel de 16 especialistas, 14 consideran esencial un ítem. Se fija para este ejercicio aceptar IVC ≥ 0,75, con IVC = (ne − N/2)/(N/2). ¿Qué decisión corresponde?",
+          "answers": [
+            "IVC = 0,75; queda por debajo del umbral.",
+            "IVC = 0,50; queda por debajo del umbral.",
+            "IVC = 0,875; alcanza el umbral fijado.",
+            "IVC = 0,75; alcanza el umbral fijado."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "La cifra es correcta, pero no la comparación: el criterio admite igualdad.",
+            "No resulta de aplicar la fórmula con ne = 14 y N = 16.",
+            "14/16 es la proporción de acuerdo, no el índice de Lawshe indicado.",
+            "(14 − 8)/8 = 0,75; la igualdad se acepta según el criterio del caso."
+          ],
+          "pages": [
+            13
+          ],
+          "topic": "Lawshe y umbral"
+        },
+        {
+          "id": "mp-hard-t411-02",
+          "type": "0",
+          "question": "Con N = 12 y ne = 11, ¿qué diferencia distingue el IVC de Lawshe de la proporción de acuerdo? Usa IVC = (ne − N/2)/(N/2).",
+          "answers": [
+            "IVC ≈ 0,083; proporción ≈ 0,917.",
+            "IVC ≈ 0,917; proporción ≈ 0,833.",
+            "IVC ≈ 0,833; proporción ≈ 0,083.",
+            "IVC ≈ 0,833; proporción ≈ 0,917."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "0,083 corresponde aproximadamente al desacuerdo proporcional, no al IVC.",
+            "Intercambia el resultado de dividir ne/N y el de aplicar Lawshe.",
+            "El índice es correcto, pero la segunda cifra no expresa el acuerdo de 11 de 12.",
+            "El índice es 5/6; la proporción es 11/12. Son medidas distintas."
+          ],
+          "pages": [
+            13
+          ],
+          "topic": "Índice y proporción"
+        },
+        {
+          "id": "mp-hard-t411-03",
+          "type": "0",
+          "question": "Se calcula α = k/(k−1) × (1 − ΣSi²/St²) para cinco ítems de un constructo, con ΣSi² = 6 y St² = 15. ¿Qué interpretación numérica es correcta?",
+          "answers": [
+            "α = 0,75; informa de consistencia interna.",
+            "α = 0,75; prueba cobertura completa del constructo.",
+            "α = 0,60; informa de consistencia interna.",
+            "α = 1,25; prueba comprensión uniforme de los ítems."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "(5/4) × (1 − 6/15) = 0,75; no certifica por sí solo toda la validez.",
+            "La cifra es correcta, pero cobertura de contenido necesita otra evidencia.",
+            "Omite el factor k/(k−1), por lo que no aplica toda la fórmula.",
+            "1,25 es solo el factor inicial y alfa no es una prueba de comprensión."
+          ],
+          "pages": [
+            12,
+            15
+          ],
+          "topic": "Alfa y alcance"
+        },
+        {
+          "id": "mp-hard-t411-04",
+          "type": "0",
+          "question": "Dos escalas tienen α = 0,80, pero en una el piloto interpreta una palabra clave de tres maneras. ¿Qué decisión atiende al problema detectado?",
+          "answers": [
+            "Aumentar el panel sin explorar interpretaciones.",
+            "Calcular solo la correlación con un instrumento diferente.",
+            "Revisar el ítem mediante validación semántica.",
+            "Dar por equivalentes las escalas al compartir alfa."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "El juicio de contenido no reemplaza preguntar a informantes cómo entienden el ítem.",
+            "Esa comparación no identifica directamente el problema semántico observado.",
+            "La ambigüedad se refiere a comprensión; un alfa igual no la resuelve.",
+            "La consistencia interna no acredita equivalencia de interpretaciones."
+          ],
+          "pages": [
+            12,
+            14,
+            15
+          ],
+          "topic": "Validaciones complementarias"
+        },
+        {
+          "id": "mp-hard-t411-05",
+          "type": "0",
+          "question": "Una escala supuestamente de autonomía incluye solo preguntas de asistencia. Los ítems correlacionan mucho. ¿Qué carencia sigue abierta?",
+          "answers": [
+            "La forma digital de guardar las respuestas.",
+            "La cobertura de dimensiones de autonomía.",
+            "La velocidad de administración de la encuesta.",
+            "La consistencia, porque el contenido está limitado."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Cambiar el soporte no añade dimensiones relevantes.",
+            "La relación entre ítems no demuestra que representen el constructo previsto.",
+            "La rapidez no resuelve el desajuste entre contenido y constructo.",
+            "No puede inferirse baja consistencia solo de esa limitación conceptual."
+          ],
+          "pages": [
+            9,
+            10,
+            12,
+            15
+          ],
+          "topic": "Contenido frente a consistencia"
+        },
+        {
+          "id": "mp-hard-t411-06",
+          "type": "0",
+          "question": "El piloto cognitivo recluta perfiles variados similares a los futuros informantes. ¿Qué resultado justifica mejor esa selección?",
+          "answers": [
+            "Estimar con precisión la proporción poblacional de acuerdo.",
+            "Probar que no existen dimensiones ausentes del constructo.",
+            "Detectar interpretaciones distintas del mismo ítem.",
+            "Confirmar por mayoría el umbral universal de alfa."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "El piloto intencional no tiene ese objetivo de representatividad estadística.",
+            "La comprensión no basta por sí sola para acreditar cobertura conceptual.",
+            "La variedad se busca para revelar comprensión, ambigüedad y dificultades.",
+            "El piloto cognitivo no determina un umbral universal de consistencia."
+          ],
+          "pages": [
+            14
+          ],
+          "topic": "Piloto cognitivo"
+        },
+        {
+          "id": "mp-hard-t411-07",
+          "type": "0",
+          "question": "Se evalúa convergencia con una escala validada del mismo ámbito y discriminación con una de un constructo distinto. ¿Qué patrón aporta mejores indicios en este caso?",
+          "answers": [
+            "r = 0,58 con similar; r = −0,91 con distinto.",
+            "r = 0,04 con similar; r = 0,58 con distinto.",
+            "r = −0,02 con similar; r = 0,01 con distinto.",
+            "r = 0,58 con similar; r = 0,04 con distinto."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "La asociación negativa muy fuerte indica relación estrecha, no ausencia de solapamiento.",
+            "Ofrece el patrón inverso al deseado para ambas comprobaciones.",
+            "La escasa relación con la escala similar no apoya la convergencia buscada.",
+            "Hay asociación con lo relacionado y poco solapamiento con lo conceptualmente diferente."
+          ],
+          "pages": [
+            16
+          ],
+          "topic": "Convergencia y discriminación"
+        },
+        {
+          "id": "mp-hard-t411-08",
+          "type": "0",
+          "question": "Un cuestionario obtiene respuestas homogéneas, pero el alumnado declara que responde lo socialmente deseable. ¿Qué limitación ilustra?",
+          "answers": [
+            "Las preguntas cerradas impiden cualquier análisis estadístico.",
+            "Estandarizar el formato no garantiza sinceridad.",
+            "El soporte convierte la encuesta en observación directa.",
+            "La coincidencia de respuestas demuestra validez de contenido."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "El tema presenta precisamente esa facilidad como una ventaja.",
+            "Las respuestas pueden seguir el mismo formato y aun así no reflejar lo que se pretende conocer.",
+            "El autoinforme no registra directamente el comportamiento.",
+            "El acuerdo de informantes no equivale a juicio sobre cobertura del constructo."
+          ],
+          "pages": [
+            6
+          ],
+          "topic": "Estandarización aparente"
+        },
+        {
+          "id": "mp-hard-t411-09",
+          "type": "0",
+          "question": "¿Qué modificación corresponde a operacionalizar autonomía, en vez de limitarse a cambiar el diseño formal?",
+          "answers": [
+            "Traducir decisiones de aprendizaje en preguntas observables.",
+            "Reducir el tamaño de letra para acortar el documento.",
+            "Añadir instrucciones sobre cómo marcar opciones.",
+            "Cambiar el orden de las secciones del cuestionario."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Relaciona concepto, indicador e ítem.",
+            "Afecta a presentación, no al vínculo conceptual de la medición.",
+            "Mejora la administración, no define qué indicador mide autonomía.",
+            "Es una decisión formal, no una nueva traducción del constructo."
+          ],
+          "pages": [
+            7,
+            10,
+            11
+          ],
+          "topic": "Operacionalización"
+        },
+        {
+          "id": "mp-hard-t411-10",
+          "type": "0",
+          "question": "Un cuestionario incluye datos personales que no ayudan al objetivo y preguntas casi repetidas. ¿Qué cambio sigue las recomendaciones formales?",
+          "answers": [
+            "Justificar los datos relevantes y eliminar redundancia.",
+            "Mantener todos los datos para ampliar futuras interpretaciones.",
+            "Añadir más repeticiones para asegurar comprensión uniforme.",
+            "Sustituir las instrucciones por etiquetas más breves."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Se pide información sociodemográfica si es pertinente y evitar longitud/repetición excesiva.",
+            "Recolectar por si acaso no establece relevancia para el propósito actual.",
+            "La repetición innecesaria no comprueba que las personas entiendan el ítem.",
+            "Las instrucciones claras son necesarias y no resuelven por sí solas la pertinencia."
+          ],
+          "pages": [
+            11
+          ],
+          "topic": "Diseño formal"
+        },
+        {
+          "id": "mp-hard-t411-11",
+          "type": "0",
+          "question": "Una encuesta afirma medir prácticas reales usando solo '¿con qué frecuencia cree usted que cumple?'. ¿Qué complemento aborda mejor su límite?",
+          "answers": [
+            "Cambiar la pregunta a una escala con más categorías.",
+            "Observación para contrastar lo declarado con la práctica.",
+            "Aumentar respuestas sin cambiar el tipo de evidencia.",
+            "Calcular alfa en una sola respuesta de frecuencia."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Más categorías no transforman el autoinforme en registro directo.",
+            "El tema advierte límites para conocer comportamientos y propone triangulación observacional.",
+            "El volumen no elimina la dependencia de interpretación y sinceridad.",
+            "Además de no contrastar conducta, alfa requiere un conjunto de ítems."
+          ],
+          "pages": [
+            6,
+            15,
+            17
+          ],
+          "topic": "Autoinforme y conducta"
+        },
+        {
+          "id": "mp-hard-t411-12",
+          "type": "0",
+          "question": "Si un especialista adicional pasa a considerar esencial un ítem en un panel fijo N = 10, ¿cuánto aumenta IVC = 2ne/N − 1?",
+          "answers": [
+            "0,20.",
+            "1,00.",
+            "0,10.",
+            "0,50."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "El cambio es 2/N = 2/10, manteniendo fijo el tamaño del panel.",
+            "Ese salto solo se produciría con otro tamaño del panel, no en este caso.",
+            "Ese es el aumento de ne/N, no del índice de Lawshe.",
+            "No corresponde al incremento con un panel de diez miembros."
+          ],
+          "pages": [
+            13
+          ],
+          "topic": "Sensibilidad de Lawshe"
+        },
+        {
+          "id": "mp-hard-t411-13",
+          "type": "0",
+          "question": "Panel A: 8 de 10 consideran esencial un ítem. Panel B: 12 de 16. Con IVC = 2ne/N − 1, ¿qué comparación es correcta?",
+          "answers": [
+            "B supera a A porque reúne cuatro votos más.",
+            "Ambos obtienen lo mismo por superar la mitad.",
+            "A obtiene 0,80; B obtiene 0,75.",
+            "A obtiene 0,60; B obtiene 0,50."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "Comparar votos sin atender al denominador confunde cantidad y acuerdo relativo.",
+            "Superar la mitad determina signo positivo, no igualdad del índice.",
+            "Son proporciones de acuerdo, no los índices solicitados.",
+            "Los tamaños del panel importan: más votos absolutos no implican mayor índice."
+          ],
+          "pages": [
+            13
+          ],
+          "topic": "Comparación de paneles"
+        },
+        {
+          "id": "mp-hard-t411-14",
+          "type": "0",
+          "question": "Para tres ítems de un mismo constructo, ΣSi² = 9 y St² = 18. Aplicando α = k/(k−1) × (1 − ΣSi²/St²), ¿qué se obtiene?",
+          "answers": [
+            "0,50.",
+            "0,25.",
+            "0,75.",
+            "1,50."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "Es el segundo factor, sin la corrección por el número de ítems.",
+            "No se obtiene al sustituir los valores indicados en la fórmula.",
+            "(3/2) × (1 − 9/18) = 1,5 × 0,5 = 0,75.",
+            "Es solo el factor k/(k−1), no el resultado completo."
+          ],
+          "pages": [
+            15
+          ],
+          "topic": "Cálculo de alfa"
+        },
+        {
+          "id": "mp-hard-t411-15",
+          "type": "0",
+          "question": "Un análisis factorial sugiere dos dimensiones donde el equipo esperaba una sola. ¿Qué lectura respeta el propósito de validación estructural?",
+          "answers": [
+            "Considerar innecesaria la definición del constructo.",
+            "Concluir que los informantes mintieron en sus respuestas.",
+            "Dar por probada la claridad lingüística de cada pregunta.",
+            "Revisar la correspondencia entre datos y estructura prevista."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "La estructura se interpreta en relación con dimensiones teóricas, no al margen de ellas.",
+            "La estructura no diagnostica directamente sinceridad.",
+            "La comprensión necesita evidencias semánticas, no se deduce del número de factores.",
+            "El análisis informa sobre la organización empírica de ítems y dimensiones."
+          ],
+          "pages": [
+            9,
+            12,
+            15
+          ],
+          "topic": "Estructura y teoría"
+        },
+        {
+          "id": "mp-hard-t411-16",
+          "type": "0",
+          "question": "Una escala nueva correlaciona r = 0,42 con otra validada del ámbito pertinente. ¿Qué afirmación evita exceder esa evidencia?",
+          "answers": [
+            "Permite omitir el resto de revisiones del cuestionario.",
+            "Demuestra que ambas miden exactamente lo mismo.",
+            "Aporta un indicio convergente, no validación completa.",
+            "Prueba la causa de la motivación del profesorado."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "Las comprobaciones de validación son complementarias.",
+            "Una correlación moderada no prueba identidad de instrumentos.",
+            "Una relación compatible no sustituye contenido, comprensión y estructura.",
+            "La validez convergente no es un estudio de causalidad de la motivación."
+          ],
+          "pages": [
+            12,
+            16
+          ],
+          "topic": "Alcance convergente"
+        },
+        {
+          "id": "mp-hard-t411-17",
+          "type": "0",
+          "question": "Alumnos de dos especialidades interpretan 'servicio' de forma diferente y contestan la misma escala. ¿Qué problema amenaza la comparación?",
+          "answers": [
+            "La aparente estandarización oculta significados distintos.",
+            "La escala carece de datos por tener opciones cerradas.",
+            "La encuesta deja de serlo por usar vocabulario profesional.",
+            "La divergencia prueba que una especialidad tiene menor motivación."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Igual formato no garantiza que respondan al mismo contenido interpretado.",
+            "Sí produce datos; el problema es qué significan.",
+            "El vocabulario puede ser adecuado si es comprendido de forma pertinente.",
+            "La diferencia semántica impide atribuir directamente la respuesta al constructo."
+          ],
+          "pages": [
+            6,
+            14
+          ],
+          "topic": "Comparabilidad semántica"
+        },
+        {
+          "id": "mp-hard-t411-18",
+          "type": "0",
+          "question": "Un equipo dispone de comentarios abiertos que explican respuestas discordantes en el piloto. ¿Cómo incorporarlos a la triangulación?",
+          "answers": [
+            "Transformarlos en votos para sustituir al panel de expertos.",
+            "Analizarlos temáticamente y relacionarlos con las respuestas.",
+            "Usarlos como prueba directa de un alfa superior.",
+            "Eliminar los que no coincidan con el promedio de la escala."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "La experiencia del informante no equivale al juicio especializado de contenido.",
+            "El tema propone comentarios cualitativos como complemento de los análisis estadísticos.",
+            "Un comentario no es el cálculo de covariación entre ítems.",
+            "La discrepancia puede revelar razones o problemas de los ítems."
+          ],
+          "pages": [
+            13,
+            15,
+            17
+          ],
+          "topic": "Triangulación del piloto"
+        },
+        {
+          "id": "mp-hard-t411-19",
+          "type": "0",
+          "question": "Un instrumento cubre las dimensiones previstas y es comprensible, pero todavía no se ha aplicado. ¿Qué afirmación es defendible?",
+          "answers": [
+            "Ya se conoce su alfa por la coherencia de la redacción.",
+            "Aún falta evidencia empírica de su funcionamiento.",
+            "La comprensión acredita por sí sola todo el proceso.",
+            "La representatividad queda garantizada por el cuestionario."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "El cálculo requiere varianzas de respuestas, no solo lectura de ítems.",
+            "La definición y revisión previa no sustituyen aplicar y analizar respuestas.",
+            "La validación semántica es una parte, no el conjunto de evidencias.",
+            "Encuesta incluye muestreo y aplicación, no solo el soporte."
+          ],
+          "pages": [
+            5,
+            7,
+            12,
+            15
+          ],
+          "topic": "Instrumento y encuesta"
+        },
+        {
+          "id": "mp-hard-t411-20",
+          "type": "0",
+          "question": "Un panel acepta el contenido de un ítem, pero el piloto encuentra una ambigüedad que cambia su interpretación. ¿Qué secuencia es más razonable?",
+          "answers": [
+            "Mantenerlo porque la validación de contenido tiene prioridad absoluta.",
+            "Promediar interpretaciones para conservar la frase original.",
+            "Reformular y comprobar la interpretación de la versión nueva.",
+            "Eliminar la dimensión completa sin revisar el ítem."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "El juicio de contenido no anula un problema demostrado de comprensión.",
+            "Promediar no resuelve que las personas respondan a significados distintos.",
+            "Las evidencias complementarias pueden exigir volver sobre decisiones previas.",
+            "El problema lingüístico no justifica por sí solo abandonar una dimensión pertinente."
+          ],
+          "pages": [
+            12,
+            14
+          ],
+          "topic": "Revisión iterativa"
+        }
+      ]
+    },
+    {
+      "id": "mp-vf-t411",
+      "mode": "vf",
+      "title": "T4.1.1 · Encuesta y cuestionarios · Verdadero/Falso difícil",
+      "route": "investigacion/verdadero-falso/t411",
+      "questions": [
+        {
+          "id": "mp-vf-t411-01",
+          "type": "0",
+          "question": "Si el constructo es percepción docente de eficacia, el cuestionario no mide automáticamente eficacia objetiva del aprendizaje.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "El referente declarado es la percepción; no debe confundirse con otra variable.",
+            "Cambiar el nombre del resultado no cambia lo que se preguntó ni observó."
+          ],
+          "pages": [
+            9,
+            10
+          ],
+          "topic": "Constructo"
+        },
+        {
+          "id": "mp-vf-t411-02",
+          "type": "0",
+          "question": "Una asociación r = −0,90 con un constructo supuestamente distinto indica escaso solapamiento por ser negativa.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "El signo indica dirección; el valor absoluto refleja una asociación muy fuerte.",
+            "Una correlación negativa fuerte no equivale a independencia ni acredita discriminación por sí sola."
+          ],
+          "pages": [
+            16
+          ],
+          "topic": "Signo y magnitud"
+        },
+        {
+          "id": "mp-vf-t411-03",
+          "type": "0",
+          "question": "Un IVC de cero significa que nadie del panel considera esencial el ítem.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Cero se obtiene cuando ne = N/2, no cuando ne = 0.",
+            "Si nadie lo considera esencial, el índice sería −1."
+          ],
+          "pages": [
+            13
+          ],
+          "topic": "Interpretación IVC"
+        },
+        {
+          "id": "mp-vf-t411-04",
+          "type": "0",
+          "question": "Un formato idéntico puede producir respuestas a significados diferentes si la comprensión del ítem varía.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Es la ilusión de estandarización que justifica examinar interpretaciones.",
+            "Igualdad visual no garantiza equivalencia semántica."
+          ],
+          "pages": [
+            6,
+            14
+          ],
+          "topic": "Estandarización"
+        },
+        {
+          "id": "mp-vf-t411-05",
+          "type": "0",
+          "question": "En la fórmula de alfa, la varianza de la suma de ítems no es por definición la suma de sus varianzas.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "El material distingue St² y ΣSi²; la covariación hace relevante esa diferencia.",
+            "Tratarlas como idénticas haría que el segundo factor se anulara indebidamente."
+          ],
+          "pages": [
+            15
+          ],
+          "topic": "Varianza total"
+        },
+        {
+          "id": "mp-vf-t411-06",
+          "type": "0",
+          "question": "Un alfa alto demuestra por sí solo que ninguna dimensión relevante del constructo ha quedado fuera.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La consistencia entre ítems no garantiza cobertura del contenido.",
+            "Las dimensiones deben fundamentarse y revisarse con evidencia de contenido."
+          ],
+          "pages": [
+            9,
+            12,
+            15
+          ],
+          "topic": "Consistencia"
+        },
+        {
+          "id": "mp-vf-t411-07",
+          "type": "0",
+          "question": "Un piloto cognitivo puede priorizar variedad de perfiles aunque no busque estimar porcentajes poblacionales.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "La selección intencional trata de detectar interpretaciones diversas.",
+            "Confundirlo con una encuesta representativa cambia su objetivo."
+          ],
+          "pages": [
+            14
+          ],
+          "topic": "Piloto"
+        },
+        {
+          "id": "mp-vf-t411-08",
+          "type": "0",
+          "question": "Encontrar correlación con una escala similar permite omitir la comprobación de comprensión de los ítems.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La convergencia no demuestra que cada pregunta se interprete como se pretende.",
+            "Las comprobaciones semánticas y convergentes son complementarias."
+          ],
+          "pages": [
+            12,
+            14,
+            16
+          ],
+          "topic": "Validez"
+        },
+        {
+          "id": "mp-vf-t411-09",
+          "type": "0",
+          "question": "La observación puede aportar evidencia sobre la distancia entre conducta declarada y conducta practicada.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "El tema la propone para contrastar las respuestas con prácticas reales.",
+            "Una respuesta estandarizada no sustituye ese contraste de fuentes."
+          ],
+          "pages": [
+            6,
+            17
+          ],
+          "topic": "Conducta"
+        },
+        {
+          "id": "mp-vf-t411-10",
+          "type": "0",
+          "question": "Una revisión factorial permite confrontar organización empírica de ítems y dimensiones previstas.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Ese es el propósito estructural descrito para las fases iniciales del cuestionario.",
+            "No se reduce a decidir si cada palabra se entiende."
+          ],
+          "pages": [
+            12,
+            15
+          ],
+          "topic": "Estructura"
+        },
+        {
+          "id": "mp-vf-t411-11",
+          "type": "0",
+          "question": "Si un ítem falla en comprensión, aumentar el tamaño del panel de expertos resuelve necesariamente esa ambigüedad.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Más votos de contenido no acreditan cómo interpreta la frase la población destinataria.",
+            "Debe revisar la formulación y comprobarla con informantes pertinentes."
+          ],
+          "pages": [
+            13,
+            14
+          ],
+          "topic": "Semántica"
+        },
+        {
+          "id": "mp-vf-t411-12",
+          "type": "0",
+          "question": "Un cuestionario claro garantiza por sí solo que la encuesta use una muestra representativa.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "El instrumento y la estrategia de muestreo son componentes distintos.",
+            "La encuesta incluye cómo se seleccionan y cómo se obtienen las respuestas."
+          ],
+          "pages": [
+            4,
+            5
+          ],
+          "topic": "Encuesta e instrumento"
+        },
+        {
+          "id": "mp-vf-t411-13",
+          "type": "0",
+          "question": "Reordenar bloques y convertir un constructo en indicadores son decisiones distintas del diseño del cuestionario.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "La primera es formal; la segunda pertenece a operacionalización.",
+            "Mejorar presentación no sustituye decidir qué observable representa el concepto."
+          ],
+          "pages": [
+            7,
+            10,
+            11
+          ],
+          "topic": "Etapas"
+        },
+        {
+          "id": "mp-vf-t411-14",
+          "type": "0",
+          "question": "El número k de alfa es el número total de participantes que contestan la escala.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Se confunde el número de personas con el número de ítems del constructo.",
+            "En la fórmula k representa cuántos ítems se incluyen."
+          ],
+          "pages": [
+            15
+          ],
+          "topic": "Fórmula de alfa"
+        },
+        {
+          "id": "mp-vf-t411-15",
+          "type": "0",
+          "question": "El valor 0,75 citado como ejemplo de umbral de contenido constituye una regla universal para cualquier panel.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "El material lo presenta como un ejemplo, no como criterio universal.",
+            "Debe explicitarse el umbral adoptado en el ejercicio o estudio."
+          ],
+          "pages": [
+            13
+          ],
+          "topic": "Umbrales"
+        },
+        {
+          "id": "mp-vf-t411-16",
+          "type": "0",
+          "question": "Las explicaciones abiertas del piloto pueden complementar resultados estadísticos mediante análisis temático.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Se propone expresamente como una vía de triangulación.",
+            "No se exige reducir todos los comentarios a puntuaciones para que aporten información."
+          ],
+          "pages": [
+            17
+          ],
+          "topic": "Triangulación"
+        },
+        {
+          "id": "mp-vf-t411-17",
+          "type": "0",
+          "question": "Validación de contenido y validación semántica pueden emitir diagnósticos diferentes sin ser incompatibles.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Un ítem puede ser pertinente y estar redactado de forma ambigua.",
+            "Cada comprobación aporta evidencia sobre un aspecto distinto del instrumento."
+          ],
+          "pages": [
+            12,
+            14
+          ],
+          "topic": "Complementariedad"
+        },
+        {
+          "id": "mp-vf-t411-18",
+          "type": "0",
+          "question": "Los datos sociodemográficos deberían incluirse aunque no sean relevantes para el propósito del cuestionario.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Se omite la condición de relevancia establecida en el diseño formal.",
+            "El tema recomienda incluirlos si resultan pertinentes."
+          ],
+          "pages": [
+            11
+          ],
+          "topic": "Pertinencia"
+        },
+        {
+          "id": "mp-vf-t411-19",
+          "type": "0",
+          "question": "La rapidez de una encuesta impide que dependa de la sinceridad de quienes responden.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La rapidez y la sinceridad corresponden a ventajas y limitaciones distintas.",
+            "Puede aplicarse rápidamente y seguir obteniendo autoinformes sesgados."
+          ],
+          "pages": [
+            6
+          ],
+          "topic": "Límites"
+        },
+        {
+          "id": "mp-vf-t411-20",
+          "type": "0",
+          "question": "Con IVC = 2ne/N − 1, duplicar N y ne manteniendo la proporción de acuerdo conserva el índice.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "El cociente ne/N permanece igual y, con él, el índice.",
+            "El número absoluto de expertos no cambia esta operación si la proporción se mantiene."
+          ],
+          "pages": [
+            13
+          ],
+          "topic": "Lawshe"
+        }
+      ]
+    }
+  ]
+}

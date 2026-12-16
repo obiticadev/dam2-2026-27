@@ -1,0 +1,859 @@
+{
+  "id": "t1",
+  "title": "T1 · Naturaleza de la investigación educativa",
+  "pdf": "Tema 01 - Sesión 02 - 2026.pdf",
+  "pageCount": 56,
+  "tests": [
+    {
+      "id": "mp-hard-t1",
+      "mode": "eleccion",
+      "title": "T1 · Naturaleza de la investigación educativa · Nivel difícil",
+      "route": "investigacion/dificil/t1",
+      "questions": [
+        {
+          "id": "mp-hard-t1-01",
+          "type": "0",
+          "question": "Un informe contiene observaciones y conclusiones razonadas, pero nadie puede conocer el procedimiento seguido. ¿Qué valoración distingue mejor evidencia y verificabilidad?",
+          "answers": [
+            "Es provisional, por lo que no necesita comprobación.",
+            "Es verificable porque contiene observaciones detalladas.",
+            "Tiene base empírica, pero dificulta la comprobación.",
+            "Carece de base empírica al no publicar el método."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "La provisionalidad exige apertura a revisión, no exención de justificar el proceso.",
+            "Disponer de observaciones no basta para reconstruir y revisar el procedimiento.",
+            "Los registros aportan evidencia; ocultar el procedimiento impide examinar cómo se obtuvo e interpretó.",
+            "La falta de transparencia no convierte automáticamente los datos observados en datos inexistentes."
+          ],
+          "pages": [
+            38,
+            44
+          ],
+          "topic": "Empírico frente a verificable"
+        },
+        {
+          "id": "mp-hard-t1-02",
+          "type": "0",
+          "question": "Un equipo corrige una explicación sobre abandono escolar usando hallazgos previos y evidencia nueva. ¿Qué pareja de características describe específicamente esa decisión?",
+          "answers": [
+            "Metódico y ajeno a conocimientos anteriores.",
+            "Empírico y definitivamente objetivo.",
+            "Público y necesariamente predictivo.",
+            "Provisional y acumulable."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "La acumulación incluye dialogar con resultados anteriores, no aislarse de ellos.",
+            "La nueva evidencia no garantiza una objetividad definitiva.",
+            "Publicar y predecir no describen por sí mismos la integración de evidencia.",
+            "Se revisa una explicación sin ignorar lo ya aprendido."
+          ],
+          "pages": [
+            38
+          ],
+          "topic": "Revisión y acumulación"
+        },
+        {
+          "id": "mp-hard-t1-03",
+          "type": "0",
+          "question": "Se rechaza un estudio de experiencias educativas porque no predice la nota futura de cada estudiante. Según el tema, ¿qué objeción al rechazo es más sólida?",
+          "answers": [
+            "Da demasiado peso a la observación frente al método.",
+            "Equipara conocimiento acumulable con conocimiento público.",
+            "Confunde una técnica cualitativa con una institución.",
+            "Confunde una aspiración con un requisito universal."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "El problema no es observar demasiado, sino reducir la cientificidad a predecir.",
+            "Esa distinción no explica por qué se exige pronosticar notas.",
+            "El fallo planteado se refiere a exigir predicción, no a identificar una institución.",
+            "La predicción figura como ideal y la investigación educativa no siempre es predictible."
+          ],
+          "pages": [
+            38,
+            46
+          ],
+          "topic": "Predicción y cientificidad"
+        },
+        {
+          "id": "mp-hard-t1-04",
+          "type": "0",
+          "question": "Un departamento solo considera ciencia los artículos publicados y excluye datos, eventos y agentes de validación. ¿Qué componente de la definición operativa está omitiendo?",
+          "answers": [
+            "El método experimental como única producción legítima.",
+            "Parte de la producción y la comunidad científicas.",
+            "Solo el conocimiento que aún no tiene aplicación.",
+            "Únicamente la divulgación dirigida al público general."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "La definición no limita la ciencia a experimentos ni a sus artículos.",
+            "La definición incluye datos y eventos, además de quienes producen, validan y comunican conocimiento.",
+            "La aplicación práctica no delimita los componentes de esa definición.",
+            "También está excluyendo componentes internos de producción y validación."
+          ],
+          "pages": [
+            37
+          ],
+          "topic": "Ciencia como sistema"
+        },
+        {
+          "id": "mp-hard-t1-05",
+          "type": "0",
+          "question": "Dos centros obtienen resultados distintos al estudiar una misma práctica en contextos diferentes. ¿Qué respuesta respeta mejor el carácter científico del conocimiento?",
+          "answers": [
+            "Mantener el primer resultado por ser acumulativo.",
+            "Rechazar ambos porque la ciencia debe ser predictiva.",
+            "Revisar procedimientos y condiciones de cada resultado.",
+            "Descartar el segundo por no confirmar el anterior."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "Acumular conocimiento no concede inmunidad a la primera explicación.",
+            "La predicción no garantiza uniformidad de resultados educativos entre contextos.",
+            "La comprobación y el carácter provisional aconsejan examinar las diferencias antes de decidir.",
+            "La discrepancia puede aportar información y requiere examen, no rechazo automático."
+          ],
+          "pages": [
+            38,
+            46
+          ],
+          "topic": "Discrepancias entre estudios"
+        },
+        {
+          "id": "mp-hard-t1-06",
+          "type": "0",
+          "question": "Un vídeo sobre un estudio alcanza gran audiencia, pero omite de dónde salen sus conclusiones. ¿Qué permite concluir su popularidad?",
+          "answers": [
+            "Demostró que los datos son generalizables.",
+            "Sustituyó la validación por una comprobación social.",
+            "Convirtió la utilidad percibida en evidencia empírica.",
+            "Amplió la difusión, no acredita la fundamentación."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "El alcance comunicativo no informa sobre el alcance empírico del estudio.",
+            "La aceptación de la audiencia no comprueba el procedimiento ni la evidencia.",
+            "Que algo parezca útil no prueba la afirmación que se divulga.",
+            "Llegar al público y justificar científicamente una afirmación cumplen funciones distintas."
+          ],
+          "pages": [
+            19,
+            37,
+            38
+          ],
+          "topic": "Divulgación y validación"
+        },
+        {
+          "id": "mp-hard-t1-07",
+          "type": "0",
+          "question": "Se propone investigar el currículo de un centro, sin medir directamente el aprendizaje del alumnado. ¿Qué clasificación se ajusta al tema?",
+          "answers": [
+            "Sería científico solo con manipulación del currículo.",
+            "Solo sería educativo si evaluase notas finales.",
+            "Puede investigar un fenómeno educativo institucional.",
+            "Sería divulgación por estudiar documentos del centro."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "La investigación educativa no tiene que ser experimental.",
+            "El aprendizaje no es el único ámbito de investigación educativa.",
+            "El currículo y la vida escolar son objetos expresamente incluidos.",
+            "El objeto documental no convierte una investigación en divulgación."
+          ],
+          "pages": [
+            46
+          ],
+          "topic": "Amplitud del objeto educativo"
+        },
+        {
+          "id": "mp-hard-t1-08",
+          "type": "0",
+          "question": "Un proyecto utiliza psicología y sociología para estudiar la formación docente. ¿Cuándo contribuiría a superar la fragmentación?",
+          "answers": [
+            "Cuando elige la disciplina con más publicaciones.",
+            "Cuando relaciona sus aportaciones al explicar el problema.",
+            "Cuando presenta dos informes sin conexión analítica.",
+            "Cuando reduce el problema a una sola variable cómoda."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "El volumen de publicaciones no determina integración explicativa.",
+            "Superar visiones parciales exige integrar perspectivas, no solo colocarlas juntas.",
+            "La mera yuxtaposición puede conservar la fragmentación que se pretende superar.",
+            "Esa reducción puede borrar dimensiones relevantes de un fenómeno complejo."
+          ],
+          "pages": [
+            46,
+            49
+          ],
+          "topic": "Integración disciplinar"
+        },
+        {
+          "id": "mp-hard-t1-09",
+          "type": "0",
+          "question": "Una investigación describe con rigor un problema aún sin solución inmediata. ¿Qué juicio distingue característica e ideal?",
+          "answers": [
+            "Es útil por definición, aunque no se sepa para qué.",
+            "No es científica hasta que produzca una intervención.",
+            "Puede ser científica aunque su utilidad sea diferida.",
+            "Solo es científica si sus autores prometen aplicación."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "El tema separa lo que caracteriza al conocimiento de lo que se aspira a lograr.",
+            "Intervenir no es requisito universal de toda investigación.",
+            "La utilidad figura como aspiración; no elimina el valor de conocimiento fundamentado.",
+            "Una promesa no reemplaza observación, método y comprobación."
+          ],
+          "pages": [
+            38,
+            44
+          ],
+          "topic": "Utilidad y conocimiento"
+        },
+        {
+          "id": "mp-hard-t1-10",
+          "type": "0",
+          "question": "Un docente guarda registros de clase durante un año. ¿Qué paso los vincula mejor a una investigación, según la definición del tema?",
+          "answers": [
+            "Difundirlos antes de decidir qué problema estudian.",
+            "Analizarlos dentro de un proyecto con preguntas.",
+            "Separarlos de cualquier interpretación razonada.",
+            "Ampliar el archivo para que contenga más observaciones."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Comunicar registros no sustituye formular y abordar un interrogante.",
+            "La investigación relaciona recogida y análisis con interrogantes y un plan.",
+            "El componente analítico es parte del conocimiento científico, no un obstáculo.",
+            "El volumen de información no organiza por sí mismo una investigación."
+          ],
+          "pages": [
+            43,
+            44
+          ],
+          "topic": "Registros y proyecto"
+        },
+        {
+          "id": "mp-hard-t1-11",
+          "type": "0",
+          "question": "Un estudio de aula no manipula variables y analiza fenómenos en su contexto. ¿Qué información impediría descartarlo por ese motivo?",
+          "answers": [
+            "La prioridad de publicar sobre analizar los datos.",
+            "La pluralidad de métodos de la investigación educativa.",
+            "La exigencia de que todo resultado tenga predicción exacta.",
+            "La identificación entre ciencia y literatura publicada."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "La comunicación no sustituye el análisis que fundamenta el estudio.",
+            "El tema admite métodos diversos y señala que no siempre hay experimentación.",
+            "Esa exigencia contradice las cautelas del propio tema.",
+            "Un componente de la ciencia no define por sí solo todos sus procedimientos."
+          ],
+          "pages": [
+            44,
+            46
+          ],
+          "topic": "Pluralidad metodológica"
+        },
+        {
+          "id": "mp-hard-t1-12",
+          "type": "0",
+          "question": "Una revisión incorpora un resultado que contradice su propuesta inicial y modifica la conclusión. ¿Qué interpretación es más adecuada?",
+          "answers": [
+            "Revisión racional compatible con conocimiento provisional.",
+            "Prueba suficiente de objetividad absoluta del informe.",
+            "Pérdida de carácter metódico al cambiar de conclusión.",
+            "Renuncia a acumular conocimiento de forma progresiva."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "La argumentación puede cambiar ante evidencia; no pierde por ello su carácter científico.",
+            "Una buena decisión no demuestra ausencia total de sesgos en todo el estudio.",
+            "Método no significa mantener la conclusión al margen de los resultados.",
+            "Corregir e integrar resultados puede ser precisamente una forma de progreso."
+          ],
+          "pages": [
+            38
+          ],
+          "topic": "Racionalidad y revisión"
+        },
+        {
+          "id": "mp-hard-t1-13",
+          "type": "0",
+          "question": "Se afirma que más precisión estadística basta para responder a un problema educativo real. ¿Qué distingue las tendencias del tema?",
+          "answers": [
+            "Avance metodológico e impacto social son dimensiones distintas.",
+            "La responsabilidad social consiste en usar mejores cálculos.",
+            "La mejora práctica reemplaza la necesidad de analizar datos.",
+            "El avance metodológico excluye técnicas cualitativas."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Una técnica más precisa no asegura por sí sola pertinencia para la práctica.",
+            "El impacto se refiere también a problemas y mejora de la práctica educativa.",
+            "Responder a problemas reales no exime de fundamentar lo que se afirma.",
+            "El tema menciona avances tanto estadísticos como cualitativos."
+          ],
+          "pages": [
+            49
+          ],
+          "topic": "Métodos e impacto"
+        },
+        {
+          "id": "mp-hard-t1-14",
+          "type": "0",
+          "question": "Un centro evalúa una innovación muy difundida sin comprobar sus resultados. ¿Qué confusión debería evitar?",
+          "answers": [
+            "Tomar la enseñanza como fenómeno investigable.",
+            "Tomar la docencia como posible receptora de investigación.",
+            "Tomar el análisis de datos como producción científica.",
+            "Tomar la presencia pública como respaldo empírico."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "La enseñanza es uno de los ámbitos explícitos de investigación educativa.",
+            "Los docentes aparecen vinculados a la circulación del conocimiento.",
+            "Los datos y su análisis sí pueden formar parte de la actividad científica.",
+            "La circulación de una idea no demuestra que sus efectos estén comprobados."
+          ],
+          "pages": [
+            20,
+            37,
+            44,
+            46
+          ],
+          "topic": "Circulación y evidencia"
+        },
+        {
+          "id": "mp-hard-t1-15",
+          "type": "0",
+          "question": "Una propuesta quiere sustituir todo análisis cuantitativo por investigación-acción porque existe un impulso cualitativo. ¿Qué lectura corrige el salto?",
+          "answers": [
+            "Los avances metodológicos invalidan los métodos anteriores.",
+            "Una tendencia de crecimiento no impone exclusividad.",
+            "El tema reserva el impacto social a los experimentos.",
+            "La investigación-acción solo es difusión de prácticas."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Avanzar no equivale a declarar inútil toda herramienta previa.",
+            "El impulso cualitativo convive con diversidad metodológica y avances estadísticos.",
+            "No limita la responsabilidad social a un único método.",
+            "Se incluye como aproximación de investigación próxima a la práctica."
+          ],
+          "pages": [
+            46,
+            49
+          ],
+          "topic": "Tendencias sin exclusión"
+        },
+        {
+          "id": "mp-hard-t1-16",
+          "type": "0",
+          "question": "Se selecciona un tema porque aparece en un congreso y se concluye que su hipótesis está probada. ¿Dónde está el error?",
+          "answers": [
+            "Considera un evento parte de la producción científica.",
+            "Relaciona la comunidad científica con la comunicación.",
+            "Confunde el currículo con una teoría pedagógica.",
+            "Confunde actualidad temática con evidencia de una afirmación."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "El tema sí incluye eventos dentro de la producción científica.",
+            "Comunicar y validar son funciones reconocidas de esa comunidad.",
+            "El error del caso no depende de clasificar el currículo.",
+            "Los ejemplos de áreas actuales no aportan por sí mismos prueba de hipótesis concretas."
+          ],
+          "pages": [
+            37,
+            54,
+            55
+          ],
+          "topic": "Actualidad frente a prueba"
+        },
+        {
+          "id": "mp-hard-t1-17",
+          "type": "0",
+          "question": "Un equipo presenta datos y análisis, pero prohíbe cuestionar sus conclusiones porque proceden de una institución prestigiosa. ¿Qué rasgo tensiona más esa postura?",
+          "answers": [
+            "El carácter verificable y provisional del conocimiento.",
+            "La presencia de eventos en la producción científica.",
+            "La inclusión de instituciones en la comunidad científica.",
+            "El uso de observaciones como base de los resultados."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "La autoridad institucional no sustituye la apertura al examen y a la revisión.",
+            "La existencia de eventos no guarda relación directa con prohibir el examen.",
+            "Pertenecer a la comunidad no vuelve incuestionables sus afirmaciones.",
+            "El problema no es usar observaciones, sino impedir revisar la interpretación."
+          ],
+          "pages": [
+            37,
+            38
+          ],
+          "topic": "Autoridad y revisión"
+        },
+        {
+          "id": "mp-hard-t1-18",
+          "type": "0",
+          "question": "Un proyecto de formación docente utiliza un tema emergente, pero no identifica qué fenómeno educativo estudiará. ¿Qué observación es más útil?",
+          "answers": [
+            "Falta concretar un interrogante investigable.",
+            "Un tema emergente debe estudiarse experimentalmente.",
+            "La formación inicial no figura entre las áreas actuales.",
+            "Solo el aprendizaje individual puede constituir su objeto."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Investigar exige recoger y analizar información para responder a algo, no solo nombrar una moda.",
+            "El tema no fija un método obligatorio para asuntos de actualidad.",
+            "La formación inicial del profesorado aparece expresamente en el listado.",
+            "La formación docente también pertenece al ámbito educativo."
+          ],
+          "pages": [
+            44,
+            46,
+            55
+          ],
+          "topic": "Tema actual e investigación"
+        },
+        {
+          "id": "mp-hard-t1-19",
+          "type": "0",
+          "question": "Un informe separa hallazgos, procedimientos y posibles usos. ¿Qué ventaja conceptual tiene esa organización?",
+          "answers": [
+            "Distingue fundamento y aspiraciones del conocimiento.",
+            "Hace innecesario contrastar el conocimiento con evidencia.",
+            "Demuestra que la utilidad no tiene ningún interés científico.",
+            "Convierte toda interpretación razonada en una ley predictiva."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Permite distinguir cómo se justifica un resultado de para qué podría servir.",
+            "Ordenar el informe no reemplaza la base empírica.",
+            "Ser una aspiración no vuelve irrelevante la utilidad.",
+            "Razonar no garantiza formular leyes o pronósticos exactos."
+          ],
+          "pages": [
+            38,
+            44
+          ],
+          "topic": "Fundamentación y aspiraciones"
+        },
+        {
+          "id": "mp-hard-t1-20",
+          "type": "0",
+          "question": "Un estudio cambia una práctica y registra mejoras, pero no analiza la información recogida. ¿Qué parte de la definición de investigación queda incompleta?",
+          "answers": [
+            "La existencia de un destinatario para la divulgación.",
+            "La necesidad de predecir cada comportamiento futuro.",
+            "El análisis orientado al interrogante del proyecto.",
+            "La obligación de producir una patente educativa."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "La carencia indicada afecta a la producción del conocimiento, no primero a difundirlo.",
+            "El tema no establece esa obligación para la investigación educativa.",
+            "La acción y la recogida de datos no agotan la investigación descrita en el tema.",
+            "Las patentes son ejemplos de producción, no requisito de cada estudio."
+          ],
+          "pages": [
+            37,
+            44,
+            46
+          ],
+          "topic": "Intervención y análisis"
+        }
+      ]
+    },
+    {
+      "id": "mp-vf-t1",
+      "mode": "vf",
+      "title": "T1 · Naturaleza de la investigación educativa · Verdadero/Falso difícil",
+      "route": "investigacion/verdadero-falso/t1",
+      "questions": [
+        {
+          "id": "mp-vf-t1-01",
+          "type": "0",
+          "question": "Obtener muchos registros de clase permite prescindir de una pregunta de investigación.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La abundancia de registros no cumple la función de orientar el estudio.",
+            "La recogida y el análisis deben responder a interrogantes dentro de un proyecto."
+          ],
+          "pages": [
+            43,
+            44
+          ],
+          "topic": "Interrogantes"
+        },
+        {
+          "id": "mp-vf-t1-02",
+          "type": "0",
+          "question": "La participación de una institución científica hace innecesaria la comprobación del conocimiento que produce.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La pertenencia institucional no sustituye la verificabilidad.",
+            "El conocimiento debe permanecer abierto a examen aunque proceda de una institución reconocida."
+          ],
+          "pages": [
+            37,
+            38
+          ],
+          "topic": "Verificación"
+        },
+        {
+          "id": "mp-vf-t1-03",
+          "type": "0",
+          "question": "Que un estudio no permita una predicción exacta del comportamiento no basta para excluirlo de la investigación educativa.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "El tema afirma que no siempre es experimental ni predictible.",
+            "La predicción es una aspiración, no una condición universal de exclusión."
+          ],
+          "pages": [
+            38,
+            46
+          ],
+          "topic": "Predicción"
+        },
+        {
+          "id": "mp-vf-t1-04",
+          "type": "0",
+          "question": "Integrar distintas disciplinas exige algo más que reunir sus informes sin conexión.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Superar fragmentación supone abordar relaciones y complejidad, no solo yuxtaponer partes.",
+            "La mera coexistencia de informes puede mantener intactas las visiones parciales."
+          ],
+          "pages": [
+            46,
+            49
+          ],
+          "topic": "Fragmentación"
+        },
+        {
+          "id": "mp-vf-t1-05",
+          "type": "0",
+          "question": "Un trabajo puede ser metódico sin manipular experimentalmente sus variables.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Método y experimentación no son equivalentes en un campo con técnicas diversas.",
+            "Negarlo impondría un requisito experimental que el tema rechaza como universal."
+          ],
+          "pages": [
+            38,
+            46
+          ],
+          "topic": "Método"
+        },
+        {
+          "id": "mp-vf-t1-06",
+          "type": "0",
+          "question": "Una técnica más elaborada asegura por sí misma mayor responsabilidad social del estudio.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La sofisticación no garantiza conexión con necesidades educativas reales.",
+            "El avance metodológico y el impacto social son tendencias relacionadas pero distintas."
+          ],
+          "pages": [
+            49
+          ],
+          "topic": "Responsabilidad social"
+        },
+        {
+          "id": "mp-vf-t1-07",
+          "type": "0",
+          "question": "La aspiración de utilidad basta para considerar empíricamente fundamentada una propuesta educativa.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Una finalidad útil no aporta por sí sola observaciones ni análisis que respalden la propuesta.",
+            "Debe distinguirse su posible utilidad de la evidencia que sostiene sus afirmaciones."
+          ],
+          "pages": [
+            38,
+            44
+          ],
+          "topic": "Utilidad"
+        },
+        {
+          "id": "mp-vf-t1-08",
+          "type": "0",
+          "question": "La acumulación de conocimiento exige conservar sin modificaciones las explicaciones previas.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La afirmación confunde acumulación con inmunidad a la evidencia nueva.",
+            "El conocimiento puede acumularse integrando, revisando o corrigiendo aportaciones anteriores."
+          ],
+          "pages": [
+            38
+          ],
+          "topic": "Acumulación"
+        },
+        {
+          "id": "mp-vf-t1-09",
+          "type": "0",
+          "question": "La formación inicial del profesorado puede ser tanto fenómeno educativo como área actual de investigación.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Aparece dentro de los fenómenos docentes y entre las áreas actuales.",
+            "No hay exclusión entre pertenecer al ámbito educativo y constituir un área de actualidad."
+          ],
+          "pages": [
+            46,
+            55
+          ],
+          "topic": "Formación docente"
+        },
+        {
+          "id": "mp-vf-t1-10",
+          "type": "0",
+          "question": "El impulso de métodos cualitativos descrito en el tema supone abandonar el análisis estadístico.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La tendencia no declara incompatibilidad ni sustitución completa.",
+            "El tema también reconoce avances estadísticos y diversidad metodológica."
+          ],
+          "pages": [
+            46,
+            49
+          ],
+          "topic": "Pluralidad"
+        },
+        {
+          "id": "mp-vf-t1-11",
+          "type": "0",
+          "question": "La aparición de la IA entre las áreas actuales constituye evidencia de la eficacia de cualquier aplicación de IA en el aula.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Se confunde identificar un área de estudio con demostrar un efecto particular.",
+            "Su eficacia debe investigarse; figurar como tema actual no prueba resultados."
+          ],
+          "pages": [
+            44,
+            55
+          ],
+          "topic": "Actualidad"
+        },
+        {
+          "id": "mp-vf-t1-12",
+          "type": "0",
+          "question": "El currículo puede estudiarse científicamente como parte de las instituciones educativas.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "El currículo aparece explícitamente en el ámbito institucional.",
+            "Excluirlo reduciría indebidamente la investigación educativa al aprendizaje individual."
+          ],
+          "pages": [
+            46
+          ],
+          "topic": "Currículo"
+        },
+        {
+          "id": "mp-vf-t1-13",
+          "type": "0",
+          "question": "Una explicación revisada a partir de nueva evidencia puede conservar su carácter científico.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "La provisionalidad permite corregir explicaciones de manera razonada.",
+            "Negarlo convertiría la revisión en una incompatibilidad, cuando es una característica del conocimiento científico."
+          ],
+          "pages": [
+            38
+          ],
+          "topic": "Provisionalidad"
+        },
+        {
+          "id": "mp-vf-t1-14",
+          "type": "0",
+          "question": "Que una conclusión se difunda ampliamente demuestra que su método ha sido validado.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La audiencia no informa por sí sola de cómo se obtuvo o comprobó el resultado.",
+            "Difusión y validación son funciones distintas; debe examinarse su fundamentación."
+          ],
+          "pages": [
+            19,
+            37,
+            38
+          ],
+          "topic": "Difusión"
+        },
+        {
+          "id": "mp-vf-t1-15",
+          "type": "0",
+          "question": "En el esquema del tema, la ética se presenta como aspiración; eso no equivale a recomendar ignorarla.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "La clasificación distingue características e ideales, sin convertir estos últimos en irrelevantes.",
+            "Considerar algo una aspiración no autoriza a despreciarlo en la práctica."
+          ],
+          "pages": [
+            38
+          ],
+          "topic": "Ética"
+        },
+        {
+          "id": "mp-vf-t1-16",
+          "type": "0",
+          "question": "Una investigación sobre la vida escolar puede ser educativa aunque no tome las notas como variable central.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "La vida escolar se incluye entre los fenómenos institucionales estudiables.",
+            "La investigación educativa no se limita al rendimiento medido mediante calificaciones."
+          ],
+          "pages": [
+            46
+          ],
+          "topic": "Objeto institucional"
+        },
+        {
+          "id": "mp-vf-t1-17",
+          "type": "0",
+          "question": "El carácter público del conocimiento permite sustituir el procedimiento por la opinión mayoritaria del público.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La accesibilidad social no reemplaza método, evidencia y comprobación.",
+            "Debe comunicarse conocimiento fundamentado; la popularidad no valida el procedimiento."
+          ],
+          "pages": [
+            37,
+            38,
+            44
+          ],
+          "topic": "Publicidad"
+        },
+        {
+          "id": "mp-vf-t1-18",
+          "type": "0",
+          "question": "En la definición operativa del tema, los datos quedan fuera de la producción científica hasta convertirse en artículos.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La afirmación excluye indebidamente los datos, que el tema incluye de forma expresa.",
+            "Los datos también forman parte de la producción científica, junto a literatura y eventos."
+          ],
+          "pages": [
+            37
+          ],
+          "topic": "Producción científica"
+        },
+        {
+          "id": "mp-vf-t1-19",
+          "type": "0",
+          "question": "El análisis de información puede cambiar una explicación sin romper el carácter racional del estudio.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Lo racional se refiere a justificar la interpretación, no a mantenerla inmóvil.",
+            "Una conclusión revisada puede estar mejor razonada que la inicial."
+          ],
+          "pages": [
+            38,
+            44
+          ],
+          "topic": "Racionalidad"
+        },
+        {
+          "id": "mp-vf-t1-20",
+          "type": "0",
+          "question": "La comunidad científica comprende agentes que validan y comunican, además de quienes investigan.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Revisores, editoriales y asociaciones forman parte de la definición presentada.",
+            "Reducirla a investigadores omitiría funciones de validación y comunicación."
+          ],
+          "pages": [
+            37
+          ],
+          "topic": "Comunidad"
+        }
+      ]
+    }
+  ]
+}

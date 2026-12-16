@@ -1,0 +1,869 @@
+{
+  "id": "t5",
+  "title": "T5 · Informe y divulgación de resultados",
+  "pdf": "2026 Invest Educativa -  Tema 5 AV.pdf",
+  "pageCount": 18,
+  "tests": [
+    {
+      "id": "mp-hard-t5",
+      "mode": "eleccion",
+      "title": "T5 · Informe y divulgación de resultados · Nivel difícil",
+      "route": "investigacion/dificil/t5",
+      "questions": [
+        {
+          "id": "mp-hard-t5-01",
+          "type": "0",
+          "question": "Un informe promete comparar aprendizaje, presenta solo satisfacción y recomienda sustituir toda la metodología del centro. ¿Qué revisión es prioritaria?",
+          "answers": [
+            "Cambiar el título para mencionar aprendizaje y satisfacción.",
+            "Añadir referencias favorables a la metodología recomendada.",
+            "Trasladar la recomendación a un resumen ejecutivo.",
+            "Alinear conclusiones y recomendaciones con lo realmente medido."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "El título no aporta los datos que faltan para sostener la conclusión.",
+            "La bibliografía no reemplaza resultados propios para la comparación prometida.",
+            "El formato no vuelve fundamentada una afirmación que excede la evidencia.",
+            "El alcance de satisfacción no permite dar por demostrado aprendizaje o superioridad global."
+          ],
+          "pages": [
+            4,
+            11,
+            12,
+            14
+          ],
+          "topic": "Coherencia global"
+        },
+        {
+          "id": "mp-hard-t5-02",
+          "type": "0",
+          "question": "Un método describe quién participó y qué preguntas se hicieron, pero omite cómo se obtuvieron las categorías del análisis. ¿Qué falta para evaluar el estudio?",
+          "answers": [
+            "Explicar la técnica y las decisiones de análisis.",
+            "Cambiar el apartado a 'resultados y discusión'.",
+            "Añadir únicamente más características de participantes.",
+            "Repetir todas las respuestas en un anexo."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "El método incluye cómo se analizó la información, no solo cómo se recogió.",
+            "Renombrar el apartado no documenta el procedimiento ausente.",
+            "La muestra importa, pero no subsana la omisión de la operación analítica.",
+            "Ofrecer material no explica por sí solo el proceso de interpretación."
+          ],
+          "pages": [
+            2,
+            4,
+            11
+          ],
+          "topic": "Trazabilidad"
+        },
+        {
+          "id": "mp-hard-t5-03",
+          "type": "0",
+          "question": "¿Qué frase corresponde principalmente a discusión y no a mera presentación de resultados?",
+          "answers": [
+            "La mediana registrada pasó de 4 a 6 puntos.",
+            "Dieciocho de veinticuatro participantes completaron el seguimiento.",
+            "La tabla 2 recoge las frecuencias por especialidad.",
+            "La mejora podría reflejar el apoyo tutorial de estudios previos."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "Informa de un cambio observado, sin desarrollar aún su significado.",
+            "Presenta un dato de participación, sin interpretación comparativa.",
+            "Remite a una síntesis descriptiva de datos.",
+            "Interpreta el significado y lo pone en relación con antecedentes."
+          ],
+          "pages": [
+            8,
+            12
+          ],
+          "topic": "Resultados y discusión"
+        },
+        {
+          "id": "mp-hard-t5-04",
+          "type": "0",
+          "question": "Un equipo directivo necesita decidir rápidamente, pero debe poder consultar la fundamentación completa. ¿Qué combinación de informes encaja?",
+          "answers": [
+            "Resumen ampliado que omita el diagnóstico para ganar espacio.",
+            "Ejecutivo breve acompañado de informe técnico o evaluativo.",
+            "Solo infografía sin acceso al procedimiento ni sus límites.",
+            "Artículo sin adaptar lenguaje porque ya fue revisado."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "La brevedad no debe eliminar precisamente la información necesaria para decidir.",
+            "Sintetiza para decidir y mantiene un soporte más extenso de diagnóstico o evaluación.",
+            "La accesibilidad visual no satisface la necesidad de consultar fundamentación.",
+            "La revisión por pares no garantiza adecuación al destinatario ni rapidez de consulta."
+          ],
+          "pages": [
+            6,
+            16,
+            17
+          ],
+          "topic": "Decisores"
+        },
+        {
+          "id": "mp-hard-t5-05",
+          "type": "0",
+          "question": "Un artículo usa solo una parte de un informe mayor y adapta su estructura a la revista. ¿Qué criterio evita considerarlo incompleto por definición?",
+          "answers": [
+            "Que su alcance esté delimitado y su comunicación sea rigurosa.",
+            "Que presente como investigación distinta datos no analizados.",
+            "Que suprima toda referencia al método para evitar duplicación.",
+            "Que conserve idéntico número de páginas que la memoria."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "El tema admite artículos abreviados o segmentados con formato de revista.",
+            "Cambiar el formato no autoriza a inventar aportaciones o resultados.",
+            "La comunicación debe permitir comprender y evaluar el estudio comunicado.",
+            "La longitud de la memoria no es requisito de un artículo segmentado."
+          ],
+          "pages": [
+            2,
+            6
+          ],
+          "topic": "Artículo segmentado"
+        },
+        {
+          "id": "mp-hard-t5-06",
+          "type": "0",
+          "question": "Una infografía para familias simplifica términos técnicos. ¿Qué simplificación cruza el límite de una buena difusión?",
+          "answers": [
+            "Destacar visualmente dos aportaciones principales.",
+            "Explicar el término técnico con lenguaje cotidiano.",
+            "Acompañar el resumen de una explicación accesible.",
+            "Omitir que los resultados proceden de un único contexto."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "La síntesis de aportaciones clave es una buena práctica.",
+            "Adaptar el lenguaje al destinatario es una recomendación.",
+            "Facilita comprensión sin alterar necesariamente la evidencia.",
+            "La accesibilidad no justifica ocultar una limitación relevante del alcance."
+          ],
+          "pages": [
+            6,
+            16,
+            17
+          ],
+          "topic": "Divulgación rigurosa"
+        },
+        {
+          "id": "mp-hard-t5-07",
+          "type": "0",
+          "question": "La introducción incluye contexto y tema, pero no explica por qué importa investigarlos ni qué problema se aborda. ¿Qué falta?",
+          "answers": [
+            "Solo objetivos, porque sustituyen la justificación.",
+            "Justificación y problema de investigación.",
+            "El abstract, que forma parte obligatoria del cuerpo introductorio.",
+            "Solo hipótesis, porque deben figurar siempre en esa sección."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "No reemplazan explicar relevancia y problema.",
+            "Son elementos que la diapositiva exige incluir, además de tema/contexto y avance.",
+            "El abstract se sitúa en la sección preliminar y no cubre esas funciones.",
+            "El esquema las sitúa como contenido que puede incluirse."
+          ],
+          "pages": [
+            9,
+            10
+          ],
+          "topic": "Introducción"
+        },
+        {
+          "id": "mp-hard-t5-08",
+          "type": "0",
+          "question": "Un título afirma 'eficacia nacional' para un estudio exploratorio realizado en una sola aula. ¿Qué revisión es más fiel al principio del tema?",
+          "answers": [
+            "Añadir tecnicismos para conservar la afirmación nacional.",
+            "Mantenerlo porque la discusión añadirá limitaciones.",
+            "Sustituirlo por el nombre del instrumento utilizado.",
+            "Delimitarlo al contenido y alcance reales."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "La apariencia académica no corrige la exageración.",
+            "Las limitaciones no justifican un título que ya induce a error.",
+            "El instrumento aislado no necesariamente refleja el contenido del estudio.",
+            "El título debe reflejar con fidelidad lo investigado."
+          ],
+          "pages": [
+            9,
+            12,
+            14
+          ],
+          "topic": "Título"
+        },
+        {
+          "id": "mp-hard-t5-09",
+          "type": "0",
+          "question": "El resumen presenta un efecto favorable, pero el cuerpo muestra resultados mixtos. ¿Qué cambio corresponde?",
+          "answers": [
+            "Sintetizar también los matices que afectan a la conclusión.",
+            "Mantener el resumen y añadir más palabras clave.",
+            "Eliminar los resultados para convertirlo en justificación.",
+            "Reservar los resultados contrarios a un anexo."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "La síntesis debe preservar información importante, no seleccionar solo lo favorable.",
+            "Las palabras clave no corrigen una presentación sesgada.",
+            "Un resumen del estudio no debe sustituirse por motivos para realizarlo.",
+            "Ocultarlos en la síntesis puede distorsionar el mensaje principal."
+          ],
+          "pages": [
+            9,
+            12
+          ],
+          "topic": "Resumen honesto"
+        },
+        {
+          "id": "mp-hard-t5-10",
+          "type": "0",
+          "question": "Una traducción literal de una palabra clave no corresponde al término usado en la literatura inglesa. ¿Qué criterio sigue el tema?",
+          "answers": [
+            "Eliminar todas las palabras clave en inglés.",
+            "Usar el término más amplio para atraer cualquier búsqueda.",
+            "Buscar su equivalente conceptual en ese ámbito.",
+            "Conservar la literalidad aunque cambie el concepto."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "No soluciona la necesidad de equivalentes pertinentes.",
+            "La amplitud excesiva puede dejar de representar los temas del trabajo.",
+            "El material advierte que keywords no siempre son traducciones directas.",
+            "La traducción formal no es suficiente si pierde el sentido académico."
+          ],
+          "pages": [
+            9
+          ],
+          "topic": "Keywords"
+        },
+        {
+          "id": "mp-hard-t5-11",
+          "type": "0",
+          "question": "El método afirma 'muestra diversa de docentes' y no aporta criterios de selección. ¿Qué información mejora más su evaluación?",
+          "answers": [
+            "El prestigio de la entidad donde se recogieron datos.",
+            "Una valoración de la buena disposición del profesorado.",
+            "Cómo se seleccionaron y qué características tenían.",
+            "Una gráfica con los resultados más llamativos."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "La reputación no informa de quién entró en la muestra ni por qué.",
+            "La disposición puede ser contexto, pero no explica el criterio de selección.",
+            "El tema pide características, tamaño y método de selección.",
+            "Los resultados no sustituyen describir el proceso de selección."
+          ],
+          "pages": [
+            11
+          ],
+          "topic": "Muestra"
+        },
+        {
+          "id": "mp-hard-t5-12",
+          "type": "0",
+          "question": "En un informe de evaluación, ¿qué diferencia una conclusión evaluativa de una preferencia personal?",
+          "answers": [
+            "El juicio se formula en términos más contundentes.",
+            "El juicio evita toda valoración por buscar objetividad.",
+            "El juicio sobre la iniciativa se apoya en la investigación.",
+            "El juicio coincide con la opción del equipo contratante."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "La fuerza retórica no añade respaldo a la conclusión.",
+            "El informe evaluativo precisamente emite una valoración fundamentada.",
+            "Emitir juicio es su finalidad, pero debe basarse en evidencia y análisis.",
+            "La coincidencia no establece fundamento empírico."
+          ],
+          "pages": [
+            4,
+            6,
+            14
+          ],
+          "topic": "Evaluación"
+        },
+        {
+          "id": "mp-hard-t5-13",
+          "type": "0",
+          "question": "Un informe técnico contratado presenta un diagnóstico y aplicaciones posibles. ¿Qué cambio excedería lo acreditado?",
+          "answers": [
+            "Explicar condiciones para usar los hallazgos.",
+            "Identificar a qué problema responde cada sugerencia.",
+            "Separar diagnóstico y recomendaciones prácticas.",
+            "Presentar una aplicación propuesta como efecto ya probado."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "Las aplicaciones pueden incluir límites y condiciones pertinentes.",
+            "Conecta las recomendaciones con el diagnóstico sin afirmar eficacia automática.",
+            "Facilita distinguir evidencia y propuesta.",
+            "Una posibilidad derivada no equivale a una intervención evaluada con resultados."
+          ],
+          "pages": [
+            4,
+            6,
+            12
+          ],
+          "topic": "Aplicaciones"
+        },
+        {
+          "id": "mp-hard-t5-14",
+          "type": "0",
+          "question": "Una discusión encuentra diferencias respecto a estudios previos. ¿Qué tratamiento cumple mejor su función?",
+          "answers": [
+            "Interpretar el desacuerdo comparando método y contexto.",
+            "Declarar refutado todo el marco por una diferencia local.",
+            "Atribuir las diferencias a errores ajenos sin justificarlos.",
+            "Eliminar las referencias que no coincidan con el hallazgo."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "La discusión relaciona resultados con antecedentes y reconoce límites.",
+            "El desacuerdo necesita interpretación proporcionada al alcance.",
+            "Es una opinión no respaldada, no una comparación argumentada.",
+            "Se pierde la oportunidad de valorar el significado de la discrepancia."
+          ],
+          "pages": [
+            8,
+            12,
+            14
+          ],
+          "topic": "Discusión crítica"
+        },
+        {
+          "id": "mp-hard-t5-15",
+          "type": "0",
+          "question": "Una norma de estructura citada fue anulada, pero un evaluador exige esa única forma como vigente. ¿Qué permite responder el material?",
+          "answers": [
+            "Todo informe debe abandonar cualquier estructura académica.",
+            "El formato basta para evaluar el respaldo de los resultados.",
+            "La estructura elegida debe justificarse; no es única.",
+            "La norma anulada sigue siendo obligatoria por tradición."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "La pluralidad no implica desorganización ni ausencia de convenciones.",
+            "La organización no sustituye evidencia y coherencia.",
+            "El tema menciona la anulación y presenta IMRyD como estándar actual, no como única posibilidad.",
+            "No se sostiene su vigencia solo por haber sido aceptada."
+          ],
+          "pages": [
+            8
+          ],
+          "topic": "Estructura"
+        },
+        {
+          "id": "mp-hard-t5-16",
+          "type": "0",
+          "question": "El objetivo compara adquisición de habilidades, pero el método solo registra preferencias del alumnado. ¿Qué observación corresponde?",
+          "answers": [
+            "La discusión puede resolverlo sin recoger otra evidencia.",
+            "El método es adecuado si la preferencia tiene muchos ítems.",
+            "El método no responde al objetivo planteado.",
+            "El problema desaparece al describir mejor la muestra."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "Interpretar no crea los datos ausentes.",
+            "La cantidad no transforma un constructo en otro.",
+            "Debe revisar medidas o alcance del objetivo, no confundir preferencia con adquisición.",
+            "Una muestra detallada no corrige la discrepancia entre objetivo y medida."
+          ],
+          "pages": [
+            11,
+            14
+          ],
+          "topic": "Coherencia metodológica"
+        },
+        {
+          "id": "mp-hard-t5-17",
+          "type": "0",
+          "question": "Una redacción muy técnica oculta qué se hizo y con qué datos. ¿Qué revisión se ajusta al estilo académico propuesto?",
+          "answers": [
+            "Sustituir el método por una conclusión más rotunda.",
+            "Precisar términos y reescribir para ganar claridad.",
+            "Eliminar las citas para simplificar la lectura.",
+            "Añadir más subordinadas para aumentar formalidad."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "No aclara el procedimiento y puede aumentar el exceso de alcance.",
+            "Precisión y economía del lenguaje no equivalen a frases enrevesadas.",
+            "La ausencia de citas es otro error que debe evitarse.",
+            "El tema identifica las frases largas y enrevesadas como problema frecuente."
+          ],
+          "pages": [
+            2,
+            13,
+            14
+          ],
+          "topic": "Estilo"
+        },
+        {
+          "id": "mp-hard-t5-18",
+          "type": "0",
+          "question": "Una defensa pública destaca aportaciones y menciona una limitación que afecta a la aplicación. ¿Qué principio de difusión aplica?",
+          "answers": [
+            "Síntesis y transparencia compatibles.",
+            "Sustitución del informe completo por opiniones orales.",
+            "Obligación de presentar cada dato sin selección alguna.",
+            "Renuncia al valor del estudio por declarar límites."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Se puede comunicar con claridad sin ocultar restricciones importantes.",
+            "El formato de difusión no obliga a perder el respaldo documental.",
+            "Sintetizar aportaciones no exige reproducir todo el informe.",
+            "Reconocer límites no convierte los hallazgos en inútiles."
+          ],
+          "pages": [
+            16
+          ],
+          "topic": "Difusión"
+        },
+        {
+          "id": "mp-hard-t5-19",
+          "type": "0",
+          "question": "Tras analizar resultados surgen preguntas nuevas que no pueden responderse con los datos actuales. ¿Qué debe hacer el informe?",
+          "answers": [
+            "Ocultarlas para no parecer incompleto.",
+            "Distinguir las preguntas respondidas de las nuevas.",
+            "Convertirlas en objetivos cumplidos de la investigación.",
+            "Incluir respuestas tentativas como si fueran resultados."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Las nuevas preguntas pueden ser una aportación y un límite bien delimitado.",
+            "La honestidad exige expresar claramente qué se pudo responder y qué sigue abierto.",
+            "Cambiar el texto no transforma datos insuficientes en respuestas.",
+            "Una hipótesis nueva no es evidencia obtenida en el estudio."
+          ],
+          "pages": [
+            12
+          ],
+          "topic": "Preguntas abiertas"
+        },
+        {
+          "id": "mp-hard-t5-20",
+          "type": "0",
+          "question": "Un centro publica una memoria completa en un repositorio y prepara un vídeo para profesorado. ¿Qué relación entre formatos es adecuada?",
+          "answers": [
+            "El repositorio convierte cualquier conclusión en revisada por pares.",
+            "Pueden ser complementarios si conservan fidelidad y límites.",
+            "Usar dos canales obliga a presentar dos resultados diferentes.",
+            "El vídeo vuelve innecesaria toda fundamentación accesible."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "El canal de depósito no equivale automáticamente a ese procedimiento.",
+            "El tema admite varios canales y adaptación a públicos distintos.",
+            "La diversidad de formato no exige cambiar los hallazgos.",
+            "La brevedad no sustituye posibilidad de comprender y evaluar el estudio."
+          ],
+          "pages": [
+            2,
+            6,
+            16,
+            17
+          ],
+          "topic": "Canales complementarios"
+        }
+      ]
+    },
+    {
+      "id": "mp-vf-t5",
+      "mode": "vf",
+      "title": "T5 · Informe y divulgación de resultados · Verdadero/Falso difícil",
+      "route": "investigacion/verdadero-falso/t5",
+      "questions": [
+        {
+          "id": "mp-vf-t5-01",
+          "type": "0",
+          "question": "La inexistencia de una única estructura válida permite omitir cómo se obtuvieron los resultados.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La flexibilidad estructural no elimina la función verificable del informe.",
+            "Cualquiera que sea la estructura, debe poder comprenderse y evaluarse el estudio."
+          ],
+          "pages": [
+            2,
+            8,
+            11
+          ],
+          "topic": "Estructura y trazabilidad"
+        },
+        {
+          "id": "mp-vf-t5-02",
+          "type": "0",
+          "question": "Usar términos de forma consistente contribuye a la precisión, aunque no sustituye el respaldo empírico.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "El estilo preciso es necesario para comunicar; las conclusiones siguen requiriendo evidencia.",
+            "Redacción rigurosa y fundamentación son requisitos complementarios."
+          ],
+          "pages": [
+            4,
+            13,
+            14
+          ],
+          "topic": "Precisión"
+        },
+        {
+          "id": "mp-vf-t5-03",
+          "type": "0",
+          "question": "Una recomendación didáctica derivada de resultados equivale a una intervención cuya eficacia ya ha sido comprobada.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Derivar una propuesta y evaluar su efecto son etapas diferentes.",
+            "La recomendación debe presentarse con el alcance que respalda la evidencia disponible."
+          ],
+          "pages": [
+            4,
+            12
+          ],
+          "topic": "Recomendaciones"
+        },
+        {
+          "id": "mp-vf-t5-04",
+          "type": "0",
+          "question": "La brevedad de un informe ejecutivo no justifica omitir una limitación que afecta a la decisión.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "La adaptación a decisores debe conservar transparencia sobre el alcance.",
+            "Resumir no equivale a seleccionar solo información favorable."
+          ],
+          "pages": [
+            6,
+            16
+          ],
+          "topic": "Ejecutivo"
+        },
+        {
+          "id": "mp-vf-t5-05",
+          "type": "0",
+          "question": "El título puede prometer un alcance más amplio que el estudio si después se acota en las limitaciones.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "El título debe reflejar fielmente el contenido desde el principio.",
+            "Una aclaración posterior no justifica una presentación inicial engañosa."
+          ],
+          "pages": [
+            9,
+            12
+          ],
+          "topic": "Título"
+        },
+        {
+          "id": "mp-vf-t5-06",
+          "type": "0",
+          "question": "Una discusión puede reconocer diferencias con la literatura sin invalidar automáticamente todos sus propios datos.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Su tarea es comparar e interpretar, atendiendo a contexto y limitaciones.",
+            "La discrepancia exige análisis, no descarte mecánico de una de las partes."
+          ],
+          "pages": [
+            8,
+            12
+          ],
+          "topic": "Antecedentes"
+        },
+        {
+          "id": "mp-vf-t5-07",
+          "type": "0",
+          "question": "Adaptar el lenguaje al profesorado puede mantener rigor aunque reduzca tecnicismos.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "La claridad para el destinatario es una buena práctica de difusión.",
+            "Rigor no exige que todos los públicos reciban idéntica densidad terminológica."
+          ],
+          "pages": [
+            6,
+            16
+          ],
+          "topic": "Destinatarios"
+        },
+        {
+          "id": "mp-vf-t5-08",
+          "type": "0",
+          "question": "Una infografía debe eliminar cualquier referencia a límites porque se dirige a público no especializado.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La adaptación no anula la transparencia recomendada.",
+            "Los límites pueden comunicarse de forma breve y accesible."
+          ],
+          "pages": [
+            16,
+            17
+          ],
+          "topic": "Infografía"
+        },
+        {
+          "id": "mp-vf-t5-09",
+          "type": "0",
+          "question": "Las preguntas o hipótesis deben aparecer necesariamente en la introducción según el listado de la diapositiva.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "El listado las sitúa entre contenidos que puede incluir, no entre los que debe incluir.",
+            "Debe respetarse esa distinción al evaluar la organización del informe."
+          ],
+          "pages": [
+            10
+          ],
+          "topic": "Introducción"
+        },
+        {
+          "id": "mp-vf-t5-10",
+          "type": "0",
+          "question": "Un artículo puede comunicar una parte delimitada de una investigación más extensa.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "El tema admite versiones abreviadas o segmentadas adaptadas a revistas.",
+            "No hace falta reproducir toda la memoria para comunicar rigurosamente un alcance específico."
+          ],
+          "pages": [
+            6
+          ],
+          "topic": "Artículos"
+        },
+        {
+          "id": "mp-vf-t5-11",
+          "type": "0",
+          "question": "Explicar el tamaño de la muestra no sustituye describir cómo se seleccionaron sus integrantes.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Son elementos distintos que el método debe documentar.",
+            "Saber cuántos participaron no permite reconstruir por qué entraron unos y no otros."
+          ],
+          "pages": [
+            11
+          ],
+          "topic": "Muestra"
+        },
+        {
+          "id": "mp-vf-t5-12",
+          "type": "0",
+          "question": "Ajustarse a IMRyD basta para garantizar que todas las conclusiones estén respaldadas.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Una estructura no comprueba por sí sola la relación entre datos y afirmaciones.",
+            "El informe necesita evidencia, coherencia y honestidad además de organización."
+          ],
+          "pages": [
+            4,
+            8,
+            12
+          ],
+          "topic": "Formato"
+        },
+        {
+          "id": "mp-vf-t5-13",
+          "type": "0",
+          "question": "Una traducción literal de keywords es siempre preferible a un equivalente conceptual.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "El tema ofrece precisamente un ejemplo en que no son traducciones directas.",
+            "Debe conservarse el sentido del concepto en el ámbito de destino."
+          ],
+          "pages": [
+            9
+          ],
+          "topic": "Traducción"
+        },
+        {
+          "id": "mp-vf-t5-14",
+          "type": "0",
+          "question": "La explicación de por qué se eligió un procedimiento ayuda a evaluar el estudio, además de saber qué se hizo.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Documentar qué se hizo y por qué es un propósito explícito del informe.",
+            "Enumerar acciones sin fundamento puede dejar incompleta su comprensión."
+          ],
+          "pages": [
+            2,
+            4
+          ],
+          "topic": "Justificación"
+        },
+        {
+          "id": "mp-vf-t5-15",
+          "type": "0",
+          "question": "Un informe de evaluación puede emitir juicios sin dejar de buscar objetividad, si los fundamenta.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Su función es valorar iniciativas sobre la base de investigación.",
+            "Objetividad no equivale a prohibición de toda valoración razonada."
+          ],
+          "pages": [
+            6,
+            14
+          ],
+          "topic": "Juicio evaluativo"
+        },
+        {
+          "id": "mp-vf-t5-16",
+          "type": "0",
+          "question": "Una conclusión sobre aprendizaje queda respaldada automáticamente si la satisfacción del alumnado es alta.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Son contenidos distintos; el informe debe vincular conclusiones con datos pertinentes.",
+            "La satisfacción observada no prueba por sí sola adquisición de competencias."
+          ],
+          "pages": [
+            4,
+            11,
+            14
+          ],
+          "topic": "Coherencia"
+        },
+        {
+          "id": "mp-vf-t5-17",
+          "type": "0",
+          "question": "Un repositorio institucional y una revista revisada por pares son canales que implican necesariamente el mismo procedimiento de revisión.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "El tema enumera ambos como canales, sin equiparar depósito y revisión por pares.",
+            "No debe atribuirse una revisión al trabajo solo por dónde está accesible."
+          ],
+          "pages": [
+            6,
+            16
+          ],
+          "topic": "Canales"
+        },
+        {
+          "id": "mp-vf-t5-18",
+          "type": "0",
+          "question": "La sección de método debe describir técnicas de análisis además de instrumentos de recogida.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "El esquema incluye ambos, junto a diseño, muestra y variables.",
+            "La información de recogida no deja explicada automáticamente la transformación analítica."
+          ],
+          "pages": [
+            11
+          ],
+          "topic": "Método"
+        },
+        {
+          "id": "mp-vf-t5-19",
+          "type": "0",
+          "question": "Presentar una tabla de datos y explicar su relación con otros estudios son funciones analíticas idénticas.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La primera sintetiza resultados; la segunda interpreta su significado en discusión.",
+            "Pueden compartir sección, pero conviene distinguir dato e interpretación."
+          ],
+          "pages": [
+            8,
+            12
+          ],
+          "topic": "Resultados"
+        },
+        {
+          "id": "mp-vf-t5-20",
+          "type": "0",
+          "question": "Declarar qué preguntas siguen abiertas puede ser parte de una presentación honesta de resultados.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "El tema pide diferenciar preguntas respondidas y nuevas.",
+            "No es necesario inventar respuestas para que el informe sea completo respecto a su alcance."
+          ],
+          "pages": [
+            12
+          ],
+          "topic": "Límites"
+        }
+      ]
+    }
+  ]
+}

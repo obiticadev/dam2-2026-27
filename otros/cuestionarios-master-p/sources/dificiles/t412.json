@@ -1,0 +1,852 @@
+{
+  "id": "t412",
+  "title": "T4.1.2 · Técnicas cualitativas",
+  "pdf": "2026 Invest Educ T4.1.2 Técnicas cualitativas.pdf",
+  "pageCount": 17,
+  "tests": [
+    {
+      "id": "mp-hard-t412",
+      "mode": "eleccion",
+      "title": "T4.1.2 · Técnicas cualitativas · Nivel difícil",
+      "route": "investigacion/dificil/t412",
+      "questions": [
+        {
+          "id": "mp-hard-t412-01",
+          "type": "0",
+          "question": "En un taller, los estudiantes cambian sus rutinas cuando llega el investigador. ¿Qué decisión produce un registro más riguroso?",
+          "answers": [
+            "Sustituir el registro de prácticas por impresiones generales.",
+            "Excluir del diario toda reacción causada por su llegada.",
+            "Tratar la rutina observada como conducta habitual sin reservas.",
+            "Registrar el cambio y reflexionar sobre su propia presencia."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "Las impresiones no reemplazan documentar conductas, contexto y reflexividad.",
+            "Eliminar esa información impediría valorar cómo se produjo la observación.",
+            "El cambio conocido hace necesario matizar esa interpretación.",
+            "La influencia del observador forma parte de lo que debe examinarse, no ocultarse."
+          ],
+          "pages": [
+            6,
+            7
+          ],
+          "topic": "Influencia del observador"
+        },
+        {
+          "id": "mp-hard-t412-02",
+          "type": "0",
+          "question": "Un diario dice 'se quedó en silencio' y, a continuación, 'rechazó colaborar'. ¿Qué revisión mejora el registro?",
+          "answers": [
+            "Borrar la interpretación porque no puede registrarse.",
+            "Distinguir conducta observada e interpretación atribuida.",
+            "Conservar solo la interpretación por ser más explicativa.",
+            "Presentar ambas frases como hechos de igual naturaleza."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "El tema admite registrar interpretaciones, pero diferenciarlas facilita su examen.",
+            "El silencio es un registro; el rechazo es una inferencia que debe justificarse.",
+            "Sin observación se pierde la evidencia que permitiría evaluar la inferencia.",
+            "La atribución de intención no se observa de la misma manera que el silencio."
+          ],
+          "pages": [
+            7,
+            8
+          ],
+          "topic": "Descripción e inferencia"
+        },
+        {
+          "id": "mp-hard-t412-03",
+          "type": "0",
+          "question": "Se quiere conocer cómo distribuyen tareas los alumnos durante un servicio real, no cómo dicen hacerlo. ¿Qué técnica prioriza la evidencia buscada?",
+          "answers": [
+            "Entrevista biográfica sobre experiencias anteriores.",
+            "Observación de las interacciones del servicio.",
+            "Entrevista estructurada sobre reparto habitual de tareas.",
+            "Grupo de discusión sobre el reparto ideal."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "La trayectoria puede aportar contexto, pero no documenta por sí sola el servicio actual.",
+            "Permite captar prácticas y relaciones en su contexto de realización.",
+            "Aporta declaraciones, pero no registra directamente el reparto en acción.",
+            "Obtiene opiniones y argumentos, no necesariamente la práctica efectiva."
+          ],
+          "pages": [
+            5,
+            6,
+            16
+          ],
+          "topic": "Adecuación de evidencia"
+        },
+        {
+          "id": "mp-hard-t412-04",
+          "type": "0",
+          "question": "Un acceso al aula está acordado, pero nadie ha definido rol, duración o forma de registro. ¿Qué falta concretar?",
+          "answers": [
+            "Solo la formulación final de las conclusiones.",
+            "Una guía de entrevista que sustituya cualquier observación.",
+            "Las decisiones de campo que condicionan lo observable.",
+            "La representatividad estadística de cada nota de campo."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "Las conclusiones no resuelven cómo se producirán los datos.",
+            "Cambiar de técnica no soluciona automáticamente la falta de planificación.",
+            "Acceso, participación, tiempo y registro son componentes del diseño de observación.",
+            "El problema descrito es operativo y contextual, no una estimación poblacional."
+          ],
+          "pages": [
+            6,
+            7
+          ],
+          "topic": "Plan de observación"
+        },
+        {
+          "id": "mp-hard-t412-05",
+          "type": "0",
+          "question": "Durante una entrevista semidirigida aparece una experiencia pertinente no prevista. ¿Qué intervención respeta mejor la guía flexible?",
+          "answers": [
+            "Ofrecer la interpretación del investigador para confirmarla.",
+            "Pedir un ejemplo y retomar después los temas clave.",
+            "Abandonar el objetivo y seguir cualquier tema emergente.",
+            "Interrumpir para conservar exactamente el orden escrito."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Puede inducir respuesta en lugar de explorar los términos del informante.",
+            "La flexibilidad permite profundizar sin perder el objetivo.",
+            "Flexibilidad no equivale a renunciar al propósito de investigación.",
+            "Convierte una guía flexible en un guion rígido y puede perder información pertinente."
+          ],
+          "pages": [
+            10,
+            11,
+            12
+          ],
+          "topic": "Flexibilidad con foco"
+        },
+        {
+          "id": "mp-hard-t412-06",
+          "type": "0",
+          "question": "Un entrevistado dice que las prácticas fueron 'raras'. ¿Qué repregunta reduce más la imposición de sentido?",
+          "answers": [
+            "¿Qué quieres decir con 'raras' en esa situación?",
+            "¿Raras significa que el tutor no te ayudó?",
+            "¿Entonces prefieres confirmar que fueron negativas?",
+            "¿Por qué no las describimos como desorganizadas?"
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Retoma su término y le permite explicitar el significado.",
+            "Introduce una causa e interpretación no aportadas aún por el informante.",
+            "Reduce una expresión ambigua a una valoración sugerida.",
+            "Sustituye su palabra por una categoría del entrevistador."
+          ],
+          "pages": [
+            11,
+            12
+          ],
+          "topic": "Repregunta neutral"
+        },
+        {
+          "id": "mp-hard-t412-07",
+          "type": "0",
+          "question": "Un participante accede a conversar, pero no se ha tratado la grabación. ¿Qué actuación corresponde antes de registrar su voz?",
+          "answers": [
+            "Grabar sin nombres para sustituir la autorización.",
+            "Deducir consentimiento de que haya respondido a la invitación.",
+            "Solicitar permiso y explicar el tratamiento de los datos.",
+            "Grabar y pedir autorización cuando la entrevista termine."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "Omitir nombres no elimina el paso de solicitar consentimiento indicado.",
+            "Aceptar conversar no equivale automáticamente a autorizar ese registro.",
+            "El contacto inicial incluye consentimiento para grabar y tratar información.",
+            "No cumple la condición de permiso previo para la grabación."
+          ],
+          "pages": [
+            11
+          ],
+          "topic": "Consentimiento"
+        },
+        {
+          "id": "mp-hard-t412-08",
+          "type": "0",
+          "question": "Una grabación recoge palabras, pero el sentido cambia con pausas, gestos y contexto. ¿Qué mejora el registro según la guía?",
+          "answers": [
+            "Reemplazar la transcripción por un resumen valorativo.",
+            "Eliminar las notas porque la grabación es más objetiva.",
+            "Incorporar notas contextuales y observaciones no verbales.",
+            "Conservar solo frases fluidas para facilitar su lectura."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "Se perdería el detalle que permite volver a examinar lo dicho.",
+            "El audio no recoge por completo gestos y contexto.",
+            "La etapa de registro incluye esos elementos junto a transcribir pronto.",
+            "Suprimir vacilaciones relevantes puede modificar el sentido interpretado."
+          ],
+          "pages": [
+            11
+          ],
+          "topic": "Registro multimodal"
+        },
+        {
+          "id": "mp-hard-t412-09",
+          "type": "0",
+          "question": "Un grupo de discusión tiene ocho personas, pero dos concentran las intervenciones. ¿Qué debe hacer el moderador?",
+          "answers": [
+            "Retirarse del debate para asegurar neutralidad completa.",
+            "Exigir que cada persona reproduzca la misma conclusión.",
+            "Tomar la postura de las dos como consenso del grupo.",
+            "Abrir turnos a otras voces sin juzgar sus opiniones."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "La neutralidad valorativa no impide dinamizar y ordenar la interacción.",
+            "Equilibrar participación no significa imponer unanimidad.",
+            "Frecuencia de palabra no equivale a acuerdo de quienes no han intervenido.",
+            "La participación equilibrada aborda directamente la dominación."
+          ],
+          "pages": [
+            14,
+            15
+          ],
+          "topic": "Voces dominantes"
+        },
+        {
+          "id": "mp-hard-t412-10",
+          "type": "0",
+          "question": "Se debate un conflicto real y aparecen argumentos enfrentados. ¿Qué decisión conserva la utilidad del grupo?",
+          "answers": [
+            "Reconducir a los temas y facilitar un intercambio respetuoso.",
+            "Dejar que el conflicto sustituya cualquier tema previsto.",
+            "Eliminar las discrepancias del registro final.",
+            "Elegir públicamente la posición metodológicamente correcta."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "El moderador debe resolver conflictos, mantener foco y evitar introducir juicios.",
+            "La flexibilidad no exime de dirigir la sesión hacia el objeto.",
+            "Las diferencias son información sobre perspectivas y dinámicas.",
+            "Introduce una valoración que puede inhibir la expresión de argumentos."
+          ],
+          "pages": [
+            14,
+            15
+          ],
+          "topic": "Moderación y conflicto"
+        },
+        {
+          "id": "mp-hard-t412-11",
+          "type": "0",
+          "question": "Se necesita conocer razonamientos que se reformulan al escuchar a otros. ¿Qué ventaja específica ofrece un grupo frente a entrevistas individuales?",
+          "answers": [
+            "Garantiza una distribución poblacional de preferencias.",
+            "Elimina la necesidad de moderación y selección de perfiles.",
+            "Asegura que cada opinión sea independiente del resto.",
+            "Permite observar la construcción interactiva de argumentos."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "Un grupo no se justifica como estimación estadística representativa.",
+            "La técnica requiere diseño y un moderador hábil.",
+            "Precisamente hay interacción e influencia entre participantes.",
+            "La conversación grupal produce opiniones y dinámicas que no aparecen del mismo modo a solas."
+          ],
+          "pages": [
+            14,
+            15
+          ],
+          "topic": "Interacción grupal"
+        },
+        {
+          "id": "mp-hard-t412-12",
+          "type": "0",
+          "question": "Para generar ítems sobre inclusión se propone un grupo con perfiles variados. ¿Qué justifica su heterogeneidad?",
+          "answers": [
+            "Impedir que aparezcan desacuerdos entre participantes.",
+            "Calcular el porcentaje de cada opinión en la población.",
+            "Sustituir las decisiones del moderador por selección aleatoria.",
+            "Explorar perspectivas y argumentos diferentes."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "La heterogeneidad puede revelar diferencias útiles, no eliminarlas.",
+            "El tamaño y propósito del grupo no garantizan ese tipo de estimación.",
+            "El diseño de perfiles no elimina la necesidad de moderar.",
+            "La selección debe ser pertinente y favorecer diversidad para el debate."
+          ],
+          "pages": [
+            14,
+            15
+          ],
+          "topic": "Selección de perfiles"
+        },
+        {
+          "id": "mp-hard-t412-13",
+          "type": "0",
+          "question": "Una entrevista mantiene preguntas cerradas y orden fijo para comparar respuestas. ¿Qué clasificación evita equiparar toda entrevista a flexibilidad cualitativa?",
+          "answers": [
+            "No estructurada, porque registra experiencias personales.",
+            "Grupo de discusión, porque se contrastarán respuestas.",
+            "Estructurada, útil para datos estandarizables.",
+            "Semiestructurada, porque intervienen dos personas."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "El contenido personal no elimina el orden y las preguntas fijas.",
+            "Contrastar respuestas de personas separadas no crea interacción grupal.",
+            "El tema reconoce este tipo y su uso frecuente en cuantitativo.",
+            "La interacción no basta para determinar una guía flexible."
+          ],
+          "pages": [
+            10
+          ],
+          "topic": "Tipos de entrevista"
+        },
+        {
+          "id": "mp-hard-t412-14",
+          "type": "0",
+          "question": "Una conversación se deja conducir por el entrevistado para explorar aspectos no previstos. ¿Qué la distingue de la semiestructurada del tema?",
+          "answers": [
+            "No se articula del mismo modo alrededor de preguntas clave.",
+            "Debe evitar profundizar para no perder neutralidad.",
+            "No admite registro de voz ni notas de contexto.",
+            "No puede tener objetivo de investigación alguno."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "La no estructurada cede más dirección al entrevistado.",
+            "La profundidad es compatible con no imponer juicios.",
+            "El tipo de estructura no impide documentar lo producido con permiso.",
+            "Explorar es una finalidad legítima aunque el desarrollo sea abierto."
+          ],
+          "pages": [
+            10,
+            11
+          ],
+          "topic": "Entrevista en profundidad"
+        },
+        {
+          "id": "mp-hard-t412-15",
+          "type": "0",
+          "question": "En el cierre, el investigador recapitula y pregunta si queda algo por añadir. ¿Qué función cumple?",
+          "answers": [
+            "Permite matizar y completar lo recogido antes de terminar.",
+            "Autoriza retrospectivamente cualquier grabación realizada.",
+            "Demuestra que la interpretación del investigador es definitiva.",
+            "Sustituye la transcripción completa por una validación oral."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "El cierre no es solo despedida: devuelve ideas y abre una última aportación.",
+            "El permiso corresponde al contacto inicial y debe ser previo.",
+            "El informante puede aportar matices; la recapitulación no prueba infalibilidad.",
+            "El registro sigue siendo una etapa necesaria para el trabajo con datos."
+          ],
+          "pages": [
+            11
+          ],
+          "topic": "Cierre"
+        },
+        {
+          "id": "mp-hard-t412-16",
+          "type": "0",
+          "question": "Tras una entrevista se identifica una contradicción central que no pudo aclararse. ¿Qué posibilidad contempla el tema?",
+          "answers": [
+            "Eliminar la versión que no coincide con la hipótesis.",
+            "Asignarle un significado definitivo sin nueva consulta.",
+            "Volver a entrevistar para profundizar si es necesario.",
+            "Convertirla en consenso de un grupo no realizado."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "La contradicción merece análisis, no selección por conveniencia.",
+            "Una interpretación unilateral puede perder el sentido del informante.",
+            "La buena práctica admite retomar al mismo informante.",
+            "No se puede atribuir a una técnica información que no produjo."
+          ],
+          "pages": [
+            12
+          ],
+          "topic": "Seguimiento"
+        },
+        {
+          "id": "mp-hard-t412-17",
+          "type": "0",
+          "question": "Se pide al observador anotar emociones y reacciones propias. ¿Qué utilidad tienen para el estudio?",
+          "answers": [
+            "Reemplazar la conducta de los participantes como evidencia.",
+            "Examinar cómo mira e interpreta el campo.",
+            "Justificar que no negocie acceso por estar implicado.",
+            "Probar que su interpretación está libre de sesgos."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Las emociones del investigador no equivalen a lo que hicieron los demás.",
+            "La autoobservación contribuye a la reflexividad, sin sustituir el registro de prácticas.",
+            "La implicación no anula las decisiones de acceso.",
+            "Registrar reacciones permite examinarlas, no garantiza ausencia de sesgo."
+          ],
+          "pages": [
+            6,
+            7,
+            8
+          ],
+          "topic": "Reflexividad"
+        },
+        {
+          "id": "mp-hard-t412-18",
+          "type": "0",
+          "question": "La práctica docente pide no registrar datos personales en una observación breve. ¿Qué nota respeta esa restricción sin vaciar la observación?",
+          "answers": [
+            "Dos personas reorganizan tareas tras una petición de ayuda.",
+            "Nombre y teléfono de quien distribuye las tareas.",
+            "Lista de nombres para reconstruir después los turnos.",
+            "Identificador individual y comentario sobre su historial."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Describe una interacción relevante sin identificar personas.",
+            "Añade información personal que la práctica excluye.",
+            "La utilidad operativa no elimina la prohibición de datos personales en la actividad.",
+            "Permite individualizar y excede el registro solicitado."
+          ],
+          "pages": [
+            8
+          ],
+          "topic": "Registro de la práctica"
+        },
+        {
+          "id": "mp-hard-t412-19",
+          "type": "0",
+          "question": "Un grupo de siete personas dura 70 minutos, pero la conversación deriva fuera del tema. ¿Qué valoración es más precisa?",
+          "answers": [
+            "Debe considerarse una entrevista estructurada colectiva.",
+            "Cumple orientaciones de tamaño y duración, no basta para calidad.",
+            "La heterogeneidad obliga a admitir cualquier digresión.",
+            "El tiempo adecuado garantiza que el debate fue pertinente."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "No se describe un orden fijo de preguntas cerradas; el problema es la digresión.",
+            "La moderación y el foco siguen siendo necesarios.",
+            "Diversidad de perfiles no implica renunciar al objetivo de la sesión.",
+            "Las recomendaciones temporales no aseguran contenido ni conducción."
+          ],
+          "pages": [
+            14,
+            15
+          ],
+          "topic": "Diseño y calidad"
+        },
+        {
+          "id": "mp-hard-t412-20",
+          "type": "0",
+          "question": "Para estudiar una rutina y los significados que le atribuyen sus participantes, ¿qué combinación responde mejor a ambas facetas?",
+          "answers": [
+            "Observar una vez y atribuir intenciones sin preguntar.",
+            "Hacer dos entrevistas idénticas y llamarlas observación.",
+            "Debatir sobre la rutina y dar por observado su desarrollo.",
+            "Observar la práctica y entrevistar sobre su sentido."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "La conducta registrada no revela automáticamente el significado subjetivo.",
+            "Repetir declaraciones no produce un registro de la rutina en acción.",
+            "La conversación ofrece discursos, no observación directa de la ejecución.",
+            "Las técnicas aportan evidencias distintas y complementarias para ese objeto."
+          ],
+          "pages": [
+            5,
+            6,
+            10,
+            16
+          ],
+          "topic": "Complementariedad"
+        }
+      ]
+    },
+    {
+      "id": "mp-vf-t412",
+      "mode": "vf",
+      "title": "T4.1.2 · Técnicas cualitativas · Verdadero/Falso difícil",
+      "route": "investigacion/verdadero-falso/t412",
+      "questions": [
+        {
+          "id": "mp-vf-t412-01",
+          "type": "0",
+          "question": "Acordar acceso al campo no elimina la necesidad de definir cómo y durante cuánto tiempo observar.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Acceso, rol, duración y registro son decisiones complementarias.",
+            "Una autorización no es un diseño completo de la observación."
+          ],
+          "pages": [
+            6,
+            7
+          ],
+          "topic": "Campo"
+        },
+        {
+          "id": "mp-vf-t412-02",
+          "type": "0",
+          "question": "Reflexionar sobre la propia presencia permite valorar condiciones de producción de los datos de observación.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "El procedimiento incluye examinar cómo pudo influir en las prácticas observadas.",
+            "No equivale a invalidar el estudio; hace más examinable su interpretación."
+          ],
+          "pages": [
+            7
+          ],
+          "topic": "Reflexividad"
+        },
+        {
+          "id": "mp-vf-t412-03",
+          "type": "0",
+          "question": "La neutralidad de una repregunta se garantiza añadiendo '¿verdad?' a la interpretación del entrevistador.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Pedir confirmación de una interpretación sugerida puede inducir la respuesta.",
+            "Conviene pedir aclaraciones abiertas y utilizar los términos del informante."
+          ],
+          "pages": [
+            11,
+            12
+          ],
+          "topic": "Inducción"
+        },
+        {
+          "id": "mp-vf-t412-04",
+          "type": "0",
+          "question": "Reconducir una digresión equivale siempre a censurar perspectivas distintas del grupo.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Se puede devolver al tema sin juzgar ni silenciar las posturas pertinentes.",
+            "El moderador debe mantener foco y permitir pluralidad; no son tareas incompatibles."
+          ],
+          "pages": [
+            15
+          ],
+          "topic": "Foco"
+        },
+        {
+          "id": "mp-vf-t412-05",
+          "type": "0",
+          "question": "La recomendación de cinco a diez participantes garantiza por sí sola una discusión equilibrada.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "El tamaño orienta, pero no impide voces dominantes o digresiones.",
+            "El equilibrio requiere diseño y moderación, además de un tamaño manejable."
+          ],
+          "pages": [
+            14,
+            15
+          ],
+          "topic": "Tamaño"
+        },
+        {
+          "id": "mp-vf-t412-06",
+          "type": "0",
+          "question": "Investigar la percepción docente sobre motivación equivale a observar directamente la motivación del alumnado.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La técnica produce percepciones de docentes, no acceso directo al fenómeno del alumnado.",
+            "Debe distinguirse quién informa y qué aspecto de la realidad se está estudiando."
+          ],
+          "pages": [
+            16
+          ],
+          "topic": "Fuente y objeto"
+        },
+        {
+          "id": "mp-vf-t412-07",
+          "type": "0",
+          "question": "Las emociones registradas por el observador sirven para examinar su mirada, pero no sustituyen los hechos de campo.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "El registro incluye observación, interpretaciones y reacciones personales.",
+            "Tratar las emociones propias como conducta ajena confundiría fuentes de información."
+          ],
+          "pages": [
+            7,
+            8
+          ],
+          "topic": "Autoobservación"
+        },
+        {
+          "id": "mp-vf-t412-08",
+          "type": "0",
+          "question": "Si una guía contiene preguntas abiertas, el entrevistador puede prescindir de escuchar las respuestas para no desviarse.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "El desarrollo exige escucha activa, flexibilidad y aclaraciones.",
+            "Tener guía no convierte la entrevista en una lectura ajena a lo que aporta el informante."
+          ],
+          "pages": [
+            11,
+            12
+          ],
+          "topic": "Escucha"
+        },
+        {
+          "id": "mp-vf-t412-09",
+          "type": "0",
+          "question": "Solicitar consentimiento para conversar sustituye necesariamente el permiso específico de grabación.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La guía distingue el consentimiento para grabar y tratar los datos.",
+            "Debe explicarse y acordarse la grabación antes de realizarla."
+          ],
+          "pages": [
+            11
+          ],
+          "topic": "Permiso"
+        },
+        {
+          "id": "mp-vf-t412-10",
+          "type": "0",
+          "question": "Que un participante hable más en un grupo basta para considerar su postura la opinión del conjunto.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La dominación es una limitación de la técnica, no prueba de consenso.",
+            "Hay que favorecer otras voces y analizar diferencias en vez de atribuir acuerdo tácito."
+          ],
+          "pages": [
+            14,
+            15
+          ],
+          "topic": "Dominación"
+        },
+        {
+          "id": "mp-vf-t412-11",
+          "type": "0",
+          "question": "La grabación de audio hace innecesarias las notas sobre gestos y contexto en la entrevista.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "El audio no recoge por completo información no verbal ni situacional.",
+            "La guía combina grabación permitida, notas y transcripción contextualizada."
+          ],
+          "pages": [
+            11
+          ],
+          "topic": "Registro"
+        },
+        {
+          "id": "mp-vf-t412-12",
+          "type": "0",
+          "question": "Una interpretación escrita en un diario de campo adquiere el mismo estatuto que una conducta directamente observada.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Escribir ambas no elimina la diferencia entre registro e inferencia.",
+            "Las interpretaciones pueden registrarse, pero deben poder distinguirse de lo observado."
+          ],
+          "pages": [
+            7,
+            8
+          ],
+          "topic": "Inferencias"
+        },
+        {
+          "id": "mp-vf-t412-13",
+          "type": "0",
+          "question": "La observación puede revelar prácticas que los participantes no mencionan al describir lo que hacen.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Captar prácticas no declaradas es una fortaleza explícita.",
+            "Declaración y práctica no son fuentes automáticamente equivalentes."
+          ],
+          "pages": [
+            6
+          ],
+          "topic": "Práctica no declarada"
+        },
+        {
+          "id": "mp-vf-t412-14",
+          "type": "0",
+          "question": "La selección heterogénea de un grupo persigue necesariamente estimar la distribución estadística de opiniones.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La heterogeneidad se orienta a perspectivas e interacción, no garantiza inferencia poblacional.",
+            "Debe justificarse por el objeto y el debate que interesa producir."
+          ],
+          "pages": [
+            14,
+            15
+          ],
+          "topic": "Selección"
+        },
+        {
+          "id": "mp-vf-t412-15",
+          "type": "0",
+          "question": "Un grupo de discusión puede servir para generar posibles ítems antes de cerrar un cuestionario.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Es uno de los usos explícitos de la técnica.",
+            "El grupo puede aportar lenguaje y argumentos, sin sustituir la validación posterior del instrumento."
+          ],
+          "pages": [
+            14
+          ],
+          "topic": "Generación de ítems"
+        },
+        {
+          "id": "mp-vf-t412-16",
+          "type": "0",
+          "question": "En una entrevista semidirigida, conservar el objetivo es compatible con alterar el orden de las repreguntas.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "La guía es flexible y admite ejemplos o aclaraciones pertinentes.",
+            "Exigir orden invariable la aproximaría a una entrevista estructurada."
+          ],
+          "pages": [
+            10,
+            11
+          ],
+          "topic": "Flexibilidad"
+        },
+        {
+          "id": "mp-vf-t412-17",
+          "type": "0",
+          "question": "Un moderador puede intervenir para repartir turnos sin introducir un juicio sobre qué opinión es mejor.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Regular la participación y evaluar las posturas son acciones diferentes.",
+            "La neutralidad valorativa no requiere pasividad ante el dominio de algunas voces."
+          ],
+          "pages": [
+            15
+          ],
+          "topic": "Moderación"
+        },
+        {
+          "id": "mp-vf-t412-18",
+          "type": "0",
+          "question": "Retomar expresiones del entrevistado puede favorecer que precise el significado en sus propios términos.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "La buena práctica recomienda repreguntar con sus términos e ideas.",
+            "Sustituirlos por categorías sugeridas puede imponer interpretación."
+          ],
+          "pages": [
+            12
+          ],
+          "topic": "Repregunta"
+        },
+        {
+          "id": "mp-vf-t412-19",
+          "type": "0",
+          "question": "Una entrevista estructurada puede ser pertinente si se buscan respuestas estandarizables.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "El tema la asocia a preguntas cerradas y orden fijo, con uso frecuente cuantitativo.",
+            "No toda entrevista debe ser abierta para constituir una técnica de investigación."
+          ],
+          "pages": [
+            10
+          ],
+          "topic": "Estructurada"
+        },
+        {
+          "id": "mp-vf-t412-20",
+          "type": "0",
+          "question": "El cierre de una entrevista puede aportar información nueva al invitar a añadir lo no tratado.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Recapitular y abrir esa posibilidad forma parte de las recomendaciones.",
+            "El cierre no obliga a impedir cualquier matiz adicional."
+          ],
+          "pages": [
+            11
+          ],
+          "topic": "Cierre"
+        }
+      ]
+    }
+  ]
+}

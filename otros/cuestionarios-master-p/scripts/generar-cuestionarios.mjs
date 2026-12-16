@@ -1,13 +1,11 @@
 import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { loadDificiles, renderDificilTest } from './dificiles.mjs';
+import { escapeMdx } from './mdx.mjs';
+export { escapeMdx } from './mdx.mjs';
 
 const root = new URL('../', import.meta.url);
-export function escapeMdx(text) {
-  const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '{': '&#123;', '}': '&#125;', '[': '&#91;', ']': '&#93;', '*': '&#42;', '_': '&#95;', '`': '&#96;', '\\': '&#92;', '|': '&#124;' };
-  return text.replace(/[&<>{}\[\]*_`\\|]/g, (char) => entities[char]).replace(/\s+/g, ' ').trim();
-}
-
 export function renderQuiz(question, index) {
   assert.ok(['0', '1', '3'].includes(question.type), 'Tipo no soportado');
   let body = escapeMdx(question.question);
@@ -48,7 +46,8 @@ export function renderRefuerzoTest(theme, test, order) {
 export function generate() {
   const bank = JSON.parse(readFileSync(new URL('sources/daypo.json', root), 'utf8'));
   const reinforcement = loadRefuerzo();
-  const newTests = reinforcement.flatMap(({ tests }) => tests);
+  const difficult = loadDificiles();
+  const newTests = [...reinforcement, ...difficult].flatMap(({ tests }) => tests);
   const totalTests = bank.tests.length + newTests.length;
   const totalQuestions = [...bank.tests, ...newTests].reduce((sum, test) => sum + test.questions.length, 0);
   const groups = [['diseno-curricular', 'Diseño curricular'], ['investigacion', 'Investigación educativa']];
@@ -82,7 +81,18 @@ export function generate() {
       }
     }
   }
-  home += 'Los refuerzos se basan en los siete PDF docentes de Investigación educativa aplicada a las Ciencias del Turismo, de Sergio Asunción Salmeán (URJC, 2026–2027). Las referencias usan la numeración física del PDF. No se publican los archivos docentes. Se priorizan conexiones, decisiones, interpretación y cálculos complementarios al banco previo; no se garantiza que el banco sustituya la lectura íntegra del temario.\n\n';
+  for (const [mode, label] of [['eleccion', 'Nivel difícil'], ['vf', 'Verdadero/Falso difícil']]) {
+    home += `### ${label}\n\nSiete test de veinte preguntas, uno por PDF. Tras corregir se explica cada alternativa, no solo la elegida. Casos, condiciones y límites de la teoría; sin etiquetas de acierto visibles, manteniendo el resultado accesible.\n\n| Test | Preguntas |\n| --- | ---: |\n`;
+    for (const [i, theme] of difficult.entries()) {
+      const test = theme.tests.find(t => t.mode === mode);
+      home += `| [${test.title}](/${test.route}/) | 20 |\n`;
+      const file = new URL(`src/content/docs/${test.route}.mdx`, root);
+      mkdirSync(new URL('./', file), { recursive: true });
+      writeFileSync(file, renderDificilTest(theme, test, i + 1));
+    }
+    home += '\n';
+  }
+  home += 'Se añaden **14 test de nivel difícil (280 preguntas)**, conservando el banco anterior. La dificultad se basa en decisiones e interpretación, no en ambigüedades; es una valoración editorial, no una calibración con resultados del alumnado.\n\nLos refuerzos y test difíciles se basan en los siete PDF docentes de Investigación educativa aplicada a las Ciencias del Turismo, de Sergio Asunción Salmeán (URJC, 2026–2027). Las referencias usan la numeración física del PDF. No se publican los archivos docentes. Se priorizan conexiones, decisiones, interpretación y cálculos complementarios al banco previo; no se garantiza que el banco sustituya la lectura íntegra del temario.\n\n';
   home += '## Procedencia y notas\n\nBanco de [Mónica Antón en Daypo](https://www.daypo.com/autores.php?t=637939), consultado el 14 de diciembre de 2026. Solo se incluyen los test cuya descripción identifica el Máster de Profesorado de Hostelería y Turismo URJC; quedan excluidos los de Nutrición y otras titulaciones.\n\nLos dos test de UD 5 se conservan por separado. La pregunta de relacionar se resuelve rellenando los autores correspondientes. Se mantienen las erratas y los criterios de corrección originales: contrasta cualquier duda con el temario y el profesorado. Esta es una herramienta de estudio no oficial, no una web de la URJC ni de Daypo.\n\nAntes de publicar una copia del banco, comprueba que dispones de autorización para reproducirlo. La atribución no sustituye ese permiso.\n';
   writeFileSync(new URL('src/content/docs/index.mdx', root), home);
   let coverage = '# Cobertura del refuerzo de Investigación educativa\n\nSe contrastaron los siete PDF (175 páginas físicas, incluidas portadas y diapositivas repetidas) con las 197 preguntas previas de Investigación. Se añaden 280 preguntas en 14 test sin modificar los doce test Daypo. Esta matriz es una valoración de cobertura conceptual, no una medición de dificultades reales del alumnado.\n\n## Distribución\n\n| PDF / tema | Test A | Test B | Preguntas |\n| --- | --- | --- | ---: |\n';
@@ -103,6 +113,24 @@ export function generate() {
   }
   coverage += '\n## Cautelas editoriales\n\n- Las cantidades y umbrales de ejemplos no son reglas universales.\n- Se distingue consistencia interna de validez y asociación de causalidad.\n- En varianza se explicita el divisor n cuando se sigue el ejemplo descriptivo del temario; no se confunde con la estimación corregida n−1.\n- Los ejemplos de elección de pruebas no sustituyen la comprobación de sus supuestos.\n- No se añaden fuentes externas para rellenar preguntas; las referencias apuntan a los PDF del usuario, no a copias públicas.\n- El archivo `sources/refuerzo/fuentes.json` registra los nombres, extensión en páginas y SHA-256 de los PDF examinados.\n';
   writeFileSync(new URL('docs/cobertura-refuerzo.md', root), coverage);
+  let difficultCoverage = '# Cobertura de los tests difíciles\n\n14 test nuevos, 280 preguntas y 840 explicaciones por alternativa. Los 26 test anteriores se mantienen. Fuentes: siete PDF registrados en sources/refuerzo/fuentes.json. Páginas físicas, portada = 1. Dificultad editorial, no calibrada empíricamente.\n\nLas afirmaciones falsas se explican con la formulación o el alcance adecuados. Cada test de elección tiene cinco soluciones por posición; cada V/F, diez afirmaciones verdaderas y diez falsas. Se revisan longitud y precisión de opciones sin añadir relleno.\n';
+  for (const theme of difficult) {
+    const choice = theme.tests[0].questions;
+    const ranks = { corta: 0, intermedia: 0, larga: 0, empate: 0 };
+    for (const q of choice) {
+      const lengths = q.answers.map(a => a.length);
+      const n = lengths[q.key.indexOf('2')];
+      if (lengths.filter(x => x === n).length > 1) ranks.empate++;
+      else if (n === Math.min(...lengths)) ranks.corta++;
+      else if (n === Math.max(...lengths)) ranks.larga++;
+      else ranks.intermedia++;
+    }
+    difficultCoverage += `\n## ${theme.title}\n\nFuente: ${theme.pdf}. Longitud relativa de la válida (sin explicaciones): ${Object.entries(ranks).map(([k, v]) => `${k}: ${v}`).join('; ')}.\n\n| ID | Formato | Objetivo | Páginas |\n| --- | --- | --- | --- |\n`;
+    for (const test of theme.tests) for (const q of test.questions) {
+      difficultCoverage += `| ${q.id} | ${test.mode} | ${q.topic.replaceAll('|', '\\|')} | ${q.pages.join(', ')} |\n`;
+    }
+  }
+  writeFileSync(new URL('docs/cobertura-dificiles.md', root), difficultCoverage);
   console.log(`Generados ${totalTests} test (${totalQuestions} preguntas), portada y mapa de cobertura; sin acceder a Daypo ni a Descargas.`);
 }
 

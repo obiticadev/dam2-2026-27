@@ -1,0 +1,843 @@
+{
+  "id": "t3",
+  "title": "T3 · Modelos de investigación",
+  "pdf": "tema 3.pdf",
+  "pageCount": 13,
+  "tests": [
+    {
+      "id": "mp-hard-t3",
+      "mode": "eleccion",
+      "title": "T3 · Modelos de investigación · Nivel difícil",
+      "route": "investigacion/dificil/t3",
+      "questions": [
+        {
+          "id": "mp-hard-t3-01",
+          "type": "0",
+          "question": "Se comparan dos grupos de aula ya formados, aplicando una metodología distinta a cada uno y midiendo antes y después. ¿Cuál es la descripción más ajustada?",
+          "answers": [
+            "Cuasiexperimental, longitudinal y comparativo.",
+            "Ex post-facto, transversal y multivariante.",
+            "Experimental aleatorio, transversal y comparativo.",
+            "Correlacional, longitudinal y simple."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Hay intervención con grupos previos, varios momentos y comparación entre grupos.",
+            "No solo se observan condiciones pasadas: se interviene y se mide en varios momentos.",
+            "No se asignaron participantes aleatoriamente y hay más de un momento.",
+            "Se manipula la metodología y se estudian dos grupos, no una mera asociación."
+          ],
+          "pages": [
+            8,
+            9
+          ],
+          "topic": "Clasificación multieje"
+        },
+        {
+          "id": "mp-hard-t3-02",
+          "type": "0",
+          "question": "Un equipo observa en junio empleo y nota final, sin modificar ninguna condición, para comparar estudiantes que trabajan y que no. ¿Qué método encaja mejor con ese propósito?",
+          "answers": [
+            "Cuasiexperimental con grupos intactos.",
+            "Experimental con asignación aleatoria.",
+            "Investigación-acción longitudinal.",
+            "Ex post-facto o causal-comparativo."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "Tener grupos previos no basta: en el caso no hay intervención asignada.",
+            "No se distribuyen aleatoriamente condiciones de trabajo.",
+            "No se describe reflexión-intervención docente ni seguimiento temporal.",
+            "Compara grupos existentes para explorar posibles causas sin manipulación."
+          ],
+          "pages": [
+            8
+          ],
+          "topic": "Ex post-facto"
+        },
+        {
+          "id": "mp-hard-t3-03",
+          "type": "0",
+          "question": "Se administran escalas una sola vez a tres centros para analizar motivación, estrés y rendimiento. ¿Qué combinación de ejes corresponde?",
+          "answers": [
+            "Longitudinal, multivariante y simple.",
+            "Longitudinal, univariante y comparativo.",
+            "Transversal, univariante y comparativo.",
+            "Transversal, multivariante y comparativo."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "Ni hay varios momentos ni se estudia un único grupo.",
+            "Confunde tanto el número de momentos como el de variables.",
+            "Se analizan tres variables, no una sola.",
+            "Un momento, varias variables y varios grupos según el criterio del tema."
+          ],
+          "pages": [
+            9
+          ],
+          "topic": "Ejes del diseño"
+        },
+        {
+          "id": "mp-hard-t3-04",
+          "type": "0",
+          "question": "Una encuesta encuentra asociación entre uso de simuladores y notas. ¿Qué conclusión conserva el alcance del método?",
+          "answers": [
+            "Las variables se asocian en los datos observados.",
+            "La asignación del simulador fue aleatoria.",
+            "La relación no depende del contexto ni de la muestra.",
+            "El simulador produjo el aumento de las notas."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "El método correlacional examina relaciones sin manipular las variables.",
+            "No se puede deducir una forma de asignación a partir de la correlación.",
+            "El método no garantiza ese alcance sin examinar las condiciones.",
+            "Añade una causa que la asociación no aísla."
+          ],
+          "pages": [
+            7,
+            8
+          ],
+          "topic": "Alcance correlacional"
+        },
+        {
+          "id": "mp-hard-t3-05",
+          "type": "0",
+          "question": "Se busca comprender la cultura cotidiana de un departamento durante meses de trabajo de campo. ¿Qué estrategia priorizarías?",
+          "answers": [
+            "Fenomenología de una vivencia individual.",
+            "Teoría fundamentada de una categoría aislada.",
+            "Historia de vida profesional.",
+            "Etnografía."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "Prioriza la experiencia subjetiva frente al sistema cultural del grupo.",
+            "Su propósito es generar teoría a partir de datos, no solo comprender una cultura.",
+            "Se centra en trayectorias narradas, no en la cultura colectiva cotidiana.",
+            "La cultura y las dinámicas del grupo constituyen su foco característico."
+          ],
+          "pages": [
+            12
+          ],
+          "topic": "Cultura y estrategia"
+        },
+        {
+          "id": "mp-hard-t3-06",
+          "type": "0",
+          "question": "La pregunta central es cómo vive el alumnado la primera evaluación práctica ante clientes. ¿Qué estrategia responde de forma más directa?",
+          "answers": [
+            "Etnografía de la organización escolar.",
+            "Ex post-facto de las notas finales.",
+            "Estudio fenomenológico.",
+            "Historia de vida completa del alumnado."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "El foco planteado es la vivencia de un fenómeno, no la cultura institucional global.",
+            "Compararía resultados de grupos sin abordar directamente la experiencia subjetiva.",
+            "Explora el significado de una experiencia vivida por las personas.",
+            "Amplía hacia trayectorias biográficas que no son la pregunta central."
+          ],
+          "pages": [
+            12
+          ],
+          "topic": "Experiencia subjetiva"
+        },
+        {
+          "id": "mp-hard-t3-07",
+          "type": "0",
+          "question": "Un investigador quiere elaborar una explicación teórica de cómo se reconstruye la motivación usando categorías surgidas de sus datos. ¿Qué estrategia es más específica?",
+          "answers": [
+            "Teoría fundamentada.",
+            "Estudio descriptivo de encuesta.",
+            "Narrativa biográfica.",
+            "Diseño experimental."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Su finalidad explícita es desarrollar teoría a partir de los datos recogidos.",
+            "Describe características o percepciones, sin ese propósito inductivo específico.",
+            "Prioriza trayectorias mediante relatos y no necesariamente construir una teoría explicativa.",
+            "Parte de manipular variables para examinar efectos, no de generar categorías desde datos."
+          ],
+          "pages": [
+            11,
+            12
+          ],
+          "topic": "Generación de teoría"
+        },
+        {
+          "id": "mp-hard-t3-08",
+          "type": "0",
+          "question": "Se estudia a fondo un centro que cambia su evaluación, sin pretender describir la cultura de todos los centros. ¿Qué encaja mejor?",
+          "answers": [
+            "Experimento por el solo hecho de observar un cambio.",
+            "Etnografía por el solo hecho de entrar en un centro.",
+            "Estudio de casos.",
+            "Encuesta por el solo hecho de entrevistar personas."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "Un cambio observado no prueba manipulación ni asignación experimental.",
+            "El lugar no basta para decidir la estrategia: importa si el foco es cultural.",
+            "Analiza un fenómeno educativo en profundidad dentro de un contexto delimitado.",
+            "Entrevistar no equivale automáticamente a una encuesta estandarizada."
+          ],
+          "pages": [
+            4,
+            12
+          ],
+          "topic": "Caso y técnica"
+        },
+        {
+          "id": "mp-hard-t3-09",
+          "type": "0",
+          "question": "Docentes diagnostican un problema de aula, intervienen, evalúan y reflexionan para reajustar su práctica. ¿Qué rasgo distingue la estrategia?",
+          "answers": [
+            "Ausencia de participación para asegurar distancia.",
+            "Mejora mediante reflexión e intervención del propio docente.",
+            "Reconstrucción completa de trayectorias biográficas.",
+            "Asignación aleatoria de toda decisión pedagógica."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "La intervención y reflexión de los docentes son centrales.",
+            "Es el propósito que define la investigación-acción en el tema.",
+            "Esa finalidad corresponde más específicamente a narrativa e historias de vida.",
+            "No es el rasgo definitorio de investigación-acción."
+          ],
+          "pages": [
+            12
+          ],
+          "topic": "Investigación-acción"
+        },
+        {
+          "id": "mp-hard-t3-10",
+          "type": "0",
+          "question": "Una investigadora reconstruye la trayectoria de una profesora desde sus primeros empleos hasta la actualidad. ¿Qué objetivo justifica el enfoque narrativo?",
+          "answers": [
+            "Controlar experimentalmente las etapas de la carrera.",
+            "Comprender el desarrollo profesional mediante el relato.",
+            "Estimar una frecuencia poblacional con categorías fijas.",
+            "Comparar puntuaciones de grupos con efecto causal."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Las etapas narradas no son condiciones asignadas experimentalmente.",
+            "La unidad de interés es una trayectoria personal y profesional.",
+            "Eso responde a un propósito descriptivo cuantitativo diferente.",
+            "La historia de vida no se define por ese contraste."
+          ],
+          "pages": [
+            12
+          ],
+          "topic": "Trayectoria narrativa"
+        },
+        {
+          "id": "mp-hard-t3-11",
+          "type": "0",
+          "question": "Se desea extrapolar una estimación a una población, pero la muestra se eligió solo por facilidad de acceso. ¿Qué supuesto del tema debe examinarse?",
+          "answers": [
+            "La distancia física del investigador respecto al centro.",
+            "El número de programas estadísticos utilizados.",
+            "La presencia de cifras en el cuestionario.",
+            "La representatividad de la muestra."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "La distancia no sustituye la representatividad para generalizar.",
+            "Más software no elimina un problema de selección.",
+            "Disponer de datos numéricos no resuelve cómo se eligieron las personas.",
+            "El tema condiciona la generalización cuantitativa a una muestra representativa."
+          ],
+          "pages": [
+            7
+          ],
+          "topic": "Generalización"
+        },
+        {
+          "id": "mp-hard-t3-12",
+          "type": "0",
+          "question": "Un estudio cualitativo incluye un recuento de menciones para orientar la interpretación. ¿Qué juicio evita una clasificación rígida?",
+          "answers": [
+            "El estudio pierde contexto por definición al contar.",
+            "El recuento no determina por sí solo el enfoque global.",
+            "El dato numérico impide comprender significados.",
+            "Cada cifra convierte el estudio en un experimento."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "El riesgo depende de cómo se usa el dato, no de su mera existencia.",
+            "Las características de los modelos son generales, no fronteras infranqueables.",
+            "Puede apoyar un análisis sin sustituir el propósito comprensivo.",
+            "Cuantificar no equivale a manipular variables ni a asignar condiciones."
+          ],
+          "pages": [
+            3,
+            7,
+            11
+          ],
+          "topic": "Fronteras de enfoques"
+        },
+        {
+          "id": "mp-hard-t3-13",
+          "type": "0",
+          "question": "¿Qué descripción distingue el diseño de una técnica en el ejemplo de una encuesta repetida?",
+          "answers": [
+            "La temporalidad determina por sí sola el paradigma.",
+            "El plan temporal es diseño; administrar preguntas es procedimiento.",
+            "El diseño es el cuestionario; la técnica es la lógica global.",
+            "La técnica decide si hay uno o varios momentos."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Un eje de diseño no fija automáticamente supuestos sobre la realidad.",
+            "El diseño estructura el estudio; la técnica opera la recogida de información.",
+            "Invierte instrumento operativo y estructura global.",
+            "La técnica puede usarse bajo planes temporales distintos."
+          ],
+          "pages": [
+            4,
+            9
+          ],
+          "topic": "Niveles metodológicos"
+        },
+        {
+          "id": "mp-hard-t3-14",
+          "type": "0",
+          "question": "Se recoge una sola variable de los mismos alumnos en septiembre, enero y junio. ¿Qué combinación evita confundir número de medidas y variables?",
+          "answers": [
+            "Longitudinal y univariante.",
+            "Transversal y necesariamente comparativo.",
+            "Longitudinal y necesariamente multivariante.",
+            "Transversal y multivariante."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Se repite la medición temporal de una variable.",
+            "Se sigue un grupo a lo largo del tiempo; la repetición no crea grupos distintos.",
+            "Varios momentos no obligan a estudiar varios atributos.",
+            "Ni es un único momento ni cada repetición crea una variable diferente."
+          ],
+          "pages": [
+            9
+          ],
+          "topic": "Tiempo y variables"
+        },
+        {
+          "id": "mp-hard-t3-15",
+          "type": "0",
+          "question": "Un informe cuantitativo usa una escala estandarizada pero elimina toda referencia al entorno de prácticas. ¿Qué riesgo del tema ilustra?",
+          "answers": [
+            "Eliminar la posibilidad de análisis descriptivo.",
+            "Renunciar por completo al razonamiento deductivo.",
+            "Perder de vista el contexto.",
+            "Transformarse en una investigación narrativa."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "Los números aún pueden describirse, aunque la interpretación contextual sea pobre.",
+            "Omitir contexto no implica que deje de partir de hipótesis.",
+            "La estandarización facilita comparación, pero no garantiza atención al entorno.",
+            "La omisión no cambia por sí sola el propósito a reconstruir trayectorias."
+          ],
+          "pages": [
+            7
+          ],
+          "topic": "Contexto"
+        },
+        {
+          "id": "mp-hard-t3-16",
+          "type": "0",
+          "question": "Un diseño asigna al azar dos intervenciones, pero mide un resultado una sola vez. ¿Qué clasificación temporal corresponde?",
+          "answers": [
+            "Longitudinal porque hay dos condiciones.",
+            "No clasificable sin conocer el tamaño muestral.",
+            "Transversal según los momentos de recogida descritos.",
+            "Longitudinal porque existe manipulación."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "Dos grupos no equivalen a dos momentos.",
+            "El tamaño no decide si la recogida se hace en uno o varios momentos.",
+            "La aleatorización afecta al método; la temporalidad depende de cuántos momentos se mide.",
+            "La intervención no implica por sí sola medidas repetidas."
+          ],
+          "pages": [
+            8,
+            9
+          ],
+          "topic": "Aleatorización y tiempo"
+        },
+        {
+          "id": "mp-hard-t3-17",
+          "type": "0",
+          "question": "Se eligen informantes por su experiencia relevante, buscando comprensión contextual. ¿Qué justificación es adecuada?",
+          "answers": [
+            "Garantiza estimaciones representativas de toda la población.",
+            "Es un muestreo intencional coherente con ese propósito.",
+            "Obliga a producir conclusiones válidas en todo contexto.",
+            "Elimina la necesidad de explicar criterios de selección."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "La selección intencional no equivale a muestreo estadístico representativo.",
+            "La pertinencia de las experiencias orienta la selección cualitativa descrita.",
+            "El enfoque del tema persigue conocimiento contextual, no universalidad automática.",
+            "Elegir intencionalmente requiere explicitar por qué esas personas son pertinentes."
+          ],
+          "pages": [
+            3,
+            11
+          ],
+          "topic": "Selección y alcance"
+        },
+        {
+          "id": "mp-hard-t3-18",
+          "type": "0",
+          "question": "Dos investigadores están inmersos en el centro y revisan cómo su papel influye en la interpretación. ¿Qué rasgo cualitativo representa?",
+          "answers": [
+            "Distancia completa respecto a la realidad observada.",
+            "Asignación aleatoria de informantes.",
+            "Rol inmerso y reflexivo.",
+            "Estandarización que hace innecesaria la interpretación."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "El caso indica implicación contextual, no separación completa.",
+            "No se describe un procedimiento probabilístico ni experimental.",
+            "La reflexividad examina la participación del investigador en la producción de conocimiento.",
+            "El rasgo consiste en interpretar reflexivamente, no en suprimir interpretación."
+          ],
+          "pages": [
+            3,
+            11
+          ],
+          "topic": "Reflexividad"
+        },
+        {
+          "id": "mp-hard-t3-19",
+          "type": "0",
+          "question": "Comparar dos centros en un único trimestre no informa de si se manipularon variables. ¿Qué conclusión se sostiene solo con esos datos?",
+          "answers": [
+            "El método es ex post-facto por estudiar centros reales.",
+            "El método es experimental por comparar centros.",
+            "El enfoque es cualitativo por centrarse en instituciones.",
+            "El diseño es comparativo; falta conocer el método."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "El entorno real no demuestra que se estén examinando causas pasadas.",
+            "Comparar grupos no basta para afirmar intervención controlada.",
+            "El objeto institucional admite enfoques y métodos diversos.",
+            "El eje de grupos no decide si el método es experimental, correlacional u otro."
+          ],
+          "pages": [
+            4,
+            8,
+            9
+          ],
+          "topic": "Método frente a ejes"
+        },
+        {
+          "id": "mp-hard-t3-20",
+          "type": "0",
+          "question": "Se quiere conocer qué porcentaje de alumnos está satisfecho con prácticas, sin evaluar una intervención. ¿Qué decisión responde mejor?",
+          "answers": [
+            "Un estudio descriptivo de encuesta.",
+            "Un experimento por la existencia de una variable.",
+            "Una teoría fundamentada por recoger opiniones.",
+            "Un estudio causal-comparativo sin grupos de contraste."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "El propósito es describir la distribución de una percepción.",
+            "Tener una variable no implica manipularla para analizar efectos.",
+            "Recoger opiniones no define el objetivo específico de generar teoría.",
+            "El caso no plantea comparar grupos existentes para inferir posibles causas."
+          ],
+          "pages": [
+            8,
+            12
+          ],
+          "topic": "Propósito y método"
+        }
+      ]
+    },
+    {
+      "id": "mp-vf-t3",
+      "mode": "vf",
+      "title": "T3 · Modelos de investigación · Verdadero/Falso difícil",
+      "route": "investigacion/verdadero-falso/t3",
+      "questions": [
+        {
+          "id": "mp-vf-t3-01",
+          "type": "0",
+          "question": "En teoría fundamentada, generar teoría desde los datos es más definitorio que el solo uso de testimonios.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "El propósito distingue esta estrategia de otras que también pueden usar testimonios.",
+            "Compartir una técnica no vuelve equivalentes las estrategias."
+          ],
+          "pages": [
+            11,
+            12
+          ],
+          "topic": "Teoría fundamentada"
+        },
+        {
+          "id": "mp-vf-t3-02",
+          "type": "0",
+          "question": "Un estudio con grupos previos puede ser cuasiexperimental si aplica una intervención, pero la mera existencia de esos grupos no basta.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "El caso requiere intervención; grupos intactos sin manipulación también aparecen en otros métodos.",
+            "Clasificar solo por la existencia de grupos confunde un rasgo con el conjunto del método."
+          ],
+          "pages": [
+            8
+          ],
+          "topic": "Cuasiexperimento"
+        },
+        {
+          "id": "mp-vf-t3-03",
+          "type": "0",
+          "question": "La perspectiva naturalista consiste en aislar el fenómeno de su contexto para eliminar toda interpretación.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Naturalista significa estudiar el fenómeno en su contexto real.",
+            "La comprensión contextual y el papel interpretativo no desaparecen por ese enfoque."
+          ],
+          "pages": [
+            11
+          ],
+          "topic": "Naturalismo"
+        },
+        {
+          "id": "mp-vf-t3-04",
+          "type": "0",
+          "question": "Las características generales de los modelos admiten cruces; el tipo de dato aislado no decide todo el enfoque.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "El tema advierte que no son límites infranqueables.",
+            "Una clasificación mecánica por una cifra o una palabra ignora propósito y lógica del estudio."
+          ],
+          "pages": [
+            3
+          ],
+          "topic": "Modelos"
+        },
+        {
+          "id": "mp-vf-t3-05",
+          "type": "0",
+          "question": "Una misma variable medida en varios momentos permite un diseño longitudinal univariante.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Temporalidad y número de variables son dimensiones diferentes.",
+            "No hace falta añadir variables para convertir el seguimiento en longitudinal."
+          ],
+          "pages": [
+            9
+          ],
+          "topic": "Temporalidad"
+        },
+        {
+          "id": "mp-vf-t3-06",
+          "type": "0",
+          "question": "Elegir un instrumento concreto deja establecido por sí solo el diseño completo del estudio.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Un procedimiento operativo no determina toda la estructura de recogida y análisis.",
+            "El instrumento participa en el diseño, pero falta definir cómo se organiza el estudio."
+          ],
+          "pages": [
+            4
+          ],
+          "topic": "Diseño"
+        },
+        {
+          "id": "mp-vf-t3-07",
+          "type": "0",
+          "question": "Usar entrevistas en un centro obliga a clasificar el estudio como etnográfico.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Una técnica y un lugar no determinan por sí solos la finalidad cultural de una etnografía.",
+            "La estrategia debe elegirse atendiendo al propósito, no solo al instrumento."
+          ],
+          "pages": [
+            4,
+            12
+          ],
+          "topic": "Técnica y estrategia"
+        },
+        {
+          "id": "mp-vf-t3-08",
+          "type": "0",
+          "question": "Medir cinco variables una sola vez convierte un diseño en longitudinal.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Se confunde pluralidad de variables con pluralidad de momentos.",
+            "Sería multivariante y transversal si hay un solo momento de recogida."
+          ],
+          "pages": [
+            9
+          ],
+          "topic": "Ejes"
+        },
+        {
+          "id": "mp-vf-t3-09",
+          "type": "0",
+          "question": "Describir frecuencias de satisfacción puede responder a una encuesta sin necesidad de manipular una intervención.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "El método descriptivo recoge características o percepciones de una población.",
+            "No todo estudio cuantitativo necesita una intervención."
+          ],
+          "pages": [
+            8
+          ],
+          "topic": "Descriptivo"
+        },
+        {
+          "id": "mp-vf-t3-10",
+          "type": "0",
+          "question": "La investigación-acción incorpora la intervención del docente como parte de la mejora de su práctica.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "La reflexión y la intervención del propio docente son su finalidad característica.",
+            "Excluir la intervención reduciría indebidamente el enfoque a observar desde fuera."
+          ],
+          "pages": [
+            12
+          ],
+          "topic": "Investigación-acción"
+        },
+        {
+          "id": "mp-vf-t3-11",
+          "type": "0",
+          "question": "Una historia de vida y una fenomenología pueden usar relatos, pero sus focos no son idénticos.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Una prioriza trayectorias; la otra, vivencias subjetivas ante un fenómeno.",
+            "El material narrado compartido no elimina la diferencia de propósito."
+          ],
+          "pages": [
+            12
+          ],
+          "topic": "Narrativa y fenomenología"
+        },
+        {
+          "id": "mp-vf-t3-12",
+          "type": "0",
+          "question": "La comparación de alumnado que ya trabaja y que no trabaja equivale a asignación aleatoria de empleo.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Las condiciones son previas, no distribuidas al azar por el investigador.",
+            "Puede tratarse de una comparación ex post-facto; no se ha descrito un experimento aleatorio."
+          ],
+          "pages": [
+            8
+          ],
+          "topic": "Condiciones previas"
+        },
+        {
+          "id": "mp-vf-t3-13",
+          "type": "0",
+          "question": "Toda investigación cualitativa debe producir conclusiones aplicables sin cambios a cualquier centro.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Se contradice el carácter contextual e ideográfico que presenta el tema.",
+            "El alcance debe justificarse atendiendo a los contextos; no hay universalidad automática."
+          ],
+          "pages": [
+            3,
+            11
+          ],
+          "topic": "Alcance cualitativo"
+        },
+        {
+          "id": "mp-vf-t3-14",
+          "type": "0",
+          "question": "Repetir una encuesta a lo largo del curso convierte automáticamente el estudio en experimental.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La repetición determina temporalidad, no demuestra manipulación ni asignación.",
+            "Será longitudinal; el método depende de qué se haga con las variables."
+          ],
+          "pages": [
+            8,
+            9
+          ],
+          "topic": "Repetición"
+        },
+        {
+          "id": "mp-vf-t3-15",
+          "type": "0",
+          "question": "La inmersión cualitativa hace prescindible examinar el papel del investigador en la interpretación.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "El rol inmerso se acompaña de reflexividad, no de ausencia de examen.",
+            "Debe atender a cómo participa en producir e interpretar información."
+          ],
+          "pages": [
+            3,
+            11
+          ],
+          "topic": "Rol investigador"
+        },
+        {
+          "id": "mp-vf-t3-16",
+          "type": "0",
+          "question": "Un método correlacional permite estudiar relaciones sin manipular las variables.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Ese es el contraste que la tabla establece frente a métodos de intervención.",
+            "La existencia de una asociación no exige manipulación experimental."
+          ],
+          "pages": [
+            8
+          ],
+          "topic": "Correlacional"
+        },
+        {
+          "id": "mp-vf-t3-17",
+          "type": "0",
+          "question": "Los ejes univariante/multivariante y simple/comparativo responden a la misma pregunta.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Uno trata de variables y el otro de grupos.",
+            "Un estudio puede combinar varias variables con un grupo, o una variable con varios grupos."
+          ],
+          "pages": [
+            9
+          ],
+          "topic": "Variables y grupos"
+        },
+        {
+          "id": "mp-vf-t3-18",
+          "type": "0",
+          "question": "El análisis estadístico puede describir datos sin demostrar una relación causal.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "El enfoque incluye descripción y asociaciones, no solo experimentación.",
+            "Una técnica estadística no otorga por sí sola el alcance causal."
+          ],
+          "pages": [
+            7,
+            8
+          ],
+          "topic": "Estadística y causalidad"
+        },
+        {
+          "id": "mp-vf-t3-19",
+          "type": "0",
+          "question": "Un estudio de casos puede centrarse en una innovación concreta sin pretender describir toda la cultura del centro.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Su finalidad es estudiar en profundidad un fenómeno en su contexto real.",
+            "La descripción cultural del grupo es el foco más específico de etnografía."
+          ],
+          "pages": [
+            12
+          ],
+          "topic": "Estudio de casos"
+        },
+        {
+          "id": "mp-vf-t3-20",
+          "type": "0",
+          "question": "El carácter cuantitativo de un estudio garantiza que una muestra de conveniencia permita generalizar.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La presencia de números no suple la condición de representatividad.",
+            "El tema vincula la generalización a las propiedades de la muestra, no al formato numérico."
+          ],
+          "pages": [
+            7
+          ],
+          "topic": "Representatividad"
+        }
+      ]
+    }
+  ]
+}

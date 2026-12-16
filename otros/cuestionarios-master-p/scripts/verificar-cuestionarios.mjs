@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { loadRefuerzo, renderRefuerzoTest } from './generar-cuestionarios.mjs';
+import { loadDificiles, renderDificilTest } from './dificiles.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -53,10 +54,22 @@ for (const [themeIndex, theme] of reinforcement.entries()) {
   }
 }
 assert.equal(ids.size, 722);
+const difficult = loadDificiles();
+assert.equal(difficult.flatMap(t => t.tests).length, 14);
+for (const [themeIndex, theme] of difficult.entries()) {
+  for (const test of theme.tests) {
+    assert.equal(read(`src/content/docs/${test.route}.mdx`), renderDificilTest(theme, test, themeIndex + 1));
+    for (const q of test.questions) {
+      assert.ok(!ids.has(q.id), q.id);
+      ids.add(q.id);
+    }
+  }
+}
+assert.equal(ids.size, 1002);
 assert.match(read('astro.config.mjs'), /https:\/\/cuestionarios-master-p\.pages\.dev/);
 assert.doesNotMatch(read('src/content/docs/index.mdx'), /tec-integracion|Tecnología educativa/);
 assert.ok(!existsSync(new URL('public/_redirects', root)), 'Sin redirecciones heredadas');
-console.log('Fuentes y MDX: 26 test, 722 preguntas (442 Daypo + 280 refuerzo) e identificadores únicos verificados.');
+console.log('Fuentes y MDX: 40 test, 1002 preguntas (442 Daypo + 280 refuerzo + 280 difíciles) e identificadores únicos verificados.');
 if (process.argv.includes('--fuentes')) process.exit(0);
 
 const { extractQuizzesFromHtml } = await import('../packages/starlight-quiz/lib/manifest.ts');
@@ -70,7 +83,7 @@ function checkUrl(html, route = '') {
   assert.doesNotMatch(html, /cuestionarios-master\.pages\.dev|localhost:4321|tec-integracion/);
 }
 checkUrl(home);
-assert.ok(home.includes('26 test · 722 preguntas'), 'Totales actualizados en portada');
+assert.ok(home.includes('40 test · 1002 preguntas'), 'Totales actualizados en portada');
 for (const test of bank.tests) {
   const html = read(`dist/${test.route}/index.html`);
   checkUrl(html, test.route);
@@ -126,11 +139,38 @@ for (const theme of reinforcement) {
     compiled.push(...quizzes);
   }
 }
-assert.equal(compiled.length, 722);
+let feedbackCount = 0;
+for (const theme of difficult) {
+  for (const test of theme.tests) {
+    const html = read(`dist/${test.route}/index.html`);
+    checkUrl(html, test.route);
+    assert.ok(home.includes(`href="/${test.route}/"`), test.id);
+    const quizzes = extractQuizzesFromHtml(html, `/${test.route}/`);
+    assert.equal(quizzes.length, 20);
+    for (const [index, original] of test.questions.entries()) {
+      const quiz = quizzes[index];
+      assert.equal(quiz.id, original.id);
+      assert.equal(quiz.type, 'single');
+      assert.ok(!quiz.title);
+      assert.equal(quiz.question, normalize(original.question));
+      assert.deepEqual(quiz.answers, original.answers.map((text, i) => ({
+        text: normalize(text), correct: original.key[i] === '2',
+        feedback: normalize(original.answerExplanations[i]),
+      })), `${quiz.id}: alternativas y explicaciones correctamente asociadas`);
+      feedbackCount += quiz.answers.length;
+      assert.equal(quiz.explanation, normalize(`Repasar: ${theme.pdf} · páginas ${original.pages.join(', ')}.`));
+    }
+    compiled.push(...quizzes);
+  }
+}
+assert.equal(feedbackCount, 840);
+assert.equal(compiled.length, 1002);
 const manifest = JSON.parse(read('dist/quiz-manifest.json'));
 const byId = (a, b) => a.id.localeCompare(b.id);
 assert.deepEqual(manifest.quizzes.toSorted(byId), compiled.toSorted(byId));
 const pages = readdirSync(new URL('src/content/docs/', root), { recursive: true })
   .filter((name) => String(name).endsWith('.mdx'));
-assert.equal(pages.length, 27, 'Portada y veintiséis test');
-console.log('HTML, opciones, claves, explicaciones, referencias PDF, sitemap y manifiesto: 722 preguntas verificadas.');
+assert.equal(pages.length, 41, 'Portada y cuarenta test');
+const htmlPages = readdirSync(new URL('dist/', root), { recursive: true }).filter(name => String(name).endsWith('.html'));
+assert.equal(htmlPages.length, 42, 'Portada, cuarenta test y 404');
+console.log('HTML, opciones, claves, referencias PDF, sitemap y manifiesto: 1002 preguntas y 840 explicaciones por alternativa nuevas verificadas.');

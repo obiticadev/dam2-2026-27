@@ -4,9 +4,11 @@ import starlight from '@astrojs/starlight';
 import starlightQuiz from 'starlight-quiz';
 import { readFileSync } from 'node:fs';
 import { loadRefuerzo } from './scripts/generar-cuestionarios.mjs';
+import { loadDificiles } from './scripts/dificiles.mjs';
 
 const daypo = JSON.parse(readFileSync(new URL('./sources/daypo.json', import.meta.url), 'utf8'));
 const reinforcement = loadRefuerzo();
+const difficult = loadDificiles();
 
 export default defineConfig({
 	site: 'https://cuestionarios-master-p.pages.dev',
@@ -36,6 +38,13 @@ export default defineConfig({
 								items: theme.tests.map(({ route }) => ({ slug: route })),
 							})),
 						},
+						...['eleccion', 'vf'].map((mode) => ({
+							label: mode === 'vf' ? 'Verdadero/Falso difícil' : 'Nivel difícil',
+							collapsed: true,
+							items: difficult.map((theme) => ({
+								slug: theme.tests.find((test) => test.mode === mode).route,
+							})),
+						})),
 					],
 				},
 			],

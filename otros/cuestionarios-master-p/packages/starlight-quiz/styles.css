@@ -60,6 +60,7 @@
 
   /* Visually hidden but available to assistive technology. */
   .sl-quiz .sr-only,
+  .mp-quiz-dificil .sl-quiz-answer-status,
   .sl-quiz-pager .sr-only {
     position: absolute;
     width: 1px;
