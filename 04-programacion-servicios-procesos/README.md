@@ -7,6 +7,7 @@ sincronización, comunicaciones y servicios de red.
 |---|---|---|
 | UT01 | Procesos | Fuente conservada en recursos; examen anterior preparado en el laboratorio |
 | UT02 | [Programación multihilo](<temario/UT02 - Programación multihilo.md>) | Teoría principal íntegra a partir del HTML UT2 conservado |
+| UT03 | [Comunicaciones en red](recursos/UT03/README.md) | Teoría del aula en Markdown, ejemplos, ejercicios y MiGranServidor (pasos 1–4); chuleta con patrones y API en el laboratorio |
 
 El foro del aula anuncia **RA2 (programación multihilo, UD2) para el lunes 30 de
 noviembre de 2026**; el formato concreto no está confirmado. El HTML del aula es la teoría principal. FP a distancia y la
