@@ -1,6 +1,7 @@
 <section class="block" style="--h:#b45309">
 <h2 id="permisos-sensores"><span class="num">7</span>Permisos, sensores y multimedia</h2>
 <h3 id="permisos-tipos" data-k="privacidad">Tipos de permisos</h3>
+@@img permiso-dialogo | Diálogo del sistema con las opciones Permitir y Rechazar | Un permiso peligroso abre este diálogo del sistema en tiempo de ejecución. | https://developer.android.com/guide/topics/permissions/overview?hl=es-419
 <p>Los permisos protegen <em>datos restringidos</em> (contactos, ubicación) y <em>acciones restringidas</em> (grabar audio, llamar). Siguen tres principios: control (el usuario decide qué comparte), transparencia (sabe para qué se usa) y minimización (pide solo lo que necesita la tarea).</p>
 <div class="table-scroll">
 <table>
@@ -13,6 +14,7 @@
 </table>
 </div>
 <h3 id="permisos-ejecucion" data-k="RequestPermission shouldShowRequestPermissionRationale uses-feature solicitar permiso">Pedir un permiso en tiempo de ejecución</h3>
+@@img permisos-flujo | Diagrama de decisión para pedir un permiso en ejecución | Flujo para pedir un permiso: declararlo, comprobar si ya está concedido, explicar si hace falta, pedirlo y actuar según la respuesta. | https://developer.android.com/training/permissions/requesting?hl=es-419
 <p>1) Declararlo en el manifest. 2) Antes de usarlo, comprobar si ya está concedido. 3) Si no, pedirlo y actuar según la respuesta. Ejemplo de referencia con la cámara:</p>
 @@code xml AndroidManifest.xml frag
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
@@ -51,9 +53,10 @@ private void usarCamara() {
     }
 }
 @@end
-<p>Para varios a la vez, usa <code>ActivityResultContracts.RequestMultiplePermissions()</code>. Lanzas un <code>String[]</code> y recibes un <code>Map&lt;String, Boolean&gt;</code>. Guía oficial: <em>developer.android.com/training/permissions/requesting</em>.</p>
+<p>Para varios a la vez, usa <code>ActivityResultContracts.RequestMultiplePermissions()</code>. Lanzas un <code>String[]</code> y recibes un <code>Map&lt;String, Boolean&gt;</code>. Guía oficial: <a href="https://developer.android.com/training/permissions/requesting?hl=es-419">Solicitar permisos de ejecución</a>.</p>
 @@nota err | Si el usuario lo deniega dos veces | Android ya no vuelve a mostrar el diálogo: <code>launch()</code> no pregunta y el callback recibe <code>false</code> al momento. Explícalo y ofrece abrir los ajustes de la app (<code>Settings.ACTION_APPLICATION_DETAILS_SETTINGS</code>). La app no debe cerrarse: debe seguir funcionando sin esa parte.
 <h3 id="sensores" data-k="SensorManager onSensorChanged registerListener unregisterListener giroscopio luz proximidad">Sensores</h3>
+@@img sensores-ejes | Ejes x, y y z sobre un móvil | Ejes que usa la API de sensores: x a la derecha, y hacia arriba y z saliendo de la pantalla. | https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview?hl=es-419
 <div class="table-scroll">
 <table>
 <thead><tr><th scope="col">Tipo</th><th scope="col">Miden</th><th scope="col">Constantes <code>Sensor.TYPE_…</code></th></tr></thead>
@@ -118,8 +121,9 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
     public void onAccuracyChanged(Sensor sensor, int accuracy) { }
 }
 @@end
-@@nota go | Probar en el emulador | <em>Extended controls (⋯) › Virtual sensors</em>: mueve el móvil virtual o cambia la luz y la proximidad. Documentación: <em>developer.android.com/develop/sensors-and-location/sensors/sensors_overview</em>.
+@@nota go | Probar en el emulador | <em>Extended controls (⋯) › Virtual sensors</em>: mueve el móvil virtual o cambia la luz y la proximidad. Documentación: <a href="https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview?hl=es-419">Descripción general de los sensores</a>.
 <h3 id="multimedia" data-k="MediaPlayer sonido musica res/raw play pause">Multimedia: reproducir audio</h3>
+@@img mediaplayer-estados | Diagrama de estados de MediaPlayer | Estados de <code>MediaPlayer</code>: hay que prepararlo antes de <code>start()</code>, y tras <code>stop()</code> hay que volver a prepararlo. <code>release()</code> lo deja en <em>End</em>. | https://developer.android.com/reference/android/media/MediaPlayer
 <div class="ficha">
 <p class="ficha-t">Clases</p>
 <dl>
@@ -164,6 +168,175 @@ protected void onStop() {
 AudioManager am = getSystemService(AudioManager.class);
 am.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_RAISE, AudioManager.FLAG_SHOW_UI);
 @@end
+<h4 id="multimedia-reproductor" data-k="reproductor mp3 seekbar barra de progreso tiempo actual duracion play pause stop url internet fichero local continuar reproduccion al volver examen ra3 setDataSource prepareAsync">Reproductor MP3 con SeekBar (tarea RA3)</h4>
+<p>Resuelve lo que pide la tarea del reproductor:</p>
+<ul>
+<li>Elegir un MP3 local o de Internet.</li>
+<li>Play, Pausa y Stop.</li>
+<li>Una <code>SeekBar</code> para saltar a otra posición.</li>
+<li>El tiempo actual y la duración total.</li>
+<li>Seguir por donde iba al volver a abrir la app.</li>
+</ul>
+<p>Ejemplo de referencia, no viene de clase. La tabla de métodos está en <a href="#api-mediaplayer">Referencia: MediaPlayer</a>.</p>
+@@code xml res/layout/activity_main.xml frag
+<EditText
+    android:id="@+id/etUrl"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:hint="https://…/cancion.mp3"
+    android:inputType="textUri" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+    <Button android:id="@+id/btnUrl" android:layout_width="0dp" android:layout_weight="1"
+        android:layout_height="wrap_content" android:text="Cargar URL" />
+    <Button android:id="@+id/btnFichero" android:layout_width="0dp" android:layout_weight="1"
+        android:layout_height="wrap_content" android:text="Elegir MP3" />
+</LinearLayout>
+<SeekBar
+    android:id="@+id/barra"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content" />
+<TextView
+    android:id="@+id/tvTiempo"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="0:00 / 0:00" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+    <Button android:id="@+id/btnPlay" android:layout_width="0dp" android:layout_weight="1"
+        android:layout_height="wrap_content" android:text="Play" />
+    <Button android:id="@+id/btnPausa" android:layout_width="0dp" android:layout_weight="1"
+        android:layout_height="wrap_content" android:text="Pausa" />
+    <Button android:id="@+id/btnStop" android:layout_width="0dp" android:layout_weight="1"
+        android:layout_height="wrap_content" android:text="Stop" />
+</LinearLayout>
+@@end
+@@code java MainActivity.java frag
+public class MainActivity extends AppCompatActivity {
+    private static final String PREFS = "reproductor";
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private MediaPlayer player;
+    private boolean preparado;                 // getCurrentPosition() solo vale tras prepararse
+    private Uri origen;
+    private SeekBar barra;
+    private TextView tvTiempo;
+
+    // Selector de ficheros: OpenDocument permite conservar el acceso tras cerrar la app
+    private final ActivityResultLauncher<String[]> elegirFichero = registerForActivityResult(
+            new ActivityResultContracts.OpenDocument(), uri -> {
+                if (uri == null) return;
+                getContentResolver().takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                cargar(uri, 0, true);
+            });
+
+    // Refresca la barra y el tiempo dos veces por segundo
+    private final Runnable refrescar = new Runnable() {
+        @Override
+        public void run() {
+            if (player != null && preparado) {
+                barra.setProgress(player.getCurrentPosition());
+                tvTiempo.setText(formato(player.getCurrentPosition()) + " / " + formato(player.getDuration()));
+            }
+            handler.postDelayed(this, 500);
+        }
+    };
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        barra = findViewById(R.id.barra);
+        tvTiempo = findViewById(R.id.tvTiempo);
+        EditText etUrl = findViewById(R.id.etUrl);
+
+        findViewById(R.id.btnFichero).setOnClickListener(v -> elegirFichero.launch(new String[]{"audio/*"}));
+        findViewById(R.id.btnUrl).setOnClickListener(v ->
+                cargar(Uri.parse(etUrl.getText().toString().trim()), 0, true));
+        findViewById(R.id.btnPlay).setOnClickListener(v -> { if (preparado) player.start(); });
+        findViewById(R.id.btnPausa).setOnClickListener(v -> { if (preparado && player.isPlaying()) player.pause(); });
+        findViewById(R.id.btnStop).setOnClickListener(v -> {
+            if (preparado) { player.pause(); player.seekTo(0); }   // stop() obligaría a preparar de nuevo
+        });
+
+        barra.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar b, int progreso, boolean delUsuario) {
+                if (delUsuario && preparado) player.seekTo(progreso);   // solo si lo mueve el usuario
+            }
+            @Override public void onStartTrackingTouch(SeekBar b) { }
+            @Override public void onStopTrackingTouch(SeekBar b) { }
+        });
+    }
+
+    private void cargar(Uri uri, int posicion, boolean reproducir) {
+        liberar();
+        origen = uri;
+        player = new MediaPlayer();
+        player.setAudioAttributes(new AudioAttributes.Builder()
+                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                .setUsage(AudioAttributes.USAGE_MEDIA).build());
+        try {
+            String esquema = uri.getScheme();
+            if ("http".equals(esquema) || "https".equals(esquema)) player.setDataSource(uri.toString());
+            else player.setDataSource(this, uri);                // content:// o android.resource://
+        } catch (IOException | IllegalArgumentException | SecurityException e) {
+            Toast.makeText(this, "No se puede abrir el audio", Toast.LENGTH_SHORT).show();
+            liberar();
+            return;
+        }
+        player.setOnPreparedListener(mp -> {
+            preparado = true;
+            barra.setMax(mp.getDuration());
+            mp.seekTo(posicion);
+            if (reproducir) mp.start();
+            handler.post(refrescar);
+        });
+        player.setOnCompletionListener(mp -> mp.seekTo(0));
+        player.setOnErrorListener((mp, que, extra) -> {          // URL rota, sin red, formato raro…
+            Toast.makeText(this, "Error al reproducir", Toast.LENGTH_SHORT).show();
+            liberar();
+            return true;                                          // gestionado: no llama a onCompletion
+        });
+        player.prepareAsync();                                    // no bloquea la pantalla al descargar
+    }
+
+    private void liberar() {
+        handler.removeCallbacks(refrescar);
+        if (player != null) {
+            player.release();
+            player = null;
+        }
+        preparado = false;
+    }
+
+    // Ciclo de vida: guardar y liberar al salir, recuperar al volver
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (player != null && preparado) {
+            getSharedPreferences(PREFS, MODE_PRIVATE).edit()
+                    .putString("uri", origen.toString())
+                    .putInt("posicion", player.getCurrentPosition())
+                    .putBoolean("sonando", player.isPlaying())
+                    .apply();
+        }
+        liberar();
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        String uri = prefs.getString("uri", null);
+        if (uri != null) cargar(Uri.parse(uri), prefs.getInt("posicion", 0), prefs.getBoolean("sonando", false));
+    }
+
+    private static String formato(int ms) {
+        int s = ms / 1000;
+        return String.format(Locale.getDefault(), "%d:%02d", s / 60, s % 60);
+    }
+}
+@@end
+@@nota key | Manifest | Para URLs hace falta <code>&lt;uses-permission android:name="android.permission.INTERNET" /&gt;</code>. Si la URL es <code>http://</code> sin <code>s</code>, añade también <code>android:usesCleartextTraffic="true"</code> en <code>&lt;application&gt;</code> (ver <a href="#json-server">Servidor y red</a>). Un MP3 de <code>res/raw</code> se carga con <code>Uri.parse("android.resource://" + getPackageName() + "/" + R.raw.cancion)</code>.
+@@nota ok | Por qué funciona al girar y al volver | <code>onStop()</code> guarda la canción, la posición y si sonaba, y después libera el reproductor. <code>onStart()</code> lo vuelve a crear en ese punto. Así cubres girar la pantalla, salir con Inicio y cerrar la app, sin dejar el decodificador ocupado en segundo plano.
 <h4 id="multimedia-video" data-k="VideoView MediaController ver video">Reproducir un vídeo</h4>
 @@code xml res/layout/activity_video.xml frag
 <VideoView

@@ -3,7 +3,7 @@ import json, re, subprocess, sys, pathlib, html
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from build import DESTINO
 AQUI = pathlib.Path(__file__).parent
-CHROME = pathlib.Path.home() / '.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell'
+CHROME = sorted((pathlib.Path.home() / '.cache/ms-playwright').glob('chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell'))[-1]  # la más reciente instalada
 
 casos = [tuple(x.strip() for x in l.split('=>')) for l in (AQUI / 'consultas.txt').read_text().splitlines() if '=>' in l and not l.startswith('#')]
 src = DESTINO.read_text()

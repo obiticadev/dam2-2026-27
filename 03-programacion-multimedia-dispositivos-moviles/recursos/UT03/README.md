@@ -2,6 +2,12 @@
 
 [Sección original del aula virtual](https://aulavirtual3.educa.madrid.org/ies.alonsodeavellan.alcala/course/section.php?id=16632) · [Material pendiente](pendientes.md)
 
+## Descripción de la unidad (aula virtual)
+
+> En esta unidad entraremos con mayor detalle a cubrir las fases de la programación de una aplicación Android con Android Studio y la generación del fichero APK correspondiente. Además, se describirá de manera concisa la utilidad e importancia del fichero de manifiesto que se genera en toda aplicación Android creada a través de Android Studio. Veremos la estructura de dicho fichero, así como las etiquetas XML utilizables y las reglas a que están sometidas. Se comentarán los filtros de intenciones y también como se especifican los permisos de la aplicación para acceder a ciertos recursos en el fichero AndroidManifest.xml. Además, se volverá de nuevo sobre la instalación en un dispositivo real y los posibles estados de la ejecución de la aplicación. También trataremos de manera concisa las interfaces de usuario, viendo posibles componentes y diseños. Por otro lado analizaremos parámetros importantes de diseño y veremos las variantes posibles que se ofrecen, reflexionando acerca de la conveniencia de usar uno u otro tipo. Finalmente se describirán de manera muy básica los controles de entrada de datos más simples, así como los eventos de entrada y controladores de éstos.
+
+La chuleta de consulta de la unidad está en [`temario/UT03/chuleta-pmdm.html`](../../temario/UT03/chuleta-pmdm.html).
+
 Los proyectos están descomprimidos. Ábrelos en Android Studio desde la carpeta que contiene `settings.gradle` o `settings.gradle.kts`.
 
 ## Interfaz y layouts

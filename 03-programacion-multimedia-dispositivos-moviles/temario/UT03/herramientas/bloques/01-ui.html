@@ -1,6 +1,7 @@
 <section class="block" style="--h:#2563eb">
 <h2 id="ui"><span class="num">1</span>Interfaz y layouts</h2>
 <h3 id="view-viewgroup">View y ViewGroup</h3>
+@@img jerarquia-vistas | Árbol de ViewGroup que contienen View y otros ViewGroup | Jerarquía de vistas: cada <code>ViewGroup</code> (un layout) contiene <code>View</code> (widgets) y otros <code>ViewGroup</code>. | https://developer.android.com/develop/ui/views/layout/declaring-layout?hl=es-419
 <p>Toda la interfaz es un árbol. Una <code>View</code> es algo con lo que el usuario interactúa (botón, texto, campo). Un <code>ViewGroup</code> contiene otras vistas y decide dónde va cada una: es el <em>layout</em>. Los layouts se pueden anidar y mezclar.</p>
 <div class="table-scroll">
 <table>
@@ -32,7 +33,8 @@ btnGuardar.setOnClickListener(v -> {
     Toast.makeText(this, "Guardado", Toast.LENGTH_SHORT).show();
 });
 @@end
-<h3 id="atributos-comunes" data-k="tamaño de vista">Atributos comunes y unidades</h3>
+<h3 id="atributos-comunes" data-k="tamaño de vista unidades de medida">Atributos comunes y unidades</h3>
+@@img densidades-dp | Dos pantallas del mismo tamaño con distinta cantidad de píxeles | Dos pantallas del mismo tamaño con distinta densidad de píxeles. Medir en <code>dp</code> mantiene el tamaño físico de las vistas en las dos. | https://developer.android.com/training/multiscreen/screendensities?hl=es-419
 <div class="ficha">
 <p class="ficha-t">Atributos que llevan todas las vistas</p>
 <dl>
@@ -54,6 +56,7 @@ btnGuardar.setOnClickListener(v -> {
 </div>
 <p>Los colores son hexadecimales: <code>#RGB</code>, <code>#ARGB</code>, <code>#RRGGBB</code> o <code>#AARRGGBB</code>, donde A es la transparencia. En un layout, <code>&lt;requestFocus/&gt;</code> elige qué vista recibe el foco al cargar (solo una por fichero) e <code>&lt;include layout="@layout/otro"/&gt;</code> incrusta otro layout.</p>
 <h3 id="recursos-valores" data-k="dimens.xml strings.xml">Recursos: strings, colors, dimens</h3>
+@@img temas-appcompat | La misma actividad con un tema oscuro y uno claro | La misma actividad con dos temas: <code>Theme.AppCompat</code> y <code>Theme.AppCompat.Light</code>. Colores y estilos viven en <code>res/values</code>, fuera del layout. | https://developer.android.com/develop/ui/views/theming/themes?hl=es-419
 <p>No escribas textos, colores ni medidas a mano en el layout. Defínelos en <code>res/values</code> y refiérete a ellos con <code>@tipo/nombre</code>. Así se pueden traducir (ver <a href="#idiomas">idiomas</a>) y cambiar en un solo sitio.</p>
 @@code xml res/values/valores.xml frag
 <!-- res/values/strings.xml -->
@@ -90,6 +93,7 @@ int color = ContextCompat.getColor(this, R.color.primario);
 float margen = getResources().getDimension(R.dimen.margen);  // en píxeles reales
 @@end
 <h3 id="linearlayout" data-k="fila columna peso">LinearLayout</h3>
+@@img linearlayout | LinearLayout con tres hijos en horizontal | Un <code>LinearLayout</code> coloca sus hijos uno tras otro, en una fila (horizontal) o en una columna (vertical). | https://developer.android.com/develop/ui/views/layout/linear?hl=es-419
 <p>Coloca los hijos uno tras otro en una sola dirección, según <code>android:orientation="vertical|horizontal"</code>. Con más hijos de los que caben no hay scroll automático: envuélvelo en un <code>ScrollView</code>.</p>
 <div class="ficha">
 <p class="ficha-t">Atributos clave</p>
@@ -144,6 +148,7 @@ float margen = getResources().getDimension(R.dimen.margen);  // en píxeles real
 </LinearLayout>
 @@end
 <h3 id="relativelayout" data-k="alinear al padre debajo de">RelativeLayout</h3>
+@@img relativelayout | Vistas colocadas unas respecto a otras dentro de un RelativeLayout | En un <code>RelativeLayout</code> cada vista se coloca respecto al padre o a otra vista por su id. | https://developer.android.com/develop/ui/views/layout/relative?hl=es-419
 <p>Cada hijo se coloca respecto al padre o a otro hijo por su id. Sin reglas, todos se amontonan arriba a la izquierda. Es útil para pantallas sencillas. Para diseños adaptables usa <a href="#constraintlayout">ConstraintLayout</a>.</p>
 <div class="table-scroll">
 <table>
@@ -186,6 +191,7 @@ float margen = getResources().getDimension(R.dimen.margen);  // en píxeles real
 </RelativeLayout>
 @@end
 <h3 id="constraintlayout" data-k="constraint bias guideline ratio centrar">ConstraintLayout</h3>
+@@img constraint-posicion | Vista con una restricción horizontal y otra vertical | Cada vista necesita al menos una restricción horizontal y una vertical que la unan al padre o a otra vista. | https://developer.android.com/develop/ui/views/layout/constraint-layout?hl=es-419
 <p>Como RelativeLayout, pero plano: sin anidar ViewGroups. Es la mejor opción para pantallas adaptables y la que genera el editor visual de Android Studio. Un layout de otro tipo se puede convertir desde el <em>Component Tree</em>.</p>
 <div class="ficha">
 <p class="ficha-t">Reglas</p>

@@ -38,6 +38,7 @@
 </dl>
 </div>
 <h3 id="menu-opciones" data-k="onCreateOptionsMenu barra de la app ActionBar Toolbar">Menú de opciones</h3>
+@@img menu-desbordamiento | Menú que se despliega bajo el icono de tres puntos | Menú de opciones: aparece al pulsar los tres puntos de la barra superior. | https://developer.android.com/develop/ui/views/components/menus?hl=es-419
 <p>Código de clase (proyecto <em>MenuApp</em>): se infla en <code>onCreateOptionsMenu</code> y se atiende en <code>onOptionsItemSelected</code>.</p>
 @@code java MainActivity.java frag
 @Override
@@ -105,6 +106,7 @@ public boolean onContextItemSelected(@NonNull MenuItem item) {
 @@end
 <p>En un <code>ListView</code>, la fila pulsada se obtiene con <code>((AdapterView.AdapterContextMenuInfo) item.getMenuInfo()).position</code>.</p>
 <h3 id="menu-popup" data-k="menu emergente setOnMenuItemClickListener">Menú emergente (PopupMenu)</h3>
+@@img popup-menu | Menú emergente anclado a un botón en Gmail | <code>PopupMenu</code>: un menú pequeño anclado a la vista que lo abre. | https://developer.android.com/develop/ui/views/components/menus?hl=es-419
 <p>Código de clase (MenuApp), con el fallo corregido:</p>
 @@code java MainActivity.java frag
 Button button = findViewById(R.id.button);
@@ -140,6 +142,7 @@ private void alIniciarSesion() {
 }
 @@end
 <h3 id="dialogos" data-k="confirmacion ventana de dialogo acerca de Toast">Diálogos: confirmar, pedir un dato, «Acerca de»</h3>
+@@img dialogo-alerta | Diálogo con título, mensaje y dos botones | <code>AlertDialog</code> con título, mensaje y dos botones de acción. | https://developer.android.com/develop/ui/views/components/dialogs?hl=es-419
 <p>Usa <code>androidx.appcompat.app.AlertDialog</code>. En un fragmento, cambia <code>this</code> por <code>requireContext()</code>. Ejemplos de referencia:</p>
 @@code java MainActivity.java frag
 // Confirmación antes de borrar
@@ -170,6 +173,7 @@ new AlertDialog.Builder(this)
 @@end
 <p>Para un aviso breve que no bloquea: <code>Toast.makeText(context, "Texto", Toast.LENGTH_SHORT).show();</code>. No olvides el <code>.show()</code>.</p>
 <h3 id="idiomas" data-k="values-es internacionalizar traduccion idioma español ingles locale setApplicationLocales">Idiomas: traducir y cambiar el idioma de la app</h3>
+@@img seleccion-recursos | Diagrama de flujo de cómo Android elige el recurso más adecuado | Cómo elige Android el recurso: descarta las carpetas cuyos calificadores (<code>values-es</code>, <code>-land</code>…) no encajan con el dispositivo y se queda con la más específica. | https://developer.android.com/guide/topics/resources/providing-resources?hl=es-419
 <p>Pon cada texto en <code>res/values/strings.xml</code> (idioma por defecto) y su traducción, con la <em>misma</em> clave, en <code>res/values-es/strings.xml</code>, <code>values-en/</code>… Android elige la carpeta según el idioma del móvil. Si no hay carpeta para ese idioma, usa <code>values/</code>. Código de clase (proyecto <em>Traductor</em>):</p>
 @@code xml res/values/strings.xml file
 <resources>

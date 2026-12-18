@@ -1,0 +1,9 @@
+booleano boolean
+entero int
+decimal double
+texto string cadena
+extra extras
+fragmento fragment
+reproductor player mediaplayer
+permiso permission
+documentacion docs

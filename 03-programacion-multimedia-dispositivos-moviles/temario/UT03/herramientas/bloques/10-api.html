@@ -1,0 +1,1031 @@
+<section class="block" style="--h:#9a3412">
+<h2 id="api"><span class="num">10</span>Referencia de la API</h2>
+<p>Cada apartado reúne los métodos de una clase o de una tarea, con todas sus variantes por tipo de dato (<code>String</code>, <code>int</code>, <code>double</code>, <code>boolean</code>, listas, objetos…). El código usa nombres genéricos para que lo copies y cambies solo esos nombres. Las recetas completas, con el código de clase, están en los bloques 1–9; aquí está la consulta rápida.</p>
+
+<h3 id="api-convenciones" data-k="tu_texto tu_entero tu_double tu_booleano nombres genericos plantilla copiar sustituir placeholder">Cómo usar esta referencia</h3>
+<p>En los bloques de código, los nombres que tienes que cambiar llevan un <span style="border-bottom:1.5px dashed #e8b04b">subrayado discontinuo</span>. Siguen siempre la misma convención:</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Nombre genérico</th><th scope="col">Tipo</th><th scope="col">Cámbialo por…</th></tr></thead>
+<tbody>
+<tr><td><code>tu_texto</code></td><td><code>String</code></td><td>Un nombre, un correo, una URL…</td></tr>
+<tr><td><code>tu_entero</code> · <code>tu_long</code></td><td><code>int</code> · <code>long</code></td><td>Una edad, una cantidad, un id</td></tr>
+<tr><td><code>tu_double</code> · <code>tu_float</code></td><td><code>double</code> · <code>float</code></td><td>Un precio, una nota, un peso</td></tr>
+<tr><td><code>tu_booleano</code></td><td><code>boolean</code></td><td>Una casilla, un interruptor, un «aceptado»</td></tr>
+<tr><td><code>tu_caracter</code></td><td><code>char</code></td><td>Una letra o un código de una letra</td></tr>
+<tr><td><code>tu_lista</code></td><td><code>ArrayList&lt;String&gt;</code></td><td>Una lista de textos (o de <code>TuModelo</code>)</td></tr>
+<tr><td><code>tu_objeto</code></td><td><code>TuModelo</code></td><td>Tu clase de datos: <code>Contacto</code>, <code>Libro</code>…</td></tr>
+<tr><td><code>"tu_clave"</code> · <code>TU_CLAVE</code></td><td>Clave de un extra, un <code>Bundle</code> o una preferencia</td><td>Una constante con nombre claro: <code>EXTRA_NOMBRE</code></td></tr>
+<tr><td><code>R.id.tu_vista</code> · <code>R.layout.tu_layout</code></td><td>Recursos</td><td>El <code>android:id</code> o el fichero de tu layout</td></tr>
+<tr><td><code>TuActividad</code> · <code>TuFragmento</code> · <code>TuAdapter</code> · <code>TuDao</code></td><td>Tus clases</td><td>El nombre de tu clase</td></tr>
+</tbody>
+</table>
+</div>
+@@nota key | Importaciones | Si un nombre de clase sale en rojo, pulsa <kbd>Alt</kbd>+<kbd>Intro</kbd> en Android Studio. Elige siempre la versión <code>androidx.*</code> o <code>com.google.android.material.*</code> cuando haya dos.
+
+<h3 id="api-vistas" data-k="leer escribir valor vista widget control entrada datos getProgress getSelectedItem getSelectedItemPosition getCheckedRadioButtonId isChecked setError parseInt parseDouble TextWatcher">Vistas: leer y escribir valores</h3>
+<div class="galeria">
+@@img boton | Tres estilos de botón | <code>Button</code>. | https://developer.android.com/develop/ui/views/components/button?hl=es-419
+@@img checkbox | Casillas de verificación | <code>CheckBox</code>. | https://developer.android.com/develop/ui/views/components/checkbox?hl=es-419
+@@img radiobutton | Botones de opción | <code>RadioButton</code> en un <code>RadioGroup</code>. | https://developer.android.com/develop/ui/views/components/radiobutton?hl=es-419
+@@img interruptores | Interruptores SwitchMaterial, SwitchCompat y ToggleButton | <code>Switch</code> y <code>ToggleButton</code>. | https://developer.android.com/develop/ui/views/components/togglebutton?hl=es-419
+@@img spinner | Spinner desplegado con sus opciones | <code>Spinner</code> desplegado. | https://developer.android.com/develop/ui/views/components/spinner?hl=es-419
+@@img edittext-telefono | Campo de texto con el teclado de teléfono | <code>EditText</code> con <code>inputType="phone"</code>. | https://developer.android.com/develop/ui/views/touch-and-input/keyboard-input/style?hl=es-419
+</div>
+<p>Qué método lee y cuál escribe el valor de cada control, y qué tipo devuelve. Documentación oficial: <a href="https://developer.android.com/reference/android/widget/TextView">TextView</a>, <a href="https://developer.android.com/develop/ui/views/components/checkbox?hl=es-419">CheckBox</a>, <a href="https://developer.android.com/develop/ui/views/components/radiobutton?hl=es-419">RadioButton</a>, <a href="https://developer.android.com/develop/ui/views/components/spinner?hl=es-419">Spinner</a> y <a href="https://developer.android.com/reference/android/widget/SeekBar">SeekBar</a>.</p>
+<div class="table-scroll ancha">
+<table class="api-table">
+<colgroup><col style="width:20%"><col style="width:28%"><col style="width:28%"><col style="width:24%"></colgroup>
+<thead><tr><th scope="col">Vista</th><th scope="col">Leer</th><th scope="col">Escribir</th><th scope="col">Al cambiar</th></tr></thead>
+<tbody>
+<tr><td><code>TextView</code></td><td><code>getText().toString()</code> → <code>String</code></td><td><code>setText(tu_texto)</code>, <code>setText(String.valueOf(tu_entero))</code></td><td>—</td></tr>
+<tr><td><code>EditText</code></td><td><code>getText().toString().trim()</code> → <code>String</code></td><td><code>setText(…)</code>, <code>setError("…")</code>, <code>setHint("…")</code></td><td><code>addTextChangedListener(TextWatcher)</code></td></tr>
+<tr><td><code>CheckBox</code> · <code>SwitchCompat</code> · <code>MaterialSwitch</code></td><td><code>isChecked()</code> → <code>boolean</code></td><td><code>setChecked(tu_booleano)</code>, <code>toggle()</code></td><td><code>setOnCheckedChangeListener((vista, marcado) -&gt; …)</code></td></tr>
+<tr><td><code>RadioGroup</code></td><td><code>getCheckedRadioButtonId()</code> → <code>int</code> (<code>-1</code> si ninguno)</td><td><code>check(R.id.tu_radio)</code>, <code>clearCheck()</code></td><td><code>setOnCheckedChangeListener((grupo, idMarcado) -&gt; …)</code></td></tr>
+<tr><td><code>Spinner</code></td><td><code>getSelectedItem()</code> → <code>Object</code>; <code>getSelectedItemPosition()</code> → <code>int</code></td><td><code>setSelection(posicion)</code>, <code>setAdapter(…)</code></td><td><code>setOnItemSelectedListener(…)</code></td></tr>
+<tr><td><code>SeekBar</code></td><td><code>getProgress()</code> → <code>int</code></td><td><code>setMax(int)</code>, <code>setProgress(int)</code>, <code>setMin(int)</code> (API 26+)</td><td><code>setOnSeekBarChangeListener(…)</code></td></tr>
+<tr><td><code>ImageView</code></td><td>—</td><td><code>setImageResource(R.drawable.tu_imagen)</code>, <code>setImageBitmap(bitmap)</code>, <code>setImageURI(uri)</code></td><td>—</td></tr>
+<tr><td><code>ProgressBar</code></td><td><code>getProgress()</code></td><td><code>setProgress(int)</code>, <code>setIndeterminate(boolean)</code></td><td>—</td></tr>
+<tr><td>Cualquier <code>View</code></td><td><code>getVisibility()</code>, <code>isEnabled()</code></td><td><code>setVisibility(View.VISIBLE | INVISIBLE | GONE)</code>, <code>setEnabled(boolean)</code></td><td><code>setOnClickListener(v -&gt; …)</code>, <code>setOnLongClickListener(v -&gt; { …; return true; })</code></td></tr>
+</tbody>
+</table>
+</div>
+@@nota err | setText con un número | <code>setText(tu_entero)</code> compila, pero Android toma el número como id de un recurso <code>R.string</code> y la app se cierra con <code>Resources$NotFoundException</code>. Conviértelo antes: <code>setText(String.valueOf(tu_entero))</code>.
+<p>Un layout con un control de cada tipo (ejemplo de referencia, no viene de clase):</p>
+@@code xml res/layout/tu_layout.xml frag
+<EditText
+    android:id="@+id/tu_edit_texto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:hint="@string/tu_pista"
+    android:inputType="text" />            <!-- number · numberDecimal · textEmailAddress · textPassword · phone -->
+
+<CheckBox
+    android:id="@+id/tu_check"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="@string/tu_texto_check" />
+
+<RadioGroup
+    android:id="@+id/tu_grupo"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+    <RadioButton android:id="@+id/tu_radio_a" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:text="A" android:checked="true" />
+    <RadioButton android:id="@+id/tu_radio_b" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:text="B" />
+</RadioGroup>
+
+<androidx.appcompat.widget.SwitchCompat
+    android:id="@+id/tu_switch"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="@string/tu_texto_switch" />
+
+<Spinner
+    android:id="@+id/tu_spinner"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content" />
+
+<SeekBar
+    android:id="@+id/tu_seekbar"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:max="100" />
+@@end
+<p>Leer cada control con su tipo, validar y responder a los cambios:</p>
+@@code java TuActividad.java frag
+EditText tu_edit_texto = findViewById(R.id.tu_edit_texto);
+CheckBox tu_check = findViewById(R.id.tu_check);
+RadioGroup tu_grupo = findViewById(R.id.tu_grupo);
+SwitchCompat tu_switch = findViewById(R.id.tu_switch);
+Spinner tu_spinner = findViewById(R.id.tu_spinner);
+SeekBar tu_seekbar = findViewById(R.id.tu_seekbar);
+
+// String
+String tu_texto = tu_edit_texto.getText().toString().trim();
+if (tu_texto.isEmpty()) {
+    tu_edit_texto.setError("Campo obligatorio");
+    return;
+}
+
+// int y double desde un EditText (inputType="number" / "numberDecimal")
+int tu_entero;
+double tu_double;
+try {
+    tu_entero = Integer.parseInt(tu_texto);
+    tu_double = Double.parseDouble(tu_texto.replace(',', '.'));   // acepta coma decimal
+} catch (NumberFormatException e) {
+    tu_edit_texto.setError("Número no válido");
+    return;
+}
+
+// boolean
+boolean tu_booleano = tu_check.isChecked();
+boolean tu_activado = tu_switch.isChecked();
+
+// RadioGroup: qué botón está marcado
+int idMarcado = tu_grupo.getCheckedRadioButtonId();             // -1 si ninguno
+String tu_opcion = idMarcado == R.id.tu_radio_a ? "A" : "B";
+// o el texto del botón marcado:
+// String tu_opcion = ((RadioButton) findViewById(idMarcado)).getText().toString();
+
+// Spinner con una lista de textos
+ArrayAdapter<String> adaptador = new ArrayAdapter<>(this,
+        android.R.layout.simple_spinner_item, new String[]{"Opción 1", "Opción 2", "Opción 3"});
+adaptador.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+tu_spinner.setAdapter(adaptador);
+String tu_seleccion = (String) tu_spinner.getSelectedItem();
+int tu_posicion = tu_spinner.getSelectedItemPosition();
+
+// SeekBar
+int tu_progreso = tu_seekbar.getProgress();
+
+// Escribir: siempre texto en setText
+TextView tu_resultado = findViewById(R.id.tu_resultado);
+tu_resultado.setText(getString(R.string.tu_formato, tu_texto, tu_entero));  // <string name="tu_formato">%1$s tiene %2$d</string>
+tu_resultado.setText(String.format(Locale.getDefault(), "%.2f €", tu_double));
+tu_resultado.setVisibility(View.VISIBLE);
+@@end
+@@code java TuActividad.java frag
+// Responder en cuanto cambia el valor
+tu_check.setOnCheckedChangeListener((vista, marcado) -> tu_resultado.setEnabled(marcado));
+
+tu_grupo.setOnCheckedChangeListener((grupo, idMarcado) -> {
+    if (idMarcado == R.id.tu_radio_a) { /* … */ }
+});
+
+tu_spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+    @Override
+    public void onItemSelected(AdapterView<?> padre, View vista, int posicion, long id) {
+        String elegido = (String) padre.getItemAtPosition(posicion);
+    }
+    @Override
+    public void onNothingSelected(AdapterView<?> padre) { }
+});
+
+tu_seekbar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+    @Override
+    public void onProgressChanged(SeekBar barra, int progreso, boolean delUsuario) {
+        tu_resultado.setText(String.valueOf(progreso));
+    }
+    @Override public void onStartTrackingTouch(SeekBar barra) { }
+    @Override public void onStopTrackingTouch(SeekBar barra) { }
+});
+
+tu_edit_texto.addTextChangedListener(new TextWatcher() {
+    @Override public void beforeTextChanged(CharSequence s, int inicio, int cuenta, int despues) { }
+    @Override public void onTextChanged(CharSequence s, int inicio, int antes, int cuenta) { }
+    @Override
+    public void afterTextChanged(Editable s) {
+        tu_resultado.setText(s.toString().toUpperCase());       // se ejecuta con cada tecla
+    }
+});
+@@end
+@@nota key | Comparar ids de vistas | Desde el Android Gradle Plugin 8, <code>R.id.x</code> no es una constante y <code>switch</code> no compila con él. Usa <code>if (id == R.id.tu_radio_a) … else if …</code>.
+
+<h3 id="api-avisos" data-k="Toast Snackbar Log mensaje aviso depurar logcat LENGTH_SHORT">Toast, Snackbar y Log</h3>
+@@img toast | Aviso Toast «Sending message…» sobre la pantalla de inicio | <code>Toast</code>: aviso breve que desaparece solo. | https://developer.android.com/guide/topics/ui/notifiers/toasts?hl=es-419
+@@img snackbar | Snackbar «Archived» con la acción UNDO en la parte inferior; el botón flotante sube para dejarle sitio | <code>Snackbar</code>: aviso inferior con acción opcional («UNDO»). | https://developer.android.com/develop/ui/views/notifications/snackbar/showing?hl=es-419
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Para</th><th scope="col">Código</th></tr></thead>
+<tbody>
+<tr><td>Aviso breve que desaparece solo</td><td><code>Toast.makeText(this, "tu_texto", Toast.LENGTH_SHORT).show();</code> En un fragmento: <code>requireContext()</code> en lugar de <code>this</code>.</td></tr>
+<tr><td>Aviso con acción («Deshacer»)</td><td><code>Snackbar.make(vista, "tu_texto", Snackbar.LENGTH_LONG).setAction("Deshacer", v -&gt; …).show();</code> Viene de <code>com.google.android.material.snackbar</code>.</td></tr>
+<tr><td>Traza para depurar en Logcat</td><td><code>Log.d("TU_TAG", "valor = " + tu_entero);</code> · <code>Log.e("TU_TAG", "Fallo", excepcion);</code> Filtra en Logcat por <code>tag:TU_TAG</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Documentación oficial: <a href="https://developer.android.com/guide/topics/ui/notifiers/toasts?hl=es-419">Toast</a>, <a href="https://developer.android.com/develop/ui/views/notifications/snackbar/showing?hl=es-419">Snackbar</a> y <a href="https://developer.android.com/reference/android/util/Log">Log</a>.</p>
+
+<h3 id="api-extras" data-k="getDoubleExtra getBooleanExtra getFloatExtra getLongExtra getCharExtra getIntExtra getStringArrayListExtra putStringArrayListExtra IntentCompat hasExtra extras por tipo boolean double int lista objeto serializable">Extras de un Intent por tipo de dato</h3>
+<p>Para enviar se usa siempre <code>putExtra("tu_clave", valor)</code>; Java elige la versión según el tipo del valor. Para recibir hay un método por tipo, y los primitivos piden un valor por defecto. Documentación oficial: <a href="https://developer.android.com/reference/android/content/Intent">Intent</a> e <a href="https://developer.android.com/reference/androidx/core/content/IntentCompat">IntentCompat</a>.</p>
+<div class="table-scroll ancha">
+<table class="api-table">
+<colgroup><col style="width:20%"><col style="width:30%"><col style="width:30%"><col style="width:20%"></colgroup>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Enviar</th><th scope="col">Recibir</th><th scope="col">Si no viene</th></tr></thead>
+<tbody>
+<tr><td><code>String</code></td><td><code>putExtra("tu_clave", tu_texto)</code></td><td><code>getStringExtra("tu_clave")</code></td><td><code>null</code></td></tr>
+<tr><td><code>int</code></td><td><code>putExtra("tu_clave", tu_entero)</code></td><td><code>getIntExtra("tu_clave", 0)</code></td><td>El valor por defecto</td></tr>
+<tr><td><code>long</code></td><td><code>putExtra("tu_clave", tu_long)</code></td><td><code>getLongExtra("tu_clave", 0L)</code></td><td>El valor por defecto</td></tr>
+<tr><td><code>double</code></td><td><code>putExtra("tu_clave", tu_double)</code></td><td><code>getDoubleExtra("tu_clave", 0.0)</code></td><td>El valor por defecto</td></tr>
+<tr><td><code>float</code></td><td><code>putExtra("tu_clave", tu_float)</code></td><td><code>getFloatExtra("tu_clave", 0f)</code></td><td>El valor por defecto</td></tr>
+<tr><td><code>boolean</code></td><td><code>putExtra("tu_clave", tu_booleano)</code></td><td><code>getBooleanExtra("tu_clave", false)</code></td><td>El valor por defecto</td></tr>
+<tr><td><code>char</code></td><td><code>putExtra("tu_clave", tu_caracter)</code></td><td><code>getCharExtra("tu_clave", ' ')</code></td><td>El valor por defecto</td></tr>
+<tr><td><code>String[]</code> · <code>int[]</code></td><td><code>putExtra("tu_clave", tu_array)</code></td><td><code>getStringArrayExtra("tu_clave")</code> · <code>getIntArrayExtra("tu_clave")</code></td><td><code>null</code></td></tr>
+<tr><td><code>ArrayList&lt;String&gt;</code></td><td><code>putStringArrayListExtra("tu_clave", tu_lista)</code></td><td><code>getStringArrayListExtra("tu_clave")</code></td><td><code>null</code></td></tr>
+<tr><td><code>ArrayList&lt;Integer&gt;</code></td><td><code>putIntegerArrayListExtra("tu_clave", tu_lista_numeros)</code></td><td><code>getIntegerArrayListExtra("tu_clave")</code></td><td><code>null</code></td></tr>
+<tr><td>Objeto propio (<code>implements Serializable</code>)</td><td><code>putExtra("tu_clave", tu_objeto)</code></td><td><code>IntentCompat.getSerializableExtra(getIntent(), "tu_clave", TuModelo.class)</code></td><td><code>null</code></td></tr>
+<tr><td>Varios de golpe</td><td><code>putExtras(tu_bundle)</code></td><td><code>getExtras()</code> → <code>Bundle</code></td><td><code>null</code> si no hay ninguno</td></tr>
+<tr><td>¿Viene la clave?</td><td>—</td><td><code>hasExtra("tu_clave")</code> → <code>boolean</code></td><td><code>false</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Las dos actividades completas, con un extra de cada tipo (ejemplo de referencia, no viene de clase). La receta con el código de clase está en <a href="#intent-explicito-extras">Abrir otra actividad y pasarle datos</a>.</p>
+@@code java TuModelo.java file
+import java.io.Serializable;
+
+public class TuModelo implements Serializable {       // Serializable: puede viajar en un Intent o un Bundle
+    private final String tu_texto;
+    private final int tu_entero;
+
+    public TuModelo(String tu_texto, int tu_entero) {
+        this.tu_texto = tu_texto;
+        this.tu_entero = tu_entero;
+    }
+
+    public String getTuTexto() { return tu_texto; }
+    public int getTuEntero() { return tu_entero; }
+}
+@@end
+@@code java TuActividad.java frag
+public static final String TU_CLAVE_TEXTO = "tu_clave_texto";   // compártelas entre las dos actividades
+public static final String TU_CLAVE_ENTERO = "tu_clave_entero";
+public static final String TU_CLAVE_DOUBLE = "tu_clave_double";
+public static final String TU_CLAVE_BOOLEANO = "tu_clave_booleano";
+public static final String TU_CLAVE_LISTA = "tu_clave_lista";
+public static final String TU_CLAVE_OBJETO = "tu_clave_objeto";
+
+private void abrirDestino() {
+    ArrayList<String> tu_lista = new ArrayList<>(List.of("uno", "dos", "tres"));
+
+    Intent intent = new Intent(this, TuActividadDestino.class);
+    intent.putExtra(TU_CLAVE_TEXTO, "tu_texto");
+    intent.putExtra(TU_CLAVE_ENTERO, 42);
+    intent.putExtra(TU_CLAVE_DOUBLE, 3.5);
+    intent.putExtra(TU_CLAVE_BOOLEANO, true);
+    intent.putStringArrayListExtra(TU_CLAVE_LISTA, tu_lista);
+    intent.putExtra(TU_CLAVE_OBJETO, new TuModelo("Ana", 30));
+    startActivity(intent);
+}
+@@end
+@@code java TuActividadDestino.java frag
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.tu_layout_destino);
+
+    Intent intent = getIntent();
+    String tu_texto = intent.getStringExtra(TuActividad.TU_CLAVE_TEXTO);              // null si falta
+    int tu_entero = intent.getIntExtra(TuActividad.TU_CLAVE_ENTERO, 0);
+    double tu_double = intent.getDoubleExtra(TuActividad.TU_CLAVE_DOUBLE, 0.0);
+    boolean tu_booleano = intent.getBooleanExtra(TuActividad.TU_CLAVE_BOOLEANO, false);
+    ArrayList<String> tu_lista = intent.getStringArrayListExtra(TuActividad.TU_CLAVE_LISTA);
+    TuModelo tu_objeto = IntentCompat.getSerializableExtra(intent, TuActividad.TU_CLAVE_OBJETO, TuModelo.class);
+
+    if (tu_texto == null || tu_objeto == null) {
+        finish();                                   // falta un dato obligatorio: vuelve atrás
+        return;
+    }
+    TextView tu_resultado = findViewById(R.id.tu_resultado);
+    tu_resultado.setText(tu_objeto.getTuTexto() + " · " + tu_entero + " · " + tu_lista.size());
+}
+@@end
+@@nota err | getSerializableExtra está obsoleto | <code>intent.getSerializableExtra("clave")</code> sin clase está marcado como obsoleto desde Android 13 (API 33), y la versión con clase solo existe a partir de esa API. <code>IntentCompat.getSerializableExtra(intent, clave, TuModelo.class)</code> funciona en todas las versiones.
+
+<h3 id="api-bundle" data-k="putBoolean putInt putDouble putLong putFloat putStringArrayList putSerializable getSerializable BundleCompat containsKey bundle por tipo">Bundle por tipo: estado, argumentos y resultados</h3>
+<p>Un <code>Bundle</code> guarda pares clave-valor con un <code>put…</code> y un <code>get…</code> por tipo. Lo usan <code>onSaveInstanceState</code> (girar la pantalla), los argumentos de un fragmento y <code>setFragmentResult</code>. Documentación oficial: <a href="https://developer.android.com/reference/android/os/Bundle">Bundle</a> y <a href="https://developer.android.com/reference/androidx/core/os/BundleCompat">BundleCompat</a>.</p>
+<div class="table-scroll ancha">
+<table class="api-table">
+<colgroup><col style="width:20%"><col style="width:35%"><col style="width:45%"></colgroup>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Guardar</th><th scope="col">Leer (con valor por defecto)</th></tr></thead>
+<tbody>
+<tr><td><code>String</code></td><td><code>putString("tu_clave", tu_texto)</code></td><td><code>getString("tu_clave")</code> → <code>null</code> · <code>getString("tu_clave", "")</code></td></tr>
+<tr><td><code>int</code> · <code>long</code></td><td><code>putInt(…)</code> · <code>putLong(…)</code></td><td><code>getInt("tu_clave", 0)</code> · <code>getLong("tu_clave", 0L)</code></td></tr>
+<tr><td><code>double</code> · <code>float</code></td><td><code>putDouble(…)</code> · <code>putFloat(…)</code></td><td><code>getDouble("tu_clave", 0.0)</code> · <code>getFloat("tu_clave", 0f)</code></td></tr>
+<tr><td><code>boolean</code> · <code>char</code></td><td><code>putBoolean(…)</code> · <code>putChar(…)</code></td><td><code>getBoolean("tu_clave", false)</code> · <code>getChar("tu_clave", ' ')</code></td></tr>
+<tr><td><code>String[]</code> · <code>int[]</code></td><td><code>putStringArray(…)</code> · <code>putIntArray(…)</code></td><td><code>getStringArray("tu_clave")</code> · <code>getIntArray("tu_clave")</code></td></tr>
+<tr><td><code>ArrayList&lt;String&gt;</code> · <code>ArrayList&lt;Integer&gt;</code></td><td><code>putStringArrayList(…)</code> · <code>putIntegerArrayList(…)</code></td><td><code>getStringArrayList("tu_clave")</code> · <code>getIntegerArrayList("tu_clave")</code></td></tr>
+<tr><td>Objeto <code>Serializable</code></td><td><code>putSerializable("tu_clave", tu_objeto)</code></td><td><code>BundleCompat.getSerializable(bundle, "tu_clave", TuModelo.class)</code></td></tr>
+<tr><td>¿Está la clave?</td><td>—</td><td><code>containsKey("tu_clave")</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Los tres usos con los mismos tipos (ejemplo de referencia, no viene de clase). Las recetas están en <a href="#guardar-estado">Guardar el estado</a>, <a href="#fragmento-argumentos">Argumentos</a> y <a href="#comunicacion-fragmentos">Comunicar fragmentos</a>.</p>
+@@code java TuActividad.java frag
+// 1. Conservar valores al girar la pantalla
+private int tu_entero;
+private String tu_texto;
+private boolean tu_booleano;
+
+@Override
+protected void onSaveInstanceState(@NonNull Bundle estado) {
+    super.onSaveInstanceState(estado);
+    estado.putInt("tu_clave_entero", tu_entero);
+    estado.putString("tu_clave_texto", tu_texto);
+    estado.putBoolean("tu_clave_booleano", tu_booleano);
+}
+
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.tu_layout);
+    if (savedInstanceState != null) {                       // null la primera vez
+        tu_entero = savedInstanceState.getInt("tu_clave_entero", 0);
+        tu_texto = savedInstanceState.getString("tu_clave_texto", "");
+        tu_booleano = savedInstanceState.getBoolean("tu_clave_booleano", false);
+    }
+}
+@@end
+@@code java TuFragmento.java frag
+// 2. Argumentos de un fragmento: newInstance guarda, onCreate lee
+public static TuFragmento newInstance(int tu_entero, String tu_texto, TuModelo tu_objeto) {
+    Bundle args = new Bundle();
+    args.putInt("tu_clave_entero", tu_entero);
+    args.putString("tu_clave_texto", tu_texto);
+    args.putSerializable("tu_clave_objeto", tu_objeto);
+    TuFragmento fragmento = new TuFragmento();
+    fragmento.setArguments(args);
+    return fragmento;
+}
+
+@Override
+public void onCreate(@Nullable Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    Bundle args = requireArguments();
+    int tu_entero = args.getInt("tu_clave_entero", 0);
+    String tu_texto = args.getString("tu_clave_texto", "");
+    TuModelo tu_objeto = BundleCompat.getSerializable(args, "tu_clave_objeto", TuModelo.class);
+}
+@@end
+@@code java TuFragmento.java frag
+// 3. Devolver datos a otro fragmento o a la actividad
+Bundle resultado = new Bundle();
+resultado.putString("tu_clave_texto", tu_texto);
+resultado.putDouble("tu_clave_double", tu_double);
+getParentFragmentManager().setFragmentResult("tu_peticion", resultado);
+@@end
+@@code java TuOtroFragmento.java frag
+// En el fragmento que escucha (en onCreate o onViewCreated):
+getParentFragmentManager().setFragmentResultListener("tu_peticion", this, (clave, bundle) -> {
+    String tu_texto = bundle.getString("tu_clave_texto", "");
+    double tu_double = bundle.getDouble("tu_clave_double", 0.0);
+});
+@@end
+
+<h3 id="api-resultado" data-k="setResult RESULT_OK RESULT_CANCELED getResultCode devolver datos a la actividad anterior contratos GetContent OpenDocument">Devolver datos a la actividad anterior</h3>
+<p>El destino crea un <code>Intent</code> vacío, le pone los extras de la tabla anterior y llama a <code>setResult(RESULT_OK, intent)</code> antes de <code>finish()</code>. El origen lo recibe en el callback del <em>launcher</em>. Documentación oficial: <a href="https://developer.android.com/training/basics/intents/result?hl=es-419">Obtener un resultado de una actividad</a>.</p>
+@@code java TuActividad.java frag
+// Origen: se registra como atributo, nunca dentro de un listener
+private final ActivityResultLauncher<Intent> tuLanzador = registerForActivityResult(
+        new ActivityResultContracts.StartActivityForResult(),
+        resultado -> {
+            if (resultado.getResultCode() == RESULT_OK && resultado.getData() != null) {
+                Intent datos = resultado.getData();
+                String tu_texto = datos.getStringExtra("tu_clave_texto");
+                int tu_entero = datos.getIntExtra("tu_clave_entero", 0);
+                boolean tu_booleano = datos.getBooleanExtra("tu_clave_booleano", false);
+            }
+        });
+
+// al pulsar un botón:
+tuLanzador.launch(new Intent(this, TuActividadDestino.class));
+@@end
+@@code java TuActividadDestino.java frag
+// Destino: «Guardar» devuelve datos; «Cancelar» o Atrás devuelven RESULT_CANCELED
+btnGuardar.setOnClickListener(v -> {
+    Intent respuesta = new Intent();
+    respuesta.putExtra("tu_clave_texto", tu_edit_texto.getText().toString());
+    respuesta.putExtra("tu_clave_entero", 7);
+    respuesta.putExtra("tu_clave_booleano", tu_check.isChecked());
+    setResult(RESULT_OK, respuesta);
+    finish();
+});
+btnCancelar.setOnClickListener(v -> {
+    setResult(RESULT_CANCELED);
+    finish();
+});
+@@end
+<p>Otros contratos de <code>ActivityResultContracts</code> que ahorran código:</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Contrato</th><th scope="col">Lanzar con</th><th scope="col">Devuelve</th></tr></thead>
+<tbody>
+<tr><td><code>StartActivityForResult</code></td><td><code>Intent</code></td><td><code>ActivityResult</code>: <code>getResultCode()</code> y <code>getData()</code></td></tr>
+<tr><td><code>GetContent</code></td><td>Tipo MIME: <code>"image/*"</code>, <code>"audio/*"</code></td><td><code>Uri</code> del fichero elegido o <code>null</code></td></tr>
+<tr><td><code>OpenDocument</code></td><td><code>new String[]{"audio/*"}</code></td><td><code>Uri</code> que puedes conservar con <code>takePersistableUriPermission</code></td></tr>
+<tr><td><code>TakePicturePreview</code></td><td><code>null</code></td><td>Miniatura <code>Bitmap</code> de la cámara</td></tr>
+<tr><td><code>RequestPermission</code></td><td><code>Manifest.permission.CAMERA</code></td><td><code>Boolean</code>: concedido o no</td></tr>
+<tr><td><code>RequestMultiplePermissions</code></td><td><code>new String[]{…}</code></td><td><code>Map&lt;String, Boolean&gt;</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="api-intents-implicitos" data-k="ACTION_SENDTO ACTION_SEND createChooser smsto mailto sms_body compartir texto enviar sms ActivityNotFoundException">Intents implícitos: acción, datos y extras</h3>
+@@img intent-selector | Diálogo para elegir con qué app compartir | <code>Intent.createChooser()</code> muestra este selector de apps. | https://developer.android.com/guide/components/intents-filters?hl=es-419
+<p>Un intent implícito dice <em>qué</em> quieres hacer (la acción) y con qué dato (una <code>Uri</code> o unos extras), y Android busca una app capaz de hacerlo. Recetas en <a href="#intents-implicitos">Intents implícitos</a>. Documentación oficial: <a href="https://developer.android.com/guide/components/intents-common?hl=es-419">Intents comunes</a>.</p>
+<div class="table-scroll ancha">
+<table class="api-table">
+<colgroup><col style="width:18%"><col style="width:24%"><col style="width:38%"><col style="width:20%"></colgroup>
+<thead><tr><th scope="col">Quiero</th><th scope="col">Acción</th><th scope="col">Dato o extras</th><th scope="col">Permiso</th></tr></thead>
+<tbody>
+<tr><td>Abrir una web</td><td><code>Intent.ACTION_VIEW</code></td><td><code>Uri.parse("https://tu_url")</code></td><td>—</td></tr>
+<tr><td>Ver un sitio en el mapa</td><td><code>Intent.ACTION_VIEW</code></td><td><code>Uri.parse("geo:0,0?q=" + Uri.encode("tu_direccion"))</code></td><td>—</td></tr>
+<tr><td>Abrir el marcador</td><td><code>Intent.ACTION_DIAL</code></td><td><code>Uri.parse("tel:" + tu_telefono)</code></td><td>—</td></tr>
+<tr><td>Llamar directamente</td><td><code>Intent.ACTION_CALL</code></td><td><code>Uri.parse("tel:" + tu_telefono)</code></td><td><code>CALL_PHONE</code>, <a href="#permisos-ejecucion">en ejecución</a></td></tr>
+<tr><td>Escribir un SMS</td><td><code>Intent.ACTION_SENDTO</code></td><td><code>Uri.parse("smsto:" + tu_telefono)</code> + extra <code>"sms_body"</code></td><td>—</td></tr>
+<tr><td>Escribir un correo</td><td><code>Intent.ACTION_SENDTO</code></td><td><code>Uri.parse("mailto:")</code> + <code>EXTRA_EMAIL</code> (<code>String[]</code>), <code>EXTRA_SUBJECT</code>, <code>EXTRA_TEXT</code></td><td>—</td></tr>
+<tr><td>Compartir un texto</td><td><code>Intent.ACTION_SEND</code></td><td><code>setType("text/plain")</code> + <code>EXTRA_TEXT</code>; abre con <code>Intent.createChooser(intent, "Compartir")</code></td><td>—</td></tr>
+<tr><td>Hacer una foto</td><td><code>MediaStore.ACTION_IMAGE_CAPTURE</code></td><td>Con <code>TakePicturePreview</code> recibes el <code>Bitmap</code></td><td>—</td></tr>
+<tr><td>Ajustes de la app</td><td><code>Settings.ACTION_APPLICATION_DETAILS_SETTINGS</code></td><td><code>Uri.fromParts("package", getPackageName(), null)</code></td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+@@code java TuActividad.java frag
+// Web, mapa y marcador
+startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://tu_url")));
+startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=" + Uri.encode("tu_direccion"))));
+startActivity(new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + tu_telefono)));
+
+// SMS
+Intent sms = new Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + tu_telefono));
+sms.putExtra("sms_body", tu_texto);
+startActivity(sms);
+
+// Correo con destinatario, asunto y cuerpo
+Intent correo = new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"));
+correo.putExtra(Intent.EXTRA_EMAIL, new String[]{"tu_correo@ejemplo.com"});
+correo.putExtra(Intent.EXTRA_SUBJECT, "tu_asunto");
+correo.putExtra(Intent.EXTRA_TEXT, tu_texto);
+startActivity(correo);
+
+// Compartir con el selector de apps
+Intent compartir = new Intent(Intent.ACTION_SEND);
+compartir.setType("text/plain");
+compartir.putExtra(Intent.EXTRA_TEXT, tu_texto);
+startActivity(Intent.createChooser(compartir, "Compartir con…"));
+@@end
+@@nota err | ActivityNotFoundException | Si no hay ninguna app que atienda la acción (un emulador sin cliente de correo, por ejemplo), <code>startActivity</code> lanza <code>ActivityNotFoundException</code>. Envuélvelo en <code>try</code>/<code>catch</code> y muestra un <code>Toast</code>.
+
+<h3 id="api-adaptadores" data-k="notifyDataSetChanged setChoiceMode getCheckedItemPosition simple_list_item_1 metodos del adaptador">Adaptadores y listeners de lista</h3>
+<p>Recetas en <a href="#listview-arrayadapter">ListView</a>, <a href="#gridview">GridView</a> y <a href="#adapter-propio">Adapter propio</a>. Documentación oficial: <a href="https://developer.android.com/reference/android/widget/ArrayAdapter">ArrayAdapter</a>, <a href="https://developer.android.com/reference/android/widget/BaseAdapter">BaseAdapter</a> y <a href="https://developer.android.com/reference/android/widget/ListView">ListView</a>.</p>
+<div class="table-scroll ancha">
+<table class="api-table">
+<colgroup><col style="width:38%"><col style="width:62%"></colgroup>
+<thead><tr><th scope="col">Miembro</th><th scope="col">Qué hace</th></tr></thead>
+<tbody>
+<tr><td><code>new ArrayAdapter&lt;&gt;(contexto, layoutFila, tu_lista)</code></td><td>Muestra el <code>toString()</code> de cada elemento. Filas del sistema: <code>android.R.layout.simple_list_item_1</code> (texto), <code>simple_list_item_single_choice</code>, <code>simple_list_item_multiple_choice</code> y <code>simple_spinner_item</code>.</td></tr>
+<tr><td><code>add(x)</code> · <code>insert(x, pos)</code> · <code>remove(x)</code> · <code>clear()</code></td><td>Cambian los datos del <code>ArrayAdapter</code> y refrescan la lista solos.</td></tr>
+<tr><td><code>getItem(pos)</code> · <code>getCount()</code></td><td>El elemento de una posición y cuántos hay.</td></tr>
+<tr><td><code>notifyDataSetChanged()</code></td><td>Repinta la lista tras cambiar la colección <em>por fuera</em> del adaptador (por ejemplo, <code>tu_lista.add(…)</code>).</td></tr>
+<tr><td><code>setOnItemClickListener((padre, vista, posicion, id) -&gt; …)</code></td><td>Pulsación en una fila. <code>padre.getItemAtPosition(posicion)</code> da el dato.</td></tr>
+<tr><td><code>setOnItemLongClickListener((padre, vista, posicion, id) -&gt; { …; return true; })</code></td><td>Pulsación larga. Devuelve <code>true</code> para que no salte además el clic normal.</td></tr>
+<tr><td><code>setChoiceMode(ListView.CHOICE_MODE_SINGLE | MULTIPLE)</code></td><td>Filas seleccionables. Con <code>getCheckedItemPosition()</code> o <code>getCheckedItemPositions()</code> sabes cuáles.</td></tr>
+<tr><td>BaseAdapter: <code>getCount()</code>, <code>getItem(pos)</code>, <code>getItemId(pos)</code>, <code>getView(pos, convertView, padre)</code></td><td>Los cuatro métodos que hay que escribir en un adaptador propio.</td></tr>
+</tbody>
+</table>
+</div>
+@@code java TuAdapter.java file
+public class TuAdapter extends BaseAdapter {
+    private final List<TuModelo> tu_lista;
+
+    public TuAdapter(List<TuModelo> tu_lista) { this.tu_lista = tu_lista; }
+
+    public void actualizar(List<TuModelo> nuevos) {    // sustituye los datos y repinta
+        tu_lista.clear();
+        tu_lista.addAll(nuevos);
+        notifyDataSetChanged();
+    }
+
+    @Override public int getCount() { return tu_lista.size(); }
+    @Override public TuModelo getItem(int posicion) { return tu_lista.get(posicion); }
+    @Override public long getItemId(int posicion) { return posicion; }
+
+    @Override
+    public View getView(int posicion, View convertView, ViewGroup padre) {
+        ViewHolder holder;
+        if (convertView == null) {                       // solo se infla la primera vez
+            convertView = LayoutInflater.from(padre.getContext()).inflate(R.layout.tu_fila, padre, false);
+            holder = new ViewHolder(convertView);
+            convertView.setTag(holder);
+        } else {
+            holder = (ViewHolder) convertView.getTag();  // fila reciclada
+        }
+        TuModelo tu_objeto = getItem(posicion);
+        holder.tu_titulo.setText(tu_objeto.getTuTexto());
+        holder.tu_detalle.setText(String.valueOf(tu_objeto.getTuEntero()));
+        return convertView;
+    }
+
+    static class ViewHolder {
+        final TextView tu_titulo, tu_detalle;
+        ViewHolder(View fila) {
+            tu_titulo = fila.findViewById(R.id.tu_titulo);
+            tu_detalle = fila.findViewById(R.id.tu_detalle);
+        }
+    }
+}
+@@end
+@@code java TuActividad.java frag
+List<TuModelo> tu_lista = new ArrayList<>();
+TuAdapter tu_adapter = new TuAdapter(tu_lista);
+ListView tu_listview = findViewById(R.id.tu_listview);    // o GridView: los mismos métodos
+tu_listview.setAdapter(tu_adapter);
+
+tu_listview.setOnItemClickListener((padre, vista, posicion, id) -> {
+    TuModelo elegido = tu_adapter.getItem(posicion);
+    Toast.makeText(this, elegido.getTuTexto(), Toast.LENGTH_SHORT).show();
+});
+tu_listview.setOnItemLongClickListener((padre, vista, posicion, id) -> {
+    tu_lista.remove(posicion);
+    tu_adapter.notifyDataSetChanged();                     // la lista cambió por fuera del adaptador
+    return true;
+});
+@@end
+
+<h3 id="api-menus-dialogos" data-k="AdapterContextMenuInfo setItems setSingleChoiceItems setMultiChoiceItems setView invalidateOptionsMenu onPrepareOptionsMenu">Menús y diálogos</h3>
+<div class="galeria">
+@@img dialogo-lista | Diálogo con título y lista | <code>setItems</code>: uno de una lista. | https://developer.android.com/develop/ui/views/components/dialogs?hl=es-419
+@@img dialogo-multiple | Diálogo con casillas | <code>setMultiChoiceItems</code>: varios. | https://developer.android.com/develop/ui/views/components/dialogs?hl=es-419
+@@img dialogo-unica | Diálogo con botones de opción | <code>setSingleChoiceItems</code>: uno con radio. | https://developer.android.com/develop/ui/views/components/dialogs?hl=es-419
+</div>
+<p>Recetas en <a href="#menu-opciones">Menú de opciones</a>, <a href="#menu-contextual">Menú contextual</a>, <a href="#menu-popup">PopupMenu</a> y <a href="#dialogos">Diálogos</a>. Documentación oficial: <a href="https://developer.android.com/develop/ui/views/components/menus?hl=es-419">Menús</a> y <a href="https://developer.android.com/develop/ui/views/components/dialogs?hl=es-419">Diálogos</a>.</p>
+<div class="table-scroll ancha">
+<table class="api-table">
+<colgroup><col style="width:42%"><col style="width:58%"></colgroup>
+<thead><tr><th scope="col">Miembro</th><th scope="col">Qué hace</th></tr></thead>
+<tbody>
+<tr><td><code>onCreateOptionsMenu(Menu menu)</code></td><td><code>getMenuInflater().inflate(R.menu.tu_menu, menu); return true;</code></td></tr>
+<tr><td><code>onOptionsItemSelected(MenuItem item)</code></td><td>Compara <code>item.getItemId()</code> con <code>R.id.…</code>. Devuelve <code>true</code> si lo has gestionado; si no, <code>super.onOptionsItemSelected(item)</code>.</td></tr>
+<tr><td><code>invalidateOptionsMenu()</code> + <code>onPrepareOptionsMenu(Menu)</code></td><td>Vuelve a pintar el menú para ocultar o cambiar opciones: <code>menu.findItem(R.id.x).setVisible(false)</code>.</td></tr>
+<tr><td><code>registerForContextMenu(vista)</code></td><td>Activa el menú contextual al mantener pulsada la vista (una <code>ListView</code>, por ejemplo).</td></tr>
+<tr><td><code>onCreateContextMenu(ContextMenu menu, View v, ContextMenuInfo info)</code></td><td>Infla el menú contextual.</td></tr>
+<tr><td><code>onContextItemSelected(MenuItem item)</code></td><td>En una lista, <code>((AdapterView.AdapterContextMenuInfo) item.getMenuInfo()).position</code> da la fila pulsada.</td></tr>
+<tr><td><code>new PopupMenu(contexto, vistaAncla)</code></td><td><code>getMenuInflater().inflate(…)</code>, <code>setOnMenuItemClickListener(item -&gt; …)</code> y <code>show()</code>.</td></tr>
+<tr><td><code>new AlertDialog.Builder(contexto)</code></td><td><code>setTitle</code>, <code>setMessage</code>, <code>setIcon</code>, <code>setPositiveButton</code>, <code>setNegativeButton</code>, <code>setNeutralButton</code>, <code>setItems</code>, <code>setSingleChoiceItems</code>, <code>setMultiChoiceItems</code>, <code>setView</code>, <code>setCancelable(false)</code> y <code>show()</code>.</td></tr>
+</tbody>
+</table>
+</div>
+@@code java TuActividad.java frag
+// Confirmar
+new AlertDialog.Builder(this)
+        .setTitle("tu_titulo")
+        .setMessage("¿Seguro que quieres borrarlo?")
+        .setPositiveButton("Borrar", (dialogo, boton) -> borrar(tu_objeto))
+        .setNegativeButton("Cancelar", null)
+        .show();
+
+// Elegir uno de una lista (sin setMessage: lo taparía)
+String[] tu_opciones = {"Rojo", "Verde", "Azul"};
+new AlertDialog.Builder(this)
+        .setTitle("Elige un color")
+        .setItems(tu_opciones, (dialogo, posicion) -> tu_resultado.setText(tu_opciones[posicion]))
+        .show();
+
+// Elegir varios con casillas
+boolean[] tu_marcados = new boolean[tu_opciones.length];
+new AlertDialog.Builder(this)
+        .setMultiChoiceItems(tu_opciones, tu_marcados, (dialogo, posicion, marcado) -> tu_marcados[posicion] = marcado)
+        .setPositiveButton("Aceptar", (dialogo, boton) -> { /* recorre tu_marcados */ })
+        .show();
+
+// Pedir un dato con un EditText
+EditText tu_entrada = new EditText(this);
+tu_entrada.setInputType(InputType.TYPE_CLASS_NUMBER);
+new AlertDialog.Builder(this)
+        .setTitle("Cantidad")
+        .setView(tu_entrada)
+        .setPositiveButton("Aceptar", (dialogo, boton) -> {
+            String tu_texto = tu_entrada.getText().toString();
+        })
+        .show();
+@@end
+@@nota key | Qué AlertDialog importar | Usa <code>androidx.appcompat.app.AlertDialog</code>, que sigue el tema de la app. <code>android.app.AlertDialog</code> también compila, pero se ve distinto.
+
+<h3 id="api-sharedpreferences" data-k="putFloat putLong putStringSet getStringSet getAll ClassCastException double preferencias por tipo">SharedPreferences por tipo</h3>
+<p>Receta en <a href="#sharedpreferences">SharedPreferences</a>. Documentación oficial: <a href="https://developer.android.com/training/data-storage/shared-preferences?hl=es-419">Guardar datos clave-valor</a> y <a href="https://developer.android.com/reference/android/content/SharedPreferences">SharedPreferences</a>.</p>
+<div class="table-scroll ancha">
+<table class="api-table">
+<colgroup><col style="width:18%"><col style="width:36%"><col style="width:46%"></colgroup>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Guardar (en el editor)</th><th scope="col">Leer (siempre con valor por defecto)</th></tr></thead>
+<tbody>
+<tr><td><code>String</code></td><td><code>putString("tu_clave", tu_texto)</code></td><td><code>getString("tu_clave", "")</code></td></tr>
+<tr><td><code>int</code></td><td><code>putInt("tu_clave", tu_entero)</code></td><td><code>getInt("tu_clave", 0)</code></td></tr>
+<tr><td><code>long</code></td><td><code>putLong("tu_clave", tu_long)</code></td><td><code>getLong("tu_clave", 0L)</code></td></tr>
+<tr><td><code>float</code></td><td><code>putFloat("tu_clave", tu_float)</code></td><td><code>getFloat("tu_clave", 0f)</code></td></tr>
+<tr><td><code>boolean</code></td><td><code>putBoolean("tu_clave", tu_booleano)</code></td><td><code>getBoolean("tu_clave", false)</code></td></tr>
+<tr><td><code>Set&lt;String&gt;</code></td><td><code>putStringSet("tu_clave", tu_conjunto)</code></td><td><code>getStringSet("tu_clave", new HashSet&lt;&gt;())</code>; no modifiques el conjunto devuelto: cópialo</td></tr>
+<tr><td><code>double</code></td><td>No hay <code>putDouble</code>: <code>putLong("tu_clave", Double.doubleToRawLongBits(tu_double))</code></td><td><code>Double.longBitsToDouble(getLong("tu_clave", 0L))</code></td></tr>
+<tr><td>Borrar</td><td><code>remove("tu_clave")</code> · <code>clear()</code></td><td><code>contains("tu_clave")</code> · <code>getAll()</code></td></tr>
+</tbody>
+</table>
+</div>
+@@code java TuActividad.java frag
+SharedPreferences prefs = getSharedPreferences("tu_fichero_prefs", MODE_PRIVATE);
+
+// Guardar: un editor, varios put y un apply()
+prefs.edit()
+        .putString("tu_clave_texto", tu_texto)
+        .putInt("tu_clave_entero", tu_entero)
+        .putBoolean("tu_clave_booleano", tu_booleano)
+        .putFloat("tu_clave_float", tu_float)
+        .putLong("tu_clave_double", Double.doubleToRawLongBits(tu_double))
+        .apply();                                   // asíncrono; commit() bloquea y devuelve boolean
+@@end
+@@code java TuActividad.java frag
+// Leer (en onCreate, por ejemplo)
+SharedPreferences prefs = getSharedPreferences("tu_fichero_prefs", MODE_PRIVATE);
+String tu_texto = prefs.getString("tu_clave_texto", "");
+int tu_entero = prefs.getInt("tu_clave_entero", 0);
+boolean tu_booleano = prefs.getBoolean("tu_clave_booleano", false);
+float tu_float = prefs.getFloat("tu_clave_float", 0f);
+double tu_double = Double.longBitsToDouble(prefs.getLong("tu_clave_double", 0L));
+@@end
+@@nota err | ClassCastException al leer | Si guardas una clave como <code>int</code> y la lees con <code>getString</code>, la app se cierra con <code>ClassCastException</code>. Lee cada clave siempre con el mismo tipo con que la guardaste. Para empezar de cero, desinstala la app o llama a <code>clear()</code>.
+
+<h3 id="api-ficheros" data-k="MODE_APPEND fileList deleteFile BufferedReader BufferedWriter leer por lineas split campos">Ficheros: métodos de Context y File</h3>
+<p>Recetas en <a href="#almacenamiento-interno">Almacenamiento interno</a> y <a href="#almacenamiento-externo">externo</a>. Documentación oficial: <a href="https://developer.android.com/training/data-storage/app-specific?hl=es-419">Archivos específicos de la app</a>.</p>
+<div class="table-scroll ancha">
+<table class="api-table">
+<colgroup><col style="width:40%"><col style="width:60%"></colgroup>
+<thead><tr><th scope="col">Miembro</th><th scope="col">Qué hace</th></tr></thead>
+<tbody>
+<tr><td><code>openFileOutput("tu_fichero.txt", MODE_PRIVATE)</code></td><td><code>FileOutputStream</code> en la memoria interna. Sobrescribe; con <code>MODE_APPEND</code> añade al final.</td></tr>
+<tr><td><code>openFileInput("tu_fichero.txt")</code></td><td><code>FileInputStream</code> para leer. Lanza <code>FileNotFoundException</code> si no existe.</td></tr>
+<tr><td><code>getFilesDir()</code> · <code>getCacheDir()</code></td><td>Carpetas internas de la app como <code>File</code>.</td></tr>
+<tr><td><code>fileList()</code> → <code>String[]</code> · <code>deleteFile("…")</code> → <code>boolean</code></td><td>Lista los ficheros internos y borra uno.</td></tr>
+<tr><td><code>getExternalFilesDir(Environment.DIRECTORY_DOCUMENTS)</code></td><td>Carpeta externa propia de la app: no necesita permisos y se borra al desinstalar. Puede devolver <code>null</code>.</td></tr>
+<tr><td><code>Environment.getExternalStorageState()</code></td><td>Comprueba que vale <code>Environment.MEDIA_MOUNTED</code> antes de escribir fuera.</td></tr>
+<tr><td><code>File</code>: <code>exists()</code>, <code>length()</code>, <code>delete()</code>, <code>listFiles()</code>, <code>getName()</code></td><td>Consultar y borrar ficheros a partir de una ruta.</td></tr>
+</tbody>
+</table>
+</div>
+@@code java TuActividad.java frag
+// Escribir líneas (añadiendo al final)
+try (BufferedWriter escritor = new BufferedWriter(new OutputStreamWriter(
+        openFileOutput("tu_fichero.txt", MODE_APPEND), StandardCharsets.UTF_8))) {
+    escritor.write(tu_texto + ";" + tu_entero + ";" + tu_booleano);
+    escritor.newLine();
+} catch (IOException e) {
+    Log.e("TU_TAG", "No se pudo escribir", e);
+}
+@@end
+@@code java TuActividad.java frag
+// Leer línea a línea y separar los campos
+List<String> tu_lista = new ArrayList<>();
+try (BufferedReader lector = new BufferedReader(new InputStreamReader(
+        openFileInput("tu_fichero.txt"), StandardCharsets.UTF_8))) {
+    String linea;
+    while ((linea = lector.readLine()) != null) {
+        String[] campos = linea.split(";");
+        String tu_texto = campos[0];
+        int tu_entero = Integer.parseInt(campos[1]);
+        boolean tu_booleano = Boolean.parseBoolean(campos[2]);
+        tu_lista.add(tu_texto);
+    }
+} catch (FileNotFoundException e) {
+    // primera ejecución: aún no hay fichero
+} catch (IOException e) {
+    Log.e("TU_TAG", "No se pudo leer", e);
+}
+@@end
+
+<h3 id="api-room" data-k="@ColumnInfo @Ignore @Index unique @Relation @Embedded @Transaction OnConflictStrategy foreign key clave ajena tipos de columna anotaciones">Room: anotaciones y tipos</h3>
+<p>Receta completa (autores y libros) en <a href="#room">Room</a>. Documentación oficial: <a href="https://developer.android.com/training/data-storage/room/defining-data?hl=es-419">Definir entidades</a>, <a href="https://developer.android.com/training/data-storage/room/accessing-data?hl=es-419">DAO</a> y <a href="https://developer.android.com/training/data-storage/room/relationships?hl=es-419">Relaciones</a>.</p>
+<div class="table-scroll ancha">
+<table class="api-table">
+<colgroup><col style="width:42%"><col style="width:58%"></colgroup>
+<thead><tr><th scope="col">Anotación o tipo</th><th scope="col">Para qué</th></tr></thead>
+<tbody>
+<tr><td><code>@Entity(tableName = "tu_tabla")</code></td><td>La clase es una tabla. Sin <code>tableName</code>, la tabla se llama como la clase.</td></tr>
+<tr><td><code>@PrimaryKey(autoGenerate = true)</code></td><td>Clave primaria. Con <code>autoGenerate</code>, inserta con <code>id = 0</code> y Room asigna el siguiente.</td></tr>
+<tr><td><code>@ColumnInfo(name = "tu_columna")</code> · <code>@NonNull</code> · <code>@Ignore</code></td><td>Renombra la columna · la hace obligatoria (en objetos como <code>String</code>) · no la guarda.</td></tr>
+<tr><td><code>foreignKeys = @ForeignKey(entity = TuPadre.class, parentColumns = "id", childColumns = "tu_padre_id", onDelete = ForeignKey.CASCADE)</code></td><td>Relación 1:N. <code>CASCADE</code> borra los hijos con el padre.</td></tr>
+<tr><td><code>indices = {@Index(value = "tu_codigo", unique = true), @Index("tu_padre_id")}</code></td><td>Campo único (un ISBN, un correo) e índice para la clave ajena.</td></tr>
+<tr><td>Tipos de columna</td><td><code>int</code>/<code>Integer</code>, <code>long</code>/<code>Long</code>, <code>double</code>, <code>float</code>, <code>boolean</code> (se guarda como 0/1), <code>String</code> y <code>byte[]</code>. Usa los tipos envoltorio (<code>Integer</code>…) para campos opcionales que pueden ser <code>null</code>. Fechas y listas necesitan un <code>@TypeConverter</code>.</td></tr>
+<tr><td><code>@Insert(onConflict = OnConflictStrategy.REPLACE)</code></td><td>Devuelve <code>long</code> (id nuevo) o <code>long[]</code> si insertas una lista.</td></tr>
+<tr><td><code>@Update</code> · <code>@Delete</code></td><td>Buscan la fila por la clave primaria del objeto. Devuelven <code>int</code>: filas afectadas.</td></tr>
+<tr><td><code>@Query("SELECT * FROM tu_tabla WHERE id = :tu_id")</code></td><td>Los parámetros del método se usan con <code>:nombre</code>. Devuelve un objeto, <code>List&lt;T&gt;</code>, <code>LiveData&lt;List&lt;T&gt;&gt;</code>, <code>int</code>…</td></tr>
+<tr><td><code>@Embedded</code> + <code>@Relation(parentColumn = "id", entityColumn = "tu_padre_id")</code></td><td>Clase que no es tabla: un padre con su <code>List</code> de hijos. Su consulta lleva <code>@Transaction</code>.</td></tr>
+</tbody>
+</table>
+</div>
+@@code java TuEntidad.java file
+@Entity(tableName = "tu_tabla",
+        foreignKeys = @ForeignKey(entity = TuPadre.class,
+                parentColumns = "id", childColumns = "tu_padre_id",
+                onDelete = ForeignKey.CASCADE),
+        indices = {@Index(value = "tu_codigo", unique = true), @Index("tu_padre_id")})
+public class TuEntidad {
+    @PrimaryKey(autoGenerate = true)
+    public long id;
+
+    @NonNull
+    public String tu_texto = "";          // obligatorio
+    public String tu_codigo;              // único (índice unique)
+    public int tu_entero;
+    public Integer tu_entero_opcional;    // puede ser null
+    public double tu_double;
+    public boolean tu_booleano;
+    public long tu_padre_id;              // clave ajena
+
+    @Ignore
+    public String tu_campo_calculado;     // no se guarda
+}
+@@end
+@@code java TuDao.java file
+@Dao
+public interface TuDao {
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    long insertar(TuEntidad tu_objeto);
+
+    @Update
+    int actualizar(TuEntidad tu_objeto);
+
+    @Delete
+    int borrar(TuEntidad tu_objeto);
+
+    @Query("SELECT * FROM tu_tabla ORDER BY tu_texto")
+    List<TuEntidad> listar();
+
+    @Query("SELECT * FROM tu_tabla ORDER BY tu_texto")
+    LiveData<List<TuEntidad>> observar();          // se actualiza sola al cambiar la tabla
+
+    @Query("SELECT * FROM tu_tabla WHERE id = :tu_id")
+    TuEntidad buscarPorId(long tu_id);
+
+    @Query("SELECT * FROM tu_tabla WHERE tu_texto LIKE '%' || :tu_filtro || '%'")
+    List<TuEntidad> buscarPorTexto(String tu_filtro);
+
+    @Query("SELECT * FROM tu_tabla WHERE tu_padre_id = :tu_padre_id")
+    List<TuEntidad> listarDePadre(long tu_padre_id);
+
+    @Query("SELECT COUNT(*) FROM tu_tabla")
+    int contar();
+
+    @Query("DELETE FROM tu_tabla")
+    void borrarTodo();
+
+    @Transaction
+    @Query("SELECT * FROM tu_padre")                     // tableName de TuPadre
+    List<TuPadreConHijos> listarPadresConHijos();
+}
+@@end
+@@code java TuPadreConHijos.java file
+public class TuPadreConHijos {
+    @Embedded
+    public TuPadre padre;
+
+    @Relation(parentColumn = "id", entityColumn = "tu_padre_id")
+    public List<TuEntidad> hijos;
+}
+@@end
+@@code java TuActividad.java frag
+// Room no deja consultar en el hilo principal: usa un hilo y vuelve a la UI para pintar
+AppDatabase db = AppDatabase.get(this);   // singleton de la receta Room, con public abstract TuDao tuDao();
+ExecutorService tu_executor = Executors.newSingleThreadExecutor();
+tu_executor.execute(() -> {
+    TuEntidad nueva = new TuEntidad();
+    nueva.tu_texto = tu_texto;
+    nueva.tu_entero = tu_entero;
+    db.tuDao().insertar(nueva);
+    List<TuEntidad> todas = db.tuDao().listar();
+    runOnUiThread(() -> tu_adapter.actualizar(todas));
+});
+@@end
+
+<h3 id="api-fragmentos" data-k="getChildFragmentManager findFragmentByTag getBackStackEntryCount requireArguments postValue metodos del fragmentmanager">Fragmentos y ViewModel</h3>
+<p>Recetas en el bloque <a href="#fragmentos">Fragmentos y navegación</a>. Documentación oficial: <a href="https://developer.android.com/guide/fragments/transactions?hl=es-419">Transacciones</a>, <a href="https://developer.android.com/guide/fragments/communicate?hl=es-419">Comunicación</a>, <a href="https://developer.android.com/topic/libraries/architecture/viewmodel?hl=es-419">ViewModel</a> y <a href="https://developer.android.com/topic/libraries/architecture/livedata?hl=es-419">LiveData</a>.</p>
+<div class="table-scroll ancha">
+<table class="api-table">
+<colgroup><col style="width:44%"><col style="width:56%"></colgroup>
+<thead><tr><th scope="col">Miembro</th><th scope="col">Qué hace</th></tr></thead>
+<tbody>
+<tr><td><code>getSupportFragmentManager()</code> · <code>getParentFragmentManager()</code> · <code>getChildFragmentManager()</code></td><td>El gestor desde la actividad · desde un fragmento (el de su actividad) · para fragmentos anidados.</td></tr>
+<tr><td><code>beginTransaction().replace(R.id.tu_contenedor, fragmento)</code></td><td>Sustituye lo que haya en el contenedor. <code>add</code> lo superpone; <code>remove</code> lo quita.</td></tr>
+<tr><td><code>.setReorderingAllowed(true).addToBackStack(null).commit()</code></td><td>Apila el cambio para que «Atrás» lo deshaga, y lo aplica.</td></tr>
+<tr><td><code>popBackStack()</code> · <code>getBackStackEntryCount()</code></td><td>Deshace el último cambio apilado · cuántos hay.</td></tr>
+<tr><td><code>findFragmentById(R.id.tu_contenedor)</code> · <code>findFragmentByTag("tu_tag")</code></td><td>El fragmento que se ve ahora.</td></tr>
+<tr><td><code>onCreateView(inflater, contenedor, estado)</code></td><td><code>return inflater.inflate(R.layout.tu_fragmento, contenedor, false);</code></td></tr>
+<tr><td><code>onViewCreated(vista, estado)</code></td><td>Aquí van los <code>vista.findViewById(…)</code> y los listeners.</td></tr>
+<tr><td><code>requireContext()</code> · <code>requireActivity()</code> · <code>requireArguments()</code></td><td>Contexto, actividad y argumentos. Lanzan excepción si aún no existen (en vez de devolver <code>null</code>).</td></tr>
+<tr><td><code>new ViewModelProvider(requireActivity()).get(TuViewModel.class)</code></td><td>ViewModel compartido por todos los fragmentos de la actividad. Con <code>this</code>, solo es del fragmento.</td></tr>
+<tr><td><code>MutableLiveData&lt;T&gt;</code>: <code>setValue(x)</code> · <code>postValue(x)</code> · <code>getValue()</code></td><td>Cambiar el valor desde el hilo principal · desde otro hilo · leerlo.</td></tr>
+<tr><td><code>liveData.observe(getViewLifecycleOwner(), valor -&gt; …)</code></td><td>Repinta al cambiar el dato. En una actividad, <code>this</code> en lugar de <code>getViewLifecycleOwner()</code>.</td></tr>
+</tbody>
+</table>
+</div>
+@@code java TuViewModel.java file
+public class TuViewModel extends ViewModel {
+    private final MutableLiveData<String> tu_texto = new MutableLiveData<>("");
+    private final MutableLiveData<Integer> tu_entero = new MutableLiveData<>(0);
+    private final MutableLiveData<List<TuModelo>> tu_lista = new MutableLiveData<>(new ArrayList<>());
+
+    public LiveData<String> getTuTexto() { return tu_texto; }
+    public LiveData<Integer> getTuEntero() { return tu_entero; }
+    public LiveData<List<TuModelo>> getTuLista() { return tu_lista; }
+
+    public void setTuTexto(String valor) { tu_texto.setValue(valor); }
+    public void sumar() { tu_entero.setValue(tu_entero.getValue() + 1); }
+    public void anadir(TuModelo tu_objeto) {
+        List<TuModelo> copia = new ArrayList<>(tu_lista.getValue());
+        copia.add(tu_objeto);
+        tu_lista.setValue(copia);                  // una lista nueva avisa a los observadores
+    }
+}
+@@end
+@@code java TuFragmento.java frag
+@Override
+public void onViewCreated(@NonNull View vista, @Nullable Bundle savedInstanceState) {
+    super.onViewCreated(vista, savedInstanceState);
+    TuViewModel tu_viewmodel = new ViewModelProvider(requireActivity()).get(TuViewModel.class);
+    TextView tu_resultado = vista.findViewById(R.id.tu_resultado);
+
+    tu_viewmodel.getTuTexto().observe(getViewLifecycleOwner(), tu_resultado::setText);
+    vista.findViewById(R.id.tu_boton).setOnClickListener(v -> tu_viewmodel.setTuTexto("tu_texto"));
+}
+@@end
+
+<h3 id="api-permisos" data-k="permiso peligroso normal lista de permisos READ_MEDIA_IMAGES READ_MEDIA_AUDIO POST_NOTIFICATIONS CALL_PHONE SEND_SMS RECORD_AUDIO RequestMultiplePermissions">Permisos frecuentes</h3>
+<p>Los permisos <em>normales</em> basta con declararlos en el manifest. Los <em>peligrosos</em> se declaran y además se piden en ejecución (<a href="#permisos-ejecucion">receta</a>). Documentación oficial: <a href="https://developer.android.com/training/permissions/requesting?hl=es-419">Solicitar permisos</a> y <a href="https://developer.android.com/reference/android/Manifest.permission">lista de Manifest.permission</a>.</p>
+<div class="table-scroll ancha">
+<table class="api-table">
+<colgroup><col style="width:38%"><col style="width:16%"><col style="width:46%"></colgroup>
+<thead><tr><th scope="col">Permiso</th><th scope="col">Tipo</th><th scope="col">Para</th></tr></thead>
+<tbody>
+<tr><td><code>INTERNET</code> · <code>ACCESS_NETWORK_STATE</code></td><td>Normal</td><td>Conectarse a un servidor (Retrofit, <code>MediaPlayer</code> con URL) · saber si hay red.</td></tr>
+<tr><td><code>VIBRATE</code></td><td>Normal</td><td>Hacer vibrar el móvil.</td></tr>
+<tr><td><code>CAMERA</code></td><td>Peligroso</td><td>Usar la cámara directamente. Para pedir una foto a la app de cámara con un intent no hace falta.</td></tr>
+<tr><td><code>RECORD_AUDIO</code></td><td>Peligroso</td><td>Grabar con <code>MediaRecorder</code>.</td></tr>
+<tr><td><code>ACCESS_FINE_LOCATION</code> · <code>ACCESS_COARSE_LOCATION</code></td><td>Peligroso</td><td>Ubicación precisa · aproximada.</td></tr>
+<tr><td><code>READ_CONTACTS</code> · <code>CALL_PHONE</code> · <code>SEND_SMS</code></td><td>Peligroso</td><td>Leer contactos · llamar sin pasar por el marcador · enviar SMS sin abrir la app de mensajes.</td></tr>
+<tr><td><code>READ_MEDIA_IMAGES</code> · <code>READ_MEDIA_AUDIO</code> · <code>READ_MEDIA_VIDEO</code></td><td>Peligroso</td><td>Leer fotos, audio o vídeo de otras apps en Android 13 (API 33) o superior.</td></tr>
+<tr><td><code>READ_EXTERNAL_STORAGE</code></td><td>Peligroso</td><td>Lo mismo hasta Android 12: en el manifest, <code>android:maxSdkVersion="32"</code>.</td></tr>
+<tr><td><code>POST_NOTIFICATIONS</code></td><td>Peligroso</td><td>Mostrar notificaciones en Android 13 o superior.</td></tr>
+</tbody>
+</table>
+</div>
+@@code xml AndroidManifest.xml frag
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.TU_PERMISO" />
+    <application …>
+@@end
+@@code java TuActividad.java frag
+// Uno
+private final ActivityResultLauncher<String> tuPedirPermiso = registerForActivityResult(
+        new ActivityResultContracts.RequestPermission(),
+        concedido -> {
+            if (concedido) usarFuncion();
+            else Toast.makeText(this, "Sin permiso no se puede", Toast.LENGTH_SHORT).show();
+        });
+
+private void comprobar() {
+    if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+            == PackageManager.PERMISSION_GRANTED) {
+        usarFuncion();
+    } else {
+        tuPedirPermiso.launch(Manifest.permission.CAMERA);
+    }
+}
+
+// Varios a la vez
+private final ActivityResultLauncher<String[]> tuPedirVarios = registerForActivityResult(
+        new ActivityResultContracts.RequestMultiplePermissions(),
+        resultados -> {
+            boolean todos = !resultados.containsValue(false);
+            if (todos) usarFuncion();
+        });
+// tuPedirVarios.launch(new String[]{Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO});
+@@end
+@@nota err | Manifest equivocado | Importa <code>android.Manifest</code>, no la clase <code>Manifest</code> de tu paquete: si no, <code>Manifest.permission</code> no existe.
+
+<h3 id="api-sensores" data-k="valores del sensor values unidades TYPE_ACCELEROMETER TYPE_LIGHT TYPE_PROXIMITY TYPE_GYROSCOPE acelerometro">Sensores: tipos y valores</h3>
+<p>Receta en <a href="#sensores">Sensores</a>. Documentación oficial: <a href="https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview?hl=es-419">Sensores</a> y <a href="https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion?hl=es-419">Sensores de movimiento</a>.</p>
+<div class="table-scroll ancha">
+<table class="api-table">
+<colgroup><col style="width:32%"><col style="width:40%"><col style="width:28%"></colgroup>
+<thead><tr><th scope="col">Sensor.TYPE_…</th><th scope="col"><code>event.values</code></th><th scope="col">Unidad</th></tr></thead>
+<tbody>
+<tr><td><code>ACCELEROMETER</code></td><td><code>[0]</code> x, <code>[1]</code> y, <code>[2]</code> z (incluye la gravedad)</td><td>m/s²</td></tr>
+<tr><td><code>LINEAR_ACCELERATION</code> · <code>GRAVITY</code></td><td>x, y, z sin gravedad · solo la gravedad</td><td>m/s²</td></tr>
+<tr><td><code>GYROSCOPE</code></td><td>Giro sobre x, y, z</td><td>rad/s</td></tr>
+<tr><td><code>MAGNETIC_FIELD</code></td><td>Campo en x, y, z</td><td>μT</td></tr>
+<tr><td><code>LIGHT</code></td><td><code>[0]</code> luz ambiente</td><td>lx</td></tr>
+<tr><td><code>PROXIMITY</code></td><td><code>[0]</code> distancia; muchos móviles solo dan 0 (cerca) o el máximo (lejos)</td><td>cm</td></tr>
+<tr><td><code>PRESSURE</code> · <code>AMBIENT_TEMPERATURE</code> · <code>RELATIVE_HUMIDITY</code></td><td><code>[0]</code></td><td>hPa · °C · %</td></tr>
+</tbody>
+</table>
+</div>
+@@code java TuActividad.java frag
+public class TuActividad extends AppCompatActivity implements SensorEventListener {
+    private SensorManager tu_gestor;
+    private Sensor tu_sensor;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.tu_layout);
+        tu_gestor = getSystemService(SensorManager.class);
+        tu_sensor = tu_gestor.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);   // null si el móvil no lo tiene
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (tu_sensor != null) tu_gestor.registerListener(this, tu_sensor, SensorManager.SENSOR_DELAY_UI);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        tu_gestor.unregisterListener(this);            // ahorra batería
+    }
+
+    @Override
+    public void onSensorChanged(SensorEvent event) {
+        float x = event.values[0], y = event.values[1], z = event.values[2];
+    }
+
+    @Override
+    public void onAccuracyChanged(Sensor sensor, int precision) { }
+}
+@@end
+
+<h3 id="api-mediaplayer" data-k="seekTo getCurrentPosition getDuration prepareAsync setDataSource isPlaying metodos">Métodos de MediaPlayer</h3>
+<p>El reproductor completo, con <code>SeekBar</code> y reanudación al volver a la app, está en <a href="#multimedia-reproductor">Reproductor MP3 con SeekBar</a>. Documentación oficial: <a href="https://developer.android.com/media/platform/mediaplayer?hl=es-419">Guía de MediaPlayer</a> y <a href="https://developer.android.com/reference/android/media/MediaPlayer">referencia</a>.</p>
+<div class="table-scroll ancha">
+<table class="api-table">
+<colgroup><col style="width:42%"><col style="width:58%"></colgroup>
+<thead><tr><th scope="col">Miembro</th><th scope="col">Qué hace</th></tr></thead>
+<tbody>
+<tr><td><code>MediaPlayer.create(contexto, R.raw.tu_audio)</code></td><td>Crea y prepara un audio de <code>res/raw</code>. Ya puedes llamar a <code>start()</code>.</td></tr>
+<tr><td><code>new MediaPlayer()</code> + <code>setDataSource("https://…")</code> o <code>setDataSource(contexto, uri)</code></td><td>Audio de Internet o de un fichero elegido. Lanza <code>IOException</code>.</td></tr>
+<tr><td><code>prepareAsync()</code> + <code>setOnPreparedListener(mp -&gt; …)</code></td><td>Prepara sin bloquear la pantalla. Llama a <code>start()</code> dentro del listener.</td></tr>
+<tr><td><code>start()</code> · <code>pause()</code> · <code>stop()</code></td><td>Reproducir · pausar · parar. Tras <code>stop()</code> hay que volver a preparar.</td></tr>
+<tr><td><code>seekTo(int ms)</code></td><td>Salta a esa posición.</td></tr>
+<tr><td><code>getCurrentPosition()</code> · <code>getDuration()</code></td><td>Posición actual y duración total, en milisegundos.</td></tr>
+<tr><td><code>isPlaying()</code> · <code>setLooping(boolean)</code></td><td>¿Está sonando? · repetir sin fin.</td></tr>
+<tr><td><code>setOnCompletionListener(mp -&gt; …)</code> · <code>setOnErrorListener((mp, que, extra) -&gt; true)</code></td><td>Al terminar · si falla (devuelve <code>true</code> si lo has gestionado).</td></tr>
+<tr><td><code>release()</code></td><td>Libera el decodificador. Después pon la variable a <code>null</code>.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="api-retrofit" data-k="@PATCH @Field @FormUrlEncoded @Header @Query errorBody SerializedName anotaciones de retrofit">Retrofit: anotaciones, Call y Response</h3>
+<p>Receta paso a paso en <a href="#retrofit">Retrofit</a>. Documentación oficial: <a href="https://github.com/square/retrofit">Retrofit (repositorio)</a> y <a href="https://github.com/google/gson/blob/main/UserGuide.md">guía de Gson</a>.</p>
+<div class="table-scroll ancha">
+<table class="api-table">
+<colgroup><col style="width:42%"><col style="width:58%"></colgroup>
+<thead><tr><th scope="col">Anotación o método</th><th scope="col">Qué hace</th></tr></thead>
+<tbody>
+<tr><td><code>@GET("tu_ruta")</code> · <code>@POST</code> · <code>@PUT</code> · <code>@PATCH</code> · <code>@DELETE</code></td><td>Verbo HTTP y ruta relativa a la <code>baseUrl</code> (que termina en <code>/</code>).</td></tr>
+<tr><td><code>@Path("id") int tu_id</code></td><td>Rellena <code>{id}</code> de la ruta: <code>@GET("tu_ruta/{id}")</code>.</td></tr>
+<tr><td><code>@Query("tu_campo") String valor</code></td><td>Añade <code>?tu_campo=valor</code>. Con <code>null</code>, no lo añade.</td></tr>
+<tr><td><code>@Body TuModelo tu_objeto</code></td><td>Envía el objeto como JSON (POST, PUT, PATCH).</td></tr>
+<tr><td><code>@FormUrlEncoded</code> + <code>@Field("tu_campo")</code></td><td>Envía un formulario en lugar de JSON.</td></tr>
+<tr><td><code>@Header("Authorization") String token</code></td><td>Cabecera en esa llamada.</td></tr>
+<tr><td><code>Call&lt;TuModelo&gt;</code> · <code>Call&lt;List&lt;TuModelo&gt;&gt;</code> · <code>Call&lt;Void&gt;</code></td><td>Respuesta con un objeto · con una lista · sin cuerpo (DELETE).</td></tr>
+<tr><td><code>call.enqueue(new Callback&lt;&gt;() {…})</code></td><td>Llamada en segundo plano. <code>onResponse</code> y <code>onFailure</code> ya se ejecutan en el hilo principal.</td></tr>
+<tr><td><code>response.isSuccessful()</code> · <code>body()</code> · <code>code()</code> · <code>errorBody()</code></td><td>Código 2xx · el objeto (o <code>null</code>) · 200, 404… · el cuerpo del error.</td></tr>
+<tr><td><code>@SerializedName("tu_campo_json")</code></td><td>Une un campo Java con una clave JSON de nombre distinto.</td></tr>
+</tbody>
+</table>
+</div>
+@@code java TuApi.java file
+public interface TuApi {
+    @GET("tu_ruta")
+    Call<List<TuModelo>> listar();
+
+    @GET("tu_ruta")
+    Call<List<TuModelo>> filtrar(@Query("tu_campo") String tu_texto);
+
+    @GET("tu_ruta/{id}")
+    Call<TuModelo> obtener(@Path("id") int tu_id);
+
+    @POST("tu_ruta")
+    Call<TuModelo> crear(@Body TuModelo tu_objeto);
+
+    @PUT("tu_ruta/{id}")
+    Call<TuModelo> actualizar(@Path("id") int tu_id, @Body TuModelo tu_objeto);
+
+    @DELETE("tu_ruta/{id}")
+    Call<Void> borrar(@Path("id") int tu_id);
+}
+@@end
+@@code java TuActividad.java frag
+TuApi tu_api = new Retrofit.Builder()
+        .baseUrl("http://10.0.2.2:3000/")                  // el PC visto desde el emulador; termina en /
+        .addConverterFactory(GsonConverterFactory.create())
+        .build()
+        .create(TuApi.class);
+
+tu_api.listar().enqueue(new Callback<List<TuModelo>>() {
+    @Override
+    public void onResponse(Call<List<TuModelo>> call, Response<List<TuModelo>> response) {
+        if (response.isSuccessful() && response.body() != null) {
+            tu_adapter.actualizar(response.body());
+        } else {
+            Toast.makeText(TuActividad.this, "Error " + response.code(), Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    @Override
+    public void onFailure(Call<List<TuModelo>> call, Throwable t) {
+        Toast.makeText(TuActividad.this, "Sin conexión: " + t.getMessage(), Toast.LENGTH_LONG).show();
+    }
+});
+@@end
+</section>

@@ -28,3 +28,21 @@ Veredicto: lista con correcciones; 0 críticos, 6 importantes, 9 menores.
 - Pruebas: 4 consultas nuevas RED→GREEN; regresión «gestor de contactos examen» corregida con data-k. Suite: test_build 10/10, probar.py 111/111, validador 0 errores 0 avisos.
 Ruling: el aviso de json-server v1 se basa en un recuerdo no verificado del revisor; se deja como «si da 404, instala 0.17.4» en vez de afirmarlo — coste: nota innecesaria si v1 funciona con ids numéricos.
 - Herramientas (build.py, probar.py, test_build.py, consultas.txt, captura.sh y bloques/) movidas al repo en temario/UT03/herramientas, con rutas relativas y LEEME.md; regeneran una chuleta idéntica byte a byte; probar.py 111/111. Sustituye la decisión anterior de dejarlas en el scratchpad.
+
+## Actualización 2026-12-18
+- Aula UT03 revisada: 47 elementos, todos ya presentes en `recursos/UT03` (PDF idénticos byte a byte; XML/TXT solo cambian finales de línea; proyectos idénticos fichero a fichero; `main.zip` de MyApplication2 duplica `app/src/main`). Nada que añadir.
+- Bloque 10 (Referencia de la API por tipo, nombres genéricos `tu_*`/`Tu*`/`TU_*` marcados por build.py) y bloque 11 (material del aula, enlaces externos, documentación oficial comprobada con HTTP 200). Receta `multimedia-reproductor` (tarea RA3) en el bloque 7.
+- build.py: marca de nombres genéricos (test_marca_nombres_genericos) y CSS de tablas anchas `.api-table`. probar.py y captura.sh buscan la versión instalada de chrome-headless-shell. Suite: test_build 11/11, probar.py 130/130, validador 0/0.
+Ruling: `putExtra`, `MutableLiveData`, `MediaPlayer` y `RadioGroup` llevan ahora a la referencia (la receta sale segunda) — coste: quien busque el código de clase baja un resultado.
+
+## Actualización 2026-12-18 (imágenes)
+
+- 41 figuras de developer.android.com (Android Developers, CC BY 4.0), cada una al principio de su apartado, con pie en castellano y enlace a la página de origen. Fuentes en `herramientas/img/*.webp` (convertidas a WebP, máx. 900 px, fondo blanco); `build.py` las incrusta con `@@img`, así que la chuleta sigue siendo un único HTML sin dependencias.
+- La figura del Snackbar es un fotograma del vídeo oficial (la imagen fija de la página no muestra el aviso).
+- Sin imagen oficial en la documentación: manifest, extras, resultado, guardar estado, SharedPreferences, ficheros, Retrofit/JSON Server y la mayoría de las tablas del bloque 10 (ya tienen la figura en su receta).
+- Dos cambios para no alterar la búsqueda: el diagrama de ciclo de vida del fragmento va en «Crear un fragmento» y el del ViewModel en «Fragmentos y cambios de configuración». test_build 12/12, probar 130/130, validador 0/0.
+
+## Actualización 2026-12-18 (portabilidad y resaltado)
+
+- Los 47 enlaces a `recursos/` del bloque 11 apuntan ahora al repositorio público de GitHub (`blob` para ficheros, `tree` para las 7 carpetas de proyecto); comprobados con HTTP 200. La chuleta ya no depende de rutas del equipo.
+- Corregido el resaltado: un `/*` dentro de una cadena (`"audio/*"` en el reproductor) abría un comentario de bloque que teñía el resto del fichero. `inicio_comentario()` ignora cadenas y `//`; prueba nueva, test_build 13/13, probar 130/130, validador 0/0.

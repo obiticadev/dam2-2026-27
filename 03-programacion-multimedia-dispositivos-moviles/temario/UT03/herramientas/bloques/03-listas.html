@@ -13,6 +13,7 @@
 </table>
 </div>
 <h3 id="listview-arrayadapter" data-k="setOnItemClickListener click en un elemento lista vertical">ListView con ArrayAdapter</h3>
+@@img listview | Esquema de una lista de una columna desplazable | <code>ListView</code>: una sola columna de filas desplazable, rellenada por un adaptador. | https://developer.android.com/develop/ui/views/layout/declaring-layout?hl=es-419
 <p>Código de clase (proyecto <em>Posiciones</em>). <code>android.R.layout.simple_list_item_1</code> es un layout de fila que ya trae Android, con un solo <code>TextView</code>:</p>
 @@code java MainActivity.java frag
 ListView listView = findViewById(R.id.milista);
@@ -38,6 +39,7 @@ listView.setOnItemClickListener((parent, view, position, id) -> {
 @@end
 <p>El XML anterior es un ejemplo de referencia. <code>divider</code> y <code>dividerHeight</code> controlan la línea entre filas, y <code>listSelector</code> el color de la fila pulsada. El scroll aparece solo cuando hay más filas de las que caben. Los apuntes citan <code>ListActivity</code>, hoy obsoleta. Usa una <code>AppCompatActivity</code> con un <code>ListView</code> en su layout.</p>
 <h3 id="gridview" data-k="rejilla columnas celdas">GridView</h3>
+@@img gridview | Esquema de una cuadrícula desplazable | <code>GridView</code>: varias columnas de celdas que se desplazan. | https://developer.android.com/develop/ui/views/layout/declaring-layout?hl=es-419
 <p>Igual que ListView, pero en rejilla. Código de clase (proyecto <em>Posiciones</em>, <code>MainActivity2</code>):</p>
 @@code xml res/layout/activity_main2.xml frag
 <GridView

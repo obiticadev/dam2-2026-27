@@ -1,6 +1,7 @@
 <section class="block" style="--h:#7c3aed">
 <h2 id="actividades"><span class="num">2</span>Actividades e intents</h2>
 <h3 id="ciclo-vida" data-k="estados de una actividad">Ciclo de vida de una actividad</h3>
+@@img ciclo-vida-actividad | Diagrama del ciclo de vida de una actividad | Ciclo de vida de una actividad: <code>onCreate</code> → <code>onStart</code> → <code>onResume</code> al entrar; <code>onPause</code> → <code>onStop</code> → <code>onDestroy</code> al salir. | https://developer.android.com/guide/components/activities/activity-lifecycle?hl=es-419
 <p>Una actividad es una pantalla. Las actividades se guardan en una <em>pila</em>. Al abrir otra, la anterior se detiene debajo. Con <em>Atrás</em>, la de arriba se destruye y vuelve la anterior. Android llama a estos métodos en cada cambio de estado:</p>
 <div class="table-scroll">
 <table>
@@ -98,6 +99,7 @@ protected void onCreate(Bundle savedInstanceState) {
 @@nota err | En el proyecto de clase | <code>MainActivity22</code> lee el intent <em>dentro</em> del listener de insets. Funciona, pero se repite cada vez que cambian las barras del sistema. Ponlo detrás de ese bloque, como arriba.
 @@nota key | Varios datos | Usa constantes para las claves (<code>public static final String EXTRA_NOMBRE = "nombre";</code>) y comparte la misma en las dos actividades. Para volver atrás desde código: <code>finish()</code>.
 <h3 id="intents-implicitos" data-k="abrir navegador url mapa llamar telefono">Intents implícitos: pedir una acción a otra app</h3>
+@@img intent-implicito | Cómo entrega el sistema un intent implícito a otra actividad | Intent implícito: [1] la actividad A crea un intent con una acción y llama a <code>startActivity()</code>; [2] el sistema busca apps con un filtro que coincida; [3] abre la actividad B y le entrega el intent. | https://developer.android.com/guide/components/intents-filters?hl=es-419
 <p>Un intent <em>implícito</em> describe una <em>acción</em> y unos <em>datos</em> (URI). Android busca qué app los acepta comparándolos con los <code>&lt;intent-filter&gt;</code> declarados en su manifest. Partes del intent: componente (solo en los explícitos), acción, datos/tipo MIME, categoría y extras. Ejemplos de referencia (no vienen de clase):</p>
 @@code java MainActivity.java frag
 // Google Maps en una ubicación (ejercicio de la Plaza de Cibeles)
@@ -209,6 +211,7 @@ protected void onCreate(Bundle savedInstanceState) {
 @@end
 <p><code>onSaveInstanceState()</code> se llama junto a <code>onStop()</code>: después de él en apps con <code>targetSdk</code> 28 o superior y antes en las anteriores. Es para datos temporales de pantalla. Los datos que deben durar van a <a href="#sharedpreferences">SharedPreferences</a> o a <a href="#room">la base de datos</a>, guardados en <code>onPause()</code>. Con mucha información o con fragmentos, usa un <a href="#comunicacion-viewmodel">ViewModel</a>.</p>
 <h3 id="pila-tareas" data-k="launchMode singleTask singleInstance afinidad">Pila de tareas y modos de lanzamiento</h3>
+@@img pila-actividades | Pila de actividades: cada nueva actividad se apila encima | Cada actividad que se abre se apila encima; «Atrás» destruye la de arriba y vuelve a la anterior. | https://developer.android.com/guide/components/activities/tasks-and-back-stack?hl=es-419
 <p>Por defecto, cada <code>startActivity</code> apila una instancia nueva. Puedes cambiarlo con el atributo <code>android:launchMode</code> del manifest o con <em>flags</em> en el intent. Los flags tienen prioridad.</p>
 <div class="table-scroll">
 <table>

@@ -1,6 +1,8 @@
 <section class="block" style="--h:#be185d">
 <h2 id="fragmentos"><span class="num">6</span>Fragmentos y navegación</h2>
 <h3 id="fragmento-base" data-k="Fragment onViewCreated inflate">Crear un fragmento</h3>
+@@img fragmentos-pantallas | La misma pantalla en un móvil y en una tableta con fragmentos | Fragmentos reutilizables: en pantalla grande se ven dos a la vez; en el móvil, uno por pantalla. | https://developer.android.com/guide/fragments?hl=es-419
+@@img ciclo-vida-fragmento | Estados del ciclo de vida de un fragmento y de su vista | Ciclo de vida de un fragmento y de su vista: la vista se destruye y se recrea (<code>onCreateView</code> / <code>onDestroyView</code>) aunque el fragmento siga vivo. | https://developer.android.com/guide/fragments/lifecycle?hl=es-419
 <p>Un <code>Fragment</code> es un trozo reutilizable de interfaz, con su propio layout, ciclo de vida y eventos. No vive solo: siempre está dentro de una actividad o de otro fragmento. Un fragmento no debe depender de otro ni manipularlo directamente. Código de clase (proyecto <em>fragmentos_base</em>):</p>
 @@code java InicioFragment.java file
 package com.example.fragmentos;
@@ -69,6 +71,7 @@ public class InicioFragment extends Fragment {
 </table>
 </div>
 <h3 id="fragmento-contenedor" data-k="cambiar de fragmento FragmentManager FragmentTransaction replace commit getSupportFragmentManager mostrar fragmento">Poner un fragmento en la actividad</h3>
+@@img fragmentos-host | Actividades que alojan fragmentos y fragmentos anidados | Una actividad aloja fragmentos en sus contenedores, y un fragmento puede alojar otros. | https://developer.android.com/guide/fragments/fragmentmanager?hl=es-419
 <p><strong>Modo estático:</strong> el fragmento queda fijo en el XML con <code>android:name</code>. <strong>Modo dinámico:</strong> el XML deja un hueco (<code>FragmentContainerView</code>) y el código coloca o cambia el fragmento con una transacción. El XML estático es un ejemplo de referencia; el dinámico y su Java son código de clase:</p>
 @@code xml res/layout/activity_main.xml frag
 <!-- estático: el fragmento queda fijo -->
@@ -157,6 +160,7 @@ public class ContactDetailFragment extends Fragment {
 }
 @@end
 <h3 id="comunicacion-fragmentos" data-k="comunicar dos fragmentos enviar datos entre fragmentos">Comunicar fragmentos entre sí</h3>
+@@img fragment-result | El fragmento B envía datos al A a través del FragmentManager | El fragmento B envía un resultado al A a través del <code>FragmentManager</code> (<code>setFragmentResult</code> / <code>setFragmentResultListener</code>). | https://developer.android.com/guide/fragments/communicate?hl=es-419
 <p>Un fragmento no llama directamente a otro. Hay tres formas, de la más clásica a la recomendada hoy:</p>
 <div class="table-scroll">
 <table>
@@ -266,9 +270,11 @@ viewModel.getTexto().observe(getViewLifecycleOwner(), texto -> {
 @@end
 @@nota key | setValue o postValue | <code>setValue()</code> se llama desde el hilo principal. Desde un hilo de fondo (Room, red), usa <code>postValue()</code>. La actividad de este proyecto pone cada fragmento en su propio <code>FragmentContainerView</code>.
 <h3 id="cambios-configuracion" data-k="retener objetos girar fragmento">Fragmentos y cambios de configuración</h3>
+@@img viewmodel-ciclo | Ciclo de vida de un ViewModel frente al de la actividad | El <code>ViewModel</code> sobrevive al giro de pantalla: se crea con la actividad y solo se destruye cuando esta termina del todo. | https://developer.android.com/topic/libraries/architecture/viewmodel?hl=es-419
 <p>Al girar la pantalla o cambiar el idioma, Android destruye y recrea la actividad <em>y sus fragmentos</em>. Para datos pequeños basta <a href="#guardar-estado"><code>onSaveInstanceState</code></a>. Para muchos datos u objetos, los apuntes proponen <em>retener objetos</em> en vez de pares clave-valor. Hoy eso se hace con un <code>ViewModel</code>: créalo con <code>new ViewModelProvider(this)</code> (solo para ese fragmento) o con <code>requireActivity()</code> (compartido), guarda ahí los datos y la red no se vuelve a llamar al girar.</p>
 @@nota err | Fugas de memoria | No guardes en un ViewModel nada ligado a un <code>Context</code>: <code>View</code>, <code>Adapter</code>, <code>Drawable</code>, <code>Activity</code>. Si necesitas contexto, extiende <code>AndroidViewModel</code> y usa <code>getApplication()</code>.
 <h3 id="viewpager-tabs" data-k="SwipeView TabbedView ViewPager2 FragmentStateAdapter TabLayout deslizar">Pestañas deslizables: ViewPager2 + TabLayout</h3>
+@@img tablayout | TabLayout con cuatro pestañas horizontales | <code>TabLayout</code> con cuatro pestañas sobre un <code>ViewPager2</code>. | https://developer.android.com/guide/navigation/navigation-swipe-view-2?hl=es-419
 <p><strong>SwipeView:</strong> se pasa de pantalla deslizando en horizontal, con <code>ViewPager2</code>. <strong>TabbedView:</strong> le añade pestañas arriba, con el <code>TabLayout</code> de Material. Cada página es un fragmento. Ejemplo de referencia (<code>material</code> ya trae <code>viewpager2</code>):</p>
 @@code xml res/layout/activity_main.xml frag
 <?xml version="1.0" encoding="utf-8"?>
@@ -322,6 +328,7 @@ String[] titulos = {"Inicio", "Contactos", "Ajustes"};
 new TabLayoutMediator(tabs, pager, (tab, position) -> tab.setText(titulos[position])).attach();
 @@end
 <h3 id="navigation-drawer" data-k="DrawerLayout NavigationView ActionBarDrawerToggle panel lateral">Menú lateral: NavigationDrawer</h3>
+@@img navigation-drawer | Panel lateral abierto con un menú de navegación | <code>NavigationDrawer</code>: panel lateral con el menú de navegación; se abre con el icono de hamburguesa. | https://developer.android.com/guide/navigation/integrations/ui?hl=es-419
 <p>Un <code>DrawerLayout</code> con dos hijos: el contenido (Toolbar + hueco para fragmentos) y un <code>NavigationView</code> con el menú. <code>ActionBarDrawerToggle</code> pone el botón «hamburguesa» y abre o cierra el panel. Un <code>OnBackPressedCallback</code> cierra el panel con «Atrás». Ejemplo de referencia; el tema debe ser <code>…NoActionBar</code>. Con <code>EdgeToEdge</code> añade el bloque de insets de <a href="#proyecto-android">Estructura de un proyecto</a> para que la Toolbar no quede bajo la barra de estado:</p>
 @@code xml res/layout/activity_main.xml frag
 <?xml version="1.0" encoding="utf-8"?>
@@ -433,6 +440,7 @@ public class MainActivity extends AppCompatActivity
 }
 @@end
 <h3 id="preferencias-fragment" data-k="PreferenceFragmentCompat ajustes settings preferencias fragmento">Pantalla de ajustes con PreferenceFragmentCompat</h3>
+@@img pantalla-ajustes | Pantalla de ajustes con dos preferencias | Pantalla de ajustes creada con <code>PreferenceFragmentCompat</code> y dos objetos <code>Preference</code>. | https://developer.android.com/develop/ui/views/components/settings?hl=es-419
 <p>Construye una pantalla de ajustes a partir de un XML y guarda cada valor en las <a href="#sharedpreferences">SharedPreferences</a> por defecto sin código extra. <code>EditTextPreference</code> ya abre un diálogo para editar el valor. Ejemplo de referencia:</p>
 @@code gradle app/build.gradle.kts frag
 dependencies {

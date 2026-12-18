@@ -1,6 +1,6 @@
 """Ensambla chuleta-pmdm.html: resalta y numera el código de los bloques y los inserta en la plantilla.
 Uso: python3 -I build.py   (fuentes en bloques/*.html, sinonimos.txt)"""
-import html, re, sys, pathlib
+import base64, html, re, sys, pathlib
 
 AQUI = pathlib.Path(__file__).parent
 PLANTILLA = AQUI.parents[3] / 'otros/Plantilla html/PLANTILLA.html'   # raíz del repo
@@ -67,6 +67,21 @@ def lex(line, reglas):
     return ''.join(out)
 
 
+def inicio_comentario(line, ini, i):
+    """Posición del primer `ini` fuera de cadenas y antes de un `//`; -1 si no hay."""
+    q = None
+    while i < len(line):
+        c = line[i]
+        if q:
+            if c == '\\': i += 1
+            elif c == q: q = None
+        elif line.startswith(ini, i): return i
+        elif line.startswith('//', i): return -1
+        elif c in '"\'': q = c
+        i += 1
+    return -1
+
+
 def highlight(lang, src):
     """Código crudo → lista de líneas HTML resaltadas; los comentarios de bloque se abren y cierran en cada línea."""
     reglas, ini, fin = REGLAS[lang]
@@ -79,17 +94,20 @@ def highlight(lang, src):
                 if j < 0: h += span('hljs-comment', line[i:]) if line[i:] else ''; break
                 h += span('hljs-comment', line[i:j + len(fin)]); i = j + len(fin); dentro = False
             else:
-                j = line.find(ini, i) if ini else -1
-                # shortcut: no detecta un inicio de comentario dentro de una cadena, basta para estos ejemplos
-                if j < 0 or ('//' in line[i:j] and lang != 'xml'): h += lex(line[i:], reglas); break
+                j = (line.find(ini, i) if lang == 'xml' else inicio_comentario(line, ini, i)) if ini else -1
+                if j < 0: h += lex(line[i:], reglas); break
                 h += lex(line[i:j], reglas); i = j; dentro = True
         res.append(h)
     return res
 
 
+PH = re.compile(r'\b(?:tu_[a-z0-9_]+|Tu[A-Z]\w*|TU_[A-Z0-9_]+)\b')   # nombres genéricos que el lector sustituye
+marca_ph = lambda l: PH.sub(lambda m: f'<span class="ph">{m.group(0)}</span>', l)
+
+
 def render_snippet(lang, fname, kind, src):
     nombre, tipo = ETIQ[lang]
-    lineas = ''.join(f'<span class="ln">{l}</span>\n' for l in highlight(lang, src)).rstrip('\n')
+    lineas = ''.join(f'<span class="ln">{marca_ph(l)}</span>\n' for l in highlight(lang, src)).rstrip('\n')
     cls = {'file': ' is-file', 'pseudo': ' is-pseudo', 'ref': ' is-ref'}.get(kind, '')
     fn = f'<span class="fname">{esc(fname)}</span>' if fname != '-' else ''
     return (f'<figure class="snippet{cls}">\n  <figcaption><span class="lang {tipo}">{nombre}</span>{fn}'
@@ -102,12 +120,27 @@ ICONO = {'key': '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/>', '
 NOTA = re.compile(r'^@@nota (key|err|ok|go) \| (.*?) \| (.*)$', re.M)
 nota = lambda t, b, p: (f'<aside class="note {t}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
                         f'stroke-linecap="round" stroke-linejoin="round">{ICONO[t]}</svg><b>{b}</b><p>{p}</p></aside>')
-expand = lambda s: NOTA.sub(lambda m: nota(*m.groups()), MARCA.sub(lambda m: render_snippet(*m.groups()), s))
+IMG = re.compile(r'^@@img (\S+) \| (.*?) \| (.*?) \| (\S+)$', re.M)
+def figura(fichero, alt, pie, fuente):
+    # incrustada en base64: la chuleta es un único HTML que funciona sin conexión
+    datos = base64.b64encode((AQUI / 'img' / f'{fichero}.webp').read_bytes()).decode()
+    return (f'<figure class="ilustracion doc"><img src="data:image/webp;base64,{datos}" alt="{alt}" loading="lazy">'
+            f'<figcaption>{pie} <a href="{fuente}">Android Developers</a></figcaption></figure>')
+expand = lambda s: IMG.sub(lambda m: figura(*m.groups()), NOTA.sub(lambda m: nota(*m.groups()), MARCA.sub(lambda m: render_snippet(*m.groups()), s)))
 
 CSS = ('.snippet pre code{counter-reset:ln}\n.snippet .ln{counter-increment:ln}\n'
        '.snippet .ln::before{content:counter(ln);display:inline-block;width:2.1em;margin-right:1em;padding-right:.5em;'
        'border-right:1px solid #3a3d44;text-align:right;color:#7d8089;-webkit-user-select:none;user-select:none}\n'
-       '@media print{.snippet .ln::before{color:#888;border-right-color:#ccc}}\n')
+       '@media print{.snippet .ln::before{color:#888;border-right-color:#ccc}}\n'
+       '.snippet .ph{border-bottom:1.5px dashed #e8b04b;padding-bottom:1px}\n'
+       # tablas de la referencia: más anchas que el texto y con columnas fijas que parten el código entre palabras
+       '.col>article>.block{max-width:none}\n.col>article>.block>.table-scroll.ancha{max-width:64rem}\n'
+       '.api-table{table-layout:fixed;min-width:40rem}\n'
+       '.ilustracion.doc{margin:.4rem 0 1.1rem}\n'
+       '.ilustracion.doc img{display:block;max-width:min(100%,34rem);max-height:26rem;width:auto;height:auto;background:#fff;border:1px solid var(--line,#d6d3cc);border-radius:6px;padding:.35rem}\n'
+       '.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.4rem .9rem;margin:.4rem 0 1.1rem}\n'
+       '.galeria .ilustracion.doc{margin:0}.galeria .ilustracion.doc img{max-height:14rem}\n'
+       '.api-table td code,.api-table td:first-child>code:only-child{white-space:normal;overflow-wrap:break-word}\n')
 
 
 def assemble(plantilla, bloques, sinonimos):

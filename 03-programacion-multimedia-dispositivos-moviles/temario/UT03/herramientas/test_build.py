@@ -1,5 +1,6 @@
 import sys; sys.path.insert(0, __import__('os').path.dirname(__file__))
 from build import highlight, render_snippet, assemble, expand
+import build
 
 def test_escapa_genericos_y_and():
     h = '\n'.join(highlight('java', 'List<String> a = x && y;'))
@@ -30,6 +31,11 @@ def test_xml():
     a, b = highlight('xml', '<!-- x\ny -->')
     assert 'hljs-comment' in a and 'hljs-comment' in b
 
+def test_marca_nombres_genericos():
+    s = render_snippet('java', '-', 'frag', 'TuModelo m = new TuModelo(tu_texto); i.putExtra("tu_clave", TU_EXTRA); int tuyo = 1;')
+    assert s.count('<span class="ph">') == 5
+    assert '<span class="ph">tu_clave</span>' in s and 'tuyo' in s and '<span class="ph">tuyo' not in s
+
 def test_numeracion_una_ln_por_linea():
     s = render_snippet('java', 'A.java', 'file', 'a\nb\nc')
     assert s.count('class="ln"') == 3
@@ -54,6 +60,22 @@ def test_nota():
 def test_xml_etiqueta_con_guion():
     h = highlight('xml', '<uses-permission android:name="x" />')[0]
     assert '<span class="hljs-name">uses-permission</span>' in h
+
+def test_imagen_incrustada():
+    import base64, pathlib, tempfile
+    with tempfile.TemporaryDirectory() as d:
+        (pathlib.Path(d) / 'img').mkdir(); (pathlib.Path(d) / 'img' / 'x.webp').write_bytes(b'RIFF')
+        viejo, build.AQUI = build.AQUI, pathlib.Path(d)
+        try: h = expand('@@img x | Un toast | Pie <code>Toast</code> | https://d.a/t')
+        finally: build.AQUI = viejo
+    assert h.startswith('<figure class="ilustracion doc"><img src="data:image/webp;base64,' + base64.b64encode(b'RIFF').decode())
+    assert 'alt="Un toast"' in h and '<figcaption>Pie <code>Toast</code> <a href="https://d.a/t">' in h
+
+def test_barra_asterisco_en_cadena_no_abre_comentario():
+    a, b = highlight('java', 'f.launch(new String[]{"audio/*"}); // tipo "x/*"\nint y;')
+    assert '<span class="hljs-string">"audio/*"</span>' in a and '<span class="hljs-comment">// tipo "x/*"</span>' in a
+    assert b == '<span class="hljs-keyword">int</span> y;'
+    assert highlight('java', 's = "a"; /* c */ int z;')[0].startswith('s = <span class="hljs-string">"a"</span>; <span class="hljs-comment">/* c */</span>')
 
 if __name__ == '__main__':
     fails = 0

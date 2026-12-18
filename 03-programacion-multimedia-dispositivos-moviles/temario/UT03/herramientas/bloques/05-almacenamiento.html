@@ -13,7 +13,7 @@
 </tbody>
 </table>
 </div>
-<h3 id="sharedpreferences" data-k="preferencias clave valor getSharedPreferences guardar ajustes">SharedPreferences</h3>
+<h3 id="sharedpreferences" data-k="preferencias clave valor getSharedPreferences guardar ajustes preferencia del usuario">SharedPreferences</h3>
 <p>Un fichero de pares clave-valor (<code>String</code>, <code>int</code>, <code>long</code>, <code>float</code>, <code>boolean</code>, <code>Set&lt;String&gt;</code>). <code>getSharedPreferences("nombre", MODE_PRIVATE)</code> sirve desde cualquier parte y permite varios ficheros con nombre. <code>getPreferences(MODE_PRIVATE)</code> da uno solo, ligado a la actividad. Código de clase (proyecto <em>InternalStorage</em>):</p>
 @@code java MainActivity.java file
 package com.example.internalstorage;
@@ -178,6 +178,7 @@ String texto = Formatter.formatFileSize(this, libre);      // "1,2 GB"
 </application>
 @@end
 <h3 id="room" data-k="SQLite Entity Dao Database ORM base de datos">Room (SQLite)</h3>
+@@img room-arquitectura | Arquitectura de Room: base de datos, DAO y entidades | Arquitectura de Room: la base de datos da los DAO; los DAO leen y guardan entidades; la app solo trabaja con entidades y DAO. | https://developer.android.com/training/data-storage/room?hl=es-419
 <p>SQLite es una base de datos relacional en un fichero. Room es la librería ORM de AndroidX que la envuelve. Defines tres piezas con anotaciones y Room genera el SQL de acceso:</p>
 <div class="ficha">
 <p class="ficha-t">Las tres piezas</p>
