@@ -77,6 +77,14 @@ def test_barra_asterisco_en_cadena_no_abre_comentario():
     assert b == '<span class="hljs-keyword">int</span> y;'
     assert highlight('java', 's = "a"; /* c */ int z;')[0].startswith('s = <span class="hljs-string">"a"</span>; <span class="hljs-comment">/* c */</span>')
 
+def test_toml_y_reglas_firestore():
+    h = '\n'.join(highlight('toml', '[versions]\nfirebaseBom = "35.3.0"  # BoM'))
+    assert '<span class="hljs-section">[versions]</span>' in h
+    assert '<span class="hljs-attr">firebaseBom</span>' in h and '<span class="hljs-string">"35.3.0"</span>' in h
+    assert '<span class="hljs-comment"># BoM</span>' in h
+    assert '<span class="lang marcado">TOML</span>' in render_snippet('toml', 'gradle/libs.versions.toml', 'frag', 'a = 1')
+    assert '<span class="lang programacion">Reglas de Firestore</span>' in render_snippet('reglas', '-', 'ref', 'allow read;')
+
 if __name__ == '__main__':
     fails = 0
     for n, f in list(globals().items()):

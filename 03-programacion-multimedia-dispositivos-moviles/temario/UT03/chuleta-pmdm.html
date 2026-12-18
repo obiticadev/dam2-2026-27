@@ -417,6 +417,11 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
 <tr><td>Consumir una API REST (GET, POST, PUT, DELETE)</td><td><a href="#retrofit">Retrofit</a></td></tr>
 <tr><td>No conecta con el servidor local o falla el http://</td><td><a href="#json-server">Servidor y red</a></td></tr>
 <tr><td>Preparar el examen de contactos</td><td><a href="#examen-contactos">Receta del examen</a></td></tr>
+<tr><td>Qué es Firebase y qué da gratis (Cloud Firestore)</td><td><a href="#firebase-que-es">Qué es Firebase</a></td></tr>
+<tr><td>Conectar la app con el asistente de Android Studio (google-services.json)</td><td><a href="#firebase-conectar">Conectar con el asistente</a></td></tr>
+<tr><td>Guardar datos en la nube (Firebase, Firestore)</td><td><a href="#firestore-escribir">Escribir en Firestore</a></td></tr>
+<tr><td>Leer datos de Firestore o una lista que se actualiza sola</td><td><a href="#firestore-leer">Leer de Firestore</a></td></tr>
+<tr><td>Firestore da PERMISSION_DENIED o no guarda</td><td><a href="#firestore-errores">Errores de Firebase</a></td></tr>
 <tr><td>Leer o escribir el valor de un EditText, CheckBox, RadioGroup, Spinner o SeekBar</td><td><a href="#api-vistas">Vistas: leer y escribir</a></td></tr>
 <tr><td>Pasar un int, double, boolean, lista u objeto a otra pantalla</td><td><a href="#api-extras">Extras por tipo</a></td></tr>
 <tr><td>Guardar cualquier tipo al girar, en argumentos o en preferencias</td><td><a href="#api-bundle">Bundle por tipo</a> · <a href="#api-sharedpreferences">SharedPreferences por tipo</a></td></tr>
@@ -3160,8 +3165,414 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
 </figure>
 </section>
 
+<section class="block" style="--h:#d97706">
+<h2 id="firebase"><span class="num">9</span>Firebase (Cloud Firestore)</h2>
+<p>Lo justo para el examen: conectar la app con el asistente de Android Studio y leer y escribir datos en Cloud Firestore con el plan gratuito. Ejemplo de referencia (no viene de clase), escrito a partir de la guía oficial de Firebase con las versiones comprobadas el 18-12-2026.</p>
+<h3 id="firebase-que-es" data-k="que es firebase plataforma firebase de google nosql base de datos en la nube firestore plan spark gratis gratuito cuotas limites coleccion documento campo">Qué es Firebase y Cloud Firestore</h3>
+<p><strong>Firebase</strong> es la plataforma de Google para apps: base de datos, usuarios, notificaciones, alojamiento… De Firebase aquí solo se usa <strong>Cloud Firestore</strong>, su base de datos NoSQL en la nube: la app guarda y lee documentos por internet, sin montar ningún servidor.</p>
+<figure class="ilustracion">
+<svg viewBox="0 0 680 250" role="img" aria-label="La app Android escribe con add, set, update y delete y lee con get o un listener. En la nube, Firestore guarda la colección contactos, que contiene documentos con id automático o propio, y cada documento tiene campos como name y phone." style="width:100%;max-width:680px;height:auto;font-family:var(--sans);color:var(--ink)">
+<defs><marker id="fbm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--hk)"/></marker></defs>
+<rect x="12" y="80" width="160" height="90" rx="10" style="fill:var(--leaf);stroke:var(--hk);stroke-width:1.5"/>
+<text x="92" y="112" text-anchor="middle" style="font-size:14px;font-weight:700;fill:var(--ink)">App Android</text>
+<text x="92" y="134" text-anchor="middle" style="font-size:11px;font-family:var(--mono);fill:var(--muted)">FirebaseFirestore</text>
+<text x="92" y="150" text-anchor="middle" style="font-size:11px;font-family:var(--mono);fill:var(--muted)">.getInstance()</text>
+<line x1="174" y1="105" x2="246" y2="105" style="stroke:var(--hk);stroke-width:1.5" marker-end="url(#fbm)"/>
+<text x="210" y="96" text-anchor="middle" style="font-size:11px;font-weight:700;fill:var(--hk)">escribe</text>
+<line x1="246" y1="148" x2="174" y2="148" style="stroke:var(--hk);stroke-width:1.5;stroke-dasharray:5 4" marker-end="url(#fbm)"/>
+<text x="210" y="168" text-anchor="middle" style="font-size:11px;font-weight:700;fill:var(--hk)">lee</text>
+<text x="92" y="196" text-anchor="middle" style="font-size:11px;font-family:var(--mono);fill:var(--muted)">add · set · update · delete</text>
+<text x="92" y="212" text-anchor="middle" style="font-size:11px;font-family:var(--mono);fill:var(--muted)">get · addSnapshotListener</text>
+<rect x="250" y="14" width="418" height="222" rx="12" style="fill:none;stroke:var(--rule2);stroke-width:1.2;stroke-dasharray:6 5"/>
+<text x="266" y="38" style="font-size:12px;font-weight:700;fill:var(--muted)">Cloud Firestore · en la nube</text>
+<rect x="264" y="100" width="104" height="52" rx="8" style="fill:color-mix(in srgb,var(--h) 14%,var(--leaf));stroke:var(--hk);stroke-width:1.5"/>
+<text x="316" y="120" text-anchor="middle" style="font-size:11px;fill:var(--muted)">colección</text>
+<text x="316" y="139" text-anchor="middle" style="font-size:13px;font-weight:700;font-family:var(--mono);fill:var(--ink)">contactos</text>
+<line x1="368" y1="118" x2="390" y2="84" style="stroke:var(--rule2);stroke-width:1.2"/>
+<line x1="368" y1="134" x2="390" y2="166" style="stroke:var(--rule2);stroke-width:1.2"/>
+<rect x="390" y="60" width="110" height="46" rx="8" style="fill:var(--leaf);stroke:var(--rule2);stroke-width:1.2"/>
+<text x="445" y="80" text-anchor="middle" style="font-size:12px;font-weight:700;font-family:var(--mono);fill:var(--ink)">aB3xK9…</text>
+<text x="445" y="97" text-anchor="middle" style="font-size:10.5px;fill:var(--muted)">id automático (add)</text>
+<rect x="390" y="144" width="110" height="46" rx="8" style="fill:var(--leaf);stroke:var(--hk);stroke-width:1.5"/>
+<text x="445" y="164" text-anchor="middle" style="font-size:12px;font-weight:700;font-family:var(--mono);fill:var(--ink)">luis</text>
+<text x="445" y="181" text-anchor="middle" style="font-size:10.5px;fill:var(--muted)">id propio (set)</text>
+<text x="445" y="50" text-anchor="middle" style="font-size:11px;fill:var(--muted)">documentos</text>
+<line x1="500" y1="167" x2="522" y2="167" style="stroke:var(--hk);stroke-width:1.2"/>
+<rect x="522" y="120" width="134" height="96" rx="8" style="fill:var(--code-bg);stroke:var(--rule2);stroke-width:1.2"/>
+<text x="589" y="112" text-anchor="middle" style="font-size:11px;fill:var(--muted)">campos</text>
+<text x="534" y="146" style="font-size:11px;font-family:var(--mono);fill:var(--ink)">name: Luis Pérez</text>
+<text x="534" y="168" style="font-size:11px;font-family:var(--mono);fill:var(--ink)">phone: 913123456</text>
+<text x="534" y="198" style="font-size:10.5px;fill:var(--muted)">texto, número, bool…</text>
+</svg>
+<figcaption>Una <strong>colección</strong> agrupa <strong>documentos</strong>; cada documento tiene un id y unos <strong>campos</strong> (clave: valor). No hay tablas ni esquema: dos documentos de la misma colección pueden tener campos distintos.</figcaption>
+</figure>
+<div class="ficha">
+<p class="ficha-t">Cómo se guardan los datos</p>
+<dl>
+<dt>Colección</dt><dd>Grupo de documentos, como una tabla sin columnas fijas: <code>contactos</code>. Se crea sola al escribir el primer documento.</dd>
+<dt>Documento</dt><dd>Un registro con un id único: automático con <code>add()</code> o elegido por ti con <code>document("luis").set()</code>.</dd>
+<dt>Campo</dt><dd>Par clave: valor dentro del documento (<code>String</code>, número, <code>boolean</code>, fecha, lista, mapa…).</dd>
+<dt>En Java</dt><dd>Escribes un <code>Map&lt;String, Object&gt;</code> o un objeto (<code>Contacto</code>) y lees con <code>toObject(Contacto.class)</code>.</dd>
+</dl>
+</div>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Plan gratuito (Spark), al día</th><th scope="col">Cuota</th></tr></thead>
+<tbody>
+<tr><td>Lecturas de documentos</td><td>50 000</td></tr>
+<tr><td>Escrituras</td><td>20 000</td></tr>
+<tr><td>Borrados</td><td>20 000</td></tr>
+<tr><td>Datos guardados</td><td>1 GiB en total</td></tr>
+</tbody>
+</table>
+</div>
+<aside class="note key"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg><b>Qué gasta lecturas</b><p>Las cuotas se reinician a medianoche (hora del Pacífico) y solo cuentan para la base <code>(default)</code>, la que crea la consola. Un <code>get()</code> de una colección gasta una lectura <strong>por documento devuelto</strong>; un listener gasta las del primer resultado y luego una por documento que cambia. Sin tarjeta no se cobra nada: si te pasas, deja de responder hasta el reinicio.</p></aside>
+<h3 id="firebase-conectar" data-k="conectar android studio Firebase Assistant asistente Tools connect add sdk google-services.json consola crear proyecto crear base de datos modo de prueba reglas de seguridad libs.versions.toml dependencia bom">Conectar la app con el asistente</h3>
+<ol>
+<li>En Android Studio: <strong>Tools → Firebase</strong>. En el panel <em>Assistant</em>, <strong>Cloud Firestore → Get started with Cloud Firestore [Java]</strong>.</li>
+<li><strong>Connect to Firebase</strong>: se abre el navegador, entras con tu cuenta de Google y creas (o eliges) un proyecto. Android Studio registra la app con su paquete (<code>applicationId</code>) y deja <code>google-services.json</code> en la carpeta <code>app/</code>.</li>
+<li><strong>Add Cloud Firestore to your app</strong> → <em>Accept Changes</em>: añade el plugin de Google Services y la dependencia. Después, <em>Sync Now</em>.</li>
+<li>En <a href="https://console.firebase.google.com/">console.firebase.google.com</a>: <strong>Firestore Database → Crear base de datos</strong>, elige una ubicación (no se puede cambiar después) y <strong>Iniciar en modo de prueba</strong>.</li>
+</ol>
+<p>Lo que deja el asistente en un proyecto con catálogo de versiones, como los de clase (los nombres de los alias pueden variar; lo importante es que estén las tres piezas: plugin, BoM y <code>firebase-firestore</code>):</p>
+<figure class="snippet">
+  <figcaption><span class="lang marcado">TOML</span><span class="fname">gradle/libs.versions.toml</span><span class="kind k-frag">Fragmento</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-section">[versions]</span></span>
+<span class="ln"><span class="hljs-attr">googleGmsGoogleServices</span> = <span class="hljs-string">"4.6.0"</span></span>
+<span class="ln"><span class="hljs-attr">firebaseBom</span> = <span class="hljs-string">"35.3.0"</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-section">[libraries]</span></span>
+<span class="ln"><span class="hljs-attr">firebase-bom</span> = { <span class="hljs-attr">group</span> = <span class="hljs-string">"com.google.firebase"</span>, <span class="hljs-attr">name</span> = <span class="hljs-string">"firebase-bom"</span>, <span class="hljs-attr">version.ref</span> = <span class="hljs-string">"firebaseBom"</span> }</span>
+<span class="ln"><span class="hljs-attr">firebase-firestore</span> = { <span class="hljs-attr">group</span> = <span class="hljs-string">"com.google.firebase"</span>, <span class="hljs-attr">name</span> = <span class="hljs-string">"firebase-firestore"</span> }   <span class="hljs-comment"># sin versión: la pone la BoM</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-section">[plugins]</span></span>
+<span class="ln"><span class="hljs-attr">google-gms-google-services</span> = { <span class="hljs-attr">id</span> = <span class="hljs-string">"com.google.gms.google-services"</span>, <span class="hljs-attr">version.ref</span> = <span class="hljs-string">"googleGmsGoogleServices"</span> }</span></code></pre>
+</figure>
+<figure class="snippet">
+  <figcaption><span class="lang programacion">Gradle (kts)</span><span class="fname">build.gradle.kts</span><span class="kind k-frag">Fragmento</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-comment">// build.gradle.kts del proyecto (raíz)</span></span>
+<span class="ln">plugins {</span>
+<span class="ln">    <span class="hljs-title function_">alias</span>(libs.plugins.android.application) apply <span class="hljs-literal">false</span></span>
+<span class="ln">    <span class="hljs-title function_">alias</span>(libs.plugins.google.gms.google.services) apply <span class="hljs-literal">false</span></span>
+<span class="ln">}</span></code></pre>
+</figure>
+<figure class="snippet">
+  <figcaption><span class="lang programacion">Gradle (kts)</span><span class="fname">app/build.gradle.kts</span><span class="kind k-frag">Fragmento</span></figcaption>
+  <pre><code><span class="ln">plugins {</span>
+<span class="ln">    <span class="hljs-title function_">alias</span>(libs.plugins.android.application)</span>
+<span class="ln">    <span class="hljs-title function_">alias</span>(libs.plugins.google.gms.google.services)   <span class="hljs-comment">// lee google-services.json</span></span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln">dependencies {</span>
+<span class="ln">    <span class="hljs-title function_">implementation</span>(<span class="hljs-title function_">platform</span>(libs.firebase.bom))</span>
+<span class="ln">    <span class="hljs-title function_">implementation</span>(libs.firebase.firestore)</span>
+<span class="ln">}</span></code></pre>
+</figure>
+<p>Sin catálogo, las mismas piezas con la versión escrita: <code>id("com.google.gms.google-services") version "4.6.0" apply false</code> en la raíz, <code>id("com.google.gms.google-services")</code> en <code>app</code> e <code>implementation(platform("com.google.firebase:firebase-bom:35.3.0"))</code> + <code>implementation("com.google.firebase:firebase-firestore")</code>. Requisitos: <code>minSdk</code> 24 o más (los proyectos de clase ya lo cumplen). El permiso <code>INTERNET</code> lo aporta la propia librería.</p>
+<p>Reglas que pone el modo de prueba (pestaña <em>Reglas</em> de Firestore en la consola):</p>
+<figure class="snippet is-ref">
+  <figcaption><span class="lang programacion">Reglas de Firestore</span><span class="kind k-ref">Referencia</span></figcaption>
+  <pre><code><span class="ln">rules_version = <span class="hljs-string">'2'</span>;</span>
+<span class="ln">service cloud.firestore {</span>
+<span class="ln">  match /databases/{database}/documents {</span>
+<span class="ln">    match /{document=**} {</span>
+<span class="ln">      <span class="hljs-comment">// modo de prueba: cualquiera lee y escribe hasta esa fecha (unos 30 días)</span></span>
+<span class="ln">      allow read, write: <span class="hljs-keyword">if</span> request.time &lt; timestamp.<span class="hljs-title function_">date</span>(<span class="hljs-number">2027</span>, <span class="hljs-number">1</span>, <span class="hljs-number">17</span>);</span>
+<span class="ln">    }</span>
+<span class="ln">  }</span>
+<span class="ln">}</span></code></pre>
+</figure>
+<aside class="note err"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20Z"/><path d="M12 10v5M12 18v.5"/></svg><b>El modo de prueba caduca</b><p>Pasada la fecha, todo falla con <code>PERMISSION_DENIED</code>. Para prácticas, cambia la fecha (o deja <code>allow read, write: if true;</code>) y pulsa <em>Publicar</em>. Así cualquiera puede leer y borrar tus datos: nunca en una app real.</p></aside>
+<h3 id="firestore-escribir" data-k="guardar en la nube escribir insertar añadir un documento a una coleccion crear documento actualizar campo modificar borrar documento eliminar HashMap SetOptions merge addOnSuccessListener addOnFailureListener">Escribir: add, set, update y delete</h3>
+<p>Todo empieza por la instancia y una colección. Cada operación devuelve una tarea: <code>addOnSuccessListener</code> se llama cuando el servidor confirma y <code>addOnFailureListener</code> si falla. Ambos llegan en el hilo principal, así que puedes tocar la interfaz dentro.</p>
+<figure class="snippet">
+  <figcaption><span class="lang programacion">Java</span><span class="fname">MainActivity.java</span><span class="kind k-frag">Fragmento</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-type">FirebaseFirestore</span> db = <span class="hljs-type">FirebaseFirestore</span>.<span class="hljs-title function_">getInstance</span>();</span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-type">Map</span>&lt;<span class="hljs-type">String</span>, <span class="hljs-type">Object</span>&gt; contacto = <span class="hljs-keyword">new</span> <span class="hljs-type">HashMap</span>&lt;&gt;();</span>
+<span class="ln">contacto.<span class="hljs-title function_">put</span>(<span class="hljs-string">"name"</span>, <span class="hljs-string">"Ana López"</span>);</span>
+<span class="ln">contacto.<span class="hljs-title function_">put</span>(<span class="hljs-string">"phone"</span>, <span class="hljs-string">"912987654"</span>);</span>
+<span class="ln"></span>
+<span class="ln">db.<span class="hljs-title function_">collection</span>(<span class="hljs-string">"contactos"</span>).<span class="hljs-title function_">add</span>(contacto)                 <span class="hljs-comment">// id automático</span></span>
+<span class="ln">        .<span class="hljs-title function_">addOnSuccessListener</span>(ref -&gt; <span class="hljs-type">Log</span>.<span class="hljs-title function_">d</span>(TAG, <span class="hljs-string">"Guardado con id "</span> + ref.<span class="hljs-title function_">getId</span>()))</span>
+<span class="ln">        .<span class="hljs-title function_">addOnFailureListener</span>(e -&gt; <span class="hljs-type">Log</span>.<span class="hljs-title function_">w</span>(TAG, <span class="hljs-string">"Error al guardar"</span>, e));</span></code></pre>
+</figure>
+<figure class="snippet">
+  <figcaption><span class="lang programacion">Java</span><span class="fname">MainActivity.java</span><span class="kind k-frag">Fragmento</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-comment">// cada línea es un ejemplo suelto sobre el documento contactos/luis</span></span>
+<span class="ln"><span class="hljs-type">DocumentReference</span> luis = db.<span class="hljs-title function_">collection</span>(<span class="hljs-string">"contactos"</span>).<span class="hljs-title function_">document</span>(<span class="hljs-string">"luis"</span>);</span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-comment">// set: crea el documento o lo sustituye entero</span></span>
+<span class="ln">luis.<span class="hljs-title function_">set</span>(<span class="hljs-keyword">new</span> <span class="hljs-title function_">Contacto</span>(<span class="hljs-string">"Luis Pérez"</span>, <span class="hljs-string">"913123456"</span>));</span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-comment">// set + merge: solo añade o cambia los campos que pasas</span></span>
+<span class="ln">luis.<span class="hljs-title function_">set</span>(<span class="hljs-type">Collections</span>.<span class="hljs-title function_">singletonMap</span>(<span class="hljs-string">"email"</span>, <span class="hljs-string">"luis@example.com"</span>), <span class="hljs-type">SetOptions</span>.<span class="hljs-title function_">merge</span>());</span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-comment">// update: cambia un campo; falla si el documento no existe</span></span>
+<span class="ln">luis.<span class="hljs-title function_">update</span>(<span class="hljs-string">"phone"</span>, <span class="hljs-string">"600111222"</span>);</span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-comment">// delete: borra el documento</span></span>
+<span class="ln">luis.<span class="hljs-title function_">delete</span>();</span></code></pre>
+</figure>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Método</th><th scope="col">Id</th><th scope="col">Si el documento ya existe</th><th scope="col">Si no existe</th></tr></thead>
+<tbody>
+<tr><td><code>collection(…).add(datos)</code></td><td>Automático</td><td>—</td><td>Lo crea</td></tr>
+<tr><td><code>document(id).set(datos)</code></td><td>El tuyo</td><td>Lo sustituye entero</td><td>Lo crea</td></tr>
+<tr><td><code>set(datos, SetOptions.merge())</code></td><td>El tuyo</td><td>Mezcla los campos</td><td>Lo crea</td></tr>
+<tr><td><code>document(id).update("campo", valor)</code></td><td>El tuyo</td><td>Cambia ese campo</td><td>Falla (<code>NOT_FOUND</code>)</td></tr>
+<tr><td><code>document(id).delete()</code></td><td>El tuyo</td><td>Lo borra</td><td>No hace nada</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="firestore-leer" data-k="leer coleccion consultar obtener datos filtrar where whereEqualTo orderBy toObject toObjects tiempo real escuchar cambios listener snapshot QuerySnapshot DocumentSnapshot ListenerRegistration lista actualizada">Leer datos: una vez o en tiempo real</h3>
+<p>Para leer con <code>toObject()</code> la clase necesita un <strong>constructor vacío público</strong> y atributos públicos (o getters y setters) con los mismos nombres que los campos. <code>@DocumentId</code> rellena el atributo con el id del documento al leer y no se guarda al escribir.</p>
+<figure class="snippet is-file">
+  <figcaption><span class="lang programacion">Java</span><span class="fname">Contacto.java</span><span class="kind k-file">Archivo completo</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-keyword">import</span> androidx.annotation.<span class="hljs-type">NonNull</span>;</span>
+<span class="ln"><span class="hljs-keyword">import</span> com.google.firebase.firestore.<span class="hljs-type">DocumentId</span>;</span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-type">Contacto</span> {</span>
+<span class="ln">    <span class="hljs-meta">@DocumentId</span> <span class="hljs-keyword">public</span> <span class="hljs-type">String</span> id;    <span class="hljs-comment">// id del documento (solo lectura)</span></span>
+<span class="ln">    <span class="hljs-keyword">public</span> <span class="hljs-type">String</span> name;</span>
+<span class="ln">    <span class="hljs-keyword">public</span> <span class="hljs-type">String</span> phone;</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-keyword">public</span> <span class="hljs-title function_">Contacto</span>() { }            <span class="hljs-comment">// obligatorio para toObject()</span></span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-keyword">public</span> <span class="hljs-title function_">Contacto</span>(<span class="hljs-type">String</span> name, <span class="hljs-type">String</span> phone) {</span>
+<span class="ln">        <span class="hljs-keyword">this</span>.name = name;</span>
+<span class="ln">        <span class="hljs-keyword">this</span>.phone = phone;</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-meta">@NonNull</span></span>
+<span class="ln">    <span class="hljs-meta">@Override</span></span>
+<span class="ln">    <span class="hljs-keyword">public</span> <span class="hljs-type">String</span> <span class="hljs-title function_">toString</span>() { <span class="hljs-keyword">return</span> name + <span class="hljs-string">" · "</span> + phone; }</span>
+<span class="ln">}</span></code></pre>
+</figure>
+<p>Una vez, con <code>get()</code>: un documento o una colección (con filtro opcional).</p>
+<figure class="snippet">
+  <figcaption><span class="lang programacion">Java</span><span class="fname">MainActivity.java</span><span class="kind k-frag">Fragmento</span></figcaption>
+  <pre><code><span class="ln">db.<span class="hljs-title function_">collection</span>(<span class="hljs-string">"contactos"</span>).<span class="hljs-title function_">document</span>(<span class="hljs-string">"luis"</span>).<span class="hljs-title function_">get</span>()</span>
+<span class="ln">        .<span class="hljs-title function_">addOnSuccessListener</span>(doc -&gt; {</span>
+<span class="ln">            <span class="hljs-keyword">if</span> (doc.<span class="hljs-title function_">exists</span>()) {</span>
+<span class="ln">                <span class="hljs-type">Contacto</span> c = doc.<span class="hljs-title function_">toObject</span>(<span class="hljs-type">Contacto</span>.<span class="hljs-keyword">class</span>);</span>
+<span class="ln">                tvNombre.<span class="hljs-title function_">setText</span>(c.name);</span>
+<span class="ln">            } <span class="hljs-keyword">else</span> {</span>
+<span class="ln">                tvNombre.<span class="hljs-title function_">setText</span>(<span class="hljs-string">"No existe"</span>);</span>
+<span class="ln">            }</span>
+<span class="ln">        })</span>
+<span class="ln">        .<span class="hljs-title function_">addOnFailureListener</span>(e -&gt; <span class="hljs-type">Log</span>.<span class="hljs-title function_">w</span>(TAG, <span class="hljs-string">"Error al leer"</span>, e));</span>
+<span class="ln"></span>
+<span class="ln">db.<span class="hljs-title function_">collection</span>(<span class="hljs-string">"contactos"</span>)</span>
+<span class="ln">        .<span class="hljs-title function_">whereEqualTo</span>(<span class="hljs-string">"name"</span>, <span class="hljs-string">"Ana López"</span>)     <span class="hljs-comment">// opcional: sin filtro trae toda la colección</span></span>
+<span class="ln">        .<span class="hljs-title function_">get</span>()</span>
+<span class="ln">        .<span class="hljs-title function_">addOnSuccessListener</span>(resultado -&gt; {</span>
+<span class="ln">            <span class="hljs-type">List</span>&lt;<span class="hljs-type">Contacto</span>&gt; lista = resultado.<span class="hljs-title function_">toObjects</span>(<span class="hljs-type">Contacto</span>.<span class="hljs-keyword">class</span>);</span>
+<span class="ln">            <span class="hljs-type">Log</span>.<span class="hljs-title function_">d</span>(TAG, <span class="hljs-string">"Encontrados: "</span> + lista.<span class="hljs-title function_">size</span>());</span>
+<span class="ln">        });</span></code></pre>
+</figure>
+<p>Siempre al día, con un listener: se llama con los datos actuales y otra vez cada vez que cambian (también por escrituras de otro móvil). Quítalo al salir de la pantalla.</p>
+<figure class="snippet">
+  <figcaption><span class="lang programacion">Java</span><span class="fname">MainActivity.java</span><span class="kind k-frag">Fragmento</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-keyword">private</span> <span class="hljs-type">ListenerRegistration</span> escucha;</span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-meta">@Override</span></span>
+<span class="ln"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">onStart</span>() {</span>
+<span class="ln">    <span class="hljs-keyword">super</span>.<span class="hljs-title function_">onStart</span>();</span>
+<span class="ln">    escucha = db.<span class="hljs-title function_">collection</span>(<span class="hljs-string">"contactos"</span>).<span class="hljs-title function_">orderBy</span>(<span class="hljs-string">"name"</span>)</span>
+<span class="ln">            .<span class="hljs-title function_">addSnapshotListener</span>((resultado, error) -&gt; {</span>
+<span class="ln">                <span class="hljs-keyword">if</span> (error != <span class="hljs-literal">null</span>) { <span class="hljs-type">Log</span>.<span class="hljs-title function_">w</span>(TAG, <span class="hljs-string">"Error al escuchar"</span>, error); <span class="hljs-keyword">return</span>; }</span>
+<span class="ln">                contactos.<span class="hljs-title function_">clear</span>();</span>
+<span class="ln">                contactos.<span class="hljs-title function_">addAll</span>(resultado.<span class="hljs-title function_">toObjects</span>(<span class="hljs-type">Contacto</span>.<span class="hljs-keyword">class</span>));</span>
+<span class="ln">                adapter.<span class="hljs-title function_">notifyDataSetChanged</span>();</span>
+<span class="ln">            });</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-meta">@Override</span></span>
+<span class="ln"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">onStop</span>() {</span>
+<span class="ln">    <span class="hljs-keyword">super</span>.<span class="hljs-title function_">onStop</span>();</span>
+<span class="ln">    escucha.<span class="hljs-title function_">remove</span>();                    <span class="hljs-comment">// deja de escuchar y de gastar lecturas</span></span>
+<span class="ln">}</span></code></pre>
+</figure>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Quiero…</th><th scope="col">Usa</th></tr></thead>
+<tbody>
+<tr><td>Cargar un dato una vez (un detalle, comprobar si existe)</td><td><code>get()</code> + <code>toObject()</code></td></tr>
+<tr><td>Una lista que se actualiza sola al añadir o borrar</td><td><code>addSnapshotListener</code> + <code>toObjects()</code> + <code>notifyDataSetChanged()</code></td></tr>
+<tr><td>Filtrar u ordenar</td><td><code>whereEqualTo("campo", valor)</code>, <code>orderBy("campo")</code> antes de <code>get()</code> o del listener</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="firestore-ejemplo" data-k="firebase contactos ejemplo completo formulario guardar listar borrar pulsacion larga listview firestore app completa">Ejemplo completo: guardar y listar contactos</h3>
+<p>Formulario con nombre y teléfono, botón <em>Guardar</em> y una lista que se actualiza sola; una pulsación larga borra el contacto. Usa el <code>Contacto</code> del apartado anterior. Paquete de ejemplo: <code>com.example.firebasecontactos</code>.</p>
+<figure class="snippet is-file">
+  <figcaption><span class="lang marcado">XML</span><span class="fname">res/layout/activity_main.xml</span><span class="kind k-file">Archivo completo</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-meta">&lt;?xml version="1.0" encoding="utf-8"?&gt;</span></span>
+<span class="ln"><span class="hljs-tag">&lt;</span><span class="hljs-name">LinearLayout</span> <span class="hljs-attr">xmlns:android</span>=<span class="hljs-string">"http://schemas.android.com/apk/res/android"</span></span>
+<span class="ln">    <span class="hljs-attr">android:id</span>=<span class="hljs-string">"@+id/main"</span></span>
+<span class="ln">    <span class="hljs-attr">android:layout_width</span>=<span class="hljs-string">"match_parent"</span></span>
+<span class="ln">    <span class="hljs-attr">android:layout_height</span>=<span class="hljs-string">"match_parent"</span></span>
+<span class="ln">    <span class="hljs-attr">android:orientation</span>=<span class="hljs-string">"vertical"</span></span>
+<span class="ln">    <span class="hljs-attr">android:padding</span>=<span class="hljs-string">"16dp"</span><span class="hljs-tag">&gt;</span></span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-tag">&lt;</span><span class="hljs-name">EditText</span></span>
+<span class="ln">        <span class="hljs-attr">android:id</span>=<span class="hljs-string">"@+id/etNombre"</span></span>
+<span class="ln">        <span class="hljs-attr">android:layout_width</span>=<span class="hljs-string">"match_parent"</span></span>
+<span class="ln">        <span class="hljs-attr">android:layout_height</span>=<span class="hljs-string">"wrap_content"</span></span>
+<span class="ln">        <span class="hljs-attr">android:hint</span>=<span class="hljs-string">"Nombre"</span></span>
+<span class="ln">        <span class="hljs-attr">android:inputType</span>=<span class="hljs-string">"textPersonName"</span> <span class="hljs-tag">/&gt;</span></span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-tag">&lt;</span><span class="hljs-name">EditText</span></span>
+<span class="ln">        <span class="hljs-attr">android:id</span>=<span class="hljs-string">"@+id/etTelefono"</span></span>
+<span class="ln">        <span class="hljs-attr">android:layout_width</span>=<span class="hljs-string">"match_parent"</span></span>
+<span class="ln">        <span class="hljs-attr">android:layout_height</span>=<span class="hljs-string">"wrap_content"</span></span>
+<span class="ln">        <span class="hljs-attr">android:hint</span>=<span class="hljs-string">"Teléfono"</span></span>
+<span class="ln">        <span class="hljs-attr">android:inputType</span>=<span class="hljs-string">"phone"</span> <span class="hljs-tag">/&gt;</span></span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-tag">&lt;</span><span class="hljs-name">Button</span></span>
+<span class="ln">        <span class="hljs-attr">android:id</span>=<span class="hljs-string">"@+id/btGuardar"</span></span>
+<span class="ln">        <span class="hljs-attr">android:layout_width</span>=<span class="hljs-string">"wrap_content"</span></span>
+<span class="ln">        <span class="hljs-attr">android:layout_height</span>=<span class="hljs-string">"wrap_content"</span></span>
+<span class="ln">        <span class="hljs-attr">android:text</span>=<span class="hljs-string">"Guardar"</span> <span class="hljs-tag">/&gt;</span></span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-tag">&lt;</span><span class="hljs-name">ListView</span></span>
+<span class="ln">        <span class="hljs-attr">android:id</span>=<span class="hljs-string">"@+id/lvContactos"</span></span>
+<span class="ln">        <span class="hljs-attr">android:layout_width</span>=<span class="hljs-string">"match_parent"</span></span>
+<span class="ln">        <span class="hljs-attr">android:layout_height</span>=<span class="hljs-string">"0dp"</span></span>
+<span class="ln">        <span class="hljs-attr">android:layout_weight</span>=<span class="hljs-string">"1"</span> <span class="hljs-tag">/&gt;</span></span>
+<span class="ln"><span class="hljs-tag">&lt;/</span><span class="hljs-name">LinearLayout</span><span class="hljs-tag">&gt;</span></span></code></pre>
+</figure>
+<figure class="snippet is-file">
+  <figcaption><span class="lang programacion">Java</span><span class="fname">MainActivity.java</span><span class="kind k-file">Archivo completo</span></figcaption>
+  <pre><code><span class="ln"><span class="hljs-keyword">package</span> com.example.firebasecontactos;</span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-keyword">import</span> android.os.<span class="hljs-type">Bundle</span>;</span>
+<span class="ln"><span class="hljs-keyword">import</span> android.util.<span class="hljs-type">Log</span>;</span>
+<span class="ln"><span class="hljs-keyword">import</span> android.widget.<span class="hljs-type">ArrayAdapter</span>;</span>
+<span class="ln"><span class="hljs-keyword">import</span> android.widget.<span class="hljs-type">Button</span>;</span>
+<span class="ln"><span class="hljs-keyword">import</span> android.widget.<span class="hljs-type">EditText</span>;</span>
+<span class="ln"><span class="hljs-keyword">import</span> android.widget.<span class="hljs-type">ListView</span>;</span>
+<span class="ln"><span class="hljs-keyword">import</span> android.widget.<span class="hljs-type">Toast</span>;</span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-keyword">import</span> androidx.activity.<span class="hljs-type">EdgeToEdge</span>;</span>
+<span class="ln"><span class="hljs-keyword">import</span> androidx.appcompat.app.<span class="hljs-type">AppCompatActivity</span>;</span>
+<span class="ln"><span class="hljs-keyword">import</span> androidx.core.graphics.<span class="hljs-type">Insets</span>;</span>
+<span class="ln"><span class="hljs-keyword">import</span> androidx.core.view.<span class="hljs-type">ViewCompat</span>;</span>
+<span class="ln"><span class="hljs-keyword">import</span> androidx.core.view.<span class="hljs-type">WindowInsetsCompat</span>;</span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-keyword">import</span> com.google.firebase.firestore.<span class="hljs-type">FirebaseFirestore</span>;</span>
+<span class="ln"><span class="hljs-keyword">import</span> com.google.firebase.firestore.<span class="hljs-type">ListenerRegistration</span>;</span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-keyword">import</span> java.util.<span class="hljs-type">ArrayList</span>;</span>
+<span class="ln"><span class="hljs-keyword">import</span> java.util.<span class="hljs-type">List</span>;</span>
+<span class="ln"></span>
+<span class="ln"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-type">MainActivity</span> <span class="hljs-keyword">extends</span> <span class="hljs-type">AppCompatActivity</span> {</span>
+<span class="ln">    <span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">final</span> <span class="hljs-type">String</span> TAG = <span class="hljs-string">"Contactos"</span>;</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> <span class="hljs-type">FirebaseFirestore</span> db = <span class="hljs-type">FirebaseFirestore</span>.<span class="hljs-title function_">getInstance</span>();</span>
+<span class="ln">    <span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> <span class="hljs-type">List</span>&lt;<span class="hljs-type">Contacto</span>&gt; contactos = <span class="hljs-keyword">new</span> <span class="hljs-type">ArrayList</span>&lt;&gt;();</span>
+<span class="ln">    <span class="hljs-keyword">private</span> <span class="hljs-type">ArrayAdapter</span>&lt;<span class="hljs-type">Contacto</span>&gt; adapter;</span>
+<span class="ln">    <span class="hljs-keyword">private</span> <span class="hljs-type">ListenerRegistration</span> escucha;</span>
+<span class="ln">    <span class="hljs-keyword">private</span> <span class="hljs-type">EditText</span> etNombre, etTelefono;</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-meta">@Override</span></span>
+<span class="ln">    <span class="hljs-keyword">protected</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">onCreate</span>(<span class="hljs-type">Bundle</span> savedInstanceState) {</span>
+<span class="ln">        <span class="hljs-keyword">super</span>.<span class="hljs-title function_">onCreate</span>(savedInstanceState);</span>
+<span class="ln">        <span class="hljs-type">EdgeToEdge</span>.<span class="hljs-title function_">enable</span>(<span class="hljs-keyword">this</span>);</span>
+<span class="ln">        <span class="hljs-title function_">setContentView</span>(R.layout.activity_main);</span>
+<span class="ln">        <span class="hljs-type">ViewCompat</span>.<span class="hljs-title function_">setOnApplyWindowInsetsListener</span>(<span class="hljs-title function_">findViewById</span>(R.id.main), (v, insets) -&gt; {</span>
+<span class="ln">            <span class="hljs-type">Insets</span> barras = insets.<span class="hljs-title function_">getInsets</span>(<span class="hljs-type">WindowInsetsCompat</span>.<span class="hljs-type">Type</span>.<span class="hljs-title function_">systemBars</span>());</span>
+<span class="ln">            v.<span class="hljs-title function_">setPadding</span>(barras.left, barras.top, barras.right, barras.bottom);</span>
+<span class="ln">            <span class="hljs-keyword">return</span> insets;</span>
+<span class="ln">        });</span>
+<span class="ln"></span>
+<span class="ln">        etNombre = <span class="hljs-title function_">findViewById</span>(R.id.etNombre);</span>
+<span class="ln">        etTelefono = <span class="hljs-title function_">findViewById</span>(R.id.etTelefono);</span>
+<span class="ln">        <span class="hljs-type">Button</span> btGuardar = <span class="hljs-title function_">findViewById</span>(R.id.btGuardar);</span>
+<span class="ln">        <span class="hljs-type">ListView</span> lvContactos = <span class="hljs-title function_">findViewById</span>(R.id.lvContactos);</span>
+<span class="ln"></span>
+<span class="ln">        adapter = <span class="hljs-keyword">new</span> <span class="hljs-type">ArrayAdapter</span>&lt;&gt;(<span class="hljs-keyword">this</span>, android.R.layout.simple_list_item_1, contactos);</span>
+<span class="ln">        lvContactos.<span class="hljs-title function_">setAdapter</span>(adapter);</span>
+<span class="ln"></span>
+<span class="ln">        btGuardar.<span class="hljs-title function_">setOnClickListener</span>(v -&gt; <span class="hljs-title function_">guardar</span>());</span>
+<span class="ln"></span>
+<span class="ln">        lvContactos.<span class="hljs-title function_">setOnItemLongClickListener</span>((padre, vista, posicion, id) -&gt; {</span>
+<span class="ln">            <span class="hljs-type">Contacto</span> c = contactos.<span class="hljs-title function_">get</span>(posicion);</span>
+<span class="ln">            db.<span class="hljs-title function_">collection</span>(<span class="hljs-string">"contactos"</span>).<span class="hljs-title function_">document</span>(c.id).<span class="hljs-title function_">delete</span>()</span>
+<span class="ln">                    .<span class="hljs-title function_">addOnFailureListener</span>(e -&gt; <span class="hljs-title function_">aviso</span>(<span class="hljs-string">"No se pudo borrar"</span>));</span>
+<span class="ln">            <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;</span>
+<span class="ln">        });</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">guardar</span>() {</span>
+<span class="ln">        <span class="hljs-type">String</span> nombre = etNombre.<span class="hljs-title function_">getText</span>().<span class="hljs-title function_">toString</span>().<span class="hljs-title function_">trim</span>();</span>
+<span class="ln">        <span class="hljs-type">String</span> telefono = etTelefono.<span class="hljs-title function_">getText</span>().<span class="hljs-title function_">toString</span>().<span class="hljs-title function_">trim</span>();</span>
+<span class="ln">        <span class="hljs-keyword">if</span> (nombre.<span class="hljs-title function_">isEmpty</span>()) { etNombre.<span class="hljs-title function_">setError</span>(<span class="hljs-string">"Obligatorio"</span>); <span class="hljs-keyword">return</span>; }</span>
+<span class="ln"></span>
+<span class="ln">        db.<span class="hljs-title function_">collection</span>(<span class="hljs-string">"contactos"</span>).<span class="hljs-title function_">add</span>(<span class="hljs-keyword">new</span> <span class="hljs-title function_">Contacto</span>(nombre, telefono))</span>
+<span class="ln">                .<span class="hljs-title function_">addOnSuccessListener</span>(ref -&gt; {</span>
+<span class="ln">                    etNombre.<span class="hljs-title function_">setText</span>(<span class="hljs-string">""</span>);</span>
+<span class="ln">                    etTelefono.<span class="hljs-title function_">setText</span>(<span class="hljs-string">""</span>);</span>
+<span class="ln">                    <span class="hljs-title function_">aviso</span>(<span class="hljs-string">"Guardado"</span>);</span>
+<span class="ln">                })</span>
+<span class="ln">                .<span class="hljs-title function_">addOnFailureListener</span>(e -&gt; {</span>
+<span class="ln">                    <span class="hljs-type">Log</span>.<span class="hljs-title function_">w</span>(TAG, <span class="hljs-string">"Error al guardar"</span>, e);</span>
+<span class="ln">                    <span class="hljs-title function_">aviso</span>(<span class="hljs-string">"Error: "</span> + e.<span class="hljs-title function_">getMessage</span>());</span>
+<span class="ln">                });</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-meta">@Override</span></span>
+<span class="ln">    <span class="hljs-keyword">protected</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">onStart</span>() {</span>
+<span class="ln">        <span class="hljs-keyword">super</span>.<span class="hljs-title function_">onStart</span>();</span>
+<span class="ln">        <span class="hljs-comment">// la lista se rellena sola al abrir y cada vez que alguien añade o borra</span></span>
+<span class="ln">        escucha = db.<span class="hljs-title function_">collection</span>(<span class="hljs-string">"contactos"</span>).<span class="hljs-title function_">orderBy</span>(<span class="hljs-string">"name"</span>)</span>
+<span class="ln">                .<span class="hljs-title function_">addSnapshotListener</span>((resultado, error) -&gt; {</span>
+<span class="ln">                    <span class="hljs-keyword">if</span> (error != <span class="hljs-literal">null</span>) {</span>
+<span class="ln">                        <span class="hljs-type">Log</span>.<span class="hljs-title function_">w</span>(TAG, <span class="hljs-string">"Error al escuchar"</span>, error);</span>
+<span class="ln">                        <span class="hljs-title function_">aviso</span>(<span class="hljs-string">"Error: "</span> + error.<span class="hljs-title function_">getMessage</span>());</span>
+<span class="ln">                        <span class="hljs-keyword">return</span>;</span>
+<span class="ln">                    }</span>
+<span class="ln">                    contactos.<span class="hljs-title function_">clear</span>();</span>
+<span class="ln">                    contactos.<span class="hljs-title function_">addAll</span>(resultado.<span class="hljs-title function_">toObjects</span>(<span class="hljs-type">Contacto</span>.<span class="hljs-keyword">class</span>));</span>
+<span class="ln">                    adapter.<span class="hljs-title function_">notifyDataSetChanged</span>();</span>
+<span class="ln">                });</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-meta">@Override</span></span>
+<span class="ln">    <span class="hljs-keyword">protected</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">onStop</span>() {</span>
+<span class="ln">        <span class="hljs-keyword">super</span>.<span class="hljs-title function_">onStop</span>();</span>
+<span class="ln">        escucha.<span class="hljs-title function_">remove</span>();</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">aviso</span>(<span class="hljs-type">String</span> texto) {</span>
+<span class="ln">        <span class="hljs-type">Toast</span>.<span class="hljs-title function_">makeText</span>(<span class="hljs-keyword">this</span>, texto, <span class="hljs-type">Toast</span>.LENGTH_SHORT).<span class="hljs-title function_">show</span>();</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre>
+</figure>
+<aside class="note ok"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><b>Cómo comprobarlo</b><p>Guarda un contacto y míralo aparecer en la consola: <em>Firestore Database → Datos → contactos</em>. Al revés: añade o borra un documento desde la consola y la lista de la app cambia sola, sin recargar.</p></aside>
+<h3 id="firestore-errores" data-k="errores firebase firestore fallos no funciona no guarda no lee PERMISSION_DENIED Missing or insufficient permissions No matching client found for package name no-argument constructor FAILED_PRECONDITION requires an index FirebaseApp is not initialized">Errores típicos de Firebase</h3>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Ves…</th><th scope="col">Causa</th><th scope="col">Solución</th></tr></thead>
+<tbody>
+<tr><td><code>PERMISSION_DENIED: Missing or insufficient permissions</code></td><td>El modo de prueba caducó o la base se creó en modo producción</td><td>Pestaña <em>Reglas</em>: <code>allow read, write</code> con fecha futura (o <code>if true</code> en prácticas) y <em>Publicar</em></td></tr>
+<tr><td><code>File google-services.json is missing</code> al compilar</td><td>Falta el archivo en <code>app/</code></td><td>Descárgalo de la consola (<em>Configuración del proyecto → Tus apps</em>) o repite <em>Connect to Firebase</em></td></tr>
+<tr><td><code>No matching client found for package name '…'</code></td><td>El <code>applicationId</code> no es el registrado en Firebase</td><td>Registra la app con ese paquete y vuelve a descargar <code>google-services.json</code></td></tr>
+<tr><td><code>Default FirebaseApp is not initialized in this process</code></td><td>Falta el plugin <code>com.google.gms.google-services</code> en <code>app/build.gradle.kts</code></td><td>Añade el plugin y <em>Sync Now</em></td></tr>
+<tr><td><code>Could not deserialize object … does not define a no-argument constructor</code></td><td>La clase no tiene constructor vacío</td><td>Añade <code>public Contacto() { }</code></td></tr>
+<tr><td><code>No setter/field for … found on class</code> (aviso)</td><td>El documento tiene un campo que la clase no tiene, o el nombre no coincide</td><td>Mismo nombre en la clase y en el documento (<code>name</code> ≠ <code>nombre</code>)</td></tr>
+<tr><td><code>FAILED_PRECONDITION: The query requires an index</code></td><td><code>whereEqualTo</code> y <code>orderBy</code> sobre campos distintos</td><td>Abre el enlace que sale en el Logcat y crea el índice, o quita el <code>orderBy</code></td></tr>
+<tr><td>La lista sale vacía, sin error</td><td>Colección con otro nombre (distingue mayúsculas) o campos con otro nombre</td><td>Compara con la consola: <code>contactos</code> ≠ <code>Contactos</code></td></tr>
+</tbody>
+</table>
+</div>
+<aside class="note go"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M13 8l4 4-4 4"/></svg><b>Sin conexión</b><p>Firestore guarda una caché en el móvil: sin red, las lecturas devuelven lo último descargado y las escrituras se aplican en local y se suben al volver la conexión. Por eso <code>addOnSuccessListener</code> de una escritura no llega hasta que el servidor la confirma.</p></aside>
+</section>
+
 <section class="block" style="--h:#475569">
-<h2 id="ejercicios"><span class="num">9</span>Ejercicios de la unidad</h2>
+<h2 id="ejercicios"><span class="num">10</span>Ejercicios de la unidad</h2>
 <h3 id="ejercicios-mapa" data-busqueda="entrada" data-k="lista de ejercicios relacion de ejercicios">Ejercicio → receta</h3>
 <p>Cada ejercicio de los PDF de la UT03, con la receta que lo resuelve.</p>
 <div class="table-scroll">
@@ -3251,7 +3662,7 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
 </section>
 
 <section class="block" style="--h:#9a3412">
-<h2 id="api"><span class="num">10</span>Referencia de la API</h2>
+<h2 id="api"><span class="num">11</span>Referencia de la API</h2>
 <p>Cada apartado reúne los métodos de una clase o de una tarea, con todas sus variantes por tipo de dato (<code>String</code>, <code>int</code>, <code>double</code>, <code>boolean</code>, listas, objetos…). El código usa nombres genéricos para que lo copies y cambies solo esos nombres. Las recetas completas, con el código de clase, están en los bloques 1–9; aquí está la consulta rápida.</p>
 
 <h3 id="api-convenciones" data-k="tu_texto tu_entero tu_double tu_booleano nombres genericos plantilla copiar sustituir placeholder">Cómo usar esta referencia</h3>
@@ -4314,7 +4725,7 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
 </section>
 
 <section class="block" style="--h:#57534e">
-<h2 id="enlaces"><span class="num">11</span>Material del aula y documentación oficial</h2>
+<h2 id="enlaces"><span class="num">12</span>Material del aula y documentación oficial</h2>
 <p>Todo el material de la sección UT03 del aula, con su copia en <code>recursos/UT03</code> del repositorio público, el enlace original del aula y el apartado de la chuleta que lo explica. Después, los enlaces externos que publica el profesor y la documentación oficial de cada tema.</p>
 <h3 id="enlaces-aula" data-k="material del aula pdf apuntes proyecto zip abrir recurso original aula virtual temario descargas">Material del aula por apartado</h3>
 <p>«Repositorio» abre la copia de <code>recursos/UT03</code> en GitHub, desde cualquier equipo y sin iniciar sesión; desde ahí se puede descargar. «Aula» abre el original y necesita iniciar sesión. Los proyectos se abren en Android Studio desde la carpeta que contiene <code>settings.gradle.kts</code>.</p>
@@ -4460,6 +4871,7 @@ article p kbd{display:inline-block;padding:.05em .35em;border:1px solid var(--ru
 <tr><td>Sensores</td><td><a href="https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview?hl=es-419">Sensores</a> · <a href="https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion?hl=es-419">Movimiento</a></td><td><a href="#sensores">Sensores</a></td></tr>
 <tr><td>Multimedia</td><td><a href="https://developer.android.com/media/platform/mediaplayer?hl=es-419">MediaPlayer</a> · <a href="https://developer.android.com/media/platform/mediarecorder?hl=es-419">MediaRecorder</a> · <a href="https://developer.android.com/reference/android/widget/SeekBar">SeekBar</a> · <a href="https://developer.android.com/reference/android/widget/VideoView">VideoView</a></td><td><a href="#multimedia-reproductor">Reproductor</a></td></tr>
 <tr><td>Web services</td><td><a href="https://developer.android.com/develop/connectivity/network-ops/connecting?hl=es-419">Conectarse a la red</a> · <a href="https://developer.android.com/privacy-and-security/security-config?hl=es-419">Tráfico http (cleartext)</a> · <a href="https://github.com/square/retrofit">Retrofit</a> · <a href="https://github.com/google/gson/blob/main/UserGuide.md">Gson</a> · <a href="https://github.com/typicode/json-server">json-server</a></td><td><a href="#webservices">Bloque 8</a></td></tr>
+<tr><td>Firebase (Cloud Firestore)</td><td><a href="https://firebase.google.com/docs/android/setup?hl=es-419">Añadir Firebase a Android</a> · <a href="https://firebase.google.com/docs/firestore/quickstart?hl=es-419">Primeros pasos con Firestore</a> · <a href="https://firebase.google.com/docs/firestore/manage-data/add-data?hl=es-419">Agregar datos</a> · <a href="https://firebase.google.com/docs/firestore/query-data/get-data?hl=es-419">Obtener datos</a> · <a href="https://firebase.google.com/docs/firestore/query-data/listen?hl=es-419">Tiempo real</a> · <a href="https://firebase.google.com/pricing?hl=es-419">Precios</a></td><td><a href="#firebase">Bloque 9</a></td></tr>
 </tbody>
 </table>
 </div>

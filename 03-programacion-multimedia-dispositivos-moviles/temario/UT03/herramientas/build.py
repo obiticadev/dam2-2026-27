@@ -40,8 +40,14 @@ JSON = [
     (r'-?\b\d+(?:\.\d+)?\b', 'hljs-number'),
     (r'\b(?:true|false|null)\b', 'hljs-literal'),
 ]
-REGLAS = {'java': (JAVA, '/*', '*/'), 'gradle': (JAVA, '/*', '*/'), 'xml': (XML, '<!--', '-->'), 'sh': (SH, None, None), 'json': (JSON, None, None)}
-ETIQ = {'java': ('Java', 'programacion'), 'gradle': ('Gradle (kts)', 'programacion'), 'xml': ('XML', 'marcado'), 'sh': ('Shell', 'programacion'), 'json': ('JSON', 'marcado')}
+TOML = [
+    (r'#.*', 'hljs-comment'),
+    (r'^\s*\[[^\]]*\]', 'hljs-section'),
+    (r'"[^"]*"', 'hljs-string'),
+    (r'[\w.-]+(?=\s*=)', 'hljs-attr'),
+]
+REGLAS = {'java': (JAVA, '/*', '*/'), 'gradle': (JAVA, '/*', '*/'), 'xml': (XML, '<!--', '-->'), 'sh': (SH, None, None), 'json': (JSON, None, None), 'toml': (TOML, None, None), 'reglas': (JAVA, '/*', '*/')}
+ETIQ = {'java': ('Java', 'programacion'), 'gradle': ('Gradle (kts)', 'programacion'), 'xml': ('XML', 'marcado'), 'sh': ('Shell', 'programacion'), 'json': ('JSON', 'marcado'), 'toml': ('TOML', 'marcado'), 'reglas': ('Reglas de Firestore', 'programacion')}
 KIND = {'file': 'Archivo completo', 'frag': 'Fragmento', 'pseudo': 'Pseudocódigo', 'ref': 'Referencia'}
 
 

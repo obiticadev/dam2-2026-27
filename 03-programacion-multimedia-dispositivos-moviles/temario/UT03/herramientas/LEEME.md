@@ -3,7 +3,7 @@
 Generan `../chuleta-pmdm.html` a partir de `bloques/*.html` y de `otros/Plantilla html/PLANTILLA.html`.
 
 - `bloques/NN-*.html`: fuentes. El código va en crudo entre `@@code LENGUAJE fichero TIPO` y `@@end`
-  (LENGUAJE: java, xml, gradle, sh, json; TIPO: file, frag, pseudo, ref; `-` sin nombre de fichero).
+  (LENGUAJE: java, xml, gradle, sh, json, toml, reglas; TIPO: file, frag, pseudo, ref; `-` sin nombre de fichero).
   Notas en una línea: `@@nota key|err|ok|go | Título | texto HTML`.
   Imágenes en una línea, justo bajo el título del apartado: `@@img fichero | alt | pie HTML | URL de la página oficial`. El fichero es `img/fichero.webp` y se incrusta en base64; para varias pequeñas, enciérralas en `<div class="galeria">`.
 - `python3 -I build.py`: resalta, numera y ensambla la chuleta.

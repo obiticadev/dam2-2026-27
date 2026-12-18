@@ -46,3 +46,18 @@ Ruling: `putExtra`, `MutableLiveData`, `MediaPlayer` y `RadioGroup` llevan ahora
 
 - Los 47 enlaces a `recursos/` del bloque 11 apuntan ahora al repositorio público de GitHub (`blob` para ficheros, `tree` para las 7 carpetas de proyecto); comprobados con HTTP 200. La chuleta ya no depende de rutas del equipo.
 - Corregido el resaltado: un `/*` dentro de una cadena (`"audio/*"` en el reproductor) abría un comentario de bloque que teñía el resto del fichero. `inicio_comentario()` ignora cadenas y `//`; prueba nueva, test_build 13/13, probar 130/130, validador 0/0.
+
+## Ampliación Firebase (Cloud Firestore) — plan: temario/UT03/plan-chuleta-pmdm.md (sección «Ampliación Firebase»)
+Ruling: ejecución en línea sin worktree ni scripts sdd; este registro es el ledger y no se hace commit (el usuario no lo ha pedido en esta sesión) — coste: sin puntos de restauración en git; copia previa en el scratchpad.
+Pre-flight: T1 (renumerar) libera el número 9 que usa T2; T3 extrae el código que produce T2. Sin conflictos.
+Task 1: complete (renombrados 09→10-ejercicios, 10→11-api, 11→12-enlaces y su .num; tests: build + probar.py → 130/130, validador 0/0, test_build OK)
+Task 2: complete (bloque 09-firebase + mapa + enlaces + lenguajes toml/reglas en build.py; tests: test_build 14/14 (test_toml_y_reglas_firestore RED→GREEN), probar.py 145/145 (15 nuevas RED→GREEN), validador 0/0; capturas claro/oscuro/móvil revisadas)
+Task 2: Ruling: «firebase» y «firebse» abren firebase-conectar, no firebase-que-es — diferencia de puntuación 5,19 frente a 5,09 por el código Gradle, que repite firebase; no se toca RANK (global) por un caso y los tres primeros resultados son del bloque — coste: quien busque la palabra suelta ve primero cómo conectar y «Qué es» segundo.
+Task 2: Ruling: no se añade referencia corta en el bloque de API — el propio bloque 9 ya es referencia y el diseño decía «si encaja» — coste: quien busque solo en API no encuentra Firestore allí.
+Task 3: complete (copia de Posiciones en el scratchpad con el Gradle, Contacto, layout, MainActivity y los 4 fragmentos extraídos del HTML generado; `gradlew assembleDebug` → BUILD OK con BoM 35.3.0 y google-services 4.6.0; manifiesto fusionado trae INTERNET; con paquete distinto sale «No matching client found for package name» y sin el json «File google-services.json is missing», como dice la tabla de errores)
+Task 3: Ruling: compilado con un google-services.json ficticio — no hay proyecto real de Firebase (requiere la cuenta del usuario) — coste: lectura/escritura contra el servidor y el texto exacto de PERMISSION_DENIED no comprobados en ejecución.
+Task 4: complete (revisión propia con perspectiva de lector; build + validador 0/0 + probar.py 145/145 + test_build 14/14)
+Final review: self-review (no subagent tool: el usuario no pidió subagentes)
+Final: minor (deferred): los rótulos exactos del panel Assistant («Get started with Cloud Firestore [Java]», «Add Cloud Firestore to your app») no se han visto en este Android Studio; pueden variar según versión.
+Final: minor (deferred): orderBy("name") omite documentos sin campo name (p. ej. creados a mano en la consola sin ese campo).
+Final: minor (deferred): en móvil (390 px) el dibujo se reduce al ancho y su texto queda pequeño; no se desplaza en horizontal.

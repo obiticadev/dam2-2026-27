@@ -55,3 +55,43 @@ Para cada bloque:
 ### Task 12: revisión final
 - [ ] Revisión independiente (requesting-code-review) del HTML con perspectiva de lector; corregir.
 - [ ] verification-before-completion: validador + probar.py + comprobación de copia sin números.
+
+---
+
+# Ampliación Firebase (Cloud Firestore) · plan 2026-12-18
+
+**Goal:** bloque 9 «Firebase (Cloud Firestore)» en la chuleta: conectar con el asistente y leer/escribir datos en el plan gratuito.
+**Spec:** `diseno-chuleta-pmdm.md`, sección «Ampliación 2026-12-18». Ejecución en línea (executing-plans), Ponytail ultra.
+
+## Global Constraints
+- Versiones comprobadas en firebase.google.com (2026-12-18): BoM `35.3.0`, `firebase-firestore` (27.3.0 sin BoM), plugin `com.google.gms.google-services` `4.6.0`, minSdk ≥ 24, menú *Tools > Firebase*.
+- Plan gratuito Firestore (Standard): 50 000 lecturas, 20 000 escrituras y 20 000 borrados al día, 1 GiB almacenado; solo la base `(default)`.
+- Código Java de Android (Tasks: `addOnSuccessListener`/`addOnFailureListener`), nunca el SDK de servidor (`ApiFuture`). Código escrito por Claude → `k-frag`/`k-file` con «Ejemplo de referencia (no viene de clase)».
+- Gradle como en los proyectos de clase: `gradle/libs.versions.toml` + `build.gradle.kts`.
+- Anclas existentes intactas; sin commit ni push salvo que el usuario lo pida.
+
+## Review Focus
+- Modo de prueba caducado → `PERMISSION_DENIED`: debe estar en errores y en el mapa (consulta «permission denied»).
+- `toObject()` con clase sin constructor vacío → excepción: aviso junto al código.
+- Listener sin quitar al salir de la actividad → fugas/lecturas gastadas: `ListenerRegistration.remove()` en `onStop`.
+- Paquete distinto al registrado / sin `google-services.json` → fallo de compilación: en errores.
+- Búsquedas antiguas que ahora caigan en Firebase («guardar datos», «base de datos», «leer json»): toda la suite previa debe seguir en verde.
+
+### Task 1: renumerar Ejercicios, API y Material
+**Files:** `herramientas/bloques/09-ejercicios.html` → `10-ejercicios.html`, `10-api.html` → `11-api.html`, `11-enlaces.html` → `12-enlaces.html` (cambiar su `.num` a 10, 11, 12).
+- [ ] Línea base: `python3 -I build.py && python3 -I probar.py` → todo OK antes de tocar nada.
+- [ ] Renombrar y cambiar `.num`; build + probar + validador → mismos resultados.
+
+### Task 2: bloque 9 Firebase
+**Files:** crear `herramientas/bloques/09-firebase.html` (`--h` propio, `h2#firebase`); modificar `00-inicio.html` (filas del mapa), `12-enlaces.html` (documentación oficial), `consultas.txt`.
+**Apartados (h3):** `firebase-que-es` (SVG colección→documento→campos + cuotas), `firebase-conectar` (asistente, Gradle catálogo+kts, crear base en modo de prueba y reglas), `firestore-escribir` (add/set/update/delete), `firestore-leer` (get documento/colección, toObject, whereEqualTo, addSnapshotListener + remove), `firestore-ejemplo` (Contacto + layout + MainActivity con ListView), `firestore-errores`.
+- [ ] Añadir consultas y verlas fallar: `firebase => firebase`, `firestore => firebase`, `guardar en la nube => firestore-escribir`, `leer coleccion => firestore-leer`, `permission denied => firestore-errores`, `google-services.json => firebase-conectar`, `addSnapshotListener => firestore-leer`, `tiempo real firestore => firestore-leer`.
+- [ ] Escribir el bloque, mapa y enlaces.
+- [ ] build + validador (0/0) + probar.py (todas OK); capturas claro/oscuro/móvil del SVG y del ejemplo.
+
+### Task 3: compilar el ejemplo
+- [ ] Copiar un proyecto de clase al scratchpad, añadir plugin/BoM/Firestore, `google-services.json` ficticio y el código del ejemplo extraído del HTML; `./gradlew assembleDebug`. Si no hay red o SDK, indicarlo.
+
+### Task 4: revisión y registro
+- [ ] Revisión con perspectiva de lector; corregir; repetir build + validador + probar.
+- [ ] Anotar avance y decisiones en `registro-chuleta-pmdm.md`.

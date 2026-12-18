@@ -1,0 +1,394 @@
+<section class="block" style="--h:#d97706">
+<h2 id="firebase"><span class="num">9</span>Firebase (Cloud Firestore)</h2>
+<p>Lo justo para el examen: conectar la app con el asistente de Android Studio y leer y escribir datos en Cloud Firestore con el plan gratuito. Ejemplo de referencia (no viene de clase), escrito a partir de la guía oficial de Firebase con las versiones comprobadas el 18-12-2026.</p>
+<h3 id="firebase-que-es" data-k="que es firebase plataforma firebase de google nosql base de datos en la nube firestore plan spark gratis gratuito cuotas limites coleccion documento campo">Qué es Firebase y Cloud Firestore</h3>
+<p><strong>Firebase</strong> es la plataforma de Google para apps: base de datos, usuarios, notificaciones, alojamiento… De Firebase aquí solo se usa <strong>Cloud Firestore</strong>, su base de datos NoSQL en la nube: la app guarda y lee documentos por internet, sin montar ningún servidor.</p>
+<figure class="ilustracion">
+<svg viewBox="0 0 680 250" role="img" aria-label="La app Android escribe con add, set, update y delete y lee con get o un listener. En la nube, Firestore guarda la colección contactos, que contiene documentos con id automático o propio, y cada documento tiene campos como name y phone." style="width:100%;max-width:680px;height:auto;font-family:var(--sans);color:var(--ink)">
+<defs><marker id="fbm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--hk)"/></marker></defs>
+<rect x="12" y="80" width="160" height="90" rx="10" style="fill:var(--leaf);stroke:var(--hk);stroke-width:1.5"/>
+<text x="92" y="112" text-anchor="middle" style="font-size:14px;font-weight:700;fill:var(--ink)">App Android</text>
+<text x="92" y="134" text-anchor="middle" style="font-size:11px;font-family:var(--mono);fill:var(--muted)">FirebaseFirestore</text>
+<text x="92" y="150" text-anchor="middle" style="font-size:11px;font-family:var(--mono);fill:var(--muted)">.getInstance()</text>
+<line x1="174" y1="105" x2="246" y2="105" style="stroke:var(--hk);stroke-width:1.5" marker-end="url(#fbm)"/>
+<text x="210" y="96" text-anchor="middle" style="font-size:11px;font-weight:700;fill:var(--hk)">escribe</text>
+<line x1="246" y1="148" x2="174" y2="148" style="stroke:var(--hk);stroke-width:1.5;stroke-dasharray:5 4" marker-end="url(#fbm)"/>
+<text x="210" y="168" text-anchor="middle" style="font-size:11px;font-weight:700;fill:var(--hk)">lee</text>
+<text x="92" y="196" text-anchor="middle" style="font-size:11px;font-family:var(--mono);fill:var(--muted)">add · set · update · delete</text>
+<text x="92" y="212" text-anchor="middle" style="font-size:11px;font-family:var(--mono);fill:var(--muted)">get · addSnapshotListener</text>
+<rect x="250" y="14" width="418" height="222" rx="12" style="fill:none;stroke:var(--rule2);stroke-width:1.2;stroke-dasharray:6 5"/>
+<text x="266" y="38" style="font-size:12px;font-weight:700;fill:var(--muted)">Cloud Firestore · en la nube</text>
+<rect x="264" y="100" width="104" height="52" rx="8" style="fill:color-mix(in srgb,var(--h) 14%,var(--leaf));stroke:var(--hk);stroke-width:1.5"/>
+<text x="316" y="120" text-anchor="middle" style="font-size:11px;fill:var(--muted)">colección</text>
+<text x="316" y="139" text-anchor="middle" style="font-size:13px;font-weight:700;font-family:var(--mono);fill:var(--ink)">contactos</text>
+<line x1="368" y1="118" x2="390" y2="84" style="stroke:var(--rule2);stroke-width:1.2"/>
+<line x1="368" y1="134" x2="390" y2="166" style="stroke:var(--rule2);stroke-width:1.2"/>
+<rect x="390" y="60" width="110" height="46" rx="8" style="fill:var(--leaf);stroke:var(--rule2);stroke-width:1.2"/>
+<text x="445" y="80" text-anchor="middle" style="font-size:12px;font-weight:700;font-family:var(--mono);fill:var(--ink)">aB3xK9…</text>
+<text x="445" y="97" text-anchor="middle" style="font-size:10.5px;fill:var(--muted)">id automático (add)</text>
+<rect x="390" y="144" width="110" height="46" rx="8" style="fill:var(--leaf);stroke:var(--hk);stroke-width:1.5"/>
+<text x="445" y="164" text-anchor="middle" style="font-size:12px;font-weight:700;font-family:var(--mono);fill:var(--ink)">luis</text>
+<text x="445" y="181" text-anchor="middle" style="font-size:10.5px;fill:var(--muted)">id propio (set)</text>
+<text x="445" y="50" text-anchor="middle" style="font-size:11px;fill:var(--muted)">documentos</text>
+<line x1="500" y1="167" x2="522" y2="167" style="stroke:var(--hk);stroke-width:1.2"/>
+<rect x="522" y="120" width="134" height="96" rx="8" style="fill:var(--code-bg);stroke:var(--rule2);stroke-width:1.2"/>
+<text x="589" y="112" text-anchor="middle" style="font-size:11px;fill:var(--muted)">campos</text>
+<text x="534" y="146" style="font-size:11px;font-family:var(--mono);fill:var(--ink)">name: Luis Pérez</text>
+<text x="534" y="168" style="font-size:11px;font-family:var(--mono);fill:var(--ink)">phone: 913123456</text>
+<text x="534" y="198" style="font-size:10.5px;fill:var(--muted)">texto, número, bool…</text>
+</svg>
+<figcaption>Una <strong>colección</strong> agrupa <strong>documentos</strong>; cada documento tiene un id y unos <strong>campos</strong> (clave: valor). No hay tablas ni esquema: dos documentos de la misma colección pueden tener campos distintos.</figcaption>
+</figure>
+<div class="ficha">
+<p class="ficha-t">Cómo se guardan los datos</p>
+<dl>
+<dt>Colección</dt><dd>Grupo de documentos, como una tabla sin columnas fijas: <code>contactos</code>. Se crea sola al escribir el primer documento.</dd>
+<dt>Documento</dt><dd>Un registro con un id único: automático con <code>add()</code> o elegido por ti con <code>document("luis").set()</code>.</dd>
+<dt>Campo</dt><dd>Par clave: valor dentro del documento (<code>String</code>, número, <code>boolean</code>, fecha, lista, mapa…).</dd>
+<dt>En Java</dt><dd>Escribes un <code>Map&lt;String, Object&gt;</code> o un objeto (<code>Contacto</code>) y lees con <code>toObject(Contacto.class)</code>.</dd>
+</dl>
+</div>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Plan gratuito (Spark), al día</th><th scope="col">Cuota</th></tr></thead>
+<tbody>
+<tr><td>Lecturas de documentos</td><td>50 000</td></tr>
+<tr><td>Escrituras</td><td>20 000</td></tr>
+<tr><td>Borrados</td><td>20 000</td></tr>
+<tr><td>Datos guardados</td><td>1 GiB en total</td></tr>
+</tbody>
+</table>
+</div>
+@@nota key | Qué gasta lecturas | Las cuotas se reinician a medianoche (hora del Pacífico) y solo cuentan para la base <code>(default)</code>, la que crea la consola. Un <code>get()</code> de una colección gasta una lectura <strong>por documento devuelto</strong>; un listener gasta las del primer resultado y luego una por documento que cambia. Sin tarjeta no se cobra nada: si te pasas, deja de responder hasta el reinicio.
+<h3 id="firebase-conectar" data-k="conectar android studio Firebase Assistant asistente Tools connect add sdk google-services.json consola crear proyecto crear base de datos modo de prueba reglas de seguridad libs.versions.toml dependencia bom">Conectar la app con el asistente</h3>
+<ol>
+<li>En Android Studio: <strong>Tools → Firebase</strong>. En el panel <em>Assistant</em>, <strong>Cloud Firestore → Get started with Cloud Firestore [Java]</strong>.</li>
+<li><strong>Connect to Firebase</strong>: se abre el navegador, entras con tu cuenta de Google y creas (o eliges) un proyecto. Android Studio registra la app con su paquete (<code>applicationId</code>) y deja <code>google-services.json</code> en la carpeta <code>app/</code>.</li>
+<li><strong>Add Cloud Firestore to your app</strong> → <em>Accept Changes</em>: añade el plugin de Google Services y la dependencia. Después, <em>Sync Now</em>.</li>
+<li>En <a href="https://console.firebase.google.com/">console.firebase.google.com</a>: <strong>Firestore Database → Crear base de datos</strong>, elige una ubicación (no se puede cambiar después) y <strong>Iniciar en modo de prueba</strong>.</li>
+</ol>
+<p>Lo que deja el asistente en un proyecto con catálogo de versiones, como los de clase (los nombres de los alias pueden variar; lo importante es que estén las tres piezas: plugin, BoM y <code>firebase-firestore</code>):</p>
+@@code toml gradle/libs.versions.toml frag
+[versions]
+googleGmsGoogleServices = "4.6.0"
+firebaseBom = "35.3.0"
+
+[libraries]
+firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
+firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore" }   # sin versión: la pone la BoM
+
+[plugins]
+google-gms-google-services = { id = "com.google.gms.google-services", version.ref = "googleGmsGoogleServices" }
+@@end
+@@code gradle build.gradle.kts frag
+// build.gradle.kts del proyecto (raíz)
+plugins {
+    alias(libs.plugins.android.application) apply false
+    alias(libs.plugins.google.gms.google.services) apply false
+}
+@@end
+@@code gradle app/build.gradle.kts frag
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.google.gms.google.services)   // lee google-services.json
+}
+
+dependencies {
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.firestore)
+}
+@@end
+<p>Sin catálogo, las mismas piezas con la versión escrita: <code>id("com.google.gms.google-services") version "4.6.0" apply false</code> en la raíz, <code>id("com.google.gms.google-services")</code> en <code>app</code> e <code>implementation(platform("com.google.firebase:firebase-bom:35.3.0"))</code> + <code>implementation("com.google.firebase:firebase-firestore")</code>. Requisitos: <code>minSdk</code> 24 o más (los proyectos de clase ya lo cumplen). El permiso <code>INTERNET</code> lo aporta la propia librería.</p>
+<p>Reglas que pone el modo de prueba (pestaña <em>Reglas</em> de Firestore en la consola):</p>
+@@code reglas - ref
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      // modo de prueba: cualquiera lee y escribe hasta esa fecha (unos 30 días)
+      allow read, write: if request.time < timestamp.date(2027, 1, 17);
+    }
+  }
+}
+@@end
+@@nota err | El modo de prueba caduca | Pasada la fecha, todo falla con <code>PERMISSION_DENIED</code>. Para prácticas, cambia la fecha (o deja <code>allow read, write: if true;</code>) y pulsa <em>Publicar</em>. Así cualquiera puede leer y borrar tus datos: nunca en una app real.
+<h3 id="firestore-escribir" data-k="guardar en la nube escribir insertar añadir un documento a una coleccion crear documento actualizar campo modificar borrar documento eliminar HashMap SetOptions merge addOnSuccessListener addOnFailureListener">Escribir: add, set, update y delete</h3>
+<p>Todo empieza por la instancia y una colección. Cada operación devuelve una tarea: <code>addOnSuccessListener</code> se llama cuando el servidor confirma y <code>addOnFailureListener</code> si falla. Ambos llegan en el hilo principal, así que puedes tocar la interfaz dentro.</p>
+@@code java MainActivity.java frag
+FirebaseFirestore db = FirebaseFirestore.getInstance();
+
+Map<String, Object> contacto = new HashMap<>();
+contacto.put("name", "Ana López");
+contacto.put("phone", "912987654");
+
+db.collection("contactos").add(contacto)                 // id automático
+        .addOnSuccessListener(ref -> Log.d(TAG, "Guardado con id " + ref.getId()))
+        .addOnFailureListener(e -> Log.w(TAG, "Error al guardar", e));
+@@end
+@@code java MainActivity.java frag
+// cada línea es un ejemplo suelto sobre el documento contactos/luis
+DocumentReference luis = db.collection("contactos").document("luis");
+
+// set: crea el documento o lo sustituye entero
+luis.set(new Contacto("Luis Pérez", "913123456"));
+
+// set + merge: solo añade o cambia los campos que pasas
+luis.set(Collections.singletonMap("email", "luis@example.com"), SetOptions.merge());
+
+// update: cambia un campo; falla si el documento no existe
+luis.update("phone", "600111222");
+
+// delete: borra el documento
+luis.delete();
+@@end
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Método</th><th scope="col">Id</th><th scope="col">Si el documento ya existe</th><th scope="col">Si no existe</th></tr></thead>
+<tbody>
+<tr><td><code>collection(…).add(datos)</code></td><td>Automático</td><td>—</td><td>Lo crea</td></tr>
+<tr><td><code>document(id).set(datos)</code></td><td>El tuyo</td><td>Lo sustituye entero</td><td>Lo crea</td></tr>
+<tr><td><code>set(datos, SetOptions.merge())</code></td><td>El tuyo</td><td>Mezcla los campos</td><td>Lo crea</td></tr>
+<tr><td><code>document(id).update("campo", valor)</code></td><td>El tuyo</td><td>Cambia ese campo</td><td>Falla (<code>NOT_FOUND</code>)</td></tr>
+<tr><td><code>document(id).delete()</code></td><td>El tuyo</td><td>Lo borra</td><td>No hace nada</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="firestore-leer" data-k="leer coleccion consultar obtener datos filtrar where whereEqualTo orderBy toObject toObjects tiempo real escuchar cambios listener snapshot QuerySnapshot DocumentSnapshot ListenerRegistration lista actualizada">Leer datos: una vez o en tiempo real</h3>
+<p>Para leer con <code>toObject()</code> la clase necesita un <strong>constructor vacío público</strong> y atributos públicos (o getters y setters) con los mismos nombres que los campos. <code>@DocumentId</code> rellena el atributo con el id del documento al leer y no se guarda al escribir.</p>
+@@code java Contacto.java file
+import androidx.annotation.NonNull;
+import com.google.firebase.firestore.DocumentId;
+
+public class Contacto {
+    @DocumentId public String id;    // id del documento (solo lectura)
+    public String name;
+    public String phone;
+
+    public Contacto() { }            // obligatorio para toObject()
+
+    public Contacto(String name, String phone) {
+        this.name = name;
+        this.phone = phone;
+    }
+
+    @NonNull
+    @Override
+    public String toString() { return name + " · " + phone; }
+}
+@@end
+<p>Una vez, con <code>get()</code>: un documento o una colección (con filtro opcional).</p>
+@@code java MainActivity.java frag
+db.collection("contactos").document("luis").get()
+        .addOnSuccessListener(doc -> {
+            if (doc.exists()) {
+                Contacto c = doc.toObject(Contacto.class);
+                tvNombre.setText(c.name);
+            } else {
+                tvNombre.setText("No existe");
+            }
+        })
+        .addOnFailureListener(e -> Log.w(TAG, "Error al leer", e));
+
+db.collection("contactos")
+        .whereEqualTo("name", "Ana López")     // opcional: sin filtro trae toda la colección
+        .get()
+        .addOnSuccessListener(resultado -> {
+            List<Contacto> lista = resultado.toObjects(Contacto.class);
+            Log.d(TAG, "Encontrados: " + lista.size());
+        });
+@@end
+<p>Siempre al día, con un listener: se llama con los datos actuales y otra vez cada vez que cambian (también por escrituras de otro móvil). Quítalo al salir de la pantalla.</p>
+@@code java MainActivity.java frag
+private ListenerRegistration escucha;
+
+@Override
+protected void onStart() {
+    super.onStart();
+    escucha = db.collection("contactos").orderBy("name")
+            .addSnapshotListener((resultado, error) -> {
+                if (error != null) { Log.w(TAG, "Error al escuchar", error); return; }
+                contactos.clear();
+                contactos.addAll(resultado.toObjects(Contacto.class));
+                adapter.notifyDataSetChanged();
+            });
+}
+
+@Override
+protected void onStop() {
+    super.onStop();
+    escucha.remove();                    // deja de escuchar y de gastar lecturas
+}
+@@end
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Quiero…</th><th scope="col">Usa</th></tr></thead>
+<tbody>
+<tr><td>Cargar un dato una vez (un detalle, comprobar si existe)</td><td><code>get()</code> + <code>toObject()</code></td></tr>
+<tr><td>Una lista que se actualiza sola al añadir o borrar</td><td><code>addSnapshotListener</code> + <code>toObjects()</code> + <code>notifyDataSetChanged()</code></td></tr>
+<tr><td>Filtrar u ordenar</td><td><code>whereEqualTo("campo", valor)</code>, <code>orderBy("campo")</code> antes de <code>get()</code> o del listener</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="firestore-ejemplo" data-k="firebase contactos ejemplo completo formulario guardar listar borrar pulsacion larga listview firestore app completa">Ejemplo completo: guardar y listar contactos</h3>
+<p>Formulario con nombre y teléfono, botón <em>Guardar</em> y una lista que se actualiza sola; una pulsación larga borra el contacto. Usa el <code>Contacto</code> del apartado anterior. Paquete de ejemplo: <code>com.example.firebasecontactos</code>.</p>
+@@code xml res/layout/activity_main.xml file
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <EditText
+        android:id="@+id/etNombre"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Nombre"
+        android:inputType="textPersonName" />
+
+    <EditText
+        android:id="@+id/etTelefono"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Teléfono"
+        android:inputType="phone" />
+
+    <Button
+        android:id="@+id/btGuardar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Guardar" />
+
+    <ListView
+        android:id="@+id/lvContactos"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+</LinearLayout>
+@@end
+@@code java MainActivity.java file
+package com.example.firebasecontactos;
+
+import android.os.Bundle;
+import android.util.Log;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ListView;
+import android.widget.Toast;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.ListenerRegistration;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class MainActivity extends AppCompatActivity {
+    private static final String TAG = "Contactos";
+
+    private final FirebaseFirestore db = FirebaseFirestore.getInstance();
+    private final List<Contacto> contactos = new ArrayList<>();
+    private ArrayAdapter<Contacto> adapter;
+    private ListenerRegistration escucha;
+    private EditText etNombre, etTelefono;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets barras = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(barras.left, barras.top, barras.right, barras.bottom);
+            return insets;
+        });
+
+        etNombre = findViewById(R.id.etNombre);
+        etTelefono = findViewById(R.id.etTelefono);
+        Button btGuardar = findViewById(R.id.btGuardar);
+        ListView lvContactos = findViewById(R.id.lvContactos);
+
+        adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, contactos);
+        lvContactos.setAdapter(adapter);
+
+        btGuardar.setOnClickListener(v -> guardar());
+
+        lvContactos.setOnItemLongClickListener((padre, vista, posicion, id) -> {
+            Contacto c = contactos.get(posicion);
+            db.collection("contactos").document(c.id).delete()
+                    .addOnFailureListener(e -> aviso("No se pudo borrar"));
+            return true;
+        });
+    }
+
+    private void guardar() {
+        String nombre = etNombre.getText().toString().trim();
+        String telefono = etTelefono.getText().toString().trim();
+        if (nombre.isEmpty()) { etNombre.setError("Obligatorio"); return; }
+
+        db.collection("contactos").add(new Contacto(nombre, telefono))
+                .addOnSuccessListener(ref -> {
+                    etNombre.setText("");
+                    etTelefono.setText("");
+                    aviso("Guardado");
+                })
+                .addOnFailureListener(e -> {
+                    Log.w(TAG, "Error al guardar", e);
+                    aviso("Error: " + e.getMessage());
+                });
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        // la lista se rellena sola al abrir y cada vez que alguien añade o borra
+        escucha = db.collection("contactos").orderBy("name")
+                .addSnapshotListener((resultado, error) -> {
+                    if (error != null) {
+                        Log.w(TAG, "Error al escuchar", error);
+                        aviso("Error: " + error.getMessage());
+                        return;
+                    }
+                    contactos.clear();
+                    contactos.addAll(resultado.toObjects(Contacto.class));
+                    adapter.notifyDataSetChanged();
+                });
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        escucha.remove();
+    }
+
+    private void aviso(String texto) {
+        Toast.makeText(this, texto, Toast.LENGTH_SHORT).show();
+    }
+}
+@@end
+@@nota ok | Cómo comprobarlo | Guarda un contacto y míralo aparecer en la consola: <em>Firestore Database → Datos → contactos</em>. Al revés: añade o borra un documento desde la consola y la lista de la app cambia sola, sin recargar.
+<h3 id="firestore-errores" data-k="errores firebase firestore fallos no funciona no guarda no lee PERMISSION_DENIED Missing or insufficient permissions No matching client found for package name no-argument constructor FAILED_PRECONDITION requires an index FirebaseApp is not initialized">Errores típicos de Firebase</h3>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Ves…</th><th scope="col">Causa</th><th scope="col">Solución</th></tr></thead>
+<tbody>
+<tr><td><code>PERMISSION_DENIED: Missing or insufficient permissions</code></td><td>El modo de prueba caducó o la base se creó en modo producción</td><td>Pestaña <em>Reglas</em>: <code>allow read, write</code> con fecha futura (o <code>if true</code> en prácticas) y <em>Publicar</em></td></tr>
+<tr><td><code>File google-services.json is missing</code> al compilar</td><td>Falta el archivo en <code>app/</code></td><td>Descárgalo de la consola (<em>Configuración del proyecto → Tus apps</em>) o repite <em>Connect to Firebase</em></td></tr>
+<tr><td><code>No matching client found for package name '…'</code></td><td>El <code>applicationId</code> no es el registrado en Firebase</td><td>Registra la app con ese paquete y vuelve a descargar <code>google-services.json</code></td></tr>
+<tr><td><code>Default FirebaseApp is not initialized in this process</code></td><td>Falta el plugin <code>com.google.gms.google-services</code> en <code>app/build.gradle.kts</code></td><td>Añade el plugin y <em>Sync Now</em></td></tr>
+<tr><td><code>Could not deserialize object … does not define a no-argument constructor</code></td><td>La clase no tiene constructor vacío</td><td>Añade <code>public Contacto() { }</code></td></tr>
+<tr><td><code>No setter/field for … found on class</code> (aviso)</td><td>El documento tiene un campo que la clase no tiene, o el nombre no coincide</td><td>Mismo nombre en la clase y en el documento (<code>name</code> ≠ <code>nombre</code>)</td></tr>
+<tr><td><code>FAILED_PRECONDITION: The query requires an index</code></td><td><code>whereEqualTo</code> y <code>orderBy</code> sobre campos distintos</td><td>Abre el enlace que sale en el Logcat y crea el índice, o quita el <code>orderBy</code></td></tr>
+<tr><td>La lista sale vacía, sin error</td><td>Colección con otro nombre (distingue mayúsculas) o campos con otro nombre</td><td>Compara con la consola: <code>contactos</code> ≠ <code>Contactos</code></td></tr>
+</tbody>
+</table>
+</div>
+@@nota go | Sin conexión | Firestore guarda una caché en el móvil: sin red, las lecturas devuelven lo último descargado y las escrituras se aplican en local y se suben al volver la conexión. Por eso <code>addOnSuccessListener</code> de una escritura no llega hasta que el servidor la confirma.
+</section>
