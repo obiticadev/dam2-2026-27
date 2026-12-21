@@ -1,0 +1,582 @@
+{
+  "id": "m02",
+  "title": "M2 · Niveles de concreción curricular",
+  "documents": [
+    {
+      "key": "niv",
+      "filename": "Niveles de concreción curricular.pdf",
+      "pageCount": 4,
+      "unit": "páginas"
+    },
+    {
+      "key": "lec",
+      "filename": "Sesión 02 - Lectura sobre concreción de competencias.pdf",
+      "pageCount": 11,
+      "unit": "páginas"
+    },
+    {
+      "key": "cas",
+      "filename": "Casos y fichas.pdf",
+      "pageCount": 5,
+      "unit": "páginas"
+    },
+    {
+      "key": "ppt",
+      "filename": "Presentación de apoyo jurídico.pptx",
+      "pageCount": 46,
+      "unit": "diapositivas"
+    }
+  ],
+  "test": {
+    "id": "mp-dc-m02",
+    "title": "M2 · Niveles de concreción curricular · Nivel difícil",
+    "route": "diseno-curricular/dificil/m02",
+    "questions": [
+      {
+        "id": "mp-dc-m02-01",
+        "type": "0",
+        "question": "Un docente quiere saber quién fija los descriptores operativos que concretan las competencias clave. Según el INTEF, ¿en qué nivel se establecen?",
+        "answers": [
+          "En el primero: Gobierno y Ministerio, en las enseñanzas mínimas.",
+          "En el segundo: consejerías, al desarrollar los mínimos.",
+          "En el tercero: claustro, al concretar el currículo en el PEC.",
+          "En el cuarto: equipo docente, en la programación de aula."
+        ],
+        "key": "2111",
+        "answerExplanations": [
+          "Las enseñanzas mínimas del primer nivel fijan perfil de salida, competencias clave y sus descriptores operativos.",
+          "Las consejerías desarrollan competencias específicas, criterios y saberes básicos, no los descriptores.",
+          "El claustro concreta el currículo ya establecido; no fija descriptores estatales.",
+          "La programación de aula traslada intenciones a un grupo-clase; no crea descriptores operativos."
+        ],
+        "refs": [
+          {
+            "doc": "niv",
+            "pages": [
+              1,
+              2
+            ]
+          }
+        ],
+        "topic": "Primer nivel"
+      },
+      {
+        "id": "mp-dc-m02-02",
+        "type": "0",
+        "question": "Según el INTEF, ¿qué elementos desarrollan y concretan las consejerías en el segundo nivel?",
+        "answers": [
+          "Normas de convivencia, plan digital y plan de orientación.",
+          "Perfil de salida, competencias clave y los descriptores operativos de cada una.",
+          "Programaciones didácticas y adaptaciones curriculares para cada grupo-clase.",
+          "Competencias específicas, criterios de evaluación y saberes básicos."
+        ],
+        "key": "1112",
+        "answerExplanations": [
+          "Son documentos de centro (tercer nivel), no desarrollo autonómico.",
+          "Esos elementos quedan establecidos en el primer nivel, por el Ministerio.",
+          "Las programaciones y adaptaciones son propias de centro y aula.",
+          "Son los elementos de las enseñanzas mínimas que el texto cita expresamente para el segundo nivel."
+        ],
+        "refs": [
+          {
+            "doc": "niv",
+            "pages": [
+              2
+            ]
+          }
+        ],
+        "topic": "Segundo nivel"
+      },
+      {
+        "id": "mp-dc-m02-03",
+        "type": "0",
+        "question": "Según el texto del INTEF, ¿qué carácter tienen las evaluaciones de diagnóstico que desarrollan y controlan las comunidades autónomas?",
+        "answers": [
+          "Externo y comparativo.",
+          "Formativo e interno.",
+          "Sumativo y externo.",
+          "Acreditativo y censal."
+        ],
+        "key": "1211",
+        "answerExplanations": [
+          "No se presentan para comparar centros, sino con carácter interno.",
+          "El texto afirma que esas evaluaciones tendrán carácter formativo e interno.",
+          "No se plantean como sumativas ni externas a los centros.",
+          "No acreditan ni certifican; su fin es formativo."
+        ],
+        "refs": [
+          {
+            "doc": "niv",
+            "pages": [
+              2
+            ]
+          }
+        ],
+        "topic": "Evaluaciones de diagnóstico"
+      },
+      {
+        "id": "mp-dc-m02-04",
+        "type": "0",
+        "question": "¿Quién aprueba el Proyecto Educativo de Centro y a quién corresponde fijar y aprobar la concreción curricular que incorpora?",
+        "answers": [
+          "La Consejería aprueba ambos, a propuesta del Consejo Escolar.",
+          "El Claustro aprueba el PEC; el Consejo Escolar, la concreción curricular.",
+          "El Consejo Escolar aprueba el PEC; el Claustro, la concreción curricular.",
+          "El equipo directivo aprueba ambos, tras oír al Claustro."
+        ],
+        "key": "1121",
+        "answerExplanations": [
+          "El PEC es un documento de centro; no lo aprueba la Administración.",
+          "Invierte los órganos: la concreción curricular es competencia del Claustro.",
+          "El PEC lo coordina la dirección y lo aprueba el Consejo Escolar; la concreción de los currículos corresponde al Claustro.",
+          "El equipo directivo coordina el PEC, pero no lo aprueba."
+        ],
+        "refs": [
+          {
+            "doc": "niv",
+            "pages": [
+              3
+            ]
+          }
+        ],
+        "topic": "Proyecto Educativo de Centro"
+      },
+      {
+        "id": "mp-dc-m02-05",
+        "type": "0",
+        "question": "Al inicio de cada curso, el centro reúne su organización, proyectos, currículo, normas y planes aprobados. ¿En qué documento?",
+        "answers": [
+          "En la Programación General Anual.",
+          "En el Proyecto Educativo de Centro.",
+          "En el Plan de Orientación y Acción Tutorial.",
+          "En la programación de aula de cada grupo."
+        ],
+        "key": "2111",
+        "answerExplanations": [
+          "La PGA se elabora al inicio de cada curso y recoge todos esos aspectos.",
+          "El PEC fija principios y criterios generales; no es el documento anual de funcionamiento.",
+          "El POAT organiza la orientación y la tutoría, no todo el funcionamiento del centro.",
+          "La programación de aula se refiere a un grupo-clase concreto."
+        ],
+        "refs": [
+          {
+            "doc": "niv",
+            "pages": [
+              3
+            ]
+          }
+        ],
+        "topic": "Programación General Anual"
+      },
+      {
+        "id": "mp-dc-m02-06",
+        "type": "0",
+        "question": "¿Dónde se concretan en derechos y deberes las normas del Plan de Convivencia?",
+        "answers": [
+          "En el Reglamento de Régimen Interior.",
+          "En el Plan Digital del Centro.",
+          "En el Plan de Orientación y Acción Tutorial.",
+          "En la Programación General Anual."
+        ],
+        "key": "2111",
+        "answerExplanations": [
+          "El texto indica que esas normas se concretan en derechos y deberes del Reglamento de Régimen Interior.",
+          "El Plan Digital trata el uso de medios digitales en enseñanza y gestión.",
+          "El POAT recoge criterios de orientación y actividades tutoriales.",
+          "La PGA recoge planes aprobados, pero no es donde se concretan derechos y deberes."
+        ],
+        "refs": [
+          {
+            "doc": "niv",
+            "pages": [
+              4
+            ]
+          }
+        ],
+        "topic": "Plan de Convivencia"
+      },
+      {
+        "id": "mp-dc-m02-07",
+        "type": "0",
+        "question": "Según el INTEF, ¿cómo se elabora la programación de aula?",
+        "answers": [
+          "Por la Comisión de Coordinación Pedagógica, como directriz para todo el centro.",
+          "Por la inspección educativa, a partir del currículo autonómico vigente.",
+          "Entre docentes y orientación, con las adaptaciones necesarias.",
+          "Por el equipo directivo, como desarrollo de la PGA."
+        ],
+        "key": "1121",
+        "answerExplanations": [
+          "La CCP fija directrices para el POAT; no elabora la programación de un grupo.",
+          "La inspección no aparece como autora de ningún nivel de concreción.",
+          "Se elabora entre docentes y departamento de orientación, atendiendo a la diversidad del grupo.",
+          "El equipo directivo coordina el PEC, no la programación de aula."
+        ],
+        "refs": [
+          {
+            "doc": "niv",
+            "pages": [
+              4
+            ]
+          }
+        ],
+        "topic": "Cuarto nivel"
+      },
+      {
+        "id": "mp-dc-m02-08",
+        "type": "0",
+        "question": "Un docente pide calcular diez escandallos idénticos cambiando solo las cantidades. Según la guía del CNIIE, ¿qué está proponiendo?",
+        "answers": [
+          "Una actividad: activa procesos mentales para comprender.",
+          "Una tarea: produce un resultado útil para la cocina de un restaurante.",
+          "Un ejercicio: mecánico, repetitivo y con respuesta prefijada.",
+          "Una unidad didáctica integrada por mezclar dos áreas."
+        ],
+        "key": "1121",
+        "answerExplanations": [
+          "Las actividades ponen en marcha procesos mentales; la repetición de un cálculo no lo hace.",
+          "Una tarea exige un producto final relevante ligado a una situación-problema real, no una serie idéntica.",
+          "El ejercicio es mecánico, repetitivo y memorístico, con una respuesta prefijada.",
+          "Una UDI organiza tareas, actividades y ejercicios en torno a competencias; aquí hay un solo ejercicio."
+        ],
+        "refs": [
+          {
+            "doc": "lec",
+            "pages": [
+              5
+            ]
+          }
+        ],
+        "topic": "Ejercicio, actividad y tarea"
+      },
+      {
+        "id": "mp-dc-m02-09",
+        "type": "0",
+        "question": "Según la lectura, ¿qué exige diseñar una tarea, a diferencia de un ejercicio o una actividad?",
+        "answers": [
+          "Fijar una respuesta única y cerrada que el docente pueda corregir.",
+          "Fijar para qué se hace, un producto real y su relevancia.",
+          "Trabajar un solo contenido de manera aislada.",
+          "Resolverla de forma individual y sin materiales."
+        ],
+        "key": "1211",
+        "answerExplanations": [
+          "La tarea no tiene una respuesta prefijada; eso caracteriza al ejercicio.",
+          "El diseño de una tarea requiere decidir su finalidad, el producto final vinculado a la vida real y su relevancia social.",
+          "La tarea integra contenidos en lugar de aislarlos.",
+          "La lectura no impone esa condición; integra conocimientos, destrezas y actitudes."
+        ],
+        "refs": [
+          {
+            "doc": "lec",
+            "pages": [
+              5
+            ]
+          }
+        ],
+        "topic": "Diseño de tareas"
+      },
+      {
+        "id": "mp-dc-m02-10",
+        "type": "0",
+        "question": "Según la lectura del INTEF, en un currículo basado en competencias se evalúa…",
+        "answers": [
+          "la memoria de conceptos, procedimientos y actitudes por separado.",
+          "la actitud ante la tarea, separada del resultado.",
+          "el número de actividades de aula completadas.",
+          "el desempeño al resolver la tarea, integrando saberes."
+        ],
+        "key": "1112",
+        "answerExplanations": [
+          "El texto rechaza tratar esos contenidos como compartimentos aislados.",
+          "La actitud es uno de los tres componentes que se integran, no el objeto aislado.",
+          "Cantidad de actividades no equivale a nivel competencial.",
+          "No se evalúan conocimientos sino desempeños: hacer o resolver integrando conocimientos, destrezas y actitudes."
+        ],
+        "refs": [
+          {
+            "doc": "lec",
+            "pages": [
+              4
+            ]
+          }
+        ],
+        "topic": "Qué se evalúa"
+      },
+      {
+        "id": "mp-dc-m02-11",
+        "type": "0",
+        "question": "En la UDI de ejemplo, los objetivos llevan códigos como «C.M 3.2», «Mat 4.2» o «Leng 7.1». ¿Qué muestra esa codificación?",
+        "answers": [
+          "Que la UDI solo puede evaluarse desde Matemáticas.",
+          "Que una UDI contribuye a criterios de varias áreas.",
+          "Que los objetivos se ordenan por dificultad.",
+          "Que cada actividad pertenece a una única área."
+        ],
+        "key": "1211",
+        "answerExplanations": [
+          "Aparecen Conocimiento del Medio, Matemáticas y Lengua.",
+          "Cada UDI reconoce la contribución de cada área al logro de las competencias, como muestran los códigos de varias áreas.",
+          "Los códigos remiten a áreas y criterios, no a un orden de dificultad.",
+          "Las tareas de la UDI (receta, coste, venta) mezclan áreas."
+        ],
+        "refs": [
+          {
+            "doc": "lec",
+            "pages": [
+              6,
+              7
+            ]
+          }
+        ],
+        "topic": "Unidad Didáctica Integrada"
+      },
+      {
+        "id": "mp-dc-m02-12",
+        "type": "0",
+        "question": "En la ficha de investigación curricular, ¿qué orden sigue el «rastro legal» antes de diseñar la clase?",
+        "answers": [
+          "Contenidos, CE, RA, módulo y competencia.",
+          "Competencia, CE, módulo, contenidos y RA.",
+          "Competencia, módulo, RA, CE y contenidos.",
+          "Módulo, contenidos, RA, competencia y CE."
+        ],
+        "key": "1121",
+        "answerExplanations": [
+          "Es el orden inverso al que propone la ficha.",
+          "Los CE se buscan justo debajo del RA elegido, no antes de elegir módulo.",
+          "El paso 4 resume el rastro: Competencia, Módulo, RA, CE, Contenidos.",
+          "La ficha parte de la competencia general, no del módulo."
+        ],
+        "refs": [
+          {
+            "doc": "cas",
+            "pages": [
+              3,
+              4
+            ]
+          }
+        ],
+        "topic": "Rastro legal"
+      },
+      {
+        "id": "mp-dc-m02-13",
+        "type": "0",
+        "question": "Para justificar un caso práctico con competencias profesionales, personales y sociales, ¿dónde manda buscar la ficha dentro del Real Decreto del título?",
+        "answers": [
+          "En el anexo I.",
+          "En el preámbulo.",
+          "En el artículo 5.",
+          "En el artículo 27."
+        ],
+        "key": "1121",
+        "answerExplanations": [
+          "El anexo I es donde se buscan los RA y los criterios de cada módulo.",
+          "La ficha no remite al preámbulo.",
+          "La ficha remite al artículo 5 (competencias profesionales, personales y sociales), con su letra y texto.",
+          "El artículo 27 es el de la Constitución sobre educación, no del Real Decreto."
+        ],
+        "refs": [
+          {
+            "doc": "cas",
+            "pages": [
+              3
+            ]
+          }
+        ],
+        "topic": "Competencias del título"
+      },
+      {
+        "id": "mp-dc-m02-14",
+        "type": "0",
+        "question": "Para localizar los resultados de aprendizaje y sus criterios de evaluación, ¿dónde manda buscar la ficha?",
+        "answers": [
+          "En el Proyecto Educativo del Centro.",
+          "En el anexo I, dentro del módulo elegido.",
+          "En el artículo 5 del Real Decreto.",
+          "En la Programación General Anual."
+        ],
+        "key": "1211",
+        "answerExplanations": [
+          "El PEC concreta el currículo en el centro; los RA proceden de la norma del título.",
+          "El anexo I recoge por módulo los RA, debajo los CE (letras a, b, c…) y después los contenidos básicos.",
+          "El artículo 5 contiene las competencias profesionales, personales y sociales.",
+          "La PGA organiza el curso, no define RA."
+        ],
+        "refs": [
+          {
+            "doc": "cas",
+            "pages": [
+              3,
+              4
+            ]
+          }
+        ],
+        "topic": "Localizar RA y CE"
+      },
+      {
+        "id": "mp-dc-m02-15",
+        "type": "0",
+        "question": "El caso «Desperdicio cero», con un 25 % de merma aprovechable y escandallos incumplidos, se asigna a Técnico Superior en Dirección de Cocina. ¿Por qué encaja allí?",
+        "answers": [
+          "Solo el Grado Superior incluye la preelaboración de pescados en taller.",
+          "Solo el Grado Superior puede usar el taller de cocina.",
+          "El Grado Medio no trabaja la seguridad ni la higiene.",
+          "Exige gestionar producción y consumos y rediseñar la oferta."
+        ],
+        "key": "1112",
+        "answerExplanations": [
+          "La preelaboración aparece también en el caso de Técnico en Cocina.",
+          "Los casos de Grado Medio también transcurren en el taller.",
+          "El caso de Técnico en Cocina incluye seguridad e higiene como pista.",
+          "Las pistas legales son Gestión de la producción en cocina, Control de consumos y estructuras organizativas."
+        ],
+        "refs": [
+          {
+            "doc": "cas",
+            "pages": [
+              1,
+              2
+            ]
+          }
+        ],
+        "topic": "Desperdicio cero"
+      },
+      {
+        "id": "mp-dc-m02-16",
+        "type": "0",
+        "question": "Según el artículo de la LOE recogido en la presentación, ¿qué parte del horario requieren los contenidos básicos de las enseñanzas mínimas en una comunidad con lengua cooficial?",
+        "answers": [
+          "El 50 %.",
+          "El 65 %.",
+          "El 45 %.",
+          "El 55 %."
+        ],
+        "key": "1112",
+        "answerExplanations": [
+          "No es la cifra que recoge la norma citada.",
+          "El 65 % corresponde a las comunidades sin lengua cooficial.",
+          "Sería el margen restante, no el horario de las enseñanzas mínimas.",
+          "El 55 % para comunidades con lengua cooficial."
+        ],
+        "refs": [
+          {
+            "doc": "ppt",
+            "pages": [
+              21
+            ]
+          }
+        ],
+        "topic": "Enseñanzas mínimas"
+      },
+      {
+        "id": "mp-dc-m02-17",
+        "type": "0",
+        "question": "Según la presentación, ¿qué enseñanzas constituyen la educación básica?",
+        "answers": [
+          "Primaria, ESO y ciclos formativos de grado básico.",
+          "Infantil, Primaria y ESO hasta los dieciséis años.",
+          "ESO, Bachillerato y FP de grado medio, como etapas de secundaria.",
+          "Primaria, ESO y Bachillerato."
+        ],
+        "key": "2111",
+        "answerExplanations": [
+          "La norma incluye los ciclos formativos de grado básico en la educación básica.",
+          "La Educación Infantil no se incluye en esa definición.",
+          "Bachillerato y grado medio forman la secundaria postobligatoria.",
+          "El Bachillerato es secundaria postobligatoria."
+        ],
+        "refs": [
+          {
+            "doc": "ppt",
+            "pages": [
+              17
+            ]
+          }
+        ],
+        "topic": "Educación básica"
+      },
+      {
+        "id": "mp-dc-m02-18",
+        "type": "0",
+        "question": "¿Hasta cuándo puede permanecer el alumnado en régimen ordinario cursando la enseñanza básica?",
+        "answers": [
+          "Hasta los 17, con autorización de la inspección.",
+          "Hasta los 16, cuando termina de forma regular la etapa obligatoria.",
+          "Sin límite, por ser obligatoria y gratuita.",
+          "Hasta los 18 años cumplidos en el año de fin de curso."
+        ],
+        "key": "1112",
+        "answerExplanations": [
+          "La norma no menciona esa autorización.",
+          "Los 16 años marcan el desarrollo regular, no el límite de permanencia.",
+          "La gratuidad no elimina el límite de edad.",
+          "Los diez años se cursan entre los 6 y los 16, pero se puede permanecer hasta los 18 cumplidos en el año en que finalice el curso."
+        ],
+        "refs": [
+          {
+            "doc": "ppt",
+            "pages": [
+              17
+            ]
+          }
+        ],
+        "topic": "Permanencia en la enseñanza básica"
+      },
+      {
+        "id": "mp-dc-m02-19",
+        "type": "0",
+        "question": "Un centro sostenido con fondos públicos excluye a familias y alumnado de cualquier órgano de control y gestión. ¿Qué previsión del artículo 27 CE contradice?",
+        "answers": [
+          "La autonomía de las universidades.",
+          "La intervención de padres, alumnos y profesores.",
+          "La libertad de creación de centros docentes.",
+          "La gratuidad de la enseñanza básica."
+        ],
+        "key": "1211",
+        "answerExplanations": [
+          "La autonomía universitaria no tiene relación con el caso.",
+          "El art. 27 prevé que profesores, padres y alumnos intervengan en el control y gestión de los centros sostenidos con fondos públicos.",
+          "La libertad de creación de centros no ampara excluir a la comunidad educativa.",
+          "El caso no afecta a la gratuidad ni a la obligatoriedad."
+        ],
+        "refs": [
+          {
+            "doc": "ppt",
+            "pages": [
+              4
+            ]
+          }
+        ],
+        "topic": "Artículo 27 CE"
+      },
+      {
+        "id": "mp-dc-m02-20",
+        "type": "0",
+        "question": "Según la LOE citada en la presentación, ¿qué integra el currículo?",
+        "answers": [
+          "Objetivos, competencias, contenidos, métodos y criterios de evaluación.",
+          "Materias, horarios, libros de texto y calendario escolar de cada etapa educativa.",
+          "Objetivos y contenidos; la metodología la decide cada docente.",
+          "Perfil de salida, competencias clave y plan de convivencia."
+        ],
+        "key": "2111",
+        "answerExplanations": [
+          "Es la definición recogida: objetivos, competencias básicas, contenidos, métodos pedagógicos y criterios de evaluación.",
+          "Horarios y libros no forman parte de la definición legal.",
+          "Los métodos pedagógicos forman parte del currículo según la definición.",
+          "El plan de convivencia es un documento de centro, no un elemento curricular."
+        ],
+        "refs": [
+          {
+            "doc": "ppt",
+            "pages": [
+              21
+            ]
+          }
+        ],
+        "topic": "Definición de currículo"
+      }
+    ]
+  }
+}

@@ -5,10 +5,12 @@ import starlightQuiz from 'starlight-quiz';
 import { readFileSync } from 'node:fs';
 import { loadRefuerzo } from './scripts/generar-cuestionarios.mjs';
 import { loadDificiles } from './scripts/dificiles.mjs';
+import { loadCurricular } from './scripts/curricular.mjs';
 
 const daypo = JSON.parse(readFileSync(new URL('./sources/daypo.json', import.meta.url), 'utf8'));
 const reinforcement = loadRefuerzo();
 const difficult = loadDificiles();
+const curricular = loadCurricular();
 
 export default defineConfig({
 	site: 'https://cuestionarios-master-p.pages.dev',
@@ -22,7 +24,20 @@ export default defineConfig({
 			},
 			sidebar: [
 				{ label: 'Inicio · Todos los test', slug: 'index' },
-				{ label: 'Diseño curricular', items: [{ autogenerate: { directory: 'diseno-curricular' } }] },
+				{
+					label: 'Diseño curricular',
+					items: [
+						{
+							label: 'Banco Daypo',
+							items: daypo.tests.filter(({ group }) => group === 'diseno-curricular').map(({ route }) => ({ slug: route })),
+						},
+						{
+							label: 'Nivel difícil',
+							collapsed: true,
+							items: curricular.map(({ test }) => ({ slug: test.route })),
+						},
+					],
+				},
 				{
 					label: 'Investigación educativa',
 					items: [

@@ -1,0 +1,174 @@
+{
+  "analyzed": "2026-12-21",
+  "pageNumbering": "Número físico del PDF (portada = 1); en la presentación .pptx, número de diapositiva.",
+  "subject": "Diseño curricular",
+  "modules": [
+    {
+      "id": "m01",
+      "documents": [
+        {
+          "key": "ap",
+          "filename": "Sesión 01 - Apuntes.pdf",
+          "pageCount": 10,
+          "sha256": "9fae5115cdcd0e870b88ad49d02d6f842b28024da7afbc70162dad89d8376297"
+        },
+        {
+          "key": "act",
+          "filename": "Sesión 01 - Actividad.pdf",
+          "pageCount": 4,
+          "sha256": "d55bc47180eaa5232d8b2dea9cdba32b6645e599e6eaf1efe3b3c61122cca029"
+        }
+      ]
+    },
+    {
+      "id": "m02",
+      "documents": [
+        {
+          "key": "niv",
+          "filename": "Niveles de concreción curricular.pdf",
+          "pageCount": 4,
+          "sha256": "3086be9c7b976f7c8112a0e3d41dcff60ed4d3c402d357e3e39c620e40dc91b0"
+        },
+        {
+          "key": "lec",
+          "filename": "Sesión 02 - Lectura sobre concreción de competencias.pdf",
+          "pageCount": 11,
+          "sha256": "1cd40f6a1e04de462355442983708a6322c674c90a672256e4f76ac8e42f37a4"
+        },
+        {
+          "key": "cas",
+          "filename": "Casos y fichas.pdf",
+          "pageCount": 5,
+          "sha256": "70933fb9718214bc2dbfdfe66879fb85c9a180a2accb846d1849946a3c039edb"
+        },
+        {
+          "key": "ppt",
+          "filename": "Presentación de apoyo jurídico.pptx",
+          "pageCount": 46,
+          "sha256": "c0f11fbe2b1bdaddb095b8db8042dc4da805ba9662d8164e22f138f0db317f52"
+        }
+      ]
+    },
+    {
+      "id": "m03",
+      "documents": [
+        {
+          "key": "com",
+          "filename": "Competencias.pdf",
+          "pageCount": 9,
+          "sha256": "96406d6a83b1a0bf7e25650deef0cb9b51d9bbe6f5882a28f28670f8b2815d8a"
+        },
+        {
+          "key": "dis",
+          "filename": "Diseño de aprendizaje.pdf",
+          "pageCount": 13,
+          "sha256": "cd2045ee69436e3896c21aa8d7b0b5d5018ec63124afdca37e8f4603b0a2e904"
+        },
+        {
+          "key": "gui",
+          "filename": "Guía de programación y evaluación.pdf",
+          "pageCount": 101,
+          "sha256": "301a0568eacb60d0f1f6eb12ff5bd43d40ab861b117c3d46ce4ba785e21791b8"
+        },
+        {
+          "key": "cat",
+          "filename": "Competencias profesionales.pdf",
+          "pageCount": 110,
+          "sha256": "1ba8f0d879e0eb6180bdfa43ab5a4af22d455eef48271ec8e79a6b21d577903a"
+        },
+        {
+          "key": "cas",
+          "filename": "Caso práctico y fichas.pdf",
+          "pageCount": 6,
+          "sha256": "0aa2e6653755387f29760fa22d12b5132dfd0c17459e74dc4c3f5124718699aa"
+        }
+      ]
+    },
+    {
+      "id": "m04",
+      "documents": [
+        {
+          "key": "ap",
+          "filename": "Apuntes tema 4 EVALUACIÓN Y ORIENTACIONES.pdf",
+          "pageCount": 4,
+          "sha256": "c32c7c45f557021ddc057e88ac2e18872e17a4fb37862b4f58b4d9475b64518e"
+        },
+        {
+          "key": "ced",
+          "filename": "Documento cedefop.pdf",
+          "pageCount": 4,
+          "sha256": "d9aabb24b3d911660f62d91f51c85d847dcba17bbbf80b5650d95c6b7ae5c239"
+        },
+        {
+          "key": "man",
+          "filename": "Manual para redactar resultados de aprendiaje.pdf",
+          "pageCount": 11,
+          "sha256": "361e1be97cd7e2d81417c1f04ee88825895eb62825c34d62ebb920ef428f81ea"
+        },
+        {
+          "key": "cla",
+          "filename": "SESIÓN 4_ACTIVIDAD CLASIFICATORIA_HOSTELERIA Y TURISMO.pdf",
+          "pageCount": 3,
+          "sha256": "a9119093db940d676919b9d27286e1f841020f44f03149333a0408cc253756a4"
+        }
+      ]
+    },
+    {
+      "id": "m05",
+      "documents": [
+        {
+          "key": "ap",
+          "filename": "APUNTES sesión 5.pdf",
+          "pageCount": 7,
+          "sha256": "2a85f77509207f5b5b979ed14909c42494b4ee34de33d481ee7a8ddbd3de5a53"
+        }
+      ]
+    },
+    {
+      "id": "m06",
+      "documents": [
+        {
+          "key": "ap",
+          "filename": "Apuntes.pdf",
+          "pageCount": 14,
+          "sha256": "6998cdeb9741030d7742122d0c14873b1e62ccd1de2969557e7eebdac8d0965b"
+        },
+        {
+          "key": "act",
+          "filename": "Actividad.pdf",
+          "pageCount": 4,
+          "sha256": "e34ec95c5e34bfe926ca2e17de71ad39a559a8687aaae798cba8d9573b3b1ec1"
+        }
+      ]
+    },
+    {
+      "id": "m07",
+      "documents": [
+        {
+          "key": "a1",
+          "filename": "Apuntes 1 tema 7.pdf",
+          "pageCount": 9,
+          "sha256": "b1cd594df4fbeab982509c2ae5f01c73c08b197c602de453323325cef6320be7"
+        },
+        {
+          "key": "a2",
+          "filename": "Apuntes 2.tema 7pdf.pdf",
+          "pageCount": 4,
+          "sha256": "929779089d4fb03af5f29ade25471ec7bffaec7cd37d5181f1882a7554decb8c"
+        },
+        {
+          "key": "r1",
+          "filename": "Artículo 1.tema 7pdf.pdf",
+          "pageCount": 27,
+          "sha256": "5dc4bab686c1537f32ec296c66cc00c7c6dd2d882177a6373d58e3467cef2d54"
+        },
+        {
+          "key": "r2",
+          "filename": "Artículo 2.tema 7pdf.pdf",
+          "pageCount": 20,
+          "sha256": "bd166fef2731d48c99e6459036b9a4b4d93bf31a36c6e83c570bc7811a2fc552"
+        }
+      ]
+    }
+  ]
+}

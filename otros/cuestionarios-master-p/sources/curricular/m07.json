@@ -1,0 +1,591 @@
+{
+  "id": "m07",
+  "title": "M7 · La evaluación: tipos, regulación e instrumentos",
+  "documents": [
+    {
+      "key": "a1",
+      "filename": "Apuntes 1 tema 7.pdf",
+      "pageCount": 9,
+      "unit": "páginas"
+    },
+    {
+      "key": "a2",
+      "filename": "Apuntes 2.tema 7pdf.pdf",
+      "pageCount": 4,
+      "unit": "páginas"
+    },
+    {
+      "key": "r1",
+      "filename": "Artículo 1.tema 7pdf.pdf",
+      "pageCount": 27,
+      "unit": "páginas"
+    },
+    {
+      "key": "r2",
+      "filename": "Artículo 2.tema 7pdf.pdf",
+      "pageCount": 20,
+      "unit": "páginas"
+    }
+  ],
+  "test": {
+    "id": "mp-dc-m07",
+    "title": "M7 · La evaluación: tipos, regulación e instrumentos · Nivel difícil",
+    "route": "diseno-curricular/dificil/m07",
+    "questions": [
+      {
+        "id": "mp-dc-m07-01",
+        "type": "0",
+        "question": "Un centro decide que evaluar es aplicar tests estandarizados de rendimiento, sin examinar el currículo ni lo que ocurre en el aula. ¿Qué etapa histórica reproduce?",
+        "answers": [
+          "La tyleriana, centrada en el logro de objetivos.",
+          "La pretyleriana, para la que evaluar era medir.",
+          "La postyleriana, orientada a la toma de decisiones.",
+          "La formadora, basada en la autorregulación."
+        ],
+        "key": "1211",
+        "answerExplanations": [
+          "Tyler conectó la evaluación con los objetivos y el diseño curricular.",
+          "Hasta los años treinta, evaluar se identificaba con medir mediante tests, sin información sobre el currículo.",
+          "Desde los sesenta, la evaluación recoge información continua para decidir.",
+          "La evaluación formadora no es una etapa histórica, sino una modalidad."
+        ],
+        "refs": [
+          {
+            "doc": "a1",
+            "pages": [
+              2
+            ]
+          }
+        ],
+        "topic": "Etapa pretyleriana"
+      },
+      {
+        "id": "mp-dc-m07-02",
+        "type": "0",
+        "question": "Según los apuntes, ¿qué cambio de interpretación del fracaso escolar introduce Tyler?",
+        "answers": [
+          "Lo atribuye a la falta de tests estandarizados.",
+          "Lo explica principalmente por la inteligencia del alumno.",
+          "Lo convierte en un asunto de evaluación externa.",
+          "Lo vincula a la coherencia de la planificación didáctica."
+        ],
+        "key": "1112",
+        "answerExplanations": [
+          "Los tests eran el núcleo de la etapa anterior.",
+          "Es la lectura lineal que Tyler supera.",
+          "Tyler no plantea la evaluación externa como explicación.",
+          "Traslada la responsabilidad a la idoneidad y coherencia de la planificación ejecutada por la institución y los docentes."
+        ],
+        "refs": [
+          {
+            "doc": "a1",
+            "pages": [
+              2
+            ]
+          }
+        ],
+        "topic": "Aportación de Tyler"
+      },
+      {
+        "id": "mp-dc-m07-03",
+        "type": "0",
+        "question": "¿Qué aportación corresponde a Michael Scriven en la etapa postyleriana?",
+        "answers": [
+          "Distinguir evaluación formativa (de proceso) y sumativa (final).",
+          "Desvincular la evaluación de la clasificación del alumnado.",
+          "Aplicar los primeros tests de rendimiento en Boston.",
+          "Definir la evaluación como información para decidir."
+        ],
+        "key": "2111",
+        "answerExplanations": [
+          "Scriven introduce la distinción entre evaluación de proceso y final.",
+          "Es el giro atribuido a Tyler.",
+          "Los tests de Boston de 1845 son el hito de la etapa pretyleriana.",
+          "Esa es la postura de Cronbach (1963)."
+        ],
+        "refs": [
+          {
+            "doc": "a1",
+            "pages": [
+              2,
+              3
+            ]
+          }
+        ],
+        "topic": "Cronbach y Scriven"
+      },
+      {
+        "id": "mp-dc-m07-04",
+        "type": "0",
+        "question": "El departamento de un centro diseña una prueba común con criterios compartidos para todos sus grupos. ¿Cómo se clasifica?",
+        "answers": [
+          "Evaluación interna.",
+          "Heteroevaluación estandarizada.",
+          "Coevaluación entre pares.",
+          "Evaluación externa."
+        ],
+        "key": "2111",
+        "answerExplanations": [
+          "La conducen miembros de la propia comunidad escolar con criterios compartidos.",
+          "La heteroevaluación se refiere a quién evalúa a quién, no al origen institucional.",
+          "La coevaluación es entre estudiantes.",
+          "La externa la aplican agentes ajenos al centro, como ministerios o agencias."
+        ],
+        "refs": [
+          {
+            "doc": "a1",
+            "pages": [
+              3
+            ]
+          }
+        ],
+        "topic": "Evaluación interna y externa"
+      },
+      {
+        "id": "mp-dc-m07-05",
+        "type": "0",
+        "question": "Una prueba al cierre del semestre abarca todos los aprendizajes de la unidad. Según la extensión del objeto evaluado, es…",
+        "answers": [
+          "formativa interactiva.",
+          "diagnóstica puntual.",
+          "parcial.",
+          "global."
+        ],
+        "key": "1112",
+        "answerExplanations": [
+          "La interactiva ocurre en tiempo real durante la sesión.",
+          "La diagnóstica puntual se hace antes de una secuencia breve.",
+          "La parcial se limita a bloques antes del cierre.",
+          "La evaluación global abarca la totalidad de los aprendizajes de una unidad o ciclo."
+        ],
+        "refs": [
+          {
+            "doc": "a1",
+            "pages": [
+              4
+            ]
+          }
+        ],
+        "topic": "Evaluación parcial y global"
+      },
+      {
+        "id": "mp-dc-m07-06",
+        "type": "0",
+        "question": "Un profesor baja la nota a un grupo por haber protestado por el horario. ¿Qué principio ético vulnera de forma más directa?",
+        "answers": [
+          "La transparencia.",
+          "La confidencialidad.",
+          "La fidelidad pedagógica.",
+          "El rigor metodológico y la validez."
+        ],
+        "key": "1121",
+        "answerExplanations": [
+          "El problema no es haber ocultado criterios, sino usar la nota con otro fin.",
+          "No se ha difundido información reservada.",
+          "Usar la calificación como coacción o castigo, al margen de las metas formativas, vulnera la fidelidad pedagógica.",
+          "Hay arbitrariedad, pero el núcleo del caso es el uso punitivo de la calificación."
+        ],
+        "refs": [
+          {
+            "doc": "a1",
+            "pages": [
+              4
+            ]
+          }
+        ],
+        "topic": "Ética de la evaluación"
+      },
+      {
+        "id": "mp-dc-m07-07",
+        "type": "0",
+        "question": "El diagnóstico inicial revela que la mayoría del grupo carece de las capacidades que exige el programa. ¿Qué vías propone Díaz Barriga?",
+        "answers": [
+          "Repetir el diagnóstico hasta que mejoren.",
+          "Ajustar la programación u ofrecer cursos propedéuticos.",
+          "Mantener el programa y calificar las carencias.",
+          "Derivar al alumnado a evaluación externa."
+        ],
+        "key": "1211",
+        "answerExplanations": [
+          "Repetir la prueba no corrige la situación.",
+          "Si la mayoría presenta carencias significativas, se ajusta la programación o se organizan cursos remediales o propedéuticos.",
+          "El diagnóstico no tiene función de calificar.",
+          "No es una de las vías propuestas."
+        ],
+        "refs": [
+          {
+            "doc": "a1",
+            "pages": [
+              5
+            ]
+          }
+        ],
+        "topic": "Diagnóstico inicial con carencias"
+      },
+      {
+        "id": "mp-dc-m07-08",
+        "type": "0",
+        "question": "En una prueba previa, el alumnado defiende con firmeza una idea errónea que compite con la explicación científica. ¿Qué tipo de conocimiento previo es y qué requiere?",
+        "answers": [
+          "Pertinente: sirve para anclar la nueva información.",
+          "Alternativo: exige un cambio conceptual intencionado.",
+          "Puntual: se resuelve con una aclaración en clase.",
+          "Desorganizado: exige un andamiaje para estructurarlo."
+        ],
+        "key": "1211",
+        "answerExplanations": [
+          "Los pertinentes ya están alineados con lo nuevo.",
+          "Las concepciones erróneas arraigadas demandan un cambio conceptual intencionado.",
+          "«Puntual» es un tipo de diagnóstico, no de conocimiento previo.",
+          "Los desorganizados son ideas fragmentadas, no concepciones que compiten."
+        ],
+        "refs": [
+          {
+            "doc": "a1",
+            "pages": [
+              5
+            ]
+          }
+        ],
+        "topic": "Conocimientos previos alternativos"
+      },
+      {
+        "id": "mp-dc-m07-09",
+        "type": "0",
+        "question": "Antes de cada tema, un docente lanza unas preguntas orales para ajustar la sesión, sin instrumento formal. ¿Qué hace?",
+        "answers": [
+          "Una evaluación diagnóstica puntual.",
+          "Una evaluación diagnóstica inicial.",
+          "Una regulación retroactiva.",
+          "Una evaluación sumativa parcial."
+        ],
+        "key": "2111",
+        "answerExplanations": [
+          "Es un ejercicio ágil antes de una secuencia breve, basado en la interacción con el grupo.",
+          "La inicial se hace al comienzo de un ciclo o curso de amplio alcance.",
+          "La retroactiva se aplica después de una secuencia, para reforzar.",
+          "No valora productos finales para acreditar."
+        ],
+        "refs": [
+          {
+            "doc": "a1",
+            "pages": [
+              6
+            ]
+          }
+        ],
+        "topic": "Diagnóstico puntual"
+      },
+      {
+        "id": "mp-dc-m07-10",
+        "type": "0",
+        "question": "Tras seleccionar los núcleos clave de la unidad, ¿qué paso sigue en la secuencia de seis pasos de Díaz Barriga?",
+        "answers": [
+          "Aplicar la prueba sin presión de nota.",
+          "Determinar los prerrequisitos indispensables.",
+          "Diseñar el instrumento de evaluación.",
+          "Tomar decisiones pedagógicas de ajuste del programa."
+        ],
+        "key": "1211",
+        "answerExplanations": [
+          "La aplicación es el paso 4.",
+          "El paso 2 es determinar qué saberes previos son indispensables para esos contenidos.",
+          "El diseño del instrumento es el paso 3.",
+          "La toma de decisiones es el paso 6."
+        ],
+        "refs": [
+          {
+            "doc": "a1",
+            "pages": [
+              6
+            ]
+          }
+        ],
+        "topic": "Pasos del diagnóstico formal"
+      },
+      {
+        "id": "mp-dc-m07-11",
+        "type": "0",
+        "question": "¿Qué recoge un cuestionario KPSI?",
+        "answers": [
+          "La opinión del grupo sobre el profesorado.",
+          "El rendimiento objetivo en una prueba cerrada.",
+          "El nivel de conocimiento que el alumno cree tener.",
+          "Las calificaciones de las unidades anteriores."
+        ],
+        "key": "1121",
+        "answerExplanations": [
+          "No evalúa al profesorado.",
+          "No mide rendimiento objetivo, sino percepción.",
+          "Mapea el conocimiento percibido sobre conceptos clave, desde «No lo sé» hasta «Lo podría explicar».",
+          "No recoge notas previas."
+        ],
+        "refs": [
+          {
+            "doc": "a1",
+            "pages": [
+              6
+            ]
+          }
+        ],
+        "topic": "Cuestionario KPSI"
+      },
+      {
+        "id": "mp-dc-m07-12",
+        "type": "0",
+        "question": "Tras corregir una miniprueba, el docente detecta un error generalizado y programa una sesión de refuerzo antes de cerrar la unidad. ¿Qué regulación aplica?",
+        "answers": [
+          "Retroactiva.",
+          "Proactiva.",
+          "Interactiva.",
+          "Formadora."
+        ],
+        "key": "2111",
+        "answerExplanations": [
+          "Es diferida y va «hacia atrás»: refuerza lo no aprendido tras una evaluación puntual.",
+          "La proactiva adapta las actividades futuras, «hacia delante».",
+          "La interactiva ocurre en tiempo real durante la sesión.",
+          "La formadora traslada la regulación al alumno."
+        ],
+        "refs": [
+          {
+            "doc": "a1",
+            "pages": [
+              7
+            ]
+          },
+          {
+            "doc": "r2",
+            "pages": [
+              14
+            ]
+          }
+        ],
+        "topic": "Regulación retroactiva"
+      },
+      {
+        "id": "mp-dc-m07-13",
+        "type": "0",
+        "question": "Con los resultados del bloque actual, el docente diseña el siguiente con ampliación para unos alumnos y apoyos para otros. ¿Qué regulación es?",
+        "answers": [
+          "Interactiva.",
+          "Diagnóstica inicial.",
+          "Proactiva.",
+          "Retroactiva."
+        ],
+        "key": "1121",
+        "answerExplanations": [
+          "La interactiva se produce durante la propia sesión.",
+          "La inicial se aplica al comenzar un ciclo o curso.",
+          "Opera «hacia delante»: adapta las próximas secuencias para consolidar o superar obstáculos.",
+          "La retroactiva refuerza lo pasado antes de avanzar."
+        ],
+        "refs": [
+          {
+            "doc": "a1",
+            "pages": [
+              7
+            ]
+          },
+          {
+            "doc": "r2",
+            "pages": [
+              14
+            ]
+          }
+        ],
+        "topic": "Regulación proactiva"
+      },
+      {
+        "id": "mp-dc-m07-14",
+        "type": "0",
+        "question": "Según Díaz Barriga y Hernández, ¿qué papel tienen las regulaciones retroactiva y proactiva frente a la interactiva?",
+        "answers": [
+          "Sustituyen a la interactiva en grupos reducidos.",
+          "Son la modalidad por excelencia de la formativa.",
+          "Son alternativas cuando la interactiva no ha funcionado.",
+          "Solo se aplican en la evaluación sumativa."
+        ],
+        "key": "1121",
+        "answerExplanations": [
+          "El texto relaciona su uso con grupos demasiado extensos, no reducidos.",
+          "Ese papel lo tiene la regulación interactiva.",
+          "La interactiva es la modalidad por excelencia; las otras dos se usan cuando falla, por ejemplo en grupos muy grandes.",
+          "Son modalidades de evaluación formativa."
+        ],
+        "refs": [
+          {
+            "doc": "r2",
+            "pages": [
+              15
+            ]
+          }
+        ],
+        "topic": "Modalidad por excelencia"
+      },
+      {
+        "id": "mp-dc-m07-15",
+        "type": "0",
+        "question": "¿Qué distingue la evaluación formadora de la formativa según Díaz Barriga?",
+        "answers": [
+          "Se aplica solo al final de cada unidad didáctica.",
+          "Sustituye la retroalimentación por la calificación.",
+          "La realiza siempre un agente externo al centro.",
+          "Traslada al alumno la regulación de su aprendizaje."
+        ],
+        "key": "1112",
+        "answerExplanations": [
+          "No se define por el momento de aplicación.",
+          "La formadora se apoya en la autoevaluación y la coevaluación, no en la nota.",
+          "No es una evaluación externa.",
+          "En la formadora, el alumno interioriza criterios y autorregula sus estrategias; en la formativa decide sobre todo el docente."
+        ],
+        "refs": [
+          {
+            "doc": "a1",
+            "pages": [
+              7
+            ]
+          }
+        ],
+        "topic": "Formativa y formadora"
+      },
+      {
+        "id": "mp-dc-m07-16",
+        "type": "0",
+        "question": "¿Qué advierte Díaz Barriga sobre el diseño de la evaluación sumativa?",
+        "answers": [
+          "Debe exigir movilizar y transferir lo aprendido.",
+          "Debe evitar instrumentos formales estructurados.",
+          "Debe limitarse a medir contenidos memorizados.",
+          "Carece de valor en un enfoque constructivista."
+        ],
+        "key": "2111",
+        "answerExplanations": [
+          "Aunque sea acreditativa, no debe limitarse a la memorización: debe pedir funcionalidad y transferencia.",
+          "Usa instrumentos formales que den validez a la acreditación.",
+          "Es justo lo que advierte que debe evitarse.",
+          "Se considera una dimensión necesaria y complementaria."
+        ],
+        "refs": [
+          {
+            "doc": "a1",
+            "pages": [
+              8
+            ]
+          }
+        ],
+        "topic": "Evaluación sumativa constructivista"
+      },
+      {
+        "id": "mp-dc-m07-17",
+        "type": "0",
+        "question": "Según la tabla de Sandoval y colaboradores, ¿qué es la calificación?",
+        "answers": [
+          "Un juicio interpretativo sobre la información recogida.",
+          "Un código que sintetiza un juicio de valor.",
+          "El proceso de mejorar la enseñanza con evidencias.",
+          "Un sinónimo técnico de evaluación del aprendizaje."
+        ],
+        "key": "1211",
+        "answerExplanations": [
+          "Así se define la evaluación.",
+          "Es una codificación sintética del juicio en un número, una letra o un concepto.",
+          "Esa es la finalidad de la evaluación.",
+          "Los autores insisten en que no son sinónimos."
+        ],
+        "refs": [
+          {
+            "doc": "r1",
+            "pages": [
+              11
+            ]
+          }
+        ],
+        "topic": "Evaluación y calificación"
+      },
+      {
+        "id": "mp-dc-m07-18",
+        "type": "0",
+        "question": "Según la interpretación de Fernández (1996) en el artículo, ¿a qué responde la calificación?",
+        "answers": [
+          "Al interés central del saber evaluativo especializado y técnico.",
+          "A la autorregulación de las estrategias del alumno.",
+          "A la mejora inmediata del proceso en el aula.",
+          "A necesidades políticas del Estado más que pedagógicas."
+        ],
+        "key": "1112",
+        "answerExplanations": [
+          "El texto afirma que la calificación no es un tema relevante del saber de la evaluación.",
+          "Eso corresponde a la evaluación formadora.",
+          "Mejorar el proceso es la finalidad de la evaluación, no de la calificación.",
+          "Calificar obedece a necesidades políticas de los Estados más que a razones pedagógicas."
+        ],
+        "refs": [
+          {
+            "doc": "r1",
+            "pages": [
+              10
+            ]
+          }
+        ],
+        "topic": "Función social de la calificación"
+      },
+      {
+        "id": "mp-dc-m07-19",
+        "type": "0",
+        "question": "Un docente observa un role-play y registra lo que ve en una rúbrica impresa. Según los apuntes, ¿qué es cada cosa?",
+        "answers": [
+          "Ambas son técnicas; el instrumento es la nota final.",
+          "La rúbrica es la técnica y la observación, el instrumento.",
+          "La observación es la técnica y la rúbrica, el instrumento.",
+          "Ambas son instrumentos de la misma herramienta."
+        ],
+        "key": "1121",
+        "answerExplanations": [
+          "La nota no es el instrumento: el soporte es la rúbrica.",
+          "Invierte los conceptos.",
+          "La técnica es el procedimiento de recogida; el instrumento, el soporte tangible. Juntos forman la herramienta.",
+          "La observación es una técnica, no un soporte tangible."
+        ],
+        "refs": [
+          {
+            "doc": "a2",
+            "pages": [
+              1,
+              2
+            ]
+          }
+        ],
+        "topic": "Herramienta, técnica e instrumento"
+      },
+      {
+        "id": "mp-dc-m07-20",
+        "type": "0",
+        "question": "Un docente necesita registrar no solo si el alumno «usa vocabulario adecuado», sino en qué grado lo hace, de 1 a 5. ¿Qué instrumento conviene?",
+        "answers": [
+          "Un registro anecdótico detallado.",
+          "Una lista de control.",
+          "Un portafolio.",
+          "Una escala de valoración."
+        ],
+        "key": "1112",
+        "answerExplanations": [
+          "El registro anecdótico anota observaciones significativas, sin graduarlas.",
+          "La lista de control solo anota si algo se realiza o no.",
+          "El portafolio reúne trabajos para ver la progresión.",
+          "La escala de valoración gradúa el nivel de desempeño, por ejemplo de 1 a 5."
+        ],
+        "refs": [
+          {
+            "doc": "a2",
+            "pages": [
+              2
+            ]
+          }
+        ],
+        "topic": "Lista de control y escala de valoración"
+      }
+    ]
+  }
+}

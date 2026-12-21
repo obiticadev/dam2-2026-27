@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { loadDificiles, renderDificilTest } from './dificiles.mjs';
+import { loadCurricular, referenceText, renderCurricularTest } from './curricular.mjs';
 import { escapeMdx } from './mdx.mjs';
 export { escapeMdx } from './mdx.mjs';
 
@@ -47,11 +48,12 @@ export function generate() {
   const bank = JSON.parse(readFileSync(new URL('sources/daypo.json', root), 'utf8'));
   const reinforcement = loadRefuerzo();
   const difficult = loadDificiles();
-  const newTests = [...reinforcement, ...difficult].flatMap(({ tests }) => tests);
+  const curricular = loadCurricular();
+  const newTests = [...reinforcement, ...difficult].flatMap(({ tests }) => tests).concat(curricular.map(({ test }) => test));
   const totalTests = bank.tests.length + newTests.length;
   const totalQuestions = [...bank.tests, ...newTests].reduce((sum, test) => sum + test.questions.length, 0);
   const groups = [['diseno-curricular', 'Diseño curricular'], ['investigacion', 'Investigación educativa']];
-  let home = `---\ntitle: Cuestionarios · Máster P\ndescription: Test del Máster de Profesorado de Hostelería y Turismo de la URJC, organizados por asignatura.\n---\n\n# Máster de Profesorado · Hostelería y Turismo URJC\n\n**${totalTests} test · ${totalQuestions} preguntas · 2 asignaturas.** Elige una unidad para comenzar. Cada test tiene resultados, cronómetro y progreso independientes.\n\nSe conservan los **12 test de Daypo (442 preguntas)** y se añaden **14 test de refuerzo del temario (280 preguntas)**. Las preguntas se barajan en cada intento; las opciones conservan su orden. Puedes marcar preguntas para revisar y reiniciar cada test. Las preguntas de respuesta múltiple de Daypo requieren marcar todas las correctas; las de refuerzo tienen cuatro opciones y una sola solución. El progreso se guarda únicamente en este navegador.\n\n`;
+  let home = `---\ntitle: Cuestionarios · Máster P\ndescription: Test del Máster de Profesorado de Hostelería y Turismo de la URJC, organizados por asignatura.\n---\n\n# Máster de Profesorado · Hostelería y Turismo URJC\n\n**${totalTests} test · ${totalQuestions} preguntas · 2 asignaturas.** Elige una unidad para comenzar. Cada test tiene resultados, cronómetro y progreso independientes.\n\nSe conservan los **12 test de Daypo (442 preguntas)** y se añaden **14 test de refuerzo del temario (280 preguntas)**, **14 test difíciles de Investigación (280 preguntas)** y **7 test difíciles de Diseño curricular (140 preguntas)**. Las preguntas se barajan en cada intento; las opciones conservan su orden. Puedes marcar preguntas para revisar y reiniciar cada test. Las preguntas de respuesta múltiple de Daypo requieren marcar todas las correctas; las de refuerzo tienen cuatro opciones y una sola solución. El progreso se guarda únicamente en este navegador.\n\n`;
   for (const [group, label] of groups) {
     const tests = bank.tests.filter((test) => test.group === group);
     home += `## ${label}\n\n| Test | Preguntas |\n| --- | ---: |\n`;
@@ -67,6 +69,16 @@ export function generate() {
       writeFileSync(file, mdx);
     }
     home += '\n';
+    if (group === 'diseno-curricular') {
+      home += '### Diseño curricular · Nivel difícil\n\nUn test de veinte preguntas por módulo del material docente de la asignatura (siete módulos). Cuatro opciones y una válida; tras corregir se explica cada alternativa y se indica dónde repasar. Casos, distinciones y aplicación, no solo definiciones. Son preguntas de elaboración propia, no preguntas oficiales ni copias de Daypo.\n\n| Test | Preguntas |\n| --- | ---: |\n';
+      for (const [i, theme] of curricular.entries()) {
+        home += `| [${theme.test.title}](/${theme.test.route}/) | ${theme.test.questions.length} |\n`;
+        const file = new URL(`src/content/docs/${theme.test.route}.mdx`, root);
+        mkdirSync(new URL('./', file), { recursive: true });
+        writeFileSync(file, renderCurricularTest(theme, i + 1));
+      }
+      home += '\n';
+    }
     if (group === 'investigacion') {
       home += '### Refuerzo del temario\n\nDos test de veinte preguntas por PDF. **A** trabaja conceptos y conexiones; **B**, casos y decisiones. Tras corregir encontrarás una explicación y las páginas del PDF para repasar. Son preguntas de elaboración nueva, no preguntas oficiales ni copias de Daypo.\n\n';
       for (const [themeIndex, theme] of reinforcement.entries()) {
@@ -131,6 +143,23 @@ export function generate() {
     }
   }
   writeFileSync(new URL('docs/cobertura-dificiles.md', root), difficultCoverage);
+  let curricularCoverage = '# Cobertura de Diseño curricular · Nivel difícil\n\n7 test nuevos (uno por módulo del material docente), 140 preguntas y 560 explicaciones por alternativa. Los test Daypo de Diseño curricular se mantienen sin cambios. Referencias: página física del PDF (portada = 1) o número de diapositiva en la presentación. Dificultad editorial, no calibrada con resultados del alumnado. Cada test tiene cinco soluciones por posición y se revisó que la longitud no delate la respuesta.\n';
+  for (const theme of curricular) {
+    const ranks = { corta: 0, intermedia: 0, larga: 0, empate: 0 };
+    for (const q of theme.test.questions) {
+      const lengths = q.answers.map(a => a.length);
+      const n = lengths[q.key.indexOf('2')];
+      if (lengths.filter(x => x === n).length > 1) ranks.empate++;
+      else if (n === Math.min(...lengths)) ranks.corta++;
+      else if (n === Math.max(...lengths)) ranks.larga++;
+      else ranks.intermedia++;
+    }
+    curricularCoverage += `\n## ${theme.title}\n\nMaterial: ${theme.documents.map(d => `${d.filename} (${d.pageCount} ${d.unit})`).join('; ')}. Longitud relativa de la válida: ${Object.entries(ranks).map(([k, v]) => `${k}: ${v}`).join('; ')}.\n\n| ID | Objetivo | Dónde repasar |\n| --- | --- | --- |\n`;
+    for (const q of theme.test.questions) {
+      curricularCoverage += `| ${q.id} | ${q.topic.replaceAll('|', '\\|')} | ${referenceText(theme, q).replace(/^Repasar: /, '').replaceAll('|', '\\|')} |\n`;
+    }
+  }
+  writeFileSync(new URL('docs/cobertura-curricular.md', root), curricularCoverage);
   console.log(`Generados ${totalTests} test (${totalQuestions} preguntas), portada y mapa de cobertura; sin acceder a Daypo ni a Descargas.`);
 }
 
