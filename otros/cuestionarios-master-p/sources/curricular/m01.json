@@ -15,562 +15,1036 @@
       "unit": "páginas"
     }
   ],
-  "test": {
-    "id": "mp-dc-m01",
-    "title": "M1 · La Formación Profesional en España · Nivel difícil",
-    "route": "diseno-curricular/dificil/m01",
-    "questions": [
-      {
-        "id": "mp-dc-m01-01",
-        "type": "0",
-        "question": "Un informe muestra que el alumnado con discapacidad es numeroso en FP Básica, menor en Grado Medio y casi residual en Grado Superior. ¿Qué concepto describe ese patrón?",
-        "answers": [
-          "Segregación vertical entre niveles de FP.",
-          "Brecha de género entre familias profesionales.",
-          "Baja eficiencia terminal del Grado Superior.",
-          "Sub-cualificación estructural del mercado."
-        ],
-        "key": "2111",
-        "answerExplanations": [
-          "Un colectivo vulnerable se concentra en los niveles bajos y su presencia desaparece al ascender: es la definición de segregación vertical.",
-          "La polarización de género se refiere al reparto por sexo según familia o nivel, no a colectivos vulnerables por nivel.",
-          "La eficiencia terminal mide si quien entra en un título se gradúa a tiempo, no quién llega a cada nivel.",
-          "La sub-cualificación es un desajuste del mercado laboral, no un patrón de matrícula entre niveles formativos."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              2
-            ]
-          }
-        ],
-        "topic": "Segregación vertical"
-      },
-      {
-        "id": "mp-dc-m01-02",
-        "type": "0",
-        "question": "Un centro quiere saber qué proporción de quienes empiezan un Grado Medio lo terminan en el tiempo previsto y en qué curso se concentra el abandono. ¿Qué indicador necesita?",
-        "answers": [
-          "La prima de empleo asociada al título.",
-          "La eficiencia terminal o tasa de titulación.",
-          "La tasa de sustitución del Cedefop.",
-          "La tasa de cobertura de la formación."
-        ],
-        "key": "1211",
-        "answerExplanations": [
-          "La prima de empleo compara la ventaja laboral del título; no informa del abandono durante el ciclo.",
-          "Mide la capacidad del sistema para que quien ingresa se gradúe en plazo e identifica dónde se produce el abandono.",
-          "La tasa de sustitución estima puestos que dejarán libres las jubilaciones, no resultados académicos.",
-          "La cobertura mide qué parte de una población diana es atendida, no si quien empieza termina."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              2
-            ]
-          }
-        ],
-        "topic": "Eficiencia terminal"
-      },
-      {
-        "id": "mp-dc-m01-03",
-        "type": "0",
-        "question": "Un servicio público de empleo forma a 12.000 de los 80.000 parados de su provincia. ¿Qué expresa ese 15 %?",
-        "answers": [
-          "La eficiencia terminal de la FPE para desempleados.",
-          "La tasa de cobertura de la FPE para desempleados.",
-          "El peso de la formación programada por las empresas.",
-          "La prima de empleo de quienes reciben la formación."
-        ],
-        "key": "1211",
-        "answerExplanations": [
-          "La eficiencia terminal se refiere a quienes terminan con éxito, no a cuántos de la población diana acceden.",
-          "Indica qué porcentaje de la población diana (el total de parados) está siendo efectivamente atendida y formada.",
-          "La formación bonificada se dirige a asalariados de las propias empresas, no a personas desempleadas.",
-          "Para hablar de prima de empleo habría que comparar inserción con y sin título, no contar participantes."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              3
-            ]
-          }
-        ],
-        "topic": "Tasa de cobertura"
-      },
-      {
-        "id": "mp-dc-m01-04",
-        "type": "0",
-        "question": "Una comarca prevé crear pocos empleos nuevos en cocina, pero en cinco años se jubilará buena parte de sus cocineros. Según las proyecciones del Cedefop, ¿cómo se interpreta?",
-        "answers": [
-          "No habrá demanda, porque la creación neta de empleo es escasa.",
-          "La necesidad debe estimarse con la prima de empleo del sector.",
-          "Las jubilaciones no cuentan: solo se proyecta empleo de nueva creación.",
-          "Habrá demanda de reposición aunque la creación neta sea baja."
-        ],
-        "key": "1112",
-        "answerExplanations": [
-          "Ignora el segundo factor de las proyecciones, la tasa de sustitución.",
-          "La prima de empleo mide la ventaja de un título, no el volumen de puestos que se necesitarán.",
-          "Es justo al revés: la tasa de sustitución (jubilaciones) es uno de los dos componentes de la proyección.",
-          "Las proyecciones suman creación neta y tasa de sustitución: los puestos que libera la jubilación también requieren nuevos profesionales."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              3
-            ]
-          }
-        ],
-        "topic": "Proyecciones del Cedefop"
-      },
-      {
-        "id": "mp-dc-m01-05",
-        "type": "0",
-        "question": "Dos personas buscan trabajo en el mismo mercado: una tiene el título de Técnico y otra solo la ESO. La ventaja de la primera se atribuye únicamente a poseer el título, no a haber pasado por una empresa. ¿Cómo se denomina?",
-        "answers": [
-          "Prima de empleo.",
-          "Eficiencia terminal.",
-          "Acelerador de empleabilidad.",
-          "Tasa de cobertura."
-        ],
-        "key": "2111",
-        "answerExplanations": [
-          "Es el beneficio relativo de poseer un título de FP frente a tener solo la formación obligatoria.",
-          "La eficiencia terminal es un indicador de titulación en plazo, no de inserción laboral.",
-          "El «efecto trampolín» se atribuye a la inmersión en la empresa de la FP Dual, que el enunciado descarta.",
-          "La cobertura mide alcance de la formación sobre una población diana."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              2,
-              3
-            ]
-          }
-        ],
-        "topic": "Prima de empleo"
-      },
-      {
-        "id": "mp-dc-m01-06",
-        "type": "0",
-        "question": "Al analizar la formación bonificada, se observa que una cadena hotelera forma sobre todo a su plantilla fija y casi nada a eventuales y extranjeros. ¿Qué afirmación es correcta?",
-        "answers": [
-          "Es formación continua de la plantilla; su análisis detecta ese sesgo.",
-          "No es analizable: esa formación solo se financia con fondos estatales.",
-          "Es FP Inicial en modalidad dual, porque la imparte la propia empresa.",
-          "Es FPE para desempleados y debería orientarse a recualificar parados."
-        ],
-        "key": "2111",
-        "answerExplanations": [
-          "Se financia con las cotizaciones de la empresa (bonificación) y su análisis revela si se excluye a temporales o extranjeros.",
-          "Se financia mediante las cotizaciones a la Seguridad Social de la empresa, que se descuentan.",
-          "La FP Inicial se cursa en el sistema educativo; la bonificada es formación continua de la plantilla.",
-          "Se dirige a trabajadores de la propia empresa, no a personas sin trabajo."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              3,
-              4
-            ]
-          }
-        ],
-        "topic": "Formación programada por las empresas"
-      },
-      {
-        "id": "mp-dc-m01-07",
-        "type": "0",
-        "question": "¿Qué rasgo distingue la FP Básica de los otros dos niveles de la FP Inicial según los apuntes?",
-        "answers": [
-          "Es postobligatoria y da acceso directo a la universidad.",
-          "Forma a trabajadores ocupados con formación bonificada.",
-          "Prepara para mandos intermedios con título de Técnico.",
-          "Retiene alumnado sin la ESO y permite obtener el graduado."
-        ],
-        "key": "1112",
-        "answerExplanations": [
-          "Postobligatoria es el Grado Medio; el acceso a estudios superiores tampoco define la FP Básica.",
-          "La formación bonificada pertenece a la FP para el empleo, fuera del sistema escolar.",
-          "Los mandos intermedios corresponden al Grado Superior, cuyo título es el de Técnico Superior.",
-          "Es un mecanismo de retención y segunda oportunidad para quien no terminó la ESO, con opción al graduado."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              1,
-              2
-            ]
-          }
-        ],
-        "topic": "FP Básica"
-      },
-      {
-        "id": "mp-dc-m01-08",
-        "type": "0",
-        "question": "Una persona acredita parcialmente una competencia con una microformación y después obtiene un certificado de competencia. ¿Entre qué grados del nuevo sistema ha avanzado?",
-        "answers": [
-          "Del grado A al grado B.",
-          "Del grado A al grado C.",
-          "Del grado B al grado C.",
-          "Del grado C al grado D."
-        ],
-        "key": "2111",
-        "answerExplanations": [
-          "El grado A es la acreditación parcial (microformaciones) y el grado B, el certificado de competencia.",
-          "Llegar al grado C exigiría un certificado profesional, no un certificado de competencia.",
-          "El grado C es el certificado profesional; la persona no partía de un certificado de competencia.",
-          "El grado D son los ciclos formativos; no aparece ningún ciclo en el caso."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              5
-            ]
-          }
-        ],
-        "topic": "Grados A–E"
-      },
-      {
-        "id": "mp-dc-m01-09",
-        "type": "0",
-        "question": "Un titulado en Dirección de Cocina quiere cursar un «máster de la FP» sobre una tecnología emergente. ¿Qué oferta y grado le corresponden?",
-        "answers": [
-          "Un certificado profesional del grado C.",
-          "Un ciclo de Grado Superior del grado D.",
-          "Un certificado de competencia del grado B.",
-          "Un curso de especialización del grado E."
-        ],
-        "key": "1112",
-        "answerExplanations": [
-          "El certificado profesional (grado C) es anterior en el itinerario y no especializa a titulados superiores.",
-          "Ya posee un ciclo de Grado Superior; lo que busca es especializarse por encima del grado D.",
-          "El grado B acredita competencias concretas, no especializa a titulados.",
-          "El grado E agrupa los cursos de especialización, con títulos de Especialista o Máster de FP."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              5
-            ]
-          }
-        ],
-        "topic": "Grado E"
-      },
-      {
-        "id": "mp-dc-m01-10",
-        "type": "0",
-        "question": "Tras la Ley Orgánica 3/2022, ¿qué funciona como unidad básica de diseño de la oferta de FP e indicador de calidad?",
-        "answers": [
-          "El módulo del Catálogo Modular de Formación Profesional.",
-          "La oferta inscrita en el Catálogo Nacional de Ofertas.",
-          "El estándar de competencia profesional del catálogo.",
-          "La unidad de competencia definida por la Ley 5/2002."
-        ],
-        "key": "1121",
-        "answerExplanations": [
-          "El Catálogo Modular apoya al de estándares, pero no es la unidad básica de diseño.",
-          "El catálogo de ofertas recoge ofertas ya diseñadas; no es la referencia de diseño.",
-          "El Catálogo Nacional de Estándares de Competencias Profesionales es la unidad básica de diseño; el estándar es la «clave de bóveda».",
-          "La ley no es un mero cambio de nombre: el estándar sustituye a la antigua unidad de competencia."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              5,
-              9
-            ]
-          }
-        ],
-        "topic": "Estándar de competencia"
-      },
-      {
-        "id": "mp-dc-m01-11",
-        "type": "0",
-        "question": "Un ciclo de 2.000 horas prevé 600 horas en empresa, sin contrato. ¿Cómo se encuadra según el capítulo 6?",
-        "answers": [
-          "Régimen intensivo: supera el mínimo del 25 % del ciclo.",
-          "Régimen intensivo, al ser la empresa quien co-imparte.",
-          "Régimen general: el 30 % entra en la franja 25–35 %.",
-          "Ninguno: no alcanza el 35 % que exige el régimen dual."
-        ],
-        "key": "1121",
-        "answerExplanations": [
-          "Superar el 25 % es el mínimo de toda la FP dual; el intensivo empieza en el 35 % y exige contrato.",
-          "La co-impartición de bloques es propia del intensivo, pero el caso no tiene contrato ni supera el 35 %.",
-          "600/2.000 = 30 %, dentro de la franja general, que no exige relación contractual ni retribución.",
-          "El mínimo de la dualidad es el 25 %, no el 35 %."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              8,
-              9
-            ]
-          }
-        ],
-        "topic": "Régimen general"
-      },
-      {
-        "id": "mp-dc-m01-12",
-        "type": "0",
-        "question": "En un ciclo de 2.000 horas, el alumnado pasará 900 horas en la empresa, que co-impartirá bloques curriculares. Según la tabla comparativa, ¿qué vínculo exige ese régimen?",
-        "answers": [
-          "Ninguno: estancia de prácticas sin retribución obligatoria.",
-          "Contrato de formación en alternancia, con alta y nómina.",
-          "Convenio de prácticas con un tutor dual en cada parte.",
-          "Matrícula ordinaria con una beca voluntaria de la empresa."
-        ],
-        "key": "1211",
-        "answerExplanations": [
-          "Eso describe el régimen general, que no llega al 35 % de estancia.",
-          "900/2.000 = 45 %: régimen intensivo, en el que el alumno es trabajador por cuenta ajena con contrato.",
-          "Los tutores existen en ambos regímenes; lo distintivo del intensivo es el contrato laboral.",
-          "La reforma apunta precisamente a sustituir las becas por contrato en el régimen intensivo."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              9
-            ]
-          }
-        ],
-        "topic": "Régimen intensivo"
-      },
-      {
-        "id": "mp-dc-m01-13",
-        "type": "0",
-        "question": "En un plan de formación individualizado, ¿quién se encarga de la acogida, la instrucción directa en el puesto y la co-evaluación del alumno?",
-        "answers": [
-          "El INCUAL, como órgano técnico.",
-          "El tutor dual del centro.",
-          "El equipo directivo del centro.",
-          "El tutor dual de la empresa."
-        ],
-        "key": "1112",
-        "answerExplanations": [
-          "El INCUAL actualiza estándares; no interviene en la estancia de cada alumno.",
-          "El tutor del centro coordina el diseño curricular y el seguimiento pedagógico, no instruye en el puesto.",
-          "La dirección no figura entre las figuras organizativas de la dual descritas.",
-          "Es el profesional de la compañía responsable de acogida, instrucción en el puesto y co-evaluación."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              9
-            ]
-          }
-        ],
-        "topic": "Tutor dual de empresa"
-      },
-      {
-        "id": "mp-dc-m01-14",
-        "type": "0",
-        "question": "Un restaurante rural con tres empleados no puede asumir solo la estancia de un estudiante dual. ¿Qué previsión de la ley responde a ese problema?",
-        "answers": [
-          "Sustituir la estancia por prácticas simuladas.",
-          "Obligar a la empresa a pasar al régimen intensivo.",
-          "Eximir a esos ciclos de la estancia mínima en empresa.",
-          "Repartir la estancia entre varias empresas o micropymes."
-        ],
-        "key": "1112",
-        "answerExplanations": [
-          "La simulación no sustituye el aprendizaje en la empresa que impone la ley.",
-          "El intensivo exige contrato y más horas: agravaría la carga para la micropyme.",
-          "La dualidad es obligatoria para todo el alumnado de ciclos: no hay exención.",
-          "La ley permite la estancia formativa compartida para que sectores rurales o artesanales absorban alumnado."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              9
-            ]
-          }
-        ],
-        "topic": "Estancia compartida"
-      },
-      {
-        "id": "mp-dc-m01-15",
-        "type": "0",
-        "question": "¿Qué conclusión extraen los autores sobre la transferencia del modelo dual alemán a España?",
-        "answers": [
-          "Fracasó en España por la falta de industria en el País Vasco.",
-          "Basta con trasladar su marco legal para reproducir sus resultados.",
-          "Depende de la madurez y densidad del tejido empresarial local.",
-          "Depende ante todo de cómo organicen los institutos la docencia."
-        ],
-        "key": "1121",
-        "answerExplanations": [
-          "El País Vasco se cita como ejemplo de éxito gracias a su potente tejido industrial.",
-          "La visión es crítica: el marco legal no garantiza el éxito sin empresas capaces.",
-          "El éxito no depende solo de las instituciones educativas, sino del tejido empresarial de cada territorio.",
-          "Los autores subrayan justo lo contrario: no basta con las instituciones educativas."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              8
-            ]
-          }
-        ],
-        "topic": "Transferencia del modelo alemán"
-      },
-      {
-        "id": "mp-dc-m01-16",
-        "type": "0",
-        "question": "Se busca el órgano consultivo en el que participan Administración, organizaciones empresariales y sindicatos. ¿Cuál de los cuatro citados es?",
-        "answers": [
-          "El Consejo Escolar del Estado.",
-          "El Consejo General de la Formación Profesional.",
-          "El Instituto Nacional de las Cualificaciones.",
-          "El Consejo General del Sistema Nacional de Empleo."
-        ],
-        "key": "1211",
-        "answerExplanations": [
-          "Es el órgano de participación de la comunidad educativa.",
-          "Es el órgano consultivo tripartito: Administración, patronal y sindicatos.",
-          "El INCUAL es un instrumento técnico para actualizar estándares, no un órgano tripartito.",
-          "Garantiza la conexión entre políticas de empleo y formativas, pero no se describe como tripartito."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              7
-            ]
-          }
-        ],
-        "topic": "Gobernanza"
-      },
-      {
-        "id": "mp-dc-m01-17",
-        "type": "0",
-        "question": "Una comunidad autónoma decide qué ciclos ofertar en cada comarca según su tejido productivo. ¿Qué competencia está ejerciendo?",
-        "answers": [
-          "Planificar y programar la oferta, competencia autonómica.",
-          "Regular lo básico y homologar títulos, competencia estatal.",
-          "Coordinar Educación y Trabajo, función de los ministerios.",
-          "Actualizar los estándares, función técnica del INCUAL."
-        ],
-        "key": "2111",
-        "answerExplanations": [
-          "Las comunidades asumen desarrollo normativo, planificación, programación y ejecución de la oferta.",
-          "El Estado retiene regulación básica y homologación; no decide la oferta comarcal.",
-          "La coordinación ministerial es estatal y no implica decidir los ciclos de cada comarca.",
-          "El INCUAL actualiza estándares; no programa la oferta territorial."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              7
-            ]
-          }
-        ],
-        "topic": "Reparto competencial"
-      },
-      {
-        "id": "mp-dc-m01-18",
-        "type": "0",
-        "question": "¿Qué ley introdujo la FCT y la metodología competencial, separando FP específica y ocupacional?",
-        "answers": [
-          "La LOE, de 2006.",
-          "La Ley General de Educación, de 1970.",
-          "La LOGSE, de 1990.",
-          "La LOCE, del año 2002."
-        ],
-        "key": "1121",
-        "answerExplanations": [
-          "La LOE sistematizó la FP Inicial e introdujo normativamente la FP Dual.",
-          "La LGE integró la FP en el sistema y vinculó formación y empleo, pero no introdujo la FCT.",
-          "La LOGSE introdujo la FCT y el enfoque competencial con dos vías: específica y ocupacional.",
-          "La LOCE flexibilizó los requisitos de acceso a los ciclos."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              7
-            ]
-          }
-        ],
-        "topic": "Evolución normativa"
-      },
-      {
-        "id": "mp-dc-m01-19",
-        "type": "0",
-        "question": "En la actividad del catálogo de oferta para una ciudad turística, un equipo solo propone títulos de Hostelería y Turismo. ¿Qué indicación de la ficha está ignorando?",
-        "answers": [
-          "Proponer como mínimo tres títulos de cada familia profesional del sector.",
-          "Limitar los Grados E a la familia de Hostelería y Turismo.",
-          "Pensar en familias transversales como Informática o Mantenimiento.",
-          "Ofertar solo títulos que ya existan en la ciudad elegida por el grupo."
-        ],
-        "key": "1121",
-        "answerExplanations": [
-          "La ficha fija un máximo de tres formaciones por grado, no un mínimo por familia.",
-          "La ficha no restringe los cursos de especialización a una familia.",
-          "La nota de la ficha pide no limitarse a Hostelería y considerar Informática, Instalación y Mantenimiento, Sanidad o Actividades Físicas.",
-          "La ficha parte del diagnóstico de necesidades no cubiertas, no de replicar la oferta existente."
-        ],
-        "refs": [
-          {
-            "doc": "act",
-            "pages": [
-              3
-            ]
-          }
-        ],
-        "topic": "Diseño del catálogo de oferta"
-      },
-      {
-        "id": "mp-dc-m01-20",
-        "type": "0",
-        "question": "En la parte III de la actividad, un equipo propone un ciclo superior en régimen intensivo en una zona de micropymes familiares muy estacionales. ¿Qué objeción es más sólida?",
-        "answers": [
-          "El régimen intensivo prohíbe repartir la estancia entre empresas.",
-          "Exige contrato y del 35 % al 50 % en empresa.",
-          "El régimen general obligaría igualmente a contratar al alumnado.",
-          "El régimen intensivo solo se permite en ciclos de grado básico."
-        ],
-        "key": "1211",
-        "answerExplanations": [
-          "Ninguna fuente lo prohíbe; la estancia compartida se prevé para facilitar la participación de pymes.",
-          "La carga contractual y horaria del intensivo cuestiona que esas empresas lo acepten, que es lo que la ficha pide justificar.",
-          "El régimen general no exige relación contractual ni retribución obligatoria.",
-          "La actividad lo plantea precisamente para ciclos de Grado Superior."
-        ],
-        "refs": [
-          {
-            "doc": "act",
-            "pages": [
-              4
-            ]
-          },
-          {
-            "doc": "ap",
-            "pages": [
-              9
-            ]
-          }
-        ],
-        "topic": "Régimen en zona de micropymes"
-      }
-    ]
-  }
+  "tests": [
+    {
+      "id": "mp-dc-m01",
+      "mode": "eleccion",
+      "title": "M1 · La Formación Profesional en España · Nivel difícil",
+      "route": "diseno-curricular/dificil/m01",
+      "questions": [
+        {
+          "id": "mp-dc-m01-01",
+          "type": "0",
+          "question": "Un informe muestra que el alumnado con discapacidad es numeroso en FP Básica, menor en Grado Medio y casi residual en Grado Superior. ¿Qué concepto describe ese patrón?",
+          "answers": [
+            "Segregación vertical entre niveles de FP.",
+            "Brecha de género entre familias profesionales.",
+            "Baja eficiencia terminal del Grado Superior.",
+            "Sub-cualificación estructural del mercado."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Un colectivo vulnerable se concentra en los niveles bajos y su presencia desaparece al ascender: es la definición de segregación vertical.",
+            "La polarización de género se refiere al reparto por sexo según familia o nivel, no a colectivos vulnerables por nivel.",
+            "La eficiencia terminal mide si quien entra en un título se gradúa a tiempo, no quién llega a cada nivel.",
+            "La sub-cualificación es un desajuste del mercado laboral, no un patrón de matrícula entre niveles formativos."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                2
+              ]
+            }
+          ],
+          "topic": "Segregación vertical"
+        },
+        {
+          "id": "mp-dc-m01-02",
+          "type": "0",
+          "question": "Un centro quiere saber qué proporción de quienes empiezan un Grado Medio lo terminan en el tiempo previsto y en qué curso se concentra el abandono. ¿Qué indicador necesita?",
+          "answers": [
+            "La prima de empleo asociada al título.",
+            "La eficiencia terminal o tasa de titulación.",
+            "La tasa de sustitución del Cedefop.",
+            "La tasa de cobertura de la formación."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "La prima de empleo compara la ventaja laboral del título; no informa del abandono durante el ciclo.",
+            "Mide la capacidad del sistema para que quien ingresa se gradúe en plazo e identifica dónde se produce el abandono.",
+            "La tasa de sustitución estima puestos que dejarán libres las jubilaciones, no resultados académicos.",
+            "La cobertura mide qué parte de una población diana es atendida, no si quien empieza termina."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                2
+              ]
+            }
+          ],
+          "topic": "Eficiencia terminal"
+        },
+        {
+          "id": "mp-dc-m01-03",
+          "type": "0",
+          "question": "Un servicio público de empleo forma a 12.000 de los 80.000 parados de su provincia. ¿Qué expresa ese 15 %?",
+          "answers": [
+            "La eficiencia terminal de la FPE para desempleados.",
+            "La tasa de cobertura de la FPE para desempleados.",
+            "El peso de la formación programada por las empresas.",
+            "La prima de empleo de quienes reciben la formación."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "La eficiencia terminal se refiere a quienes terminan con éxito, no a cuántos de la población diana acceden.",
+            "Indica qué porcentaje de la población diana (el total de parados) está siendo efectivamente atendida y formada.",
+            "La formación bonificada se dirige a asalariados de las propias empresas, no a personas desempleadas.",
+            "Para hablar de prima de empleo habría que comparar inserción con y sin título, no contar participantes."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "topic": "Tasa de cobertura"
+        },
+        {
+          "id": "mp-dc-m01-04",
+          "type": "0",
+          "question": "Una comarca prevé crear pocos empleos nuevos en cocina, pero en cinco años se jubilará buena parte de sus cocineros. Según las proyecciones del Cedefop, ¿cómo se interpreta?",
+          "answers": [
+            "No habrá demanda, porque la creación neta de empleo es escasa.",
+            "La necesidad debe estimarse con la prima de empleo del sector.",
+            "Las jubilaciones no cuentan: solo se proyecta empleo de nueva creación.",
+            "Habrá demanda de reposición aunque la creación neta sea baja."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "Ignora el segundo factor de las proyecciones, la tasa de sustitución.",
+            "La prima de empleo mide la ventaja de un título, no el volumen de puestos que se necesitarán.",
+            "Es justo al revés: la tasa de sustitución (jubilaciones) es uno de los dos componentes de la proyección.",
+            "Las proyecciones suman creación neta y tasa de sustitución: los puestos que libera la jubilación también requieren nuevos profesionales."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "topic": "Proyecciones del Cedefop"
+        },
+        {
+          "id": "mp-dc-m01-05",
+          "type": "0",
+          "question": "Dos personas buscan trabajo en el mismo mercado: una tiene el título de Técnico y otra solo la ESO. La ventaja de la primera se atribuye únicamente a poseer el título, no a haber pasado por una empresa. ¿Cómo se denomina?",
+          "answers": [
+            "Prima de empleo.",
+            "Eficiencia terminal.",
+            "Acelerador de empleabilidad.",
+            "Tasa de cobertura."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Es el beneficio relativo de poseer un título de FP frente a tener solo la formación obligatoria.",
+            "La eficiencia terminal es un indicador de titulación en plazo, no de inserción laboral.",
+            "El «efecto trampolín» se atribuye a la inmersión en la empresa de la FP Dual, que el enunciado descarta.",
+            "La cobertura mide alcance de la formación sobre una población diana."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                2,
+                3
+              ]
+            }
+          ],
+          "topic": "Prima de empleo"
+        },
+        {
+          "id": "mp-dc-m01-06",
+          "type": "0",
+          "question": "Al analizar la formación bonificada, se observa que una cadena hotelera forma sobre todo a su plantilla fija y casi nada a eventuales y extranjeros. ¿Qué afirmación es correcta?",
+          "answers": [
+            "Es formación continua de la plantilla; su análisis detecta ese sesgo.",
+            "No es analizable: esa formación solo se financia con fondos estatales.",
+            "Es FP Inicial en modalidad dual, porque la imparte la propia empresa.",
+            "Es FPE para desempleados y debería orientarse a recualificar parados."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Se financia con las cotizaciones de la empresa (bonificación) y su análisis revela si se excluye a temporales o extranjeros.",
+            "Se financia mediante las cotizaciones a la Seguridad Social de la empresa, que se descuentan.",
+            "La FP Inicial se cursa en el sistema educativo; la bonificada es formación continua de la plantilla.",
+            "Se dirige a trabajadores de la propia empresa, no a personas sin trabajo."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                3,
+                4
+              ]
+            }
+          ],
+          "topic": "Formación programada por las empresas"
+        },
+        {
+          "id": "mp-dc-m01-07",
+          "type": "0",
+          "question": "¿Qué rasgo distingue la FP Básica de los otros dos niveles de la FP Inicial según los apuntes?",
+          "answers": [
+            "Es postobligatoria y da acceso directo a la universidad.",
+            "Forma a trabajadores ocupados con formación bonificada.",
+            "Prepara para mandos intermedios con título de Técnico.",
+            "Retiene alumnado sin la ESO y permite obtener el graduado."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "Postobligatoria es el Grado Medio; el acceso a estudios superiores tampoco define la FP Básica.",
+            "La formación bonificada pertenece a la FP para el empleo, fuera del sistema escolar.",
+            "Los mandos intermedios corresponden al Grado Superior, cuyo título es el de Técnico Superior.",
+            "Es un mecanismo de retención y segunda oportunidad para quien no terminó la ESO, con opción al graduado."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                1,
+                2
+              ]
+            }
+          ],
+          "topic": "FP Básica"
+        },
+        {
+          "id": "mp-dc-m01-08",
+          "type": "0",
+          "question": "Una persona acredita parcialmente una competencia con una microformación y después obtiene un certificado de competencia. ¿Entre qué grados del nuevo sistema ha avanzado?",
+          "answers": [
+            "Del grado A al grado B.",
+            "Del grado A al grado C.",
+            "Del grado B al grado C.",
+            "Del grado C al grado D."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "El grado A es la acreditación parcial (microformaciones) y el grado B, el certificado de competencia.",
+            "Llegar al grado C exigiría un certificado profesional, no un certificado de competencia.",
+            "El grado C es el certificado profesional; la persona no partía de un certificado de competencia.",
+            "El grado D son los ciclos formativos; no aparece ningún ciclo en el caso."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                5
+              ]
+            }
+          ],
+          "topic": "Grados A–E"
+        },
+        {
+          "id": "mp-dc-m01-09",
+          "type": "0",
+          "question": "Un titulado en Dirección de Cocina quiere cursar un «máster de la FP» sobre una tecnología emergente. ¿Qué oferta y grado le corresponden?",
+          "answers": [
+            "Un certificado profesional del grado C.",
+            "Un ciclo de Grado Superior del grado D.",
+            "Un certificado de competencia del grado B.",
+            "Un curso de especialización del grado E."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "El certificado profesional (grado C) es anterior en el itinerario y no especializa a titulados superiores.",
+            "Ya posee un ciclo de Grado Superior; lo que busca es especializarse por encima del grado D.",
+            "El grado B acredita competencias concretas, no especializa a titulados.",
+            "El grado E agrupa los cursos de especialización, con títulos de Especialista o Máster de FP."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                5
+              ]
+            }
+          ],
+          "topic": "Grado E"
+        },
+        {
+          "id": "mp-dc-m01-10",
+          "type": "0",
+          "question": "Tras la Ley Orgánica 3/2022, ¿qué funciona como unidad básica de diseño de la oferta de FP e indicador de calidad?",
+          "answers": [
+            "El módulo del Catálogo Modular de Formación Profesional.",
+            "La oferta inscrita en el Catálogo Nacional de Ofertas.",
+            "El estándar de competencia profesional del catálogo.",
+            "La unidad de competencia definida por la Ley 5/2002."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "El Catálogo Modular apoya al de estándares, pero no es la unidad básica de diseño.",
+            "El catálogo de ofertas recoge ofertas ya diseñadas; no es la referencia de diseño.",
+            "El Catálogo Nacional de Estándares de Competencias Profesionales es la unidad básica de diseño; el estándar es la «clave de bóveda».",
+            "La ley no es un mero cambio de nombre: el estándar sustituye a la antigua unidad de competencia."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                5,
+                9
+              ]
+            }
+          ],
+          "topic": "Estándar de competencia"
+        },
+        {
+          "id": "mp-dc-m01-11",
+          "type": "0",
+          "question": "Un ciclo de 2.000 horas prevé 600 horas en empresa, sin contrato. ¿Cómo se encuadra según el capítulo 6?",
+          "answers": [
+            "Régimen intensivo: supera el mínimo del 25 % del ciclo.",
+            "Régimen intensivo, al ser la empresa quien co-imparte.",
+            "Régimen general: el 30 % entra en la franja 25–35 %.",
+            "Ninguno: no alcanza el 35 % que exige el régimen dual."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "Superar el 25 % es el mínimo de toda la FP dual; el intensivo empieza en el 35 % y exige contrato.",
+            "La co-impartición de bloques es propia del intensivo, pero el caso no tiene contrato ni supera el 35 %.",
+            "600/2.000 = 30 %, dentro de la franja general, que no exige relación contractual ni retribución.",
+            "El mínimo de la dualidad es el 25 %, no el 35 %."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                8,
+                9
+              ]
+            }
+          ],
+          "topic": "Régimen general"
+        },
+        {
+          "id": "mp-dc-m01-12",
+          "type": "0",
+          "question": "En un ciclo de 2.000 horas, el alumnado pasará 900 horas en la empresa, que co-impartirá bloques curriculares. Según la tabla comparativa, ¿qué vínculo exige ese régimen?",
+          "answers": [
+            "Ninguno: estancia de prácticas sin retribución obligatoria.",
+            "Contrato de formación en alternancia, con alta y nómina.",
+            "Convenio de prácticas con un tutor dual en cada parte.",
+            "Matrícula ordinaria con una beca voluntaria de la empresa."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Eso describe el régimen general, que no llega al 35 % de estancia.",
+            "900/2.000 = 45 %: régimen intensivo, en el que el alumno es trabajador por cuenta ajena con contrato.",
+            "Los tutores existen en ambos regímenes; lo distintivo del intensivo es el contrato laboral.",
+            "La reforma apunta precisamente a sustituir las becas por contrato en el régimen intensivo."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                9
+              ]
+            }
+          ],
+          "topic": "Régimen intensivo"
+        },
+        {
+          "id": "mp-dc-m01-13",
+          "type": "0",
+          "question": "En un plan de formación individualizado, ¿quién se encarga de la acogida, la instrucción directa en el puesto y la co-evaluación del alumno?",
+          "answers": [
+            "El INCUAL, como órgano técnico.",
+            "El tutor dual del centro.",
+            "El equipo directivo del centro.",
+            "El tutor dual de la empresa."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "El INCUAL actualiza estándares; no interviene en la estancia de cada alumno.",
+            "El tutor del centro coordina el diseño curricular y el seguimiento pedagógico, no instruye en el puesto.",
+            "La dirección no figura entre las figuras organizativas de la dual descritas.",
+            "Es el profesional de la compañía responsable de acogida, instrucción en el puesto y co-evaluación."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                9
+              ]
+            }
+          ],
+          "topic": "Tutor dual de empresa"
+        },
+        {
+          "id": "mp-dc-m01-14",
+          "type": "0",
+          "question": "Un restaurante rural con tres empleados no puede asumir solo la estancia de un estudiante dual. ¿Qué previsión de la ley responde a ese problema?",
+          "answers": [
+            "Sustituir la estancia por prácticas simuladas.",
+            "Obligar a la empresa a pasar al régimen intensivo.",
+            "Eximir a esos ciclos de la estancia mínima en empresa.",
+            "Repartir la estancia entre varias empresas o micropymes."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "La simulación no sustituye el aprendizaje en la empresa que impone la ley.",
+            "El intensivo exige contrato y más horas: agravaría la carga para la micropyme.",
+            "La dualidad es obligatoria para todo el alumnado de ciclos: no hay exención.",
+            "La ley permite la estancia formativa compartida para que sectores rurales o artesanales absorban alumnado."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                9
+              ]
+            }
+          ],
+          "topic": "Estancia compartida"
+        },
+        {
+          "id": "mp-dc-m01-15",
+          "type": "0",
+          "question": "¿Qué conclusión extraen los autores sobre la transferencia del modelo dual alemán a España?",
+          "answers": [
+            "Fracasó en España por la falta de industria en el País Vasco.",
+            "Basta con trasladar su marco legal para reproducir sus resultados.",
+            "Depende de la madurez y densidad del tejido empresarial local.",
+            "Depende ante todo de cómo organicen los institutos la docencia."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "El País Vasco se cita como ejemplo de éxito gracias a su potente tejido industrial.",
+            "La visión es crítica: el marco legal no garantiza el éxito sin empresas capaces.",
+            "El éxito no depende solo de las instituciones educativas, sino del tejido empresarial de cada territorio.",
+            "Los autores subrayan justo lo contrario: no basta con las instituciones educativas."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                8
+              ]
+            }
+          ],
+          "topic": "Transferencia del modelo alemán"
+        },
+        {
+          "id": "mp-dc-m01-16",
+          "type": "0",
+          "question": "Se busca el órgano consultivo en el que participan Administración, organizaciones empresariales y sindicatos. ¿Cuál de los cuatro citados es?",
+          "answers": [
+            "El Consejo Escolar del Estado.",
+            "El Consejo General de la Formación Profesional.",
+            "El Instituto Nacional de las Cualificaciones.",
+            "El Consejo General del Sistema Nacional de Empleo."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Es el órgano de participación de la comunidad educativa.",
+            "Es el órgano consultivo tripartito: Administración, patronal y sindicatos.",
+            "El INCUAL es un instrumento técnico para actualizar estándares, no un órgano tripartito.",
+            "Garantiza la conexión entre políticas de empleo y formativas, pero no se describe como tripartito."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                7
+              ]
+            }
+          ],
+          "topic": "Gobernanza"
+        },
+        {
+          "id": "mp-dc-m01-17",
+          "type": "0",
+          "question": "Una comunidad autónoma decide qué ciclos ofertar en cada comarca según su tejido productivo. ¿Qué competencia está ejerciendo?",
+          "answers": [
+            "Planificar y programar la oferta, competencia autonómica.",
+            "Regular lo básico y homologar títulos, competencia estatal.",
+            "Coordinar Educación y Trabajo, función de los ministerios.",
+            "Actualizar los estándares, función técnica del INCUAL."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Las comunidades asumen desarrollo normativo, planificación, programación y ejecución de la oferta.",
+            "El Estado retiene regulación básica y homologación; no decide la oferta comarcal.",
+            "La coordinación ministerial es estatal y no implica decidir los ciclos de cada comarca.",
+            "El INCUAL actualiza estándares; no programa la oferta territorial."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                7
+              ]
+            }
+          ],
+          "topic": "Reparto competencial"
+        },
+        {
+          "id": "mp-dc-m01-18",
+          "type": "0",
+          "question": "¿Qué ley introdujo la FCT y la metodología competencial, separando FP específica y ocupacional?",
+          "answers": [
+            "La LOE, de 2006.",
+            "La Ley General de Educación, de 1970.",
+            "La LOGSE, de 1990.",
+            "La LOCE, del año 2002."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "La LOE sistematizó la FP Inicial e introdujo normativamente la FP Dual.",
+            "La LGE integró la FP en el sistema y vinculó formación y empleo, pero no introdujo la FCT.",
+            "La LOGSE introdujo la FCT y el enfoque competencial con dos vías: específica y ocupacional.",
+            "La LOCE flexibilizó los requisitos de acceso a los ciclos."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                7
+              ]
+            }
+          ],
+          "topic": "Evolución normativa"
+        },
+        {
+          "id": "mp-dc-m01-19",
+          "type": "0",
+          "question": "En la actividad del catálogo de oferta para una ciudad turística, un equipo solo propone títulos de Hostelería y Turismo. ¿Qué indicación de la ficha está ignorando?",
+          "answers": [
+            "Proponer como mínimo tres títulos de cada familia profesional del sector.",
+            "Limitar los Grados E a la familia de Hostelería y Turismo.",
+            "Pensar en familias transversales como Informática o Mantenimiento.",
+            "Ofertar solo títulos que ya existan en la ciudad elegida por el grupo."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "La ficha fija un máximo de tres formaciones por grado, no un mínimo por familia.",
+            "La ficha no restringe los cursos de especialización a una familia.",
+            "La nota de la ficha pide no limitarse a Hostelería y considerar Informática, Instalación y Mantenimiento, Sanidad o Actividades Físicas.",
+            "La ficha parte del diagnóstico de necesidades no cubiertas, no de replicar la oferta existente."
+          ],
+          "refs": [
+            {
+              "doc": "act",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "topic": "Diseño del catálogo de oferta"
+        },
+        {
+          "id": "mp-dc-m01-20",
+          "type": "0",
+          "question": "En la parte III de la actividad, un equipo propone un ciclo superior en régimen intensivo en una zona de micropymes familiares muy estacionales. ¿Qué objeción es más sólida?",
+          "answers": [
+            "El régimen intensivo prohíbe repartir la estancia entre empresas.",
+            "Exige contrato y del 35 % al 50 % en empresa.",
+            "El régimen general obligaría igualmente a contratar al alumnado.",
+            "El régimen intensivo solo se permite en ciclos de grado básico."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Ninguna fuente lo prohíbe; la estancia compartida se prevé para facilitar la participación de pymes.",
+            "La carga contractual y horaria del intensivo cuestiona que esas empresas lo acepten, que es lo que la ficha pide justificar.",
+            "El régimen general no exige relación contractual ni retribución obligatoria.",
+            "La actividad lo plantea precisamente para ciclos de Grado Superior."
+          ],
+          "refs": [
+            {
+              "doc": "act",
+              "pages": [
+                4
+              ]
+            },
+            {
+              "doc": "ap",
+              "pages": [
+                9
+              ]
+            }
+          ],
+          "topic": "Régimen en zona de micropymes"
+        }
+      ]
+    },
+    {
+      "id": "mp-dcvf-m01",
+      "mode": "vf",
+      "title": "M1 · La Formación Profesional en España · Verdadero/Falso difícil",
+      "route": "diseno-curricular/verdadero-falso/m01",
+      "questions": [
+        {
+          "id": "mp-dcvf-m01-01",
+          "type": "0",
+          "question": "Fue la LOCE (2002) la que introdujo normativamente la FP Dual basada en la corresponsabilidad centro-empresa.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La LOCE flexibilizó el acceso; la FP Dual se introduce con la LOE (2006) y sus modificaciones.",
+            "Correcto: la introducción normativa de la FP Dual se atribuye a la LOE y sus modificaciones (LOMCE, LOMLOE)."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                7
+              ]
+            }
+          ],
+          "topic": "FP Dual en la normativa"
+        },
+        {
+          "id": "mp-dcvf-m01-02",
+          "type": "0",
+          "question": "El reconocimiento de competencias por experiencia laboral se mantiene mediante convocatorias puntuales.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La reforma establece la acreditación permanente, abierta de forma continua y sin convocatorias puntuales.",
+            "Correcto: se eliminan las convocatorias puntuales y el procedimiento queda abierto de forma permanente."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                6
+              ]
+            }
+          ],
+          "topic": "Acreditación de competencias"
+        },
+        {
+          "id": "mp-dcvf-m01-03",
+          "type": "0",
+          "question": "La eficiencia terminal no solo cuenta titulados: también permite localizar dónde se produce el abandono.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: mide la graduación en el tiempo previsto e identifica dónde se produce el fracaso o el abandono.",
+            "La definición incluye expresamente identificar dónde se produce el fracaso o el abandono."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                2
+              ]
+            }
+          ],
+          "topic": "Eficiencia terminal"
+        },
+        {
+          "id": "mp-dcvf-m01-04",
+          "type": "0",
+          "question": "La ficha limita a tres las formaciones propuestas por cada grado y exige justificarlas a partir del diagnóstico.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: pide un máximo de tres formaciones por grado (D y E) con justificación estratégica tras la radiografía del entorno.",
+            "La parte II fija ese máximo de tres por grado y la justificación basada en el diagnóstico."
+          ],
+          "refs": [
+            {
+              "doc": "act",
+              "pages": [
+                2
+              ]
+            }
+          ],
+          "topic": "Ficha del catálogo de oferta"
+        },
+        {
+          "id": "mp-dcvf-m01-05",
+          "type": "0",
+          "question": "Con la Ley 3/2022, el antiguo módulo de FCT se mantiene y se suma a la estancia dual en empresa.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Los apuntes indican que desaparece el módulo tradicional de FCT y todo el alumnado de ciclos pasa por la empresa en régimen dual.",
+            "Correcto: la FCT tradicional desaparece; la estancia en empresa se integra en la dualidad."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                8
+              ]
+            }
+          ],
+          "topic": "FCT"
+        },
+        {
+          "id": "mp-dcvf-m01-06",
+          "type": "0",
+          "question": "Las comunidades autónomas asumen la homologación de los títulos para adaptarlos a su tejido productivo.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La regulación básica y la homologación son competencias que retiene el Estado; las comunidades planifican y ejecutan la oferta.",
+            "Correcto: homologar es estatal; lo autonómico es desarrollo normativo, planificación, programación y ejecución."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                7
+              ]
+            }
+          ],
+          "topic": "Competencias autonómicas"
+        },
+        {
+          "id": "mp-dcvf-m01-07",
+          "type": "0",
+          "question": "Entre los problemas que justificaron la reforma figura la concentración del alumnado en Hostelería, Comercio y Turismo.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Las tres familias citadas son Sanidad, Administración y TIC.",
+            "Correcto: la concentración señalada es en Sanidad, Administración y TIC."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                5
+              ]
+            }
+          ],
+          "topic": "Concentración de matrícula"
+        },
+        {
+          "id": "mp-dcvf-m01-08",
+          "type": "0",
+          "question": "Un sector sin creación neta de empleo puede seguir necesitando nuevos profesionales.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: la tasa de sustitución (jubilaciones) genera necesidades aunque la creación neta sea nula.",
+            "Las proyecciones suman creación neta y tasa de sustitución; esta última basta para generar demanda."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "topic": "Proyecciones del Cedefop"
+        },
+        {
+          "id": "mp-dcvf-m01-09",
+          "type": "0",
+          "question": "El capítulo 1 cifra en un 22,7 % la población española con cualificación media, frente al 40–44 % de la OCDE y la UE.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: son los datos del Cedefop que se usan para justificar la reforma.",
+            "Esas son exactamente las cifras recogidas en el diagnóstico del capítulo 1."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                5
+              ]
+            }
+          ],
+          "topic": "Diagnóstico de la reforma"
+        },
+        {
+          "id": "mp-dcvf-m01-10",
+          "type": "0",
+          "question": "El certificado profesional (grado C) se sitúa por encima del certificado de competencia (grado B).",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: los grados son ascendentes: A acreditación parcial, B certificado de competencia, C certificado profesional.",
+            "En la escala A–E, el grado C (certificado profesional) sigue al B (certificado de competencia)."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                5
+              ]
+            }
+          ],
+          "topic": "Grados del sistema"
+        },
+        {
+          "id": "mp-dcvf-m01-11",
+          "type": "0",
+          "question": "La segregación vertical describe que hombres y mujeres se concentran en familias profesionales distintas.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Eso es la polarización o brecha de género. La segregación vertical se refiere a colectivos vulnerables que desaparecen al subir de nivel.",
+            "Correcto: confunde la brecha de género (por familia o nivel) con la segregación vertical entre niveles."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                2
+              ]
+            }
+          ],
+          "topic": "Segregación vertical"
+        },
+        {
+          "id": "mp-dcvf-m01-12",
+          "type": "0",
+          "question": "La FP Básica se orienta a la ejecución de profesiones y otorga el título de Técnico.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Eso describe el Grado Medio. La FP Básica es retención y segunda oportunidad para quien no terminó la ESO.",
+            "Correcto: el título de Técnico es del Grado Medio; la FP Básica da una cualificación elemental y opción al graduado en ESO."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                1,
+                2
+              ]
+            }
+          ],
+          "topic": "Niveles de la FP Inicial"
+        },
+        {
+          "id": "mp-dcvf-m01-13",
+          "type": "0",
+          "question": "Entre los órganos de gobernanza citados, el INCUAL se describe como instrumento técnico para actualizar los estándares.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: así lo describe el capítulo 2, frente al carácter consultivo o participativo de los otros tres.",
+            "Los apuntes lo definen literalmente como instrumento técnico para la actualización de los estándares."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                7
+              ]
+            }
+          ],
+          "topic": "INCUAL"
+        },
+        {
+          "id": "mp-dcvf-m01-14",
+          "type": "0",
+          "question": "En el régimen intensivo, el alumnado conserva el estatus de estudiante en prácticas, sin alta en la Seguridad Social.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "En el intensivo el alumno es trabajador por cuenta ajena, con contrato de formación en alternancia, alta y nómina.",
+            "Correcto: ese estatus corresponde al régimen general; el intensivo exige contrato."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                9
+              ]
+            }
+          ],
+          "topic": "Régimen intensivo"
+        },
+        {
+          "id": "mp-dcvf-m01-15",
+          "type": "0",
+          "question": "La Ley 3/2022 se justifica como una «enmienda a la totalidad» que deroga la Ley 5/2002 y la Ley 30/2015.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: el capítulo 2 fundamenta así la derogación de ambas leyes por la desconexión de los dos subsistemas.",
+            "El capítulo 2 se titula precisamente con esa idea y cita ambas leyes derogadas."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                6
+              ]
+            }
+          ],
+          "topic": "Normas derogadas"
+        },
+        {
+          "id": "mp-dcvf-m01-16",
+          "type": "0",
+          "question": "La formación bonificada se financia con los presupuestos generales y se dirige sobre todo a desempleados.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Se dirige a la propia plantilla asalariada y se financia con las cotizaciones de la empresa, que se bonifican.",
+            "Correcto: es formación continua de la empresa para sus trabajadores, no FPE para desempleados."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                3,
+                4
+              ]
+            }
+          ],
+          "topic": "Formación bonificada"
+        },
+        {
+          "id": "mp-dcvf-m01-17",
+          "type": "0",
+          "question": "En el régimen general, la empresa complementa la formación del centro sin relación contractual obligatoria.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: el alumno es estudiante en prácticas, sin contrato ni retribución obligatoria, y la empresa complementa.",
+            "La tabla del capítulo 6 indica para el régimen general: sin relación contractual y la empresa complementa la formación."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                8,
+                9
+              ]
+            }
+          ],
+          "topic": "Régimen general"
+        },
+        {
+          "id": "mp-dcvf-m01-18",
+          "type": "0",
+          "question": "Los cursos de especialización pertenecen al grado D, junto con los ciclos de Grado Superior.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "El grado D son los ciclos (básico, medio y superior); los cursos de especialización forman el grado E.",
+            "Correcto: los cursos de especialización son el grado E, con títulos de Especialista o Máster de FP."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                5
+              ]
+            }
+          ],
+          "topic": "Grado E"
+        },
+        {
+          "id": "mp-dcvf-m01-19",
+          "type": "0",
+          "question": "La sustitución de las becas por contrato laboral en el régimen intensivo tiene como horizonte el año 2028.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: el vector «Remuneración» fija para 2028 la transición obligatoria al contrato.",
+            "El vector de remuneración sitúa esa transición en 2028."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                5
+              ]
+            }
+          ],
+          "topic": "Contrato en el intensivo"
+        },
+        {
+          "id": "mp-dcvf-m01-20",
+          "type": "0",
+          "question": "Una estancia del 35 % de la duración del ciclo está justo en el límite que separa el régimen general del intensivo.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: el general va del 25 % al 35 % y el intensivo del 35 % al 50 %.",
+            "La tabla sitúa el 35 % como frontera: tope del general y punto de partida del intensivo."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                8
+              ]
+            }
+          ],
+          "topic": "Franjas de la dual"
+        }
+      ]
+    }
+  ]
 }

@@ -9,553 +9,1024 @@
       "unit": "páginas"
     }
   ],
-  "test": {
-    "id": "mp-dc-m05",
-    "title": "M5 · Ordenación y secuenciación de contenidos · Nivel difícil",
-    "route": "diseno-curricular/dificil/m05",
-    "questions": [
-      {
-        "id": "mp-dc-m05-01",
-        "type": "0",
-        "question": "Un programa de cocina enseña cortes, luego fondos, luego salsas, suponiendo que el plato complejo surgirá al acumular piezas. ¿Qué crítica recogen los apuntes a ese enfoque?",
-        "answers": [
-          "Es difícil medir el estadio operatorio de cada alumno del grupo.",
-          "Lo complejo no surge de sumar partes atomizadas.",
-          "Replica la lógica disciplinar, que resulta innecesaria en FP.",
-          "Adelanta el aprendizaje respecto al desarrollo real del alumno."
-        ],
-        "key": "1211",
-        "answerExplanations": [
-          "Esa es la crítica al enfoque de Piaget.",
-          "Es la crítica a las jerarquías de Gagné: el aprendizaje complejo no surge de acumular partes atomizadas.",
-          "La lógica disciplinar se considera necesaria aunque insuficiente.",
-          "Ir por delante del desarrollo es lo que propone Vygotski, no una crítica a Gagné."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              1
-            ]
-          }
-        ],
-        "topic": "Jerarquías de Gagné"
-      },
-      {
-        "id": "mp-dc-m05-02",
-        "type": "0",
-        "question": "¿Qué dificultad práctica señalan los apuntes al secuenciar según los estadios evolutivos de Piaget?",
-        "answers": [
-          "Obliga a ir siempre un paso por delante del desarrollo.",
-          "Ignora por completo la estructura interna de la materia.",
-          "Ese nivel es difícil de medir y depende de la familiaridad.",
-          "Lo complejo no surge de acumular habilidades elementales aisladas."
-        ],
-        "key": "1121",
-        "answerExplanations": [
-          "Es la propuesta de la zona de desarrollo próximo de Vygotski.",
-          "Los apuntes no formulan esa crítica a Piaget.",
-          "La crítica es que medir ese nivel es difícil y depende mucho de la familiaridad previa con el tema.",
-          "Es la crítica a las jerarquías de Gagné."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              1
-            ]
-          }
-        ],
-        "topic": "Estadios de Piaget"
-      },
-      {
-        "id": "mp-dc-m05-03",
-        "type": "0",
-        "question": "Un tema está perfectamente estructurado, pero el alumnado no tiene ninguna idea previa con la que conectarlo. Según Ausubel, ¿qué le falta?",
-        "answers": [
-          "Significatividad lógica.",
-          "Jerarquía de aprendizaje previa.",
-          "Coherencia disciplinar interna.",
-          "Significatividad psicológica."
-        ],
-        "key": "1112",
-        "answerExplanations": [
-          "La lógica (coherencia interna) ya la tiene: está bien estructurado.",
-          "Es un concepto de Gagné, no uno de los requisitos de Ausubel.",
-          "La coherencia disciplinar también se cumple en el caso.",
-          "La significatividad psicológica exige conexión con los conocimientos previos del alumno."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              1
-            ]
-          }
-        ],
-        "topic": "Significatividad"
-      },
-      {
-        "id": "mp-dc-m05-04",
-        "type": "0",
-        "question": "Según el criterio de priorización, ¿qué tipo de contenido actúa como eje organizador en Lengua y cuál en Ciencias Naturales?",
-        "answers": [
-          "Procedimientos en Lengua; conceptos en Ciencias Naturales.",
-          "Procedimientos en ambas, por su carácter instrumental.",
-          "Conceptos en Lengua; procedimientos en Ciencias Naturales.",
-          "Actitudes en Lengua; conceptos en Ciencias Naturales."
-        ],
-        "key": "2111",
-        "answerExplanations": [
-          "Es el ejemplo de los apuntes: se elige un eje y se subordinan los demás.",
-          "El ejemplo diferencia el eje según la materia.",
-          "Invierte el ejemplo.",
-          "Las actitudes no aparecen como eje en el ejemplo."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              2
-            ]
-          }
-        ],
-        "topic": "Priorizar un tipo de contenido"
-      },
-      {
-        "id": "mp-dc-m05-05",
-        "type": "0",
-        "question": "Un departamento define tres conceptos centrales que se retoman cada curso con más profundidad. ¿Qué criterio aplica?",
-        "answers": [
-          "Jerarquías de habilidades de Gagné, de simples a complejas.",
-          "Ideas-eje, en la línea del currículo en espiral de Bruner.",
-          "Análisis de la tarea, con una secuencia ascendente de pasos.",
-          "Adecuación a los estadios evolutivos de Piaget."
-        ],
-        "key": "1211",
-        "answerExplanations": [
-          "Gagné va de habilidades elementales a complejas, sin volver sobre conceptos centrales.",
-          "Delimitar ideas-eje que vertebran la secuencia remite al currículo en espiral de Bruner.",
-          "El análisis de la tarea parte de prerrequisitos procedimentales.",
-          "Piaget vincula el contenido al nivel operatorio, no a conceptos que se retoman."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              2
-            ]
-          }
-        ],
-        "topic": "Ideas-eje"
-      },
-      {
-        "id": "mp-dc-m05-06",
-        "type": "0",
-        "question": "¿Qué distingue una macrosecuencia de una microsecuencia según la tabla?",
-        "answers": [
-          "Cubre al menos un curso; la diseñan departamentos.",
-          "Fija los mínimos estatales del currículo de la etapa.",
-          "Detalla cada sesión para no dejar margen de cambio.",
-          "Abarca una unidad y la diseña el profesor de aula."
-        ],
-        "key": "2111",
-        "answerExplanations": [
-          "Las macrosecuencias cubren periodos largos, con grandes ideas y sin excesivo detalle; responden equipos de etapa o departamentos.",
-          "Los mínimos los fija la Administración, no el diseño de secuencias del centro.",
-          "Es al contrario: evita el exceso de detalle para mantener flexibilidad.",
-          "Eso describe la microsecuencia."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              2
-            ]
-          }
-        ],
-        "topic": "Macro y microsecuencias"
-      },
-      {
-        "id": "mp-dc-m05-07",
-        "type": "0",
-        "question": "Un docente abre la unidad con una visión global de las ideas centrales y la cierra con una recapitulación ampliada. ¿Qué técnica usa?",
-        "answers": [
-          "El epítome de Reigeluth y Stein.",
-          "La jerarquía de Gagné.",
-          "El análisis de la tarea.",
-          "El contraste inicial de ideas previas."
-        ],
-        "key": "2111",
-        "answerExplanations": [
-          "Iniciar con una presentación global y cerrar con un epítome ampliado es la propuesta de Reigeluth y Stein.",
-          "Gagné ordena de lo elemental a lo complejo, sin visión global inicial.",
-          "El análisis de la tarea empieza por los pasos elementales.",
-          "El contraste inicial compara ideas básicas con las previas del alumno; no implica recapitulación."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              2
-            ]
-          }
-        ],
-        "topic": "Epítome"
-      },
-      {
-        "id": "mp-dc-m05-08",
-        "type": "0",
-        "question": "¿Qué concepción de la planificación defiende la reflexión final del primer texto?",
-        "answers": [
-          "Un documento administrativo que no admite cambios.",
-          "Una hipótesis de trabajo que se valida o modifica en el aula.",
-          "Una receta lineal válida para cualquier grupo.",
-          "Un algoritmo que garantiza el aprendizaje si se cumple."
-        ],
-        "key": "1211",
-        "answerExplanations": [
-          "Se concibe abierta a la revisión práctica.",
-          "Programar es elaborar hipótesis sistemáticas que se validan, modifican, enriquecen o descartan en la práctica.",
-          "El texto niega que existan recetas únicas o modelos lineales.",
-          "El autor afirma que la planificación no es un algoritmo rígido."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              3
-            ]
-          }
-        ],
-        "topic": "El plan como hipótesis"
-      },
-      {
-        "id": "mp-dc-m05-09",
-        "type": "0",
-        "question": "En la terminología de Zapata Ros, ¿qué designa e-teaching frente a e-learning?",
-        "answers": [
-          "El courseware; e-learning, los objetos de aprendizaje.",
-          "La enseñanza presencial; e-learning, la totalmente virtual.",
-          "La labor docente; e-learning, el proceso de aprendizaje en red.",
-          "El curso empaquetado; e-learning, la plataforma que lo aloja y distribuye."
-        ],
-        "key": "1121",
-        "answerExplanations": [
-          "Courseware es el término corporativo para contenidos, no para la labor docente.",
-          "La distinción no es presencial frente a virtual.",
-          "Restringe e-learning a lograr nuevos equilibrios cognitivos en red; e-teaching es la labor del docente.",
-          "Esa es la visión empresarial que el autor critica."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              4
-            ]
-          }
-        ],
-        "topic": "E-learning y e-teaching"
-      },
-      {
-        "id": "mp-dc-m05-10",
-        "type": "0",
-        "question": "Según los apuntes sobre Zapata Ros, ¿qué son las «condiciones de aprendizaje»?",
-        "answers": [
-          "La actividad cognitiva interna que pone en marcha el aprendiz.",
-          "Situaciones externas que diseña el docente.",
-          "La reestructuración del material cognitivo del alumno.",
-          "El estándar técnico de intercambio entre plataformas."
-        ],
-        "key": "1211",
-        "answerExplanations": [
-          "Eso son los procesos (el cómo).",
-          "Son situaciones externas diseñadas por el docente: interacción entre recursos y estrategias de enseñanza.",
-          "Eso son los resultados o contenidos (el qué).",
-          "Los estándares como SCORM no son condiciones de aprendizaje."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              3
-            ]
-          }
-        ],
-        "topic": "Componentes del aprendizaje"
-      },
-      {
-        "id": "mp-dc-m05-11",
-        "type": "0",
-        "question": "¿Qué teoría justifica para Zapata Ros una «zona de desarrollo próximo virtual» mediante el diálogo en red?",
-        "answers": [
-          "Las jerarquías de aprendizaje de Gagné.",
-          "La teoría de la elaboración.",
-          "La teoría de la conversación de Pask y Vygotski.",
-          "La teoría del conocimiento situado de Young."
-        ],
-        "key": "1121",
-        "answerExplanations": [
-          "Gagné no fundamenta el aprendizaje en red en ese texto.",
-          "Es una técnica de secuenciación, no una teoría del aprendizaje en red.",
-          "El aprendizaje es dialéctico y social, e Internet media para construir una ZDP virtual.",
-          "El conocimiento situado se basa en entornos reales y complejos, no en el diálogo como mediador."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              3,
-              4
-            ]
-          }
-        ],
-        "topic": "Teoría de la conversación"
-      },
-      {
-        "id": "mp-dc-m05-12",
-        "type": "0",
-        "question": "Un ciclo de turismo usa estadísticas reales de ocupación e interactúa con foros profesionales del sector. ¿Qué teoría lo respalda según Zapata Ros?",
-        "answers": [
-          "La teoría de la conversación de Pask.",
-          "El aprendizaje significativo de Ausubel.",
-          "El conocimiento situado de Young.",
-          "La teoría de la elaboración."
-        ],
-        "key": "1121",
-        "answerExplanations": [
-          "La conversación pone el foco en el diálogo y la colaboración, no en el realismo del entorno.",
-          "Ausubel aparece como criterio de secuenciación, no como teoría del aprendizaje en red.",
-          "Internet aporta realismo y complejidad y permite interactuar con culturas profesionales y fuentes vivas.",
-          "Es una técnica de secuenciación."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              4
-            ]
-          }
-        ],
-        "topic": "Conocimiento situado"
-      },
-      {
-        "id": "mp-dc-m05-13",
-        "type": "0",
-        "question": "Según los apuntes, ¿qué significa «accesibilidad» entre los principios de los estándares de aprendizaje?",
-        "answers": [
-          "Usar el mismo objeto en distintas plataformas y contextos de enseñanza.",
-          "Que el material se adapte a personas con discapacidad.",
-          "Intercambiar información entre plataformas sin pérdidas.",
-          "Poder seguir el historial académico y la conducta del alumno."
-        ],
-        "key": "1112",
-        "answerExplanations": [
-          "Eso es la reusabilidad.",
-          "Es el sentido habitual del término, pero no el que recogen los apuntes.",
-          "Eso es la interoperabilidad.",
-          "En este contexto, accesibilidad es la capacidad de seguir el historial y la conducta del alumno."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              4,
-              5
-            ]
-          }
-        ],
-        "topic": "Principios de los estándares"
-      },
-      {
-        "id": "mp-dc-m05-14",
-        "type": "0",
-        "question": "¿Qué afirmación sobre SCORM es correcta según los apuntes?",
-        "answers": [
-          "Nació en la iniciativa ADL del Departamento de Defensa de EE. UU.",
-          "Es un criterio pedagógico de secuenciación de contenidos en red.",
-          "Es la teoría que fundamenta los objetos reutilizables.",
-          "Garantiza por sí mismo el éxito del aprendizaje en línea de cualquier curso."
-        ],
-        "key": "2111",
-        "answerExplanations": [
-          "Es el estándar dominante, nacido de la iniciativa ADL, con empaquetamiento, comunicaciones y metadatos.",
-          "Es un estándar técnico de formato e intercambio, no un criterio pedagógico.",
-          "Es un estándar técnico, no una teoría.",
-          "El autor critica someterse a meros estándares de formato."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              5
-            ]
-          }
-        ],
-        "topic": "SCORM"
-      },
-      {
-        "id": "mp-dc-m05-15",
-        "type": "0",
-        "question": "¿Cómo define L'Allier formalmente un objeto de aprendizaje reutilizable?",
-        "answers": [
-          "Un curso completo empaquetado según SCORM.",
-          "La mínima estructura con objetivo, actividad y evaluación.",
-          "Cualquier recurso digital que sirva de apoyo a la instrucción.",
-          "Un archivo con metadatos de catalogación."
-        ],
-        "key": "1211",
-        "answerExplanations": [
-          "Un curso completo puede ser OAR en sentido amplio, pero no es la definición de L'Allier.",
-          "L'Allier lo define como la mínima estructura independiente que integra objetivo, actividad y mecanismo de evaluación.",
-          "Esa definición amplia es la de Wiley.",
-          "Los metadatos catalogan el objeto, no lo definen."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              5
-            ]
-          }
-        ],
-        "topic": "Objeto de aprendizaje reutilizable"
-      },
-      {
-        "id": "mp-dc-m05-16",
-        "type": "0",
-        "question": "En el diseño de objetos de aprendizaje reutilizables, ¿qué aporta la bibliotecnología?",
-        "answers": [
-          "La secuenciación de contenidos de cada unidad.",
-          "La programación orientada a objetos y la herencia.",
-          "Los objetivos educativos que justifican el recurso.",
-          "Metadatos para catalogar, almacenar y buscar recursos."
-        ],
-        "key": "1112",
-        "answerExplanations": [
-          "La secuenciación no se atribuye a la bibliotecnología.",
-          "Eso lo aporta la informática o telemática.",
-          "Eso lo aporta el diseño instruccional.",
-          "Aporta sistemas de metadatos para catalogar, almacenar y buscar en repositorios."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              5
-            ]
-          }
-        ],
-        "topic": "Diseño de OAR"
-      },
-      {
-        "id": "mp-dc-m05-17",
-        "type": "0",
-        "question": "¿Qué exige el cuarto presupuesto de la secuenciación, el de atención a la diversidad?",
-        "answers": [
-          "Distinguir contenidos básicos de los de ampliación.",
-          "Desarrollar capacidades cognitivas y psicomotrices.",
-          "Respetar cómo reestructura el alumno su conocimiento.",
-          "Articular en cascada los objetivos del programa."
-        ],
-        "key": "2111",
-        "answerExplanations": [
-          "La secuencia debe separar contenidos básicos y obligatorios de los de ampliación o profundización.",
-          "Es el segundo presupuesto, el del desarrollo integral.",
-          "Es el tercer presupuesto, el constructivista.",
-          "Es el primer presupuesto."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              6
-            ]
-          }
-        ],
-        "topic": "Presupuestos de la secuenciación"
-      },
-      {
-        "id": "mp-dc-m05-18",
-        "type": "0",
-        "question": "Al aplicar los principios de Novak en el análisis de contenidos, ¿cómo debe ser la secuencia?",
-        "answers": [
-          "Aleatoria: según el interés del grupo en cada sesión.",
-          "Ascendente: de los prerrequisitos elementales a la tarea compleja.",
-          "Lineal: según el orden del índice de la disciplina.",
-          "Descendente: de lo general e inclusivo a lo específico."
-        ],
-        "key": "1112",
-        "answerExplanations": [
-          "No es un criterio de los apuntes.",
-          "La secuencia ascendente es la del análisis de la tarea.",
-          "El autor advierte que la estructura formal de una ciencia no es la secuencia idónea.",
-          "Novak requiere inclusores previos, por eso se parte de lo general hacia lo específico."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              6
-            ]
-          }
-        ],
-        "topic": "Secuenciación de Novak"
-      },
-      {
-        "id": "mp-dc-m05-19",
-        "type": "0",
-        "question": "Tras estudiar varios tipos de cocción, el alumnado relaciona lo nuevo con lo que ya sabía y percibe sus vínculos. ¿Qué proceso de Novak describe?",
-        "answers": [
-          "Epítome ampliado.",
-          "Análisis de la tarea.",
-          "Diferenciación progresiva de conceptos.",
-          "Reconciliación integradora."
-        ],
-        "key": "1112",
-        "answerExplanations": [
-          "El epítome es una técnica de Reigeluth y Stein, no un proceso de Novak.",
-          "El análisis de la tarea es una técnica de secuenciación procedimental.",
-          "La diferenciación progresiva añade detalles que enriquecen los conceptos iniciales.",
-          "Es la comprensión de las interrelaciones entre conceptos nuevos y viejos."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              6
-            ]
-          }
-        ],
-        "topic": "Reconciliación integradora"
-      },
-      {
-        "id": "mp-dc-m05-20",
-        "type": "0",
-        "question": "¿Qué conclusión extrae el artículo sobre la compatibilidad de los OAR con la secuenciación?",
-        "answers": [
-          "Los LMS automatizados resuelven bien la secuencia.",
-          "Basta con cumplir SCORM para evitar contradicciones.",
-          "Un tutor experto debe guiar la secuencia, no un algoritmo.",
-          "La independencia del OAR evita toda repetición."
-        ],
-        "key": "1121",
-        "answerExplanations": [
-          "El autor señala serias limitaciones de los LMS ante la imprevisibilidad del aprendizaje.",
-          "El estándar técnico no resuelve la interdependencia pedagógica de los contenidos.",
-          "Por los límites de los LMS, la secuenciabilidad debe guiarla un tutor experto que contextualice.",
-          "Introducir OAR aislados puede generar redundancias, saltos o contradicciones."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              7
-            ]
-          }
-        ],
-        "topic": "OAR y secuenciación"
-      }
-    ]
-  }
+  "tests": [
+    {
+      "id": "mp-dc-m05",
+      "mode": "eleccion",
+      "title": "M5 · Ordenación y secuenciación de contenidos · Nivel difícil",
+      "route": "diseno-curricular/dificil/m05",
+      "questions": [
+        {
+          "id": "mp-dc-m05-01",
+          "type": "0",
+          "question": "Un programa de cocina enseña cortes, luego fondos, luego salsas, suponiendo que el plato complejo surgirá al acumular piezas. ¿Qué crítica recogen los apuntes a ese enfoque?",
+          "answers": [
+            "Es difícil medir el estadio operatorio de cada alumno del grupo.",
+            "Lo complejo no surge de sumar partes atomizadas.",
+            "Replica la lógica disciplinar, que resulta innecesaria en FP.",
+            "Adelanta el aprendizaje respecto al desarrollo real del alumno."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Esa es la crítica al enfoque de Piaget.",
+            "Es la crítica a las jerarquías de Gagné: el aprendizaje complejo no surge de acumular partes atomizadas.",
+            "La lógica disciplinar se considera necesaria aunque insuficiente.",
+            "Ir por delante del desarrollo es lo que propone Vygotski, no una crítica a Gagné."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "topic": "Jerarquías de Gagné"
+        },
+        {
+          "id": "mp-dc-m05-02",
+          "type": "0",
+          "question": "¿Qué dificultad práctica señalan los apuntes al secuenciar según los estadios evolutivos de Piaget?",
+          "answers": [
+            "Obliga a ir siempre un paso por delante del desarrollo.",
+            "Ignora por completo la estructura interna de la materia.",
+            "Ese nivel es difícil de medir y depende de la familiaridad.",
+            "Lo complejo no surge de acumular habilidades elementales aisladas."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "Es la propuesta de la zona de desarrollo próximo de Vygotski.",
+            "Los apuntes no formulan esa crítica a Piaget.",
+            "La crítica es que medir ese nivel es difícil y depende mucho de la familiaridad previa con el tema.",
+            "Es la crítica a las jerarquías de Gagné."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "topic": "Estadios de Piaget"
+        },
+        {
+          "id": "mp-dc-m05-03",
+          "type": "0",
+          "question": "Un tema está perfectamente estructurado, pero el alumnado no tiene ninguna idea previa con la que conectarlo. Según Ausubel, ¿qué le falta?",
+          "answers": [
+            "Significatividad lógica.",
+            "Jerarquía de aprendizaje previa.",
+            "Coherencia disciplinar interna.",
+            "Significatividad psicológica."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "La lógica (coherencia interna) ya la tiene: está bien estructurado.",
+            "Es un concepto de Gagné, no uno de los requisitos de Ausubel.",
+            "La coherencia disciplinar también se cumple en el caso.",
+            "La significatividad psicológica exige conexión con los conocimientos previos del alumno."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "topic": "Significatividad"
+        },
+        {
+          "id": "mp-dc-m05-04",
+          "type": "0",
+          "question": "Según el criterio de priorización, ¿qué tipo de contenido actúa como eje organizador en Lengua y cuál en Ciencias Naturales?",
+          "answers": [
+            "Procedimientos en Lengua; conceptos en Ciencias Naturales.",
+            "Procedimientos en ambas, por su carácter instrumental.",
+            "Conceptos en Lengua; procedimientos en Ciencias Naturales.",
+            "Actitudes en Lengua; conceptos en Ciencias Naturales."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Es el ejemplo de los apuntes: se elige un eje y se subordinan los demás.",
+            "El ejemplo diferencia el eje según la materia.",
+            "Invierte el ejemplo.",
+            "Las actitudes no aparecen como eje en el ejemplo."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                2
+              ]
+            }
+          ],
+          "topic": "Priorizar un tipo de contenido"
+        },
+        {
+          "id": "mp-dc-m05-05",
+          "type": "0",
+          "question": "Un departamento define tres conceptos centrales que se retoman cada curso con más profundidad. ¿Qué criterio aplica?",
+          "answers": [
+            "Jerarquías de habilidades de Gagné, de simples a complejas.",
+            "Ideas-eje, en la línea del currículo en espiral de Bruner.",
+            "Análisis de la tarea, con una secuencia ascendente de pasos.",
+            "Adecuación a los estadios evolutivos de Piaget."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Gagné va de habilidades elementales a complejas, sin volver sobre conceptos centrales.",
+            "Delimitar ideas-eje que vertebran la secuencia remite al currículo en espiral de Bruner.",
+            "El análisis de la tarea parte de prerrequisitos procedimentales.",
+            "Piaget vincula el contenido al nivel operatorio, no a conceptos que se retoman."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                2
+              ]
+            }
+          ],
+          "topic": "Ideas-eje"
+        },
+        {
+          "id": "mp-dc-m05-06",
+          "type": "0",
+          "question": "¿Qué distingue una macrosecuencia de una microsecuencia según la tabla?",
+          "answers": [
+            "Cubre al menos un curso; la diseñan departamentos.",
+            "Fija los mínimos estatales del currículo de la etapa.",
+            "Detalla cada sesión para no dejar margen de cambio.",
+            "Abarca una unidad y la diseña el profesor de aula."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Las macrosecuencias cubren periodos largos, con grandes ideas y sin excesivo detalle; responden equipos de etapa o departamentos.",
+            "Los mínimos los fija la Administración, no el diseño de secuencias del centro.",
+            "Es al contrario: evita el exceso de detalle para mantener flexibilidad.",
+            "Eso describe la microsecuencia."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                2
+              ]
+            }
+          ],
+          "topic": "Macro y microsecuencias"
+        },
+        {
+          "id": "mp-dc-m05-07",
+          "type": "0",
+          "question": "Un docente abre la unidad con una visión global de las ideas centrales y la cierra con una recapitulación ampliada. ¿Qué técnica usa?",
+          "answers": [
+            "El epítome de Reigeluth y Stein.",
+            "La jerarquía de Gagné.",
+            "El análisis de la tarea.",
+            "El contraste inicial de ideas previas."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Iniciar con una presentación global y cerrar con un epítome ampliado es la propuesta de Reigeluth y Stein.",
+            "Gagné ordena de lo elemental a lo complejo, sin visión global inicial.",
+            "El análisis de la tarea empieza por los pasos elementales.",
+            "El contraste inicial compara ideas básicas con las previas del alumno; no implica recapitulación."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                2
+              ]
+            }
+          ],
+          "topic": "Epítome"
+        },
+        {
+          "id": "mp-dc-m05-08",
+          "type": "0",
+          "question": "¿Qué concepción de la planificación defiende la reflexión final del primer texto?",
+          "answers": [
+            "Un documento administrativo que no admite cambios.",
+            "Una hipótesis de trabajo que se valida o modifica en el aula.",
+            "Una receta lineal válida para cualquier grupo.",
+            "Un algoritmo que garantiza el aprendizaje si se cumple."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Se concibe abierta a la revisión práctica.",
+            "Programar es elaborar hipótesis sistemáticas que se validan, modifican, enriquecen o descartan en la práctica.",
+            "El texto niega que existan recetas únicas o modelos lineales.",
+            "El autor afirma que la planificación no es un algoritmo rígido."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "topic": "El plan como hipótesis"
+        },
+        {
+          "id": "mp-dc-m05-09",
+          "type": "0",
+          "question": "En la terminología de Zapata Ros, ¿qué designa e-teaching frente a e-learning?",
+          "answers": [
+            "El courseware; e-learning, los objetos de aprendizaje.",
+            "La enseñanza presencial; e-learning, la totalmente virtual.",
+            "La labor docente; e-learning, el proceso de aprendizaje en red.",
+            "El curso empaquetado; e-learning, la plataforma que lo aloja y distribuye."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "Courseware es el término corporativo para contenidos, no para la labor docente.",
+            "La distinción no es presencial frente a virtual.",
+            "Restringe e-learning a lograr nuevos equilibrios cognitivos en red; e-teaching es la labor del docente.",
+            "Esa es la visión empresarial que el autor critica."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                4
+              ]
+            }
+          ],
+          "topic": "E-learning y e-teaching"
+        },
+        {
+          "id": "mp-dc-m05-10",
+          "type": "0",
+          "question": "Según los apuntes sobre Zapata Ros, ¿qué son las «condiciones de aprendizaje»?",
+          "answers": [
+            "La actividad cognitiva interna que pone en marcha el aprendiz.",
+            "Situaciones externas que diseña el docente.",
+            "La reestructuración del material cognitivo del alumno.",
+            "El estándar técnico de intercambio entre plataformas."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Eso son los procesos (el cómo).",
+            "Son situaciones externas diseñadas por el docente: interacción entre recursos y estrategias de enseñanza.",
+            "Eso son los resultados o contenidos (el qué).",
+            "Los estándares como SCORM no son condiciones de aprendizaje."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "topic": "Componentes del aprendizaje"
+        },
+        {
+          "id": "mp-dc-m05-11",
+          "type": "0",
+          "question": "¿Qué teoría justifica para Zapata Ros una «zona de desarrollo próximo virtual» mediante el diálogo en red?",
+          "answers": [
+            "Las jerarquías de aprendizaje de Gagné.",
+            "La teoría de la elaboración.",
+            "La teoría de la conversación de Pask y Vygotski.",
+            "La teoría del conocimiento situado de Young."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "Gagné no fundamenta el aprendizaje en red en ese texto.",
+            "Es una técnica de secuenciación, no una teoría del aprendizaje en red.",
+            "El aprendizaje es dialéctico y social, e Internet media para construir una ZDP virtual.",
+            "El conocimiento situado se basa en entornos reales y complejos, no en el diálogo como mediador."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                3,
+                4
+              ]
+            }
+          ],
+          "topic": "Teoría de la conversación"
+        },
+        {
+          "id": "mp-dc-m05-12",
+          "type": "0",
+          "question": "Un ciclo de turismo usa estadísticas reales de ocupación e interactúa con foros profesionales del sector. ¿Qué teoría lo respalda según Zapata Ros?",
+          "answers": [
+            "La teoría de la conversación de Pask.",
+            "El aprendizaje significativo de Ausubel.",
+            "El conocimiento situado de Young.",
+            "La teoría de la elaboración."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "La conversación pone el foco en el diálogo y la colaboración, no en el realismo del entorno.",
+            "Ausubel aparece como criterio de secuenciación, no como teoría del aprendizaje en red.",
+            "Internet aporta realismo y complejidad y permite interactuar con culturas profesionales y fuentes vivas.",
+            "Es una técnica de secuenciación."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                4
+              ]
+            }
+          ],
+          "topic": "Conocimiento situado"
+        },
+        {
+          "id": "mp-dc-m05-13",
+          "type": "0",
+          "question": "Según los apuntes, ¿qué significa «accesibilidad» entre los principios de los estándares de aprendizaje?",
+          "answers": [
+            "Usar el mismo objeto en distintas plataformas y contextos de enseñanza.",
+            "Que el material se adapte a personas con discapacidad.",
+            "Intercambiar información entre plataformas sin pérdidas.",
+            "Poder seguir el historial académico y la conducta del alumno."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "Eso es la reusabilidad.",
+            "Es el sentido habitual del término, pero no el que recogen los apuntes.",
+            "Eso es la interoperabilidad.",
+            "En este contexto, accesibilidad es la capacidad de seguir el historial y la conducta del alumno."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                4,
+                5
+              ]
+            }
+          ],
+          "topic": "Principios de los estándares"
+        },
+        {
+          "id": "mp-dc-m05-14",
+          "type": "0",
+          "question": "¿Qué afirmación sobre SCORM es correcta según los apuntes?",
+          "answers": [
+            "Nació en la iniciativa ADL del Departamento de Defensa de EE. UU.",
+            "Es un criterio pedagógico de secuenciación de contenidos en red.",
+            "Es la teoría que fundamenta los objetos reutilizables.",
+            "Garantiza por sí mismo el éxito del aprendizaje en línea de cualquier curso."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Es el estándar dominante, nacido de la iniciativa ADL, con empaquetamiento, comunicaciones y metadatos.",
+            "Es un estándar técnico de formato e intercambio, no un criterio pedagógico.",
+            "Es un estándar técnico, no una teoría.",
+            "El autor critica someterse a meros estándares de formato."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                5
+              ]
+            }
+          ],
+          "topic": "SCORM"
+        },
+        {
+          "id": "mp-dc-m05-15",
+          "type": "0",
+          "question": "¿Cómo define L'Allier formalmente un objeto de aprendizaje reutilizable?",
+          "answers": [
+            "Un curso completo empaquetado según SCORM.",
+            "La mínima estructura con objetivo, actividad y evaluación.",
+            "Cualquier recurso digital que sirva de apoyo a la instrucción.",
+            "Un archivo con metadatos de catalogación."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Un curso completo puede ser OAR en sentido amplio, pero no es la definición de L'Allier.",
+            "L'Allier lo define como la mínima estructura independiente que integra objetivo, actividad y mecanismo de evaluación.",
+            "Esa definición amplia es la de Wiley.",
+            "Los metadatos catalogan el objeto, no lo definen."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                5
+              ]
+            }
+          ],
+          "topic": "Objeto de aprendizaje reutilizable"
+        },
+        {
+          "id": "mp-dc-m05-16",
+          "type": "0",
+          "question": "En el diseño de objetos de aprendizaje reutilizables, ¿qué aporta la bibliotecnología?",
+          "answers": [
+            "La secuenciación de contenidos de cada unidad.",
+            "La programación orientada a objetos y la herencia.",
+            "Los objetivos educativos que justifican el recurso.",
+            "Metadatos para catalogar, almacenar y buscar recursos."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "La secuenciación no se atribuye a la bibliotecnología.",
+            "Eso lo aporta la informática o telemática.",
+            "Eso lo aporta el diseño instruccional.",
+            "Aporta sistemas de metadatos para catalogar, almacenar y buscar en repositorios."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                5
+              ]
+            }
+          ],
+          "topic": "Diseño de OAR"
+        },
+        {
+          "id": "mp-dc-m05-17",
+          "type": "0",
+          "question": "¿Qué exige el cuarto presupuesto de la secuenciación, el de atención a la diversidad?",
+          "answers": [
+            "Distinguir contenidos básicos de los de ampliación.",
+            "Desarrollar capacidades cognitivas y psicomotrices.",
+            "Respetar cómo reestructura el alumno su conocimiento.",
+            "Articular en cascada los objetivos del programa."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "La secuencia debe separar contenidos básicos y obligatorios de los de ampliación o profundización.",
+            "Es el segundo presupuesto, el del desarrollo integral.",
+            "Es el tercer presupuesto, el constructivista.",
+            "Es el primer presupuesto."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                6
+              ]
+            }
+          ],
+          "topic": "Presupuestos de la secuenciación"
+        },
+        {
+          "id": "mp-dc-m05-18",
+          "type": "0",
+          "question": "Al aplicar los principios de Novak en el análisis de contenidos, ¿cómo debe ser la secuencia?",
+          "answers": [
+            "Aleatoria: según el interés del grupo en cada sesión.",
+            "Ascendente: de los prerrequisitos elementales a la tarea compleja.",
+            "Lineal: según el orden del índice de la disciplina.",
+            "Descendente: de lo general e inclusivo a lo específico."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "No es un criterio de los apuntes.",
+            "La secuencia ascendente es la del análisis de la tarea.",
+            "El autor advierte que la estructura formal de una ciencia no es la secuencia idónea.",
+            "Novak requiere inclusores previos, por eso se parte de lo general hacia lo específico."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                6
+              ]
+            }
+          ],
+          "topic": "Secuenciación de Novak"
+        },
+        {
+          "id": "mp-dc-m05-19",
+          "type": "0",
+          "question": "Tras estudiar varios tipos de cocción, el alumnado relaciona lo nuevo con lo que ya sabía y percibe sus vínculos. ¿Qué proceso de Novak describe?",
+          "answers": [
+            "Epítome ampliado.",
+            "Análisis de la tarea.",
+            "Diferenciación progresiva de conceptos.",
+            "Reconciliación integradora."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "El epítome es una técnica de Reigeluth y Stein, no un proceso de Novak.",
+            "El análisis de la tarea es una técnica de secuenciación procedimental.",
+            "La diferenciación progresiva añade detalles que enriquecen los conceptos iniciales.",
+            "Es la comprensión de las interrelaciones entre conceptos nuevos y viejos."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                6
+              ]
+            }
+          ],
+          "topic": "Reconciliación integradora"
+        },
+        {
+          "id": "mp-dc-m05-20",
+          "type": "0",
+          "question": "¿Qué conclusión extrae el artículo sobre la compatibilidad de los OAR con la secuenciación?",
+          "answers": [
+            "Los LMS automatizados resuelven bien la secuencia.",
+            "Basta con cumplir SCORM para evitar contradicciones.",
+            "Un tutor experto debe guiar la secuencia, no un algoritmo.",
+            "La independencia del OAR evita toda repetición."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "El autor señala serias limitaciones de los LMS ante la imprevisibilidad del aprendizaje.",
+            "El estándar técnico no resuelve la interdependencia pedagógica de los contenidos.",
+            "Por los límites de los LMS, la secuenciabilidad debe guiarla un tutor experto que contextualice.",
+            "Introducir OAR aislados puede generar redundancias, saltos o contradicciones."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                7
+              ]
+            }
+          ],
+          "topic": "OAR y secuenciación"
+        }
+      ]
+    },
+    {
+      "id": "mp-dcvf-m05",
+      "mode": "vf",
+      "title": "M5 · Ordenación y secuenciación de contenidos · Verdadero/Falso difícil",
+      "route": "diseno-curricular/verdadero-falso/m05",
+      "questions": [
+        {
+          "id": "mp-dcvf-m05-01",
+          "type": "0",
+          "question": "Para Zapata Ros, la estructura formal de una ciencia no coincide necesariamente con la secuencia idónea para aprenderla.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: la advertencia aparece en la técnica de análisis de contenidos.",
+            "El autor lo advierte expresamente."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                6
+              ]
+            }
+          ],
+          "topic": "Estructura de la ciencia"
+        },
+        {
+          "id": "mp-dcvf-m05-02",
+          "type": "0",
+          "question": "En el texto, los «procesos» son las situaciones externas que diseña el docente.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Los procesos son la actividad interna del aprendiz; las situaciones externas son las condiciones de aprendizaje.",
+            "Correcto: confunde procesos con condiciones de aprendizaje."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "topic": "Procesos"
+        },
+        {
+          "id": "mp-dcvf-m05-03",
+          "type": "0",
+          "question": "En un currículo abierto, la Administración fija la secuenciación completa y los centros solo la aplican.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La Administración fija los mínimos; la secuenciación recae en los centros.",
+            "Correcto: secuenciar es tarea de los centros."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "topic": "Currículo abierto"
+        },
+        {
+          "id": "mp-dcvf-m05-04",
+          "type": "0",
+          "question": "Los apuntes consideran la lógica disciplinar necesaria, pero insuficiente por sí sola, para secuenciar.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: así se valora ese enfoque en la revisión teórica.",
+            "Los apuntes la califican literalmente de necesaria e insuficiente."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "topic": "Lógica disciplinar"
+        },
+        {
+          "id": "mp-dcvf-m05-05",
+          "type": "0",
+          "question": "La reusabilidad de un OAR es una propiedad fija que puede determinarse sin pensar en contextos futuros.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Es compleja y multidimensional y depende del contexto futuro.",
+            "Correcto: hay que prever su suficiencia en varios escenarios."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                5
+              ]
+            }
+          ],
+          "topic": "Reusabilidad"
+        },
+        {
+          "id": "mp-dcvf-m05-06",
+          "type": "0",
+          "question": "SCORM organiza sus pautas en empaquetamiento, comunicación mediante API y metadatos.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: son sus tres bloques de pautas.",
+            "Los apuntes describen exactamente esas tres partes."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                5
+              ]
+            }
+          ],
+          "topic": "Estructura de SCORM"
+        },
+        {
+          "id": "mp-dcvf-m05-07",
+          "type": "0",
+          "question": "Para Wiley, un OAR debe integrar necesariamente un objetivo, una actividad y una evaluación.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Esa es la definición de L'Allier. Wiley lo amplía a cualquier recurso digital de apoyo.",
+            "Correcto: se atribuye a Wiley la definición restringida de L'Allier."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                5
+              ]
+            }
+          ],
+          "topic": "Definición de Wiley"
+        },
+        {
+          "id": "mp-dcvf-m05-08",
+          "type": "0",
+          "question": "Para Zapata Ros, priorizar la brillantez visual sobre el aprendizaje explica el fracaso de muchos proyectos multimedia.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: lo señala como causa raíz de esos fracasos.",
+            "El autor lo argumenta expresamente."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                4
+              ]
+            }
+          ],
+          "topic": "Proyectos multimedia"
+        },
+        {
+          "id": "mp-dcvf-m05-09",
+          "type": "0",
+          "question": "Los documentos de apoyo «vivos» extraídos de Internet forman parte de los materiales curriculares digitales.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: se incluyen junto a apuntes y ejercicios en la documentación de estudio.",
+            "La clasificación de materiales los menciona expresamente."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                4
+              ]
+            }
+          ],
+          "topic": "Materiales vivos"
+        },
+        {
+          "id": "mp-dcvf-m05-10",
+          "type": "0",
+          "question": "La interoperabilidad garantiza que un objeto de aprendizaje no quede obsoleto con las actualizaciones.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Eso es la durabilidad. La interoperabilidad es el intercambio de información entre plataformas.",
+            "Correcto: se ha atribuido a la interoperabilidad un principio distinto."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                5
+              ]
+            }
+          ],
+          "topic": "Durabilidad"
+        },
+        {
+          "id": "mp-dcvf-m05-11",
+          "type": "0",
+          "question": "El análisis de la tarea es especialmente adecuado para contenidos conceptuales y sigue una secuencia descendente.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Se centra en contenidos procedimentales y sigue una secuencia ascendente.",
+            "Correcto: se mezclan los rasgos del análisis de contenidos."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                6
+              ]
+            }
+          ],
+          "topic": "Análisis de la tarea"
+        },
+        {
+          "id": "mp-dcvf-m05-12",
+          "type": "0",
+          "question": "Un contenido puede tener significatividad lógica y carecer de significatividad psicológica para un grupo concreto.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: la lógica depende de su coherencia interna; la psicológica, de los conocimientos previos de quien aprende.",
+            "Son requisitos distintos, y uno puede cumplirse sin el otro."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "topic": "Dos significatividades"
+        },
+        {
+          "id": "mp-dcvf-m05-13",
+          "type": "0",
+          "question": "Avanzar de lo concreto a lo abstracto forma parte del criterio de continuidad, progresión e interrelación.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: además garantiza la conexión entre ciclos y la interdisciplinariedad.",
+            "El criterio se formula precisamente así."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                2
+              ]
+            }
+          ],
+          "topic": "Continuidad y progresión"
+        },
+        {
+          "id": "mp-dcvf-m05-14",
+          "type": "0",
+          "question": "Las microsecuencias definen las grandes ideas de cada ciclo y evitan el detalle para conservar flexibilidad.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Eso describe las macrosecuencias. Las microsecuencias diseñan en concreto conjuntos de unidades.",
+            "Correcto: es la definición de macrosecuencia."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                2
+              ]
+            }
+          ],
+          "topic": "Microsecuencias"
+        },
+        {
+          "id": "mp-dcvf-m05-15",
+          "type": "0",
+          "question": "Zapata Ros defiende que el diseño instruccional en línea se adapte a lo que imponga cada plataforma.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Defiende criterios autónomos de diseño basados en la pedagogía, no someterse a las plataformas.",
+            "Correcto: su tesis es justo la contraria."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "topic": "Plataformas"
+        },
+        {
+          "id": "mp-dcvf-m05-16",
+          "type": "0",
+          "question": "En la concepción amplia de Wiley, una simple fotografía digital puede ser un objeto de aprendizaje.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: es el extremo del espectro que mencionan los apuntes.",
+            "Los apuntes ponen ese mismo ejemplo."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                5
+              ]
+            }
+          ],
+          "topic": "Fotografía como OAR"
+        },
+        {
+          "id": "mp-dcvf-m05-17",
+          "type": "0",
+          "question": "La teoría de la elaboración combina análisis de contenidos y de tareas y vuelve una y otra vez a la estructura global.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: integra ambas técnicas y regresa a la visión global para garantizar la síntesis.",
+            "Los apuntes la describen así."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                6
+              ]
+            }
+          ],
+          "topic": "Teoría de la elaboración"
+        },
+        {
+          "id": "mp-dcvf-m05-18",
+          "type": "0",
+          "question": "Según Vygotski, el buen aprendizaje debe ajustarse exactamente al nivel actual de desarrollo del alumno.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Debe ir un poco por delante del desarrollo para estimular el crecimiento.",
+            "Correcto: ajustarse al nivel actual no estimula el desarrollo."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "topic": "Zona de desarrollo próximo"
+        },
+        {
+          "id": "mp-dcvf-m05-19",
+          "type": "0",
+          "question": "La conclusión del artículo es que los LMS automatizados gestionan bien la imprevisibilidad del aprendizaje.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "El autor señala serias limitaciones y reclama un tutor experto.",
+            "Correcto: la conclusión es la contraria."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                7
+              ]
+            }
+          ],
+          "topic": "Límites de los LMS"
+        },
+        {
+          "id": "mp-dcvf-m05-20",
+          "type": "0",
+          "question": "En el contraste inicial, las ideas básicas de la unidad, contrastadas con las previas del alumnado, actúan como hilo conductor.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: es una de las orientaciones para las microsecuencias.",
+            "Los apuntes lo plantean así."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                2
+              ]
+            }
+          ],
+          "topic": "Contraste inicial"
+        }
+      ]
+    }
+  ]
 }

@@ -15,556 +15,1028 @@
       "unit": "páginas"
     }
   ],
-  "test": {
-    "id": "mp-dc-m06",
-    "title": "M6 · Metodologías activas: ABP, problemas y aula invertida · Nivel difícil",
-    "route": "diseno-curricular/dificil/m06",
-    "questions": [
-      {
-        "id": "mp-dc-m06-01",
-        "type": "0",
-        "question": "Un proyecto puntúa solo la memoria final de conceptos y deja sin valorar destrezas y habilidades. ¿Qué rasgo del ABP incumple?",
-        "answers": [
-          "El carácter multidisciplinar, guiado y consensuado.",
-          "La inserción del aprendizaje en un contexto real.",
-          "Igualdad al valorar conocimientos, habilidades y destrezas.",
-          "La autonomía del alumnado bajo la guía constante del profesorado."
-        ],
-        "key": "1121",
-        "answerExplanations": [
-          "El problema es qué se valora, no cuántas disciplinas intervienen.",
-          "Un proyecto puede estar contextualizado y aun así valorar mal sus resultados.",
-          "Los apuntes incluyen esa igualdad entre las características clave del ABP.",
-          "El caso no habla de cómo se reparte la autonomía."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              1
-            ]
-          }
-        ],
-        "topic": "Rasgos del ABP"
-      },
-      {
-        "id": "mp-dc-m06-02",
-        "type": "0",
-        "question": "¿Sobre qué premisa se basa el ABP según los apuntes?",
-        "answers": [
-          "Contenido extenso más una evaluación final exigente.",
-          "Motivación e interés más un propósito educativo.",
-          "Instrucción directa más práctica repetitiva.",
-          "Trabajo individual más competición entre grupos."
-        ],
-        "key": "1211",
-        "answerExplanations": [
-          "No aparece entre los elementos del ABP.",
-          "Es la fórmula de la diapositiva: motivación e interés + propósito educativo.",
-          "El ABP modifica los roles tradicionales y promueve la participación activa.",
-          "Los mecanismos citados prefieren lo cooperativo a lo competitivo."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              1
-            ]
-          }
-        ],
-        "topic": "Premisa del ABP"
-      },
-      {
-        "id": "mp-dc-m06-03",
-        "type": "0",
-        "question": "Según los apuntes, ¿qué despierta el interés que pone en marcha el aprendizaje en el ABP?",
-        "answers": [
-          "Una necesidad que incita a actuar: el inconformismo.",
-          "La promesa de una calificación final elevada.",
-          "La repetición de tareas hasta automatizarlas.",
-          "La explicación previa de todo el contenido."
-        ],
-        "key": "2111",
-        "answerExplanations": [
-          "El interés se despierta por una necesidad que incita a actuar; de ahí «crear la necesidad de saber».",
-          "La recompensa externa no es lo que proponen los apuntes.",
-          "La repetición se contrapone a la creatividad entre los mecanismos citados.",
-          "El ABP parte del reto y de la necesidad, no de explicarlo todo antes."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              1,
-              2
-            ]
-          }
-        ],
-        "topic": "Necesidad de saber"
-      },
-      {
-        "id": "mp-dc-m06-04",
-        "type": "0",
-        "question": "En una metodología activa, un equipo comete un fallo grave en la primera versión de su proyecto. ¿Cómo lo interpretan los apuntes?",
-        "answers": [
-          "Como algo que debe penalizarse de inmediato.",
-          "Como señal de que el reto estaba mal diseñado.",
-          "Como motivo para volver a la clase magistral.",
-          "Como parte del proceso de aprendizaje."
-        ],
-        "key": "1112",
-        "answerExplanations": [
-          "Los apuntes no lo plantean como algo a castigar.",
-          "Un error no invalida por sí mismo el diseño del reto.",
-          "No se propone abandonar la metodología ante el error.",
-          "El error forma parte del proceso de aprendizaje, y más en las metodologías activas."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              1
-            ]
-          }
-        ],
-        "topic": "El error"
-      },
-      {
-        "id": "mp-dc-m06-05",
-        "type": "0",
-        "question": "Según la formulación teórica de Ausubel en los apuntes, ¿cómo debe ser el objeto de aprendizaje?",
-        "answers": [
-          "Novedoso, ajeno a lo previo y autosuficiente en sí mismo.",
-          "Funcional, integrable, significativo y coherente.",
-          "Abstracto, general, cerrado y prescriptivo.",
-          "Breve, memorizable, evaluable y repetible."
-        ],
-        "key": "1211",
-        "answerExplanations": [
-          "El aprendizaje significativo exige conectar con lo previo, no ser ajeno a ello.",
-          "Debe ser funcional, integrable, potencialmente significativo e internamente coherente.",
-          "No son los requisitos citados.",
-          "No son los requisitos citados."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              3
-            ]
-          }
-        ],
-        "topic": "Objeto de aprendizaje en Ausubel"
-      },
-      {
-        "id": "mp-dc-m06-06",
-        "type": "0",
-        "question": "Según la pirámide de retención de los apuntes, ¿qué actividad tiene el índice más alto?",
-        "answers": [
-          "Enseñar a otros.",
-          "Ver una demostración.",
-          "Practicar haciendo.",
-          "Debatir en grupo."
-        ],
-        "key": "2111",
-        "answerExplanations": [
-          "Enseñar a otros encabeza la pirámide con un 90 %.",
-          "La demostración figura con un 30 %.",
-          "La práctica figura con un 75 %.",
-          "El grupo de debate figura con un 50 %."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              3
-            ]
-          }
-        ],
-        "topic": "Índices de retención"
-      },
-      {
-        "id": "mp-dc-m06-07",
-        "type": "0",
-        "question": "¿Cuál de estas pautas NO figura entre los mecanismos que regulan el aprendizaje?",
-        "answers": [
-          "Evitar las críticas ante la colaboración entre compañeros.",
-          "Fomentar la competición frente a la cooperación.",
-          "Reconocer públicamente el éxito.",
-          "Graduar las metas propuestas."
-        ],
-        "key": "1211",
-        "answerExplanations": [
-          "Figura en la lista (mecanismo 1).",
-          "La lista dice lo contrario: «trabajo cooperativo vs competitivo».",
-          "Figura en la lista (mecanismo 4).",
-          "Figura en la lista (mecanismo 7)."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              3
-            ]
-          }
-        ],
-        "topic": "Mecanismos que regulan el aprendizaje"
-      },
-      {
-        "id": "mp-dc-m06-08",
-        "type": "0",
-        "question": "Cada miembro del grupo recibe por turno una misma hoja y añade su parte hasta completar la tarea. ¿Qué técnica cooperativa es?",
-        "answers": [
-          "Los pares discuten.",
-          "Lectura compartida.",
-          "Juego de postes.",
-          "Folio giratorio."
-        ],
-        "key": "1112",
-        "answerExplanations": [
-          "En los pares discuten, cada pareja consulta fuentes distintas y luego pone en común.",
-          "La lectura compartida consiste en leer en rueda resumiendo lo anterior.",
-          "El juego de postes es una estrategia de la actividad de pisos, no una técnica de los apuntes.",
-          "Se pasa un folio por cada miembro para que vayan completando la tarea."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              4,
-              5
-            ]
-          }
-        ],
-        "topic": "Folio giratorio"
-      },
-      {
-        "id": "mp-dc-m06-09",
-        "type": "0",
-        "question": "En la técnica «los pares discuten», ¿qué hace cada miembro de la pareja?",
-        "answers": [
-          "Evalúa el trabajo del otro con una rúbrica.",
-          "Completa por turnos una misma hoja del grupo.",
-          "Busca en una fuente distinta y luego lo ponen en común.",
-          "Lee en voz alta y resume lo leído antes."
-        ],
-        "key": "1121",
-        "answerExplanations": [
-          "No es lo que describe la técnica.",
-          "Eso describe el folio giratorio.",
-          "Cada uno busca información en una fuente diferente y después se ponen en común.",
-          "Eso describe la lectura compartida."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              4,
-              5
-            ]
-          }
-        ],
-        "topic": "Los pares discuten"
-      },
-      {
-        "id": "mp-dc-m06-10",
-        "type": "0",
-        "question": "En la lectura compartida, ¿qué hace la última persona del grupo?",
-        "answers": [
-          "Lee los dos últimos párrafos del texto propuesto.",
-          "Resume las ideas clave sin repetir frases ajenas.",
-          "Elige el texto para la siguiente sesión.",
-          "Corrige los resúmenes de los compañeros."
-        ],
-        "key": "1211",
-        "answerExplanations": [
-          "Los demás leen y resumen; la última cierra con la síntesis.",
-          "La última persona resume las ideas clave según lo hecho por sus compañeros, sin repetir sus frases.",
-          "No se describe esa función.",
-          "No se le asigna una función de corrección."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              4,
-              6
-            ]
-          }
-        ],
-        "topic": "Lectura compartida"
-      },
-      {
-        "id": "mp-dc-m06-11",
-        "type": "0",
-        "question": "Según las claves de diseño del aprendizaje basado en problemas, ¿cómo debe plantearse el problema?",
-        "answers": [
-          "Con polémica, respuestas abiertas y saberes previos.",
-          "Sin relación con los intereses del alumnado.",
-          "Con abundantes recursos y sin límite de tiempo.",
-          "Con una solución única verificable."
-        ],
-        "key": "2111",
-        "answerExplanations": [
-          "El planteamiento combina polémica, respuestas abiertas y marco de conocimiento previo.",
-          "El problema debe enfocarse desde una perspectiva que interese al alumnado.",
-          "Los apuntes reconocen que los recursos limitados son uno de los grandes problemas.",
-          "Las respuestas deben ser abiertas, no una única solución."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              8
-            ]
-          }
-        ],
-        "topic": "Diseño de problemas"
-      },
-      {
-        "id": "mp-dc-m06-12",
-        "type": "0",
-        "question": "¿Qué tipo de problema propone diseñar la diapositiva sobre aprendizaje basado en problemas?",
-        "answers": [
-          "Un cuestionario de repaso de definiciones previas.",
-          "Una lectura comentada sin necesidad de decidir.",
-          "Gestionar recursos limitados priorizando objetivos.",
-          "Un ejercicio de cálculo con un único resultado correcto."
-        ],
-        "key": "1121",
-        "answerExplanations": [
-          "Un cuestionario de definiciones no es un problema.",
-          "El problema exige tomar decisiones y priorizar.",
-          "Una familia, un gobierno o una empresa debe gestionar recursos limitados priorizando objetivos.",
-          "Contradice la búsqueda de soluciones con respuestas abiertas."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              9
-            ]
-          }
-        ],
-        "topic": "Recursos limitados"
-      },
-      {
-        "id": "mp-dc-m06-13",
-        "type": "0",
-        "question": "Antes de abordar el problema, ¿qué recomiendan comprobar los apuntes?",
-        "answers": [
-          "Que el alumnado conoce ya la solución esperada del problema.",
-          "Que cada alumno ha superado un examen del tema.",
-          "Que comprenden el planteamiento, los saberes y los objetivos.",
-          "Que el grupo ha formado equipos según su nivel de notas previas."
-        ],
-        "key": "1121",
-        "answerExplanations": [
-          "Conocer la solución vaciaría el problema.",
-          "No se exige un examen previo.",
-          "Se proponen breves ejercicios de comprensión del planteamiento, los conocimientos implicados y los objetivos.",
-          "No se menciona agrupar por notas."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              9
-            ]
-          }
-        ],
-        "topic": "Comprensión del problema"
-      },
-      {
-        "id": "mp-dc-m06-14",
-        "type": "0",
-        "question": "Según el texto sobre flipped learning, ¿qué efecto no deseado tiene agrupar al alumnado solo por edad?",
-        "answers": [
-          "Desatiende diferencias como la precocidad o el ritmo.",
-          "Impide usar tecnología en el aula ordinaria.",
-          "Reduce el tiempo de clase de los docentes.",
-          "Obliga a evaluar solo con pruebas sumativas."
-        ],
-        "key": "2111",
-        "answerExplanations": [
-          "Agrupar por edad desatiende las diferencias singulares, sobre todo en los alumnos más capaces.",
-          "El texto no habla de tecnología en ese punto.",
-          "No es el efecto descrito.",
-          "La evaluación no aparece en ese fragmento."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              11
-            ]
-          }
-        ],
-        "topic": "Fundamento del aula invertida"
-      },
-      {
-        "id": "mp-dc-m06-15",
-        "type": "0",
-        "question": "En la tabla de Tourón (2014), ¿qué tratamiento del error corresponde a la columna «in» (lo que entra)?",
-        "answers": [
-          "El error se registra para la nota sumativa.",
-          "Los fallos son parte del proceso de aprendizaje.",
-          "Las faltas las corrige siempre el profesor.",
-          "Se espera la perfección tanto de alumnos como de profesores."
-        ],
-        "key": "1211",
-        "answerExplanations": [
-          "Usar el error para la nota no es lo que propone la columna «in».",
-          "En la columna «in», fallos y errores se ven como parte del proceso de aprendizaje.",
-          "Que el profesor corrija las faltas figura en «out».",
-          "Esperar la perfección figura en la columna «out»."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              12
-            ]
-          }
-        ],
-        "topic": "Ins y outs según Tourón"
-      },
-      {
-        "id": "mp-dc-m06-16",
-        "type": "0",
-        "question": "Según Tourón, ¿de qué depende el potencial, además de las cuestiones espontáneas?",
-        "answers": [
-          "Del número de horas de clase magistral recibidas.",
-          "Exclusivamente del cociente intelectual medido en cada alumno.",
-          "De la edad del alumno respecto a su grupo.",
-          "De la práctica, la motivación y el esfuerzo, entre otras."
-        ],
-        "key": "1112",
-        "answerExplanations": [
-          "No se menciona.",
-          "Es justo lo que niega la diapositiva.",
-          "La edad es el criterio de agrupación que se cuestiona.",
-          "El potencial también depende de variables no intelectivas: práctica, motivación, esfuerzo, catalizadores y recompensa diferida."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              12
-            ]
-          }
-        ],
-        "topic": "Variables no intelectivas"
-      },
-      {
-        "id": "mp-dc-m06-17",
-        "type": "0",
-        "question": "En el blended learning de los apuntes, ¿cómo se reparte el foco entre docente y alumno?",
-        "answers": [
-          "Ambos gestionan el aprendizaje y el docente evalúa.",
-          "Lo gestiona todo la plataforma en línea.",
-          "Gestión de la clase, el docente; del aprendizaje, el alumno.",
-          "El alumno gestiona la clase y el docente, su propio aprendizaje."
-        ],
-        "key": "1121",
-        "answerExplanations": [
-          "No es el reparto descrito.",
-          "Combina presencialidad y aprendizaje en línea; no delega todo en la plataforma.",
-          "Se diferencia el foco: gestión de clase al docente y gestión del aprendizaje al alumno.",
-          "Invierte el reparto."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              12
-            ]
-          }
-        ],
-        "topic": "Blended learning"
-      },
-      {
-        "id": "mp-dc-m06-18",
-        "type": "0",
-        "question": "En la diapositiva «Invertir el aula», ¿qué se atribuye al diseño universal del aprendizaje?",
-        "answers": [
-          "Sustituir la práctica por vídeos que se ven en casa.",
-          "Agrupar al alumnado por edad para homogeneizar ritmos de trabajo.",
-          "Ofrecer el mismo currículo cerrado a todo el grupo.",
-          "Usar la tecnología para estructurar la práctica y el acceso."
-        ],
-        "key": "1112",
-        "answerExplanations": [
-          "El DUA se apoya en la práctica, no la sustituye.",
-          "Agrupar solo por edad es precisamente lo que el texto critica.",
-          "Un currículo igual para todos («one size fits all») figura en la columna «out» de Tourón.",
-          "El DUA diseña el aprendizaje con práctica y conexión personal, y usa la tecnología para estructurar la práctica y el acceso a contenido complejo."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              12,
-              13
-            ]
-          }
-        ],
-        "topic": "Diseño universal del aprendizaje"
-      },
-      {
-        "id": "mp-dc-m06-19",
-        "type": "0",
-        "question": "En la actividad del módulo 6, ¿qué estrategia activa se asigna al módulo de Recepción y Reservas?",
-        "answers": [
-          "Estudio de caso o inspección simulada.",
-          "Aprendizaje-servicio o simulación real.",
-          "Gamificación o aprendizaje basado en proyectos.",
-          "Juego de rol o simulación de crisis."
-        ],
-        "key": "1112",
-        "answerExplanations": [
-          "Corresponde a Procesos de Gestión de Calidad.",
-          "Corresponde a Gestión de Eventos y Protocolo.",
-          "Corresponde a Estructura del Mercado Turístico.",
-          "Recepción y Reservas recibe juego de rol o simulación de crisis."
-        ],
-        "refs": [
-          {
-            "doc": "act",
-            "pages": [
-              1
-            ]
-          }
-        ],
-        "topic": "Estrategias asignadas"
-      },
-      {
-        "id": "mp-dc-m06-20",
-        "type": "0",
-        "question": "En la ficha del boceto, ¿qué fase cierra la actividad para reflexionar sobre errores y conectarla con el resto del módulo?",
-        "answers": [
-          "Recapitulación o debriefing (epítome).",
-          "Introducción y contextualización del reto.",
-          "Preparación y trabajo en grupo.",
-          "Ejecución o acción en vivo."
-        ],
-        "key": "2111",
-        "answerExplanations": [
-          "La fase 4 cierra con una recapitulación que recuerda al epítome de la secuenciación.",
-          "La fase 1 es el andamiaje inicial.",
-          "La fase 2 es investigar, calcular o ensayar antes de actuar.",
-          "La fase 3 es el momento culminante de la estrategia, no el cierre."
-        ],
-        "refs": [
-          {
-            "doc": "act",
-            "pages": [
-              3
-            ]
-          }
-        ],
-        "topic": "Fases de la actividad"
-      }
-    ]
-  }
+  "tests": [
+    {
+      "id": "mp-dc-m06",
+      "mode": "eleccion",
+      "title": "M6 · Metodologías activas: ABP, problemas y aula invertida · Nivel difícil",
+      "route": "diseno-curricular/dificil/m06",
+      "questions": [
+        {
+          "id": "mp-dc-m06-01",
+          "type": "0",
+          "question": "Un proyecto puntúa solo la memoria final de conceptos y deja sin valorar destrezas y habilidades. ¿Qué rasgo del ABP incumple?",
+          "answers": [
+            "El carácter multidisciplinar, guiado y consensuado.",
+            "La inserción del aprendizaje en un contexto real.",
+            "Igualdad al valorar conocimientos, habilidades y destrezas.",
+            "La autonomía del alumnado bajo la guía constante del profesorado."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "El problema es qué se valora, no cuántas disciplinas intervienen.",
+            "Un proyecto puede estar contextualizado y aun así valorar mal sus resultados.",
+            "Los apuntes incluyen esa igualdad entre las características clave del ABP.",
+            "El caso no habla de cómo se reparte la autonomía."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "topic": "Rasgos del ABP"
+        },
+        {
+          "id": "mp-dc-m06-02",
+          "type": "0",
+          "question": "¿Sobre qué premisa se basa el ABP según los apuntes?",
+          "answers": [
+            "Contenido extenso más una evaluación final exigente.",
+            "Motivación e interés más un propósito educativo.",
+            "Instrucción directa más práctica repetitiva.",
+            "Trabajo individual más competición entre grupos."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "No aparece entre los elementos del ABP.",
+            "Es la fórmula de la diapositiva: motivación e interés + propósito educativo.",
+            "El ABP modifica los roles tradicionales y promueve la participación activa.",
+            "Los mecanismos citados prefieren lo cooperativo a lo competitivo."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "topic": "Premisa del ABP"
+        },
+        {
+          "id": "mp-dc-m06-03",
+          "type": "0",
+          "question": "Según los apuntes, ¿qué despierta el interés que pone en marcha el aprendizaje en el ABP?",
+          "answers": [
+            "Una necesidad que incita a actuar: el inconformismo.",
+            "La promesa de una calificación final elevada.",
+            "La repetición de tareas hasta automatizarlas.",
+            "La explicación previa de todo el contenido."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "El interés se despierta por una necesidad que incita a actuar; de ahí «crear la necesidad de saber».",
+            "La recompensa externa no es lo que proponen los apuntes.",
+            "La repetición se contrapone a la creatividad entre los mecanismos citados.",
+            "El ABP parte del reto y de la necesidad, no de explicarlo todo antes."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                1,
+                2
+              ]
+            }
+          ],
+          "topic": "Necesidad de saber"
+        },
+        {
+          "id": "mp-dc-m06-04",
+          "type": "0",
+          "question": "En una metodología activa, un equipo comete un fallo grave en la primera versión de su proyecto. ¿Cómo lo interpretan los apuntes?",
+          "answers": [
+            "Como algo que debe penalizarse de inmediato.",
+            "Como señal de que el reto estaba mal diseñado.",
+            "Como motivo para volver a la clase magistral.",
+            "Como parte del proceso de aprendizaje."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "Los apuntes no lo plantean como algo a castigar.",
+            "Un error no invalida por sí mismo el diseño del reto.",
+            "No se propone abandonar la metodología ante el error.",
+            "El error forma parte del proceso de aprendizaje, y más en las metodologías activas."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "topic": "El error"
+        },
+        {
+          "id": "mp-dc-m06-05",
+          "type": "0",
+          "question": "Según la formulación teórica de Ausubel en los apuntes, ¿cómo debe ser el objeto de aprendizaje?",
+          "answers": [
+            "Novedoso, ajeno a lo previo y autosuficiente en sí mismo.",
+            "Funcional, integrable, significativo y coherente.",
+            "Abstracto, general, cerrado y prescriptivo.",
+            "Breve, memorizable, evaluable y repetible."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "El aprendizaje significativo exige conectar con lo previo, no ser ajeno a ello.",
+            "Debe ser funcional, integrable, potencialmente significativo e internamente coherente.",
+            "No son los requisitos citados.",
+            "No son los requisitos citados."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "topic": "Objeto de aprendizaje en Ausubel"
+        },
+        {
+          "id": "mp-dc-m06-06",
+          "type": "0",
+          "question": "Según la pirámide de retención de los apuntes, ¿qué actividad tiene el índice más alto?",
+          "answers": [
+            "Enseñar a otros.",
+            "Ver una demostración.",
+            "Practicar haciendo.",
+            "Debatir en grupo."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Enseñar a otros encabeza la pirámide con un 90 %.",
+            "La demostración figura con un 30 %.",
+            "La práctica figura con un 75 %.",
+            "El grupo de debate figura con un 50 %."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "topic": "Índices de retención"
+        },
+        {
+          "id": "mp-dc-m06-07",
+          "type": "0",
+          "question": "¿Cuál de estas pautas NO figura entre los mecanismos que regulan el aprendizaje?",
+          "answers": [
+            "Evitar las críticas ante la colaboración entre compañeros.",
+            "Fomentar la competición frente a la cooperación.",
+            "Reconocer públicamente el éxito.",
+            "Graduar las metas propuestas."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Figura en la lista (mecanismo 1).",
+            "La lista dice lo contrario: «trabajo cooperativo vs competitivo».",
+            "Figura en la lista (mecanismo 4).",
+            "Figura en la lista (mecanismo 7)."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "topic": "Mecanismos que regulan el aprendizaje"
+        },
+        {
+          "id": "mp-dc-m06-08",
+          "type": "0",
+          "question": "Cada miembro del grupo recibe por turno una misma hoja y añade su parte hasta completar la tarea. ¿Qué técnica cooperativa es?",
+          "answers": [
+            "Los pares discuten.",
+            "Lectura compartida.",
+            "Juego de postes.",
+            "Folio giratorio."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "En los pares discuten, cada pareja consulta fuentes distintas y luego pone en común.",
+            "La lectura compartida consiste en leer en rueda resumiendo lo anterior.",
+            "El juego de postes es una estrategia de la actividad de pisos, no una técnica de los apuntes.",
+            "Se pasa un folio por cada miembro para que vayan completando la tarea."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                4,
+                5
+              ]
+            }
+          ],
+          "topic": "Folio giratorio"
+        },
+        {
+          "id": "mp-dc-m06-09",
+          "type": "0",
+          "question": "En la técnica «los pares discuten», ¿qué hace cada miembro de la pareja?",
+          "answers": [
+            "Evalúa el trabajo del otro con una rúbrica.",
+            "Completa por turnos una misma hoja del grupo.",
+            "Busca en una fuente distinta y luego lo ponen en común.",
+            "Lee en voz alta y resume lo leído antes."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "No es lo que describe la técnica.",
+            "Eso describe el folio giratorio.",
+            "Cada uno busca información en una fuente diferente y después se ponen en común.",
+            "Eso describe la lectura compartida."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                4,
+                5
+              ]
+            }
+          ],
+          "topic": "Los pares discuten"
+        },
+        {
+          "id": "mp-dc-m06-10",
+          "type": "0",
+          "question": "En la lectura compartida, ¿qué hace la última persona del grupo?",
+          "answers": [
+            "Lee los dos últimos párrafos del texto propuesto.",
+            "Resume las ideas clave sin repetir frases ajenas.",
+            "Elige el texto para la siguiente sesión.",
+            "Corrige los resúmenes de los compañeros."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Los demás leen y resumen; la última cierra con la síntesis.",
+            "La última persona resume las ideas clave según lo hecho por sus compañeros, sin repetir sus frases.",
+            "No se describe esa función.",
+            "No se le asigna una función de corrección."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                4,
+                6
+              ]
+            }
+          ],
+          "topic": "Lectura compartida"
+        },
+        {
+          "id": "mp-dc-m06-11",
+          "type": "0",
+          "question": "Según las claves de diseño del aprendizaje basado en problemas, ¿cómo debe plantearse el problema?",
+          "answers": [
+            "Con polémica, respuestas abiertas y saberes previos.",
+            "Sin relación con los intereses del alumnado.",
+            "Con abundantes recursos y sin límite de tiempo.",
+            "Con una solución única verificable."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "El planteamiento combina polémica, respuestas abiertas y marco de conocimiento previo.",
+            "El problema debe enfocarse desde una perspectiva que interese al alumnado.",
+            "Los apuntes reconocen que los recursos limitados son uno de los grandes problemas.",
+            "Las respuestas deben ser abiertas, no una única solución."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                8
+              ]
+            }
+          ],
+          "topic": "Diseño de problemas"
+        },
+        {
+          "id": "mp-dc-m06-12",
+          "type": "0",
+          "question": "¿Qué tipo de problema propone diseñar la diapositiva sobre aprendizaje basado en problemas?",
+          "answers": [
+            "Un cuestionario de repaso de definiciones previas.",
+            "Una lectura comentada sin necesidad de decidir.",
+            "Gestionar recursos limitados priorizando objetivos.",
+            "Un ejercicio de cálculo con un único resultado correcto."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "Un cuestionario de definiciones no es un problema.",
+            "El problema exige tomar decisiones y priorizar.",
+            "Una familia, un gobierno o una empresa debe gestionar recursos limitados priorizando objetivos.",
+            "Contradice la búsqueda de soluciones con respuestas abiertas."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                9
+              ]
+            }
+          ],
+          "topic": "Recursos limitados"
+        },
+        {
+          "id": "mp-dc-m06-13",
+          "type": "0",
+          "question": "Antes de abordar el problema, ¿qué recomiendan comprobar los apuntes?",
+          "answers": [
+            "Que el alumnado conoce ya la solución esperada del problema.",
+            "Que cada alumno ha superado un examen del tema.",
+            "Que comprenden el planteamiento, los saberes y los objetivos.",
+            "Que el grupo ha formado equipos según su nivel de notas previas."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "Conocer la solución vaciaría el problema.",
+            "No se exige un examen previo.",
+            "Se proponen breves ejercicios de comprensión del planteamiento, los conocimientos implicados y los objetivos.",
+            "No se menciona agrupar por notas."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                9
+              ]
+            }
+          ],
+          "topic": "Comprensión del problema"
+        },
+        {
+          "id": "mp-dc-m06-14",
+          "type": "0",
+          "question": "Según el texto sobre flipped learning, ¿qué efecto no deseado tiene agrupar al alumnado solo por edad?",
+          "answers": [
+            "Desatiende diferencias como la precocidad o el ritmo.",
+            "Impide usar tecnología en el aula ordinaria.",
+            "Reduce el tiempo de clase de los docentes.",
+            "Obliga a evaluar solo con pruebas sumativas."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Agrupar por edad desatiende las diferencias singulares, sobre todo en los alumnos más capaces.",
+            "El texto no habla de tecnología en ese punto.",
+            "No es el efecto descrito.",
+            "La evaluación no aparece en ese fragmento."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                11
+              ]
+            }
+          ],
+          "topic": "Fundamento del aula invertida"
+        },
+        {
+          "id": "mp-dc-m06-15",
+          "type": "0",
+          "question": "En la tabla de Tourón (2014), ¿qué tratamiento del error corresponde a la columna «in» (lo que entra)?",
+          "answers": [
+            "El error se registra para la nota sumativa.",
+            "Los fallos son parte del proceso de aprendizaje.",
+            "Las faltas las corrige siempre el profesor.",
+            "Se espera la perfección tanto de alumnos como de profesores."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Usar el error para la nota no es lo que propone la columna «in».",
+            "En la columna «in», fallos y errores se ven como parte del proceso de aprendizaje.",
+            "Que el profesor corrija las faltas figura en «out».",
+            "Esperar la perfección figura en la columna «out»."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                12
+              ]
+            }
+          ],
+          "topic": "Ins y outs según Tourón"
+        },
+        {
+          "id": "mp-dc-m06-16",
+          "type": "0",
+          "question": "Según Tourón, ¿de qué depende el potencial, además de las cuestiones espontáneas?",
+          "answers": [
+            "Del número de horas de clase magistral recibidas.",
+            "Exclusivamente del cociente intelectual medido en cada alumno.",
+            "De la edad del alumno respecto a su grupo.",
+            "De la práctica, la motivación y el esfuerzo, entre otras."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "No se menciona.",
+            "Es justo lo que niega la diapositiva.",
+            "La edad es el criterio de agrupación que se cuestiona.",
+            "El potencial también depende de variables no intelectivas: práctica, motivación, esfuerzo, catalizadores y recompensa diferida."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                12
+              ]
+            }
+          ],
+          "topic": "Variables no intelectivas"
+        },
+        {
+          "id": "mp-dc-m06-17",
+          "type": "0",
+          "question": "En el blended learning de los apuntes, ¿cómo se reparte el foco entre docente y alumno?",
+          "answers": [
+            "Ambos gestionan el aprendizaje y el docente evalúa.",
+            "Lo gestiona todo la plataforma en línea.",
+            "Gestión de la clase, el docente; del aprendizaje, el alumno.",
+            "El alumno gestiona la clase y el docente, su propio aprendizaje."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "No es el reparto descrito.",
+            "Combina presencialidad y aprendizaje en línea; no delega todo en la plataforma.",
+            "Se diferencia el foco: gestión de clase al docente y gestión del aprendizaje al alumno.",
+            "Invierte el reparto."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                12
+              ]
+            }
+          ],
+          "topic": "Blended learning"
+        },
+        {
+          "id": "mp-dc-m06-18",
+          "type": "0",
+          "question": "En la diapositiva «Invertir el aula», ¿qué se atribuye al diseño universal del aprendizaje?",
+          "answers": [
+            "Sustituir la práctica por vídeos que se ven en casa.",
+            "Agrupar al alumnado por edad para homogeneizar ritmos de trabajo.",
+            "Ofrecer el mismo currículo cerrado a todo el grupo.",
+            "Usar la tecnología para estructurar la práctica y el acceso."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "El DUA se apoya en la práctica, no la sustituye.",
+            "Agrupar solo por edad es precisamente lo que el texto critica.",
+            "Un currículo igual para todos («one size fits all») figura en la columna «out» de Tourón.",
+            "El DUA diseña el aprendizaje con práctica y conexión personal, y usa la tecnología para estructurar la práctica y el acceso a contenido complejo."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                12,
+                13
+              ]
+            }
+          ],
+          "topic": "Diseño universal del aprendizaje"
+        },
+        {
+          "id": "mp-dc-m06-19",
+          "type": "0",
+          "question": "En la actividad del módulo 6, ¿qué estrategia activa se asigna al módulo de Recepción y Reservas?",
+          "answers": [
+            "Estudio de caso o inspección simulada.",
+            "Aprendizaje-servicio o simulación real.",
+            "Gamificación o aprendizaje basado en proyectos.",
+            "Juego de rol o simulación de crisis."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "Corresponde a Procesos de Gestión de Calidad.",
+            "Corresponde a Gestión de Eventos y Protocolo.",
+            "Corresponde a Estructura del Mercado Turístico.",
+            "Recepción y Reservas recibe juego de rol o simulación de crisis."
+          ],
+          "refs": [
+            {
+              "doc": "act",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "topic": "Estrategias asignadas"
+        },
+        {
+          "id": "mp-dc-m06-20",
+          "type": "0",
+          "question": "En la ficha del boceto, ¿qué fase cierra la actividad para reflexionar sobre errores y conectarla con el resto del módulo?",
+          "answers": [
+            "Recapitulación o debriefing (epítome).",
+            "Introducción y contextualización del reto.",
+            "Preparación y trabajo en grupo.",
+            "Ejecución o acción en vivo."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "La fase 4 cierra con una recapitulación que recuerda al epítome de la secuenciación.",
+            "La fase 1 es el andamiaje inicial.",
+            "La fase 2 es investigar, calcular o ensayar antes de actuar.",
+            "La fase 3 es el momento culminante de la estrategia, no el cierre."
+          ],
+          "refs": [
+            {
+              "doc": "act",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "topic": "Fases de la actividad"
+        }
+      ]
+    },
+    {
+      "id": "mp-dcvf-m06",
+      "mode": "vf",
+      "title": "M6 · Metodologías activas: ABP, problemas y aula invertida · Verdadero/Falso difícil",
+      "route": "diseno-curricular/verdadero-falso/m06",
+      "questions": [
+        {
+          "id": "mp-dcvf-m06-01",
+          "type": "0",
+          "question": "Entre los elementos del ABP figura la participación del alumnado en la delimitación del proyecto.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: los apuntes lo resumen como «voz y voto del alumnado».",
+            "La lista de elementos lo incluye expresamente."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "topic": "Voz del alumnado"
+        },
+        {
+          "id": "mp-dcvf-m06-02",
+          "type": "0",
+          "question": "Para Ausubel, quien aprende necesita estructuras cognitivas previas y también una actitud favorable.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: ambas condiciones aparecen en la formulación teórica.",
+            "La diapositiva incluye las dos condiciones."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "topic": "Condiciones de Ausubel"
+        },
+        {
+          "id": "mp-dcvf-m06-03",
+          "type": "0",
+          "question": "En el ABP de los apuntes, los conocimientos necesarios deben estar completos antes de empezar el proyecto.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Los apuntes hablan de conocimientos previos y simultáneos al desarrollo del proyecto.",
+            "Correcto: también se aprende durante el proyecto."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "topic": "Conocimientos previos"
+        },
+        {
+          "id": "mp-dcvf-m06-04",
+          "type": "0",
+          "question": "La ficha del boceto deja la evaluación fuera del diseño y la plantea tras ejecutar la actividad.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La ficha incluye un apartado de propuesta de evaluación (rúbrica, informe, autoevaluación…).",
+            "Correcto: la evaluación forma parte del diseño desde el principio."
+          ],
+          "refs": [
+            {
+              "doc": "act",
+              "pages": [
+                3,
+                4
+              ]
+            }
+          ],
+          "topic": "Evaluación del boceto"
+        },
+        {
+          "id": "mp-dcvf-m06-05",
+          "type": "0",
+          "question": "Los apuntes presentan la motivación como consecuencia del aprendizaje, no como su motor.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La definen como el motor del aprendizaje.",
+            "Correcto: la relación está invertida."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                2
+              ]
+            }
+          ],
+          "topic": "Motivación"
+        },
+        {
+          "id": "mp-dcvf-m06-06",
+          "type": "0",
+          "question": "Según el texto, el modelo permitiría, al menos en teoría, que cada alumno avance por el currículo a su velocidad.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: respeta su ritmo y profundidad de aprendizaje.",
+            "El texto lo plantea con esa cautela: «al menos teóricamente»."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                11
+              ]
+            }
+          ],
+          "topic": "Ritmo propio"
+        },
+        {
+          "id": "mp-dcvf-m06-07",
+          "type": "0",
+          "question": "El texto sobre aula invertida sostiene que agrupar por edad atiende bien a quienes se apartan de lo típico.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Sostiene lo contrario: el efecto es especialmente grave cuanto más se aparta el alumno de lo típico.",
+            "Correcto: la afirmación invierte el argumento."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                11
+              ]
+            }
+          ],
+          "topic": "Agrupar por edad"
+        },
+        {
+          "id": "mp-dcvf-m06-08",
+          "type": "0",
+          "question": "Según la pirámide de los apuntes, la lectura retiene más que una demostración.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La lectura figura con un 10 % y la demostración con un 30 %.",
+            "Correcto: la demostración retiene más."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "topic": "Lectura frente a demostración"
+        },
+        {
+          "id": "mp-dcvf-m06-09",
+          "type": "0",
+          "question": "Los apuntes consideran que el exceso de recursos es la principal dificultad al diseñar problemas.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Señalan como uno de los mayores problemas los recursos limitados, materiales y temporales.",
+            "Correcto: la dificultad es la limitación de recursos."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                8
+              ]
+            }
+          ],
+          "topic": "Recursos en el ABPr"
+        },
+        {
+          "id": "mp-dcvf-m06-10",
+          "type": "0",
+          "question": "En la tabla de Tourón, que el alumnado trabaje y hable más que el profesor es un «in».",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: el «out» es que el profesor haga la mayor parte del trabajo.",
+            "La tabla lo sitúa en la columna de lo que entra."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                12
+              ]
+            }
+          ],
+          "topic": "Quién habla en clase"
+        },
+        {
+          "id": "mp-dcvf-m06-11",
+          "type": "0",
+          "question": "La presentación final de resultados y su utilidad forma parte de los elementos del ABP.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: cierra la lista de elementos.",
+            "La lista lo incluye como último elemento."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "topic": "Presentación final"
+        },
+        {
+          "id": "mp-dcvf-m06-12",
+          "type": "0",
+          "question": "La gradación de metas no figura entre los mecanismos que regulan el aprendizaje.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Figura en la lista: es el mecanismo 7.",
+            "Correcto: sí está entre los doce mecanismos."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "topic": "Gradación de metas"
+        },
+        {
+          "id": "mp-dcvf-m06-13",
+          "type": "0",
+          "question": "En la tabla de Tourón, que la tecnología sea un añadido especial figura entre los «ins».",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Figura entre los «outs»; el «in» es la tecnología integrada en el currículo sin fisuras.",
+            "Correcto: es un rasgo de lo que sale."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                12
+              ]
+            }
+          ],
+          "topic": "Tecnología como añadido"
+        },
+        {
+          "id": "mp-dcvf-m06-14",
+          "type": "0",
+          "question": "Ante la falta de tiempo y recursos para invertir el aula, conviene elegir un solo sistema y descartar los demás.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La diapositiva propone no descartar y combinar herramientas de distintos sistemas.",
+            "Correcto: el lema es «no descartar, sí combinar»."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                12
+              ]
+            }
+          ],
+          "topic": "Combinar sistemas"
+        },
+        {
+          "id": "mp-dcvf-m06-15",
+          "type": "0",
+          "question": "En la actividad, al módulo de Gestión Económica y Financiera se le asigna simulación empresarial o toma de decisiones.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: es la estrategia asignada al octavo módulo.",
+            "La lista de la actividad la asigna así."
+          ],
+          "refs": [
+            {
+              "doc": "act",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "topic": "Estrategia de Gestión Económica"
+        },
+        {
+          "id": "mp-dcvf-m06-16",
+          "type": "0",
+          "question": "En el ejemplo de los pares discuten, unos buscan titulares en medios de distinta línea para contrastar la diversidad ideológica.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: el ejemplo sobre la crisis de refugiados lo plantea así.",
+            "La diapositiva lo propone para contrastar fuentes."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                5
+              ]
+            }
+          ],
+          "topic": "Los pares discuten"
+        },
+        {
+          "id": "mp-dcvf-m06-17",
+          "type": "0",
+          "question": "En la pirámide de retención, el grupo de debate supera a la demostración.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: 50 % frente a 30 %.",
+            "La pirámide asigna un 50 % al debate y un 30 % a la demostración."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "topic": "Debate frente a demostración"
+        },
+        {
+          "id": "mp-dcvf-m06-18",
+          "type": "0",
+          "question": "La lectura compartida de los apuntes se organiza en parejas.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Se organiza en grupos de seis personas con un orden de lectura.",
+            "Correcto: son grupos de seis, no parejas."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                6
+              ]
+            }
+          ],
+          "topic": "Lectura compartida"
+        },
+        {
+          "id": "mp-dcvf-m06-19",
+          "type": "0",
+          "question": "Por la limitación de recursos y tiempo, los apuntes asumen que en el aprendizaje basado en problemas se aprende sobre la marcha.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: es la conclusión de las claves de diseño.",
+            "La diapositiva lo dice expresamente."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                8
+              ]
+            }
+          ],
+          "topic": "Aprender sobre la marcha"
+        },
+        {
+          "id": "mp-dcvf-m06-20",
+          "type": "0",
+          "question": "En el ejemplo del folio giratorio, la última fase consiste en construir un relato breve con lo investigado.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: la tercera fase es de creatividad, con el objetivo como hilo conductor.",
+            "La diapositiva lo describe así."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                5
+              ]
+            }
+          ],
+          "topic": "Folio giratorio"
+        }
+      ]
+    }
+  ]
 }

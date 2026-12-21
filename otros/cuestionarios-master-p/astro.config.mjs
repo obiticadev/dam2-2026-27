@@ -31,11 +31,11 @@ export default defineConfig({
 							label: 'Banco Daypo',
 							items: daypo.tests.filter(({ group }) => group === 'diseno-curricular').map(({ route }) => ({ slug: route })),
 						},
-						{
-							label: 'Nivel difícil',
+						...['eleccion', 'vf'].map((mode) => ({
+							label: mode === 'vf' ? 'Verdadero/Falso difícil' : 'Nivel difícil',
 							collapsed: true,
-							items: curricular.map(({ test }) => ({ slug: test.route })),
-						},
+							items: curricular.map(({ tests }) => ({ slug: tests.find((test) => test.mode === mode).route })),
+						})),
 					],
 				},
 				{

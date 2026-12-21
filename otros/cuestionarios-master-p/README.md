@@ -5,10 +5,10 @@ Turismo URJC**, preparado para `https://cuestionarios-master-p.pages.dev`.
 Es una copia independiente de `otros/cuestionarios`: el original no se modifica.
 Reutiliza Astro, Starlight y el plugin local `packages/starlight-quiz`.
 
-**47 test, 1142 preguntas, 2 bloques.** Se mantienen los **12 test Daypo
+**54 test, 1282 preguntas, 2 bloques.** Se mantienen los **12 test Daypo
 (442 preguntas)** y los **14 test de refuerzo del temario (280 preguntas)**.
-Se añaden **14 test difíciles de Investigación (280 preguntas)** y **7 test
-difíciles de Diseño curricular (140 preguntas)**, con explicación por alternativa.
+Se añaden **14 test difíciles de Investigación (280 preguntas)** y **14 test
+difíciles de Diseño curricular (280 preguntas)**, con explicación por alternativa.
 Portada con índice, navegación por
 asignatura y un resultado/cronómetro independiente por test. Conserva preguntas
 aleatorias, marcas de revisión y progreso local. Las opciones no se barajan,
@@ -44,20 +44,23 @@ Ampliación del **21 de diciembre de 2026**, sin modificar los test Daypo de
 Diseño curricular. Se analizó el material docente de los **siete módulos** de la
 asignatura (apuntes, lecturas, fichas de actividad, la presentación de apoyo
 jurídico, la nota del Cedefop, la guía de programación de Cantabria y el
-Catálogo Nacional de Estándares). Un test por módulo, **20 preguntas cada uno,
-140 en total**:
+Catálogo Nacional de Estándares). Dos test por módulo, **20 preguntas cada uno,
+280 en total**: uno de elección y otro de verdadero/falso (ampliación del mismo día).
 
-| Módulo | Test |
-| --- | ---: |
-| M1 · La Formación Profesional en España | 20 |
-| M2 · Niveles de concreción curricular | 20 |
-| M3 · Competencias, programación y diseño de aprendizaje | 20 |
-| M4 · Resultados de aprendizaje, criterios y orientaciones | 20 |
-| M5 · Ordenación y secuenciación de contenidos | 20 |
-| M6 · Metodologías activas: ABP, problemas y aula invertida | 20 |
-| M7 · La evaluación: tipos, regulación e instrumentos | 20 |
+| Módulo | Elección | V/F |
+| --- | ---: | ---: |
+| M1 · La Formación Profesional en España | 20 | 20 |
+| M2 · Niveles de concreción curricular | 20 | 20 |
+| M3 · Competencias, programación y diseño de aprendizaje | 20 | 20 |
+| M4 · Resultados de aprendizaje, criterios y orientaciones | 20 | 20 |
+| M5 · Ordenación y secuenciación de contenidos | 20 | 20 |
+| M6 · Metodologías activas: ABP, problemas y aula invertida | 20 | 20 |
+| M7 · La evaluación: tipos, regulación e instrumentos | 20 | 20 |
 
-- Cuatro opciones, una válida, y **560 explicaciones por alternativa**, ocultas
+- V/F: diez verdaderas y diez falsas por test, sin alternancia fija ni rachas
+  de más de tres iguales. Las falsas cambian un matiz, un dato o una atribución;
+  la explicación da la formulación correcta.
+- Elección: cuatro opciones, una válida. En total **840 explicaciones por alternativa**, ocultas
   hasta corregir (mismo formato y estilo visual que los difíciles de Investigación).
 - Casos, distinciones y aplicación; cálculos de calificación por RA donde el
   material los trae. Dificultad editorial, no calibrada con resultados del alumnado.
@@ -70,7 +73,7 @@ Catálogo Nacional de Estándares). Un test por módulo, **20 preguntas cada uno
 Bancos editables: `sources/curricular/m01.json`…`m07.json`; nombres, extensión y
 SHA-256 del material en `sources/curricular/fuentes.json`. Mapa por pregunta:
 [`docs/cobertura-curricular.md`](docs/cobertura-curricular.md). Los archivos
-docentes no se copian al proyecto. Identificadores nuevos: `mp-dc-*`.
+docentes no se copian al proyecto. Identificadores nuevos: `mp-dc-*` (elección) y `mp-dcvf-*` (V/F).
 
 ### Investigación educativa · Refuerzo del temario
 
@@ -193,7 +196,7 @@ npm run build
 npm run test:cuestionarios
 ```
 
-La compilación genera `dist/`. La verificación contrasta las **1142 preguntas**
+La compilación genera `dist/`. La verificación contrasta las **1282 preguntas**
 compiladas, todas sus opciones, claves, explicaciones, citas de repaso, rutas
 canónicas, sitemap y manifiesto con los bancos locales. `npm test` comprueba
 también la distribución de 14 test de veinte preguntas, opciones/claves,
@@ -232,7 +235,7 @@ npm run build
 npm run test:cuestionarios
 ```
 
-`generate` sobrescribe la portada, los 47 MDX y los tres mapas de cobertura a partir de
+`generate` sobrescribe la portada, los 54 MDX y los tres mapas de cobertura a partir de
 `sources/daypo.json`, `sources/refuerzo/*.json`, `sources/dificiles/*.json` y `sources/curricular/*.json`;
 no descarga nada ni accede a Descargas. Los 40 MDX anteriores se reproducen
 sin cambios.

@@ -27,553 +27,1025 @@
       "unit": "páginas"
     }
   ],
-  "test": {
-    "id": "mp-dc-m04",
-    "title": "M4 · Resultados de aprendizaje, criterios y orientaciones · Nivel difícil",
-    "route": "diseno-curricular/dificil/m04",
-    "questions": [
-      {
-        "id": "mp-dc-m04-01",
-        "type": "0",
-        "question": "¿Cómo se clasifica «Se ha diseñado y costeado un menú completo para un evento especial, calculando correctamente el escandallo y el margen de beneficio previsto»?",
-        "answers": [
-          "Contenido: trata de escandallos y márgenes de beneficio.",
-          "Competencia general del título de Dirección de Cocina.",
-          "Resultado de aprendizaje: empieza por un verbo de acción evaluable.",
-          "Criterio de evaluación: describe una evidencia ya lograda."
-        ],
-        "key": "1112",
-        "answerExplanations": [
-          "Los contenidos se enuncian como sintagmas nominales sin acción evaluable.",
-          "La competencia general describe el perfil del título, no una evidencia concreta.",
-          "Los RA se redactan con un verbo de logro en presente (Elabora, Supervisa…), no con «Se ha…».",
-          "La fórmula «Se ha + participio» expresa una evidencia comprobable del logro: es un criterio de evaluación."
-        ],
-        "refs": [
-          {
-            "doc": "cla",
-            "pages": [
-              1
-            ]
-          }
-        ],
-        "topic": "Reconocer un CE"
-      },
-      {
-        "id": "mp-dc-m04-02",
-        "type": "0",
-        "question": "«Supervisa los procesos de conservación y regeneración de materias primas culinarias, asegurando el cumplimiento de los estándares…». ¿Qué es y qué nivel sugiere?",
-        "answers": [
-          "Un RA; supervisar orienta a Grado Superior.",
-          "Un CE propio de un ciclo de Grado Básico.",
-          "Un RA de Grado Básico, por su tema.",
-          "Un contenido de un ciclo de Grado Medio."
-        ],
-        "key": "2111",
-        "answerExplanations": [
-          "Verbo de logro en presente más objeto y gerundio: es un RA. La supervisión apunta a mandos intermedios.",
-          "No usa la forma «Se ha…» de los criterios.",
-          "Los RA de Grado Básico usan verbos como «Ejecuta operaciones sencillas»; supervisar exige más responsabilidad.",
-          "Tiene verbo de logro: no es un mero listado de saberes."
-        ],
-        "refs": [
-          {
-            "doc": "cla",
-            "pages": [
-              1
-            ]
-          }
-        ],
-        "topic": "RA de Grado Superior"
-      },
-      {
-        "id": "mp-dc-m04-03",
-        "type": "0",
-        "question": "«Ejecuta operaciones sencillas de preparación de comedores, montaje de mesas y apoyo en el servicio de alimentos y bebidas». ¿Qué clasificación es más defendible?",
-        "answers": [
-          "RA de Grado Superior: coordina el servicio de sala del restaurante.",
-          "CE de Grado Medio: describe un logro ya alcanzado.",
-          "Contenido de Grado Medio: enumera técnicas de sala.",
-          "RA de Grado Básico: operaciones sencillas y de apoyo."
-        ],
-        "key": "1112",
-        "answerExplanations": [
-          "Coordinar y organizar sería propio del Grado Superior; aquí se ejecuta y se apoya.",
-          "No tiene la forma «Se ha + participio».",
-          "Tiene verbo de acción evaluable; no es un listado de saberes.",
-          "Verbo de logro y adjetivos como «sencillas» o «apoyo» indican un nivel elemental."
-        ],
-        "refs": [
-          {
-            "doc": "cla",
-            "pages": [
-              2
-            ]
-          }
-        ],
-        "topic": "RA de Grado Básico"
-      },
-      {
-        "id": "mp-dc-m04-04",
-        "type": "0",
-        "question": "¿Qué rasgo indica que «Los sistemas globales de distribución (GDS): funciones principales, codificación y pantallas operativas de reservas de vuelos» es un contenido?",
-        "answers": [
-          "Es más largo y detallado que cualquier criterio de evaluación.",
-          "Incluye una sigla técnica del sector turístico.",
-          "Se refiere a la reserva de vuelos de clientes.",
-          "Es un sintagma nominal, sin verbo de logro ni «se ha»."
-        ],
-        "key": "1112",
-        "answerExplanations": [
-          "La longitud no es un criterio de clasificación.",
-          "Las siglas aparecen también en RA y CE (p. ej., PMS en el ítem 18).",
-          "El tema no determina la categoría curricular.",
-          "Enumera saberes (qué se enseña) sin expresar logro ni evidencia: es un contenido."
-        ],
-        "refs": [
-          {
-            "doc": "cla",
-            "pages": [
-              2
-            ]
-          }
-        ],
-        "topic": "Reconocer un contenido"
-      },
-      {
-        "id": "mp-dc-m04-05",
-        "type": "0",
-        "question": "En «Aplica los principios fundamentales de contratación, a través del análisis de jurisprudencia y contratos», ¿cuál es el contexto?",
-        "answers": [
-          "Los principios fundamentales de contratación.",
-          "El análisis de jurisprudencia y contratos.",
-          "La competencia jurídica del programa.",
-          "El verbo «aplica»."
-        ],
-        "key": "1211",
-        "answerExplanations": [
-          "Es el contenido, el conocimiento que se moviliza.",
-          "El contexto indica dónde y en qué condiciones se demuestra el desempeño; aquí, el análisis de jurisprudencia y contratos.",
-          "La competencia no forma parte de los tres componentes del enunciado.",
-          "Es el verbo, la acción del estudiante."
-        ],
-        "refs": [
-          {
-            "doc": "man",
-            "pages": [
-              4,
-              6
-            ]
-          }
-        ],
-        "topic": "Componentes de un RA"
-      },
-      {
-        "id": "mp-dc-m04-06",
-        "type": "0",
-        "question": "¿Qué defecto tiene, según el manual, el RA «Comprende y aplica las técnicas de servicio en sala»?",
-        "answers": [
-          "Usa dos verbos y uno de ellos es vago.",
-          "Describe una acción observable.",
-          "Está redactado en presente simple.",
-          "No incluye ningún contenido concreto ni contexto."
-        ],
-        "key": "2111",
-        "answerExplanations": [
-          "El manual pide un solo verbo por RA y evitar términos vagos como «comprender».",
-          "Que la acción sea observable es una cualidad, no un defecto.",
-          "El presente simple es justo lo que recomienda el manual.",
-          "Las técnicas de servicio en sala son el contenido."
-        ],
-        "refs": [
-          {
-            "doc": "man",
-            "pages": [
-              5
-            ]
-          }
-        ],
-        "topic": "Redacción con un solo verbo"
-      },
-      {
-        "id": "mp-dc-m04-07",
-        "type": "0",
-        "question": "Un docente divide cada RA en tres: saber, saber hacer y saber ser. ¿Qué advierte el manual?",
-        "answers": [
-          "Solo el saber ser puede separarse del RA principal.",
-          "Los RA no se subdividen en esas dimensiones.",
-          "Es necesario para que puedan evaluarse.",
-          "Solo los RA generales se dividen así."
-        ],
-        "key": "1211",
-        "answerExplanations": [
-          "El manual no hace esa excepción.",
-          "El manual lo dice expresamente: los RA no se subdividen en saber, saber ser y saber hacer.",
-          "Un RA es evaluable si es observable y medible, sin necesidad de dividirlo.",
-          "La advertencia vale para todos los RA."
-        ],
-        "refs": [
-          {
-            "doc": "man",
-            "pages": [
-              7
-            ]
-          }
-        ],
-        "topic": "RA y dimensiones del saber"
-      },
-      {
-        "id": "mp-dc-m04-08",
-        "type": "0",
-        "question": "Al convertir un programa tradicional, ¿cuántos resultados de aprendizaje por unidad de contenido recomienda el manual?",
-        "answers": [
-          "Exactamente tres por unidad.",
-          "Uno solo para todo el curso.",
-          "Al menos uno por unidad.",
-          "Ninguno: bastan los generales."
-        ],
-        "key": "1121",
-        "answerExplanations": [
-          "No fija tres, ni uno por cada dimensión.",
-          "Los RA generales del curso se completan con RA por unidad.",
-          "La síntesis indica «a lo menos un RA por cada unidad de contenido».",
-          "El paso 3 pide elaborar RA por unidad."
-        ],
-        "refs": [
-          {
-            "doc": "man",
-            "pages": [
-              9
-            ]
-          }
-        ],
-        "topic": "RA por unidad"
-      },
-      {
-        "id": "mp-dc-m04-09",
-        "type": "0",
-        "question": "Un RA dice «Evalúa planes de calidad de un establecimiento» y se comprueba con un test de definiciones. ¿Qué principio del manual incumple?",
-        "answers": [
-          "Cada RA debe contener un único contenido técnico.",
-          "El verbo debería ir en infinitivo para ser medible.",
-          "La evaluación debe articularse con el verbo del RA.",
-          "Los RA no deberían evaluarse con pruebas escritas."
-        ],
-        "key": "1121",
-        "answerExplanations": [
-          "El problema es la incoherencia entre verbo e instrumento, no el número de contenidos.",
-          "El manual recomienda el presente simple.",
-          "Si el RA pide evaluar, la metodología y la evaluación deben hacer que el estudiante evalúe.",
-          "El manual no prohíbe las pruebas escritas; exige coherencia."
-        ],
-        "refs": [
-          {
-            "doc": "man",
-            "pages": [
-              10
-            ]
-          }
-        ],
-        "topic": "Coherencia RA-evaluación"
-      },
-      {
-        "id": "mp-dc-m04-10",
-        "type": "0",
-        "question": "Según la nota del Cedefop, ¿qué cambio caracteriza a los currículos basados en resultados del aprendizaje?",
-        "answers": [
-          "Pasar de objetivos del profesorado a resultados del alumnado.",
-          "Sustituir los procesos de enseñanza por resultados.",
-          "Pasar de módulos flexibles a asignaturas anuales cerradas.",
-          "Ajustar el currículo al contexto educativo y no al laboral."
-        ],
-        "key": "2111",
-        "answerExplanations": [
-          "La tendencia es pasar de objetivos establecidos para los profesores a resultados definidos para los alumnos.",
-          "El recuadro 3 aclara que los RA no sustituyen los procesos de enseñanza, los complementan.",
-          "Es al revés: los currículos por resultados se organizan en módulos.",
-          "Lo propio del currículo tradicional es ajustarse al contexto educativo."
-        ],
-        "refs": [
-          {
-            "doc": "ced",
-            "pages": [
-              1
-            ]
-          }
-        ],
-        "topic": "Del objetivo al resultado"
-      },
-      {
-        "id": "mp-dc-m04-11",
-        "type": "0",
-        "question": "Según el Cedefop, ¿en qué países se usa el término «competencia» en lugar de «resultados del aprendizaje»?",
-        "answers": [
-          "Francia y Reino Unido.",
-          "Alemania y Países Bajos.",
-          "Finlandia y Eslovenia.",
-          "España y Grecia."
-        ],
-        "key": "1211",
-        "answerExplanations": [
-          "Se citan como países con más de dos décadas usando currículos por resultados.",
-          "El recuadro 1 cita a Alemania y los Países Bajos.",
-          "Se citan por la autoevaluación y por la relación entre teoría y práctica.",
-          "Se citan por los instrumentos para destrezas sociales y el aprendizaje transformador."
-        ],
-        "refs": [
-          {
-            "doc": "ced",
-            "pages": [
-              1
-            ]
-          }
-        ],
-        "topic": "Terminología"
-      },
-      {
-        "id": "mp-dc-m04-12",
-        "type": "0",
-        "question": "¿Qué dos condiciones considera fundamentales el Cedefop en el desarrollo curricular basado en resultados?",
-        "answers": [
-          "Reducción de contenidos y pruebas externas estandarizadas.",
-          "Organización en módulos y autonomía plena del profesorado.",
-          "Coherencia en el uso de los RA y correspondencia con la evaluación.",
-          "Participación empresarial en el diseño y digitalización de los entornos."
-        ],
-        "key": "1121",
-        "answerExplanations": [
-          "La nota no propone recortar contenidos ni externalizar la evaluación.",
-          "La modularidad y la autonomía aportan flexibilidad, pero no son las dos condiciones citadas.",
-          "Son las dos condiciones que la nota califica de fundamentales.",
-          "Son factores relevantes, pero no las condiciones fundamentales del diseño."
-        ],
-        "refs": [
-          {
-            "doc": "ced",
-            "pages": [
-              2
-            ]
-          }
-        ],
-        "topic": "Condiciones del diseño"
-      },
-      {
-        "id": "mp-dc-m04-13",
-        "type": "0",
-        "question": "Según la definición del recuadro 2, una destreza basada en el pensamiento lógico, intuitivo y creativo es…",
-        "answers": [
-          "práctica.",
-          "un conocimiento.",
-          "cognitiva.",
-          "una competencia."
-        ],
-        "key": "1121",
-        "answerExplanations": [
-          "Las prácticas se fundan en la destreza manual y el uso de métodos y herramientas.",
-          "El conocimiento es el resultado de asimilar información.",
-          "Las destrezas cognitivas se fundan en el pensamiento lógico, intuitivo y creativo.",
-          "La competencia es la capacidad demostrada de usar conocimientos y destrezas en situaciones reales."
-        ],
-        "refs": [
-          {
-            "doc": "ced",
-            "pages": [
-              3
-            ]
-          }
-        ],
-        "topic": "Destreza cognitiva"
-      },
-      {
-        "id": "mp-dc-m04-14",
-        "type": "0",
-        "question": "En el recuadro 2, ¿qué distingue la competencia del conocimiento y de la destreza?",
-        "answers": [
-          "Es la asimilación de información mediante el aprendizaje.",
-          "Es el cuerpo de datos, principios, teorías y prácticas de un ámbito.",
-          "Es la habilidad de aplicar técnicas para resolver tareas.",
-          "Es la capacidad demostrada de usarlos en situaciones reales."
-        ],
-        "key": "1112",
-        "answerExplanations": [
-          "Es el modo en que se adquiere el conocimiento.",
-          "Así define la nota el conocimiento.",
-          "Así define la nota la destreza.",
-          "La competencia es la capacidad demostrada de usar conocimientos, destrezas y habilidades en trabajo o estudio."
-        ],
-        "refs": [
-          {
-            "doc": "ced",
-            "pages": [
-              3
-            ]
-          }
-        ],
-        "topic": "Competencia según el MEC"
-      },
-      {
-        "id": "mp-dc-m04-15",
-        "type": "0",
-        "question": "¿Qué aportación se atribuye a España en la nota del Cedefop?",
-        "answers": [
-          "Instrumentos específicos para evaluar destrezas sociales.",
-          "Más de veinte años con currículos por resultados.",
-          "La aplicación del llamado aprendizaje transformador.",
-          "Un sistema consolidado de autoevaluación."
-        ],
-        "key": "2111",
-        "answerExplanations": [
-          "Eslovenia y España han desarrollado instrumentos para evaluar las soft skills.",
-          "Se dice de Alemania, Francia, Finlandia y Reino Unido.",
-          "Es el caso de Grecia.",
-          "Es el caso de Finlandia."
-        ],
-        "refs": [
-          {
-            "doc": "ced",
-            "pages": [
-              3,
-              4
-            ]
-          }
-        ],
-        "topic": "Ejemplos de países"
-      },
-      {
-        "id": "mp-dc-m04-16",
-        "type": "0",
-        "question": "Un responsable afirma que su currículo es «puramente de resultados», sin contenidos ni métodos. ¿Qué responde el recuadro 3?",
-        "answers": [
-          "Es correcto en los países que usan el término competencia.",
-          "Es el modelo ideal que recomienda el Cedefop para la FP.",
-          "No hay currículos puros: los RA complementan los procesos.",
-          "Es posible si los resultados se expresan como competencias."
-        ],
-        "key": "1121",
-        "answerExplanations": [
-          "El término usado no altera el carácter mixto de los currículos.",
-          "El Cedefop no recomienda eliminar los procesos de enseñanza.",
-          "Los currículos suelen ser mixtos y los resultados no sustituyen a contenidos, métodos y horarios.",
-          "Cambiar el término no convierte un currículo en puramente de resultados."
-        ],
-        "refs": [
-          {
-            "doc": "ced",
-            "pages": [
-              3
-            ]
-          }
-        ],
-        "topic": "Currículos mixtos"
-      },
-      {
-        "id": "mp-dc-m04-17",
-        "type": "0",
-        "question": "Según los apuntes, ¿qué norma desarrolla en la Comunidad de Madrid la ordenación de la FP del nuevo sistema?",
-        "answers": [
-          "El Decreto 27/2025, de 21 de mayo.",
-          "El Real Decreto 659/2023, de 18 de julio.",
-          "El Decreto 4/2010, de 28 de enero.",
-          "La Orden EDU/66/2010, de 16 de agosto."
-        ],
-        "key": "2111",
-        "answerExplanations": [
-          "Es el desarrollo autonómico que citan los apuntes.",
-          "Es estatal: desarrolla la ordenación del Sistema de FP.",
-          "Es la norma de ordenación de la FP en Cantabria.",
-          "Regula la evaluación en FP en Cantabria."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              1
-            ]
-          }
-        ],
-        "topic": "Normativa en Madrid"
-      },
-      {
-        "id": "mp-dc-m04-18",
-        "type": "0",
-        "question": "Según las orientaciones para la subrama de Hostelería, ¿cómo debe tratarse el sistema APPCC?",
-        "answers": [
-          "Como módulo teórico independiente en el primer curso.",
-          "Transversal y obligatorio en todas las prácticas.",
-          "Como contenido optativo según el proyecto del centro.",
-          "Solo dentro del módulo de seguridad e higiene."
-        ],
-        "key": "1211",
-        "answerExplanations": [
-          "No se plantea como un módulo aislado.",
-          "Exigen integrarlo de forma transversal y obligatoria en todas las prácticas y evaluarlo como bloque operativo crítico.",
-          "Es obligatorio, no optativo.",
-          "No se limita a un módulo: abarca todas las prácticas."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              3
-            ]
-          }
-        ],
-        "topic": "APPCC"
-      },
-      {
-        "id": "mp-dc-m04-19",
-        "type": "0",
-        "question": "Según los apuntes, ¿a qué tres preguntas deben responder las orientaciones pedagógicas de una programación?",
-        "answers": [
-          "Contenidos, temporalización y criterios de calificación.",
-          "Competencias clave, saberes básicos y situaciones de aprendizaje.",
-          "Objetivos, metodología y atención a la diversidad.",
-          "Funciones del módulo, recursos y contribución al perfil."
-        ],
-        "key": "1112",
-        "answerExplanations": [
-          "Son apartados de la programación, pero no las tres preguntas de las orientaciones.",
-          "Son elementos de la ESO y el Bachillerato, no las preguntas citadas.",
-          "No son las preguntas que recogen los apuntes.",
-          "¿Qué funciones define el módulo?, ¿qué recursos se deben emplear? y ¿cómo contribuye al perfil profesional?"
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              4
-            ]
-          }
-        ],
-        "topic": "Estructura de las orientaciones"
-      },
-      {
-        "id": "mp-dc-m04-20",
-        "type": "0",
-        "question": "¿Qué datos sobre el Grado Básico recogen los apuntes del tema 4?",
-        "answers": [
-          "Mínimo 15 años, tres cursos y 3.000 horas.",
-          "Mínimo 15 años, dos cursos y 2.000 horas.",
-          "Mínimo 17 años, dos cursos y 2.000 horas.",
-          "Mínimo 16 años, un curso y 1.000 horas."
-        ],
-        "key": "1211",
-        "answerExplanations": [
-          "La duración indicada es de dos años, no tres.",
-          "Se dirige a alumnado de al menos 15 años sin la ESO, con dos años y 2.000 horas.",
-          "La edad mínima indicada es 15 años.",
-          "Ni la edad ni la duración coinciden."
-        ],
-        "refs": [
-          {
-            "doc": "ap",
-            "pages": [
-              1
-            ]
-          }
-        ],
-        "topic": "Grado Básico"
-      }
-    ]
-  }
+  "tests": [
+    {
+      "id": "mp-dc-m04",
+      "mode": "eleccion",
+      "title": "M4 · Resultados de aprendizaje, criterios y orientaciones · Nivel difícil",
+      "route": "diseno-curricular/dificil/m04",
+      "questions": [
+        {
+          "id": "mp-dc-m04-01",
+          "type": "0",
+          "question": "¿Cómo se clasifica «Se ha diseñado y costeado un menú completo para un evento especial, calculando correctamente el escandallo y el margen de beneficio previsto»?",
+          "answers": [
+            "Contenido: trata de escandallos y márgenes de beneficio.",
+            "Competencia general del título de Dirección de Cocina.",
+            "Resultado de aprendizaje: empieza por un verbo de acción evaluable.",
+            "Criterio de evaluación: describe una evidencia ya lograda."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "Los contenidos se enuncian como sintagmas nominales sin acción evaluable.",
+            "La competencia general describe el perfil del título, no una evidencia concreta.",
+            "Los RA se redactan con un verbo de logro en presente (Elabora, Supervisa…), no con «Se ha…».",
+            "La fórmula «Se ha + participio» expresa una evidencia comprobable del logro: es un criterio de evaluación."
+          ],
+          "refs": [
+            {
+              "doc": "cla",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "topic": "Reconocer un CE"
+        },
+        {
+          "id": "mp-dc-m04-02",
+          "type": "0",
+          "question": "«Supervisa los procesos de conservación y regeneración de materias primas culinarias, asegurando el cumplimiento de los estándares…». ¿Qué es y qué nivel sugiere?",
+          "answers": [
+            "Un RA; supervisar orienta a Grado Superior.",
+            "Un CE propio de un ciclo de Grado Básico.",
+            "Un RA de Grado Básico, por su tema.",
+            "Un contenido de un ciclo de Grado Medio."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Verbo de logro en presente más objeto y gerundio: es un RA. La supervisión apunta a mandos intermedios.",
+            "No usa la forma «Se ha…» de los criterios.",
+            "Los RA de Grado Básico usan verbos como «Ejecuta operaciones sencillas»; supervisar exige más responsabilidad.",
+            "Tiene verbo de logro: no es un mero listado de saberes."
+          ],
+          "refs": [
+            {
+              "doc": "cla",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "topic": "RA de Grado Superior"
+        },
+        {
+          "id": "mp-dc-m04-03",
+          "type": "0",
+          "question": "«Ejecuta operaciones sencillas de preparación de comedores, montaje de mesas y apoyo en el servicio de alimentos y bebidas». ¿Qué clasificación es más defendible?",
+          "answers": [
+            "RA de Grado Superior: coordina el servicio de sala del restaurante.",
+            "CE de Grado Medio: describe un logro ya alcanzado.",
+            "Contenido de Grado Medio: enumera técnicas de sala.",
+            "RA de Grado Básico: operaciones sencillas y de apoyo."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "Coordinar y organizar sería propio del Grado Superior; aquí se ejecuta y se apoya.",
+            "No tiene la forma «Se ha + participio».",
+            "Tiene verbo de acción evaluable; no es un listado de saberes.",
+            "Verbo de logro y adjetivos como «sencillas» o «apoyo» indican un nivel elemental."
+          ],
+          "refs": [
+            {
+              "doc": "cla",
+              "pages": [
+                2
+              ]
+            }
+          ],
+          "topic": "RA de Grado Básico"
+        },
+        {
+          "id": "mp-dc-m04-04",
+          "type": "0",
+          "question": "¿Qué rasgo indica que «Los sistemas globales de distribución (GDS): funciones principales, codificación y pantallas operativas de reservas de vuelos» es un contenido?",
+          "answers": [
+            "Es más largo y detallado que cualquier criterio de evaluación.",
+            "Incluye una sigla técnica del sector turístico.",
+            "Se refiere a la reserva de vuelos de clientes.",
+            "Es un sintagma nominal, sin verbo de logro ni «se ha»."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "La longitud no es un criterio de clasificación.",
+            "Las siglas aparecen también en RA y CE (p. ej., PMS en el ítem 18).",
+            "El tema no determina la categoría curricular.",
+            "Enumera saberes (qué se enseña) sin expresar logro ni evidencia: es un contenido."
+          ],
+          "refs": [
+            {
+              "doc": "cla",
+              "pages": [
+                2
+              ]
+            }
+          ],
+          "topic": "Reconocer un contenido"
+        },
+        {
+          "id": "mp-dc-m04-05",
+          "type": "0",
+          "question": "En «Aplica los principios fundamentales de contratación, a través del análisis de jurisprudencia y contratos», ¿cuál es el contexto?",
+          "answers": [
+            "Los principios fundamentales de contratación.",
+            "El análisis de jurisprudencia y contratos.",
+            "La competencia jurídica del programa.",
+            "El verbo «aplica»."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Es el contenido, el conocimiento que se moviliza.",
+            "El contexto indica dónde y en qué condiciones se demuestra el desempeño; aquí, el análisis de jurisprudencia y contratos.",
+            "La competencia no forma parte de los tres componentes del enunciado.",
+            "Es el verbo, la acción del estudiante."
+          ],
+          "refs": [
+            {
+              "doc": "man",
+              "pages": [
+                4,
+                6
+              ]
+            }
+          ],
+          "topic": "Componentes de un RA"
+        },
+        {
+          "id": "mp-dc-m04-06",
+          "type": "0",
+          "question": "¿Qué defecto tiene, según el manual, el RA «Comprende y aplica las técnicas de servicio en sala»?",
+          "answers": [
+            "Usa dos verbos y uno de ellos es vago.",
+            "Describe una acción observable.",
+            "Está redactado en presente simple.",
+            "No incluye ningún contenido concreto ni contexto."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "El manual pide un solo verbo por RA y evitar términos vagos como «comprender».",
+            "Que la acción sea observable es una cualidad, no un defecto.",
+            "El presente simple es justo lo que recomienda el manual.",
+            "Las técnicas de servicio en sala son el contenido."
+          ],
+          "refs": [
+            {
+              "doc": "man",
+              "pages": [
+                5
+              ]
+            }
+          ],
+          "topic": "Redacción con un solo verbo"
+        },
+        {
+          "id": "mp-dc-m04-07",
+          "type": "0",
+          "question": "Un docente divide cada RA en tres: saber, saber hacer y saber ser. ¿Qué advierte el manual?",
+          "answers": [
+            "Solo el saber ser puede separarse del RA principal.",
+            "Los RA no se subdividen en esas dimensiones.",
+            "Es necesario para que puedan evaluarse.",
+            "Solo los RA generales se dividen así."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "El manual no hace esa excepción.",
+            "El manual lo dice expresamente: los RA no se subdividen en saber, saber ser y saber hacer.",
+            "Un RA es evaluable si es observable y medible, sin necesidad de dividirlo.",
+            "La advertencia vale para todos los RA."
+          ],
+          "refs": [
+            {
+              "doc": "man",
+              "pages": [
+                7
+              ]
+            }
+          ],
+          "topic": "RA y dimensiones del saber"
+        },
+        {
+          "id": "mp-dc-m04-08",
+          "type": "0",
+          "question": "Al convertir un programa tradicional, ¿cuántos resultados de aprendizaje por unidad de contenido recomienda el manual?",
+          "answers": [
+            "Exactamente tres por unidad.",
+            "Uno solo para todo el curso.",
+            "Al menos uno por unidad.",
+            "Ninguno: bastan los generales."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "No fija tres, ni uno por cada dimensión.",
+            "Los RA generales del curso se completan con RA por unidad.",
+            "La síntesis indica «a lo menos un RA por cada unidad de contenido».",
+            "El paso 3 pide elaborar RA por unidad."
+          ],
+          "refs": [
+            {
+              "doc": "man",
+              "pages": [
+                9
+              ]
+            }
+          ],
+          "topic": "RA por unidad"
+        },
+        {
+          "id": "mp-dc-m04-09",
+          "type": "0",
+          "question": "Un RA dice «Evalúa planes de calidad de un establecimiento» y se comprueba con un test de definiciones. ¿Qué principio del manual incumple?",
+          "answers": [
+            "Cada RA debe contener un único contenido técnico.",
+            "El verbo debería ir en infinitivo para ser medible.",
+            "La evaluación debe articularse con el verbo del RA.",
+            "Los RA no deberían evaluarse con pruebas escritas."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "El problema es la incoherencia entre verbo e instrumento, no el número de contenidos.",
+            "El manual recomienda el presente simple.",
+            "Si el RA pide evaluar, la metodología y la evaluación deben hacer que el estudiante evalúe.",
+            "El manual no prohíbe las pruebas escritas; exige coherencia."
+          ],
+          "refs": [
+            {
+              "doc": "man",
+              "pages": [
+                10
+              ]
+            }
+          ],
+          "topic": "Coherencia RA-evaluación"
+        },
+        {
+          "id": "mp-dc-m04-10",
+          "type": "0",
+          "question": "Según la nota del Cedefop, ¿qué cambio caracteriza a los currículos basados en resultados del aprendizaje?",
+          "answers": [
+            "Pasar de objetivos del profesorado a resultados del alumnado.",
+            "Sustituir los procesos de enseñanza por resultados.",
+            "Pasar de módulos flexibles a asignaturas anuales cerradas.",
+            "Ajustar el currículo al contexto educativo y no al laboral."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "La tendencia es pasar de objetivos establecidos para los profesores a resultados definidos para los alumnos.",
+            "El recuadro 3 aclara que los RA no sustituyen los procesos de enseñanza, los complementan.",
+            "Es al revés: los currículos por resultados se organizan en módulos.",
+            "Lo propio del currículo tradicional es ajustarse al contexto educativo."
+          ],
+          "refs": [
+            {
+              "doc": "ced",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "topic": "Del objetivo al resultado"
+        },
+        {
+          "id": "mp-dc-m04-11",
+          "type": "0",
+          "question": "Según el Cedefop, ¿en qué países se usa el término «competencia» en lugar de «resultados del aprendizaje»?",
+          "answers": [
+            "Francia y Reino Unido.",
+            "Alemania y Países Bajos.",
+            "Finlandia y Eslovenia.",
+            "España y Grecia."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Se citan como países con más de dos décadas usando currículos por resultados.",
+            "El recuadro 1 cita a Alemania y los Países Bajos.",
+            "Se citan por la autoevaluación y por la relación entre teoría y práctica.",
+            "Se citan por los instrumentos para destrezas sociales y el aprendizaje transformador."
+          ],
+          "refs": [
+            {
+              "doc": "ced",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "topic": "Terminología"
+        },
+        {
+          "id": "mp-dc-m04-12",
+          "type": "0",
+          "question": "¿Qué dos condiciones considera fundamentales el Cedefop en el desarrollo curricular basado en resultados?",
+          "answers": [
+            "Reducción de contenidos y pruebas externas estandarizadas.",
+            "Organización en módulos y autonomía plena del profesorado.",
+            "Coherencia en el uso de los RA y correspondencia con la evaluación.",
+            "Participación empresarial en el diseño y digitalización de los entornos."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "La nota no propone recortar contenidos ni externalizar la evaluación.",
+            "La modularidad y la autonomía aportan flexibilidad, pero no son las dos condiciones citadas.",
+            "Son las dos condiciones que la nota califica de fundamentales.",
+            "Son factores relevantes, pero no las condiciones fundamentales del diseño."
+          ],
+          "refs": [
+            {
+              "doc": "ced",
+              "pages": [
+                2
+              ]
+            }
+          ],
+          "topic": "Condiciones del diseño"
+        },
+        {
+          "id": "mp-dc-m04-13",
+          "type": "0",
+          "question": "Según la definición del recuadro 2, una destreza basada en el pensamiento lógico, intuitivo y creativo es…",
+          "answers": [
+            "práctica.",
+            "un conocimiento.",
+            "cognitiva.",
+            "una competencia."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "Las prácticas se fundan en la destreza manual y el uso de métodos y herramientas.",
+            "El conocimiento es el resultado de asimilar información.",
+            "Las destrezas cognitivas se fundan en el pensamiento lógico, intuitivo y creativo.",
+            "La competencia es la capacidad demostrada de usar conocimientos y destrezas en situaciones reales."
+          ],
+          "refs": [
+            {
+              "doc": "ced",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "topic": "Destreza cognitiva"
+        },
+        {
+          "id": "mp-dc-m04-14",
+          "type": "0",
+          "question": "En el recuadro 2, ¿qué distingue la competencia del conocimiento y de la destreza?",
+          "answers": [
+            "Es la asimilación de información mediante el aprendizaje.",
+            "Es el cuerpo de datos, principios, teorías y prácticas de un ámbito.",
+            "Es la habilidad de aplicar técnicas para resolver tareas.",
+            "Es la capacidad demostrada de usarlos en situaciones reales."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "Es el modo en que se adquiere el conocimiento.",
+            "Así define la nota el conocimiento.",
+            "Así define la nota la destreza.",
+            "La competencia es la capacidad demostrada de usar conocimientos, destrezas y habilidades en trabajo o estudio."
+          ],
+          "refs": [
+            {
+              "doc": "ced",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "topic": "Competencia según el MEC"
+        },
+        {
+          "id": "mp-dc-m04-15",
+          "type": "0",
+          "question": "¿Qué aportación se atribuye a España en la nota del Cedefop?",
+          "answers": [
+            "Instrumentos específicos para evaluar destrezas sociales.",
+            "Más de veinte años con currículos por resultados.",
+            "La aplicación del llamado aprendizaje transformador.",
+            "Un sistema consolidado de autoevaluación."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Eslovenia y España han desarrollado instrumentos para evaluar las soft skills.",
+            "Se dice de Alemania, Francia, Finlandia y Reino Unido.",
+            "Es el caso de Grecia.",
+            "Es el caso de Finlandia."
+          ],
+          "refs": [
+            {
+              "doc": "ced",
+              "pages": [
+                3,
+                4
+              ]
+            }
+          ],
+          "topic": "Ejemplos de países"
+        },
+        {
+          "id": "mp-dc-m04-16",
+          "type": "0",
+          "question": "Un responsable afirma que su currículo es «puramente de resultados», sin contenidos ni métodos. ¿Qué responde el recuadro 3?",
+          "answers": [
+            "Es correcto en los países que usan el término competencia.",
+            "Es el modelo ideal que recomienda el Cedefop para la FP.",
+            "No hay currículos puros: los RA complementan los procesos.",
+            "Es posible si los resultados se expresan como competencias."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "El término usado no altera el carácter mixto de los currículos.",
+            "El Cedefop no recomienda eliminar los procesos de enseñanza.",
+            "Los currículos suelen ser mixtos y los resultados no sustituyen a contenidos, métodos y horarios.",
+            "Cambiar el término no convierte un currículo en puramente de resultados."
+          ],
+          "refs": [
+            {
+              "doc": "ced",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "topic": "Currículos mixtos"
+        },
+        {
+          "id": "mp-dc-m04-17",
+          "type": "0",
+          "question": "Según los apuntes, ¿qué norma desarrolla en la Comunidad de Madrid la ordenación de la FP del nuevo sistema?",
+          "answers": [
+            "El Decreto 27/2025, de 21 de mayo.",
+            "El Real Decreto 659/2023, de 18 de julio.",
+            "El Decreto 4/2010, de 28 de enero.",
+            "La Orden EDU/66/2010, de 16 de agosto."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Es el desarrollo autonómico que citan los apuntes.",
+            "Es estatal: desarrolla la ordenación del Sistema de FP.",
+            "Es la norma de ordenación de la FP en Cantabria.",
+            "Regula la evaluación en FP en Cantabria."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "topic": "Normativa en Madrid"
+        },
+        {
+          "id": "mp-dc-m04-18",
+          "type": "0",
+          "question": "Según las orientaciones para la subrama de Hostelería, ¿cómo debe tratarse el sistema APPCC?",
+          "answers": [
+            "Como módulo teórico independiente en el primer curso.",
+            "Transversal y obligatorio en todas las prácticas.",
+            "Como contenido optativo según el proyecto del centro.",
+            "Solo dentro del módulo de seguridad e higiene."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "No se plantea como un módulo aislado.",
+            "Exigen integrarlo de forma transversal y obligatoria en todas las prácticas y evaluarlo como bloque operativo crítico.",
+            "Es obligatorio, no optativo.",
+            "No se limita a un módulo: abarca todas las prácticas."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "topic": "APPCC"
+        },
+        {
+          "id": "mp-dc-m04-19",
+          "type": "0",
+          "question": "Según los apuntes, ¿a qué tres preguntas deben responder las orientaciones pedagógicas de una programación?",
+          "answers": [
+            "Contenidos, temporalización y criterios de calificación.",
+            "Competencias clave, saberes básicos y situaciones de aprendizaje.",
+            "Objetivos, metodología y atención a la diversidad.",
+            "Funciones del módulo, recursos y contribución al perfil."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "Son apartados de la programación, pero no las tres preguntas de las orientaciones.",
+            "Son elementos de la ESO y el Bachillerato, no las preguntas citadas.",
+            "No son las preguntas que recogen los apuntes.",
+            "¿Qué funciones define el módulo?, ¿qué recursos se deben emplear? y ¿cómo contribuye al perfil profesional?"
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                4
+              ]
+            }
+          ],
+          "topic": "Estructura de las orientaciones"
+        },
+        {
+          "id": "mp-dc-m04-20",
+          "type": "0",
+          "question": "¿Qué datos sobre el Grado Básico recogen los apuntes del tema 4?",
+          "answers": [
+            "Mínimo 15 años, tres cursos y 3.000 horas.",
+            "Mínimo 15 años, dos cursos y 2.000 horas.",
+            "Mínimo 17 años, dos cursos y 2.000 horas.",
+            "Mínimo 16 años, un curso y 1.000 horas."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "La duración indicada es de dos años, no tres.",
+            "Se dirige a alumnado de al menos 15 años sin la ESO, con dos años y 2.000 horas.",
+            "La edad mínima indicada es 15 años.",
+            "Ni la edad ni la duración coinciden."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "topic": "Grado Básico"
+        }
+      ]
+    },
+    {
+      "id": "mp-dcvf-m04",
+      "mode": "vf",
+      "title": "M4 · Resultados de aprendizaje, criterios y orientaciones · Verdadero/Falso difícil",
+      "route": "diseno-curricular/verdadero-falso/m04",
+      "questions": [
+        {
+          "id": "mp-dcvf-m04-01",
+          "type": "0",
+          "question": "El manual admite «estar familiarizado con» como verbo válido si va acompañado de un contexto.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Es uno de los términos vagos que el manual pide evitar.",
+            "Correcto: el manual lo incluye en la lista de términos a evitar."
+          ],
+          "refs": [
+            {
+              "doc": "man",
+              "pages": [
+                5
+              ]
+            }
+          ],
+          "topic": "Verbos vagos"
+        },
+        {
+          "id": "mp-dcvf-m04-02",
+          "type": "0",
+          "question": "El manual recomienda que el verbo de un RA aluda, si es posible, a procesos complejos de pensamiento.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: cita análisis, crítica y reflexión como ejemplos.",
+            "El manual lo recomienda expresamente."
+          ],
+          "refs": [
+            {
+              "doc": "man",
+              "pages": [
+                4
+              ]
+            }
+          ],
+          "topic": "Verbos del RA"
+        },
+        {
+          "id": "mp-dcvf-m04-03",
+          "type": "0",
+          "question": "Según la nota del Cedefop, el currículo es básicamente el listado de materias que deben impartirse.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La nota afirma que el currículo no es un simple listado de materias: orienta la enseñanza y el aprendizaje.",
+            "Correcto: la nota rechaza esa concepción."
+          ],
+          "refs": [
+            {
+              "doc": "ced",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "topic": "Concepto de currículo"
+        },
+        {
+          "id": "mp-dcvf-m04-04",
+          "type": "0",
+          "question": "El Cedefop recomienda diseñar los instrumentos de evaluación después de cerrar el currículo, para no condicionarlo.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Recomienda concebirlos conjuntamente, como en Escocia.",
+            "Correcto: currículo e instrumentos deberían diseñarse a la vez."
+          ],
+          "refs": [
+            {
+              "doc": "ced",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "topic": "Evaluación y currículo"
+        },
+        {
+          "id": "mp-dcvf-m04-05",
+          "type": "0",
+          "question": "Para el manual, evaluar con RA no excluye la evaluación del proceso; al contrario, la necesita.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: una evaluación de competencias debe enfocarse en el proceso para alcanzar buenos resultados.",
+            "El manual lo subraya de forma expresa."
+          ],
+          "refs": [
+            {
+              "doc": "man",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "topic": "Proceso y resultado"
+        },
+        {
+          "id": "mp-dcvf-m04-06",
+          "type": "0",
+          "question": "La nota atribuye a Finlandia una cultura de evaluación más positiva gracias a la autoevaluación del alumnado.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: su sistema consolidado de autoevaluación generó esa cultura en profesores y alumnos.",
+            "La nota lo atribuye así a Finlandia."
+          ],
+          "refs": [
+            {
+              "doc": "ced",
+              "pages": [
+                4
+              ]
+            }
+          ],
+          "topic": "Finlandia"
+        },
+        {
+          "id": "mp-dcvf-m04-07",
+          "type": "0",
+          "question": "Al redactar RA, el manual pide tener en cuenta el tiempo que requerirá alcanzarlos.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: es la octava pauta de redacción.",
+            "El manual lo incluye entre sus pautas."
+          ],
+          "refs": [
+            {
+              "doc": "man",
+              "pages": [
+                5
+              ]
+            }
+          ],
+          "topic": "Tiempo"
+        },
+        {
+          "id": "mp-dcvf-m04-08",
+          "type": "0",
+          "question": "Según los apuntes de Madrid, la dualidad empieza en segundo curso, tras un primer año entero en el centro.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Los apuntes indican que el alumnado reparte sus horas entre centro y empresa desde el primer año.",
+            "Correcto: la dualidad empieza desde el primer año."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "topic": "Inicio de la dualidad"
+        },
+        {
+          "id": "mp-dcvf-m04-09",
+          "type": "0",
+          "question": "Según el Cedefop, dos currículos basados en resultados pueden ser muy diferentes entre sí.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: los currículos suelen ser mixtos y los «resultados» que usan varían mucho.",
+            "El recuadro 3 lo afirma literalmente."
+          ],
+          "refs": [
+            {
+              "doc": "ced",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "topic": "Diversidad de currículos"
+        },
+        {
+          "id": "mp-dcvf-m04-10",
+          "type": "0",
+          "question": "«Normas de seguridad, higiene y manipulación de alimentos (sistema APPCC) aplicadas a la limpieza de útiles» es un resultado de aprendizaje.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Es un sintagma nominal sin verbo de logro: es un contenido.",
+            "Correcto: enumera saberes; no expresa un logro."
+          ],
+          "refs": [
+            {
+              "doc": "cla",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "topic": "Contenido sobre APPCC"
+        },
+        {
+          "id": "mp-dcvf-m04-11",
+          "type": "0",
+          "question": "«Se han gestionado las reservas mediante un software PMS, resolviendo de forma autónoma situaciones de sobreventa» es un criterio de evaluación.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: la forma «Se han + participio» describe una evidencia del logro.",
+            "Tiene la estructura típica de los criterios de evaluación."
+          ],
+          "refs": [
+            {
+              "doc": "cla",
+              "pages": [
+                2
+              ]
+            }
+          ],
+          "topic": "Criterio con PMS"
+        },
+        {
+          "id": "mp-dcvf-m04-12",
+          "type": "0",
+          "question": "Las orientaciones de Madrid para Turismo priorizan el uso pedagógico de software real del sector, como PMS o Amadeus.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: se citan PMS hoteleros, CRM, Amadeus o motores de reservas globales.",
+            "Los apuntes lo indican en la simulación empresarial."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "topic": "Software en Turismo"
+        },
+        {
+          "id": "mp-dcvf-m04-13",
+          "type": "0",
+          "question": "Un RA que empieza por «Coordina» apunta a un nivel superior que uno que empieza por «Ejecuta operaciones sencillas».",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: coordinar implica responsabilidad sobre otros; ejecutar operaciones sencillas es propio del nivel básico.",
+            "El verbo y los calificativos orientan el nivel del título en la actividad."
+          ],
+          "refs": [
+            {
+              "doc": "cla",
+              "pages": [
+                1,
+                2
+              ]
+            }
+          ],
+          "topic": "Verbo y nivel"
+        },
+        {
+          "id": "mp-dcvf-m04-14",
+          "type": "0",
+          "question": "Todo enunciado de la actividad clasificatoria que menciona un software de gestión es un contenido.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "El ítem 18 («Se han gestionado las reservas mediante un software PMS…») es un criterio de evaluación.",
+            "Correcto: mencionar un software no determina la categoría; lo hace la forma del enunciado."
+          ],
+          "refs": [
+            {
+              "doc": "cla",
+              "pages": [
+                2
+              ]
+            }
+          ],
+          "topic": "Software en criterios"
+        },
+        {
+          "id": "mp-dcvf-m04-15",
+          "type": "0",
+          "question": "Para el Cedefop, los currículos por resultados reducen la necesidad de coordinar a docentes y formadores de empresa.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Hacen necesaria una mayor cooperación entre profesores de centros y formadores de empresas.",
+            "Correcto: la nota afirma lo contrario."
+          ],
+          "refs": [
+            {
+              "doc": "ced",
+              "pages": [
+                4
+              ]
+            }
+          ],
+          "topic": "Cooperación con empresas"
+        },
+        {
+          "id": "mp-dcvf-m04-16",
+          "type": "0",
+          "question": "El Cedefop advierte que definir los resultados de forma incoherente puede socavar su validez y fiabilidad.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: también su transparencia y credibilidad.",
+            "La nota lo advierte expresamente."
+          ],
+          "refs": [
+            {
+              "doc": "ced",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "topic": "Coherencia terminológica"
+        },
+        {
+          "id": "mp-dcvf-m04-17",
+          "type": "0",
+          "question": "Según el manual, el contexto de un RA indica qué conocimiento de la disciplina se moviliza.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Eso es el contenido. El contexto indica dónde y en qué condiciones se demuestra el desempeño.",
+            "Correcto: confunde contenido y contexto."
+          ],
+          "refs": [
+            {
+              "doc": "man",
+              "pages": [
+                4
+              ]
+            }
+          ],
+          "topic": "Componentes del RA"
+        },
+        {
+          "id": "mp-dcvf-m04-18",
+          "type": "0",
+          "question": "Los apuntes presentan los cursos de especialización como los «másteres de la FP» para quien ya tiene un título.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: sirven para profundizar y actualizar saberes de titulados previos.",
+            "Así los describen los apuntes."
+          ],
+          "refs": [
+            {
+              "doc": "ap",
+              "pages": [
+                2
+              ]
+            }
+          ],
+          "topic": "Cursos de especialización"
+        },
+        {
+          "id": "mp-dcvf-m04-19",
+          "type": "0",
+          "question": "Según el manual, un RA puede no tributar a ninguna competencia si es instrumental.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "El manual afirma que un RA siempre tributa a una competencia determinada.",
+            "Correcto: no admite RA desvinculados de competencias."
+          ],
+          "refs": [
+            {
+              "doc": "man",
+              "pages": [
+                10
+              ]
+            }
+          ],
+          "topic": "RA y competencias"
+        },
+        {
+          "id": "mp-dcvf-m04-20",
+          "type": "0",
+          "question": "Para el Cedefop, los currículos por resultados son una novedad reciente en toda la FP europea.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Algunos países, como Alemania, Francia, Finlandia o Reino Unido, los usan desde hace más de dos décadas.",
+            "Correcto: la nota dice que en FP no son una novedad."
+          ],
+          "refs": [
+            {
+              "doc": "ced",
+              "pages": [
+                2
+              ]
+            }
+          ],
+          "topic": "Novedad de los currículos por resultados"
+        }
+      ]
+    }
+  ]
 }

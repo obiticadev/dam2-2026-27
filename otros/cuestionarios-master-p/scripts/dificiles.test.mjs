@@ -99,7 +99,7 @@ test('Portada y navegación incorporan catorce test difíciles sin eliminar los 
   const read = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
   const home = read('src/content/docs/index.mdx');
   const config = read('astro.config.mjs');
-  assert.match(home, /47 test · 1142 preguntas/);
+  assert.match(home, /54 test · 1282 preguntas/);
   assert.match(config, /Nivel difícil/);
   assert.match(config, /Verdadero\/Falso difícil/);
   for (const b of loadDificiles()) for (const t of b.tests) {

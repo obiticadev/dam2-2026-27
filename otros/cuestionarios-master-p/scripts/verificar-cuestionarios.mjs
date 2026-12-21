@@ -70,17 +70,19 @@ assert.equal(ids.size, 1002);
 const curricular = loadCurricular();
 assert.equal(curricular.length, 7);
 for (const [themeIndex, theme] of curricular.entries()) {
-  assert.equal(read(`src/content/docs/${theme.test.route}.mdx`), renderCurricularTest(theme, themeIndex + 1), `${theme.test.id}: MDX y banco coherentes`);
-  for (const q of theme.test.questions) {
-    assert.ok(!ids.has(q.id), q.id);
-    ids.add(q.id);
+  for (const test of theme.tests) {
+    assert.equal(read(`src/content/docs/${test.route}.mdx`), renderCurricularTest(theme, test, themeIndex + 1), `${test.id}: MDX y banco coherentes`);
+    for (const q of test.questions) {
+      assert.ok(!ids.has(q.id), q.id);
+      ids.add(q.id);
+    }
   }
 }
-assert.equal(ids.size, 1142);
+assert.equal(ids.size, 1282);
 assert.match(read('astro.config.mjs'), /https:\/\/cuestionarios-master-p\.pages\.dev/);
 assert.doesNotMatch(read('src/content/docs/index.mdx'), /tec-integracion|Tecnología educativa/);
 assert.ok(!existsSync(new URL('public/_redirects', root)), 'Sin redirecciones heredadas');
-console.log('Fuentes y MDX: 47 test, 1142 preguntas (442 Daypo + 280 refuerzo + 280 difíciles + 140 Diseño curricular) e identificadores únicos verificados.');
+console.log('Fuentes y MDX: 54 test, 1282 preguntas (442 Daypo + 280 refuerzo + 280 difíciles + 280 Diseño curricular) e identificadores únicos verificados.');
 if (process.argv.includes('--fuentes')) process.exit(0);
 
 const { extractQuizzesFromHtml } = await import('../packages/starlight-quiz/lib/manifest.ts');
@@ -94,7 +96,7 @@ function checkUrl(html, route = '') {
   assert.doesNotMatch(html, /cuestionarios-master\.pages\.dev|localhost:4321|tec-integracion/);
 }
 checkUrl(home);
-assert.ok(home.includes('47 test · 1142 preguntas'), 'Totales actualizados en portada');
+assert.ok(home.includes('54 test · 1282 preguntas'), 'Totales actualizados en portada');
 for (const test of bank.tests) {
   const html = read(`dist/${test.route}/index.html`);
   checkUrl(html, test.route);
@@ -175,8 +177,7 @@ for (const theme of difficult) {
   }
 }
 assert.equal(feedbackCount, 840);
-for (const theme of curricular) {
-  const test = theme.test;
+for (const theme of curricular) for (const test of theme.tests) {
   const html = read(`dist/${test.route}/index.html`);
   checkUrl(html, test.route);
   assert.ok(home.includes(`href="/${test.route}/"`), test.id);
@@ -197,14 +198,14 @@ for (const theme of curricular) {
   }
   compiled.push(...quizzes);
 }
-assert.equal(feedbackCount, 1400);
-assert.equal(compiled.length, 1142);
+assert.equal(feedbackCount, 1680);
+assert.equal(compiled.length, 1282);
 const manifest = JSON.parse(read('dist/quiz-manifest.json'));
 const byId = (a, b) => a.id.localeCompare(b.id);
 assert.deepEqual(manifest.quizzes.toSorted(byId), compiled.toSorted(byId));
 const pages = readdirSync(new URL('src/content/docs/', root), { recursive: true })
   .filter((name) => String(name).endsWith('.mdx'));
-assert.equal(pages.length, 48, 'Portada y cuarenta y siete test');
+assert.equal(pages.length, 55, 'Portada y cincuenta y cuatro test');
 const htmlPages = readdirSync(new URL('dist/', root), { recursive: true }).filter(name => String(name).endsWith('.html'));
-assert.equal(htmlPages.length, 49, 'Portada, cuarenta y siete test y 404');
-console.log('HTML, opciones, claves, referencias PDF, sitemap y manifiesto: 1142 preguntas y 1400 explicaciones por alternativa nuevas verificadas.');
+assert.equal(htmlPages.length, 56, 'Portada, cincuenta y cuatro test y 404');
+console.log('HTML, opciones, claves, referencias PDF, sitemap y manifiesto: 1282 preguntas y 1680 explicaciones por alternativa nuevas verificadas.');

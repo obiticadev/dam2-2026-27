@@ -33,557 +33,1029 @@
       "unit": "páginas"
     }
   ],
-  "test": {
-    "id": "mp-dc-m03",
-    "title": "M3 · Competencias, programación y diseño de aprendizaje · Nivel difícil",
-    "route": "diseno-curricular/dificil/m03",
-    "questions": [
-      {
-        "id": "mp-dc-m03-01",
-        "type": "0",
-        "question": "¿Qué describe una realización profesional en forma de consecuencias o resultados y constituye la parte menor de un estándar?",
-        "answers": [
-          "El contexto profesional.",
-          "El elemento de competencia.",
-          "La competencia profesional.",
-          "El estándar de competencia."
-        ],
-        "key": "1211",
-        "answerExplanations": [
-          "El contexto profesional describe ámbito, sectores y medios con carácter orientativo.",
-          "El elemento de competencia describe el comportamiento esperado y es la parte menor de un estándar.",
-          "La competencia profesional es el conjunto de conocimientos y destrezas, no una realización concreta.",
-          "El estándar es el conjunto detallado de elementos, no su parte menor."
-        ],
-        "refs": [
-          {
-            "doc": "com",
-            "pages": [
-              1
-            ]
-          }
-        ],
-        "topic": "Elemento de competencia"
-      },
-      {
-        "id": "mp-dc-m03-02",
-        "type": "0",
-        "question": "Dentro de un estándar de competencias, ¿qué fija el nivel de ejecución exigido en el ámbito profesional?",
-        "answers": [
-          "El contexto profesional del estándar.",
-          "Los datos de identificación y el nivel asignado al estándar.",
-          "Los indicadores de calidad de cada elemento.",
-          "La competencia general del título."
-        ],
-        "key": "1121",
-        "answerExplanations": [
-          "El contexto profesional es orientativo y describe ámbitos y medios, no niveles de ejecución.",
-          "El nivel de identificación clasifica el estándar, pero no detalla la ejecución de cada tarea.",
-          "Los IC establecen el nivel de ejecución exigido para una actividad o tarea.",
-          "La competencia general pertenece al título, no a la estructura interna del estándar."
-        ],
-        "refs": [
-          {
-            "doc": "com",
-            "pages": [
-              9
-            ]
-          }
-        ],
-        "topic": "Indicadores de calidad"
-      },
-      {
-        "id": "mp-dc-m03-03",
-        "type": "0",
-        "question": "Una empresa sostiene que, al figurar un estándar en el Catálogo Nacional, solo podrán ejercer esa ocupación quienes lo acrediten. ¿Qué responde el propio catálogo?",
-        "answers": [
-          "Solo es cierto para los estándares de nivel 3 del catálogo.",
-          "La inclusión no regula el ejercicio ni las relaciones laborales.",
-          "Es cierto: el estándar habilita en exclusiva para ejercer esa ocupación.",
-          "Es cierto cuando la comunidad autónoma lo homologa."
-        ],
-        "key": "1211",
-        "answerExplanations": [
-          "La advertencia no distingue niveles.",
-          "El catálogo afirma que la inclusión no supone regulación del ejercicio profesional ni afecta a las relaciones laborales.",
-          "Los estándares no son títulos ni habilitaciones; son referencia para diseñar formación y acreditar.",
-          "No se menciona ninguna homologación autonómica que cambie ese alcance."
-        ],
-        "refs": [
-          {
-            "doc": "cat",
-            "pages": [
-              5
-            ]
-          }
-        ],
-        "topic": "Alcance del catálogo"
-      },
-      {
-        "id": "mp-dc-m03-04",
-        "type": "0",
-        "question": "En Hostelería y Turismo figura «ECP0706_1 Preparar y poner a punto habitaciones, zonas nobles y áreas comunes». ¿Qué indica «_1»?",
-        "answers": [
-          "El grado del sistema de FP al que pertenece.",
-          "La versión del catálogo en que se aprobó.",
-          "El nivel de competencia profesional del estándar.",
-          "El número de orden del estándar dentro de su familia profesional."
-        ],
-        "key": "1121",
-        "answerExplanations": [
-          "Los grados A–E son de la oferta formativa, no del estándar.",
-          "El catálogo fechado en febrero de 2025 no codifica versiones con ese sufijo.",
-          "El código termina en el nivel: los estándares del catálogo se describen en niveles 1, 2 y 3.",
-          "La numeración del estándar es la parte 0706, no el sufijo."
-        ],
-        "refs": [
-          {
-            "doc": "cat",
-            "pages": [
-              6,
-              52
-            ]
-          }
-        ],
-        "topic": "Código de un estándar"
-      },
-      {
-        "id": "mp-dc-m03-05",
-        "type": "0",
-        "question": "Un profesional gestiona procesos aún no totalmente definidos, selecciona métodos para resolver problemas no rutinarios y puede supervisar escalas inferiores. ¿Qué nivel describe?",
-        "answers": [
-          "Grado E.",
-          "Nivel 2.",
-          "Nivel 3.",
-          "Nivel 1."
-        ],
-        "key": "1121",
-        "answerExplanations": [
-          "Los grados son ofertas formativas, no niveles de competencia profesional.",
-          "El nivel 2 gestiona actividades con pocas variables y supervisa, en ciertos casos, trabajo rutinario.",
-          "Gestionar procesos pendientes de definición, problemas no rutinarios y supervisar escalas inferiores es propio del nivel 3.",
-          "El nivel 1 requiere supervisión directa y tiene un margen muy estrecho de alternativas."
-        ],
-        "refs": [
-          {
-            "doc": "cat",
-            "pages": [
-              6
-            ]
-          }
-        ],
-        "topic": "Descriptores de nivel"
-      },
-      {
-        "id": "mp-dc-m03-06",
-        "type": "0",
-        "question": "La guía de Cantabria llama primer nivel al real decreto del título más la orden autonómica, y segundo al proyecto curricular de ciclo (PCCF). ¿Qué se deduce al compararla con otros esquemas de niveles?",
-        "answers": [
-          "La orden autonómica queda fuera de la concreción.",
-          "El PCCF sustituye al Proyecto Educativo del Centro en la FP.",
-          "El PCCF es un currículo que aprueba la Consejería de Educación.",
-          "El número de cada nivel depende del marco que se adopte."
-        ],
-        "key": "1112",
-        "answerExplanations": [
-          "La guía incluye la orden de currículo en el primer nivel junto con el real decreto.",
-          "El PCCF debe ser coherente con el PEC; no lo reemplaza.",
-          "El PCCF es un documento del centro, elaborado por el profesorado del ciclo.",
-          "La guía agrupa Estado y comunidad en un nivel; otros esquemas los separan. Lo relevante es la secuencia, no el número."
-        ],
-        "refs": [
-          {
-            "doc": "gui",
-            "pages": [
-              8
-            ]
-          }
-        ],
-        "topic": "Niveles de concreción en la guía"
-      },
-      {
-        "id": "mp-dc-m03-07",
-        "type": "0",
-        "question": "Según la guía, ¿quién participa necesariamente en la elaboración del PCCF?",
-        "answers": [
-          "Los departamentos de la familia profesional y de FOL.",
-          "El departamento de orientación y la dirección.",
-          "La Comisión de Coordinación Pedagógica, en exclusiva.",
-          "Solo el departamento de la familia profesional."
-        ],
-        "key": "2111",
-        "answerExplanations": [
-          "La guía exige la participación del departamento de la familia profesional y del de FOL.",
-          "No es la composición que indica la guía.",
-          "La CCP marca directrices generales, pero no elabora en exclusiva el PCCF.",
-          "Deja fuera al departamento de FOL, cuya participación es necesaria."
-        ],
-        "refs": [
-          {
-            "doc": "gui",
-            "pages": [
-              9
-            ]
-          }
-        ],
-        "topic": "Elaboración del PCCF"
-      },
-      {
-        "id": "mp-dc-m03-08",
-        "type": "0",
-        "question": "Un centro situado en un municipio limítrofe con otra comunidad quiere adaptar el objetivo general sobre ofertas de empleo. ¿Qué permite el PCCF?",
-        "answers": [
-          "Concretarlo al contexto, sin añadir ni suprimir objetivos.",
-          "Suprimirlo si no encaja con el mercado local.",
-          "Añadir un objetivo general nuevo referido a la otra comunidad autónoma.",
-          "Sustituirlo por otro más ajustado a la comarca."
-        ],
-        "key": "2111",
-        "answerExplanations": [
-          "Se trata de adecuar y concretar más tras analizar el entorno, nunca de suprimir o añadir objetivos generales.",
-          "La guía descarta suprimir objetivos generales.",
-          "La guía descarta añadir objetivos generales nuevos.",
-          "Sustituir equivale a suprimir uno y añadir otro, lo que la guía excluye."
-        ],
-        "refs": [
-          {
-            "doc": "gui",
-            "pages": [
-              10
-            ]
-          }
-        ],
-        "topic": "Adecuar objetivos generales"
-      },
-      {
-        "id": "mp-dc-m03-09",
-        "type": "0",
-        "question": "Un departamento quiere añadir a un módulo un RA sobre comunicación en redes sociales. ¿Qué indica la guía?",
-        "answers": [
-          "Crearlo en la programación de aula, no en la didáctica.",
-          "No crear RA; valorarlo con indicadores de los instrumentos.",
-          "Crearlo si el departamento lo aprueba en acta.",
-          "Sustituir por él un RA de menor peso en el módulo."
-        ],
-        "key": "1211",
-        "answerExplanations": [
-          "Ningún nivel de programación puede crear RA ajenos a la norma.",
-          "En la programación no se crean ni eliminan RA ni CE; lo transversal se valora con indicadores de logro.",
-          "La votación en departamento sirve para reorganizar RA, no para crear nuevos.",
-          "Tampoco se pueden eliminar RA existentes."
-        ],
-        "refs": [
-          {
-            "doc": "gui",
-            "pages": [
-              18,
-              31
-            ]
-          }
-        ],
-        "topic": "RA que no figuran en la norma"
-      },
-      {
-        "id": "mp-dc-m03-10",
-        "type": "0",
-        "question": "En el ejemplo de FOL, el RA 1 es el único que contribuye a la competencia ñ). ¿Qué consecuencia tiene?",
-        "answers": [
-          "Puede compensarse con la nota de los RA 5, 6 y 7.",
-          "Debe aprobarse para superar módulo y ciclo.",
-          "Pesa más en la nota, pero puede compensarse con la media.",
-          "Solo se evalúa en la evaluación final."
-        ],
-        "key": "1211",
-        "answerExplanations": [
-          "Los RA 5, 6 y 7 contribuyen a la competencia k), no a la ñ).",
-          "Si un RA es el único que contribuye a una competencia, su evaluación positiva es imperativa para el módulo y el ciclo.",
-          "Al ser el único RA de esa competencia, no admite compensación.",
-          "Nada en el ejemplo lo limita a la evaluación final."
-        ],
-        "refs": [
-          {
-            "doc": "gui",
-            "pages": [
-              27,
-              28
-            ]
-          }
-        ],
-        "topic": "RA imprescindible"
-      },
-      {
-        "id": "mp-dc-m03-11",
-        "type": "0",
-        "question": "La competencia k) se trabaja con los RA 5, 6 y 7. Un alumno obtiene un 4 en el RA 7 y aprueba los otros dos. ¿Qué dice la guía?",
-        "answers": [
-          "Puede compensarse si la programación lo prevé expresamente.",
-          "Debe recuperar los tres RA de esa competencia.",
-          "Suspende el módulo: todo RA debe aprobarse.",
-          "Aprueba siempre, porque el RA 7 es accesorio."
-        ],
-        "key": "2111",
-        "answerExplanations": [
-          "Al compartir competencia con otros RA, cabe compensar si los criterios de calificación lo determinan explícitamente.",
-          "No hay motivo para recuperar RA ya aprobados.",
-          "La guía aclara que no es necesario superar todos los RA.",
-          "La compensación no es automática: depende de lo que fije la programación."
-        ],
-        "refs": [
-          {
-            "doc": "gui",
-            "pages": [
-              28
-            ]
-          }
-        ],
-        "topic": "Compensación entre RA"
-      },
-      {
-        "id": "mp-dc-m03-12",
-        "type": "0",
-        "question": "Una programación asigna un 60 % a exámenes y un 40 % a prácticas. ¿Qué objeción plantea la guía?",
-        "answers": [
-          "Falta un porcentaje separado para valorar la actitud.",
-          "Es válida si se informa al alumnado a tiempo.",
-          "Se ponderan los RA, no actividades ni instrumentos.",
-          "Las prácticas de taller deben pesar como mínimo un 50 %."
-        ],
-        "key": "1121",
-        "answerExplanations": [
-          "Lo transversal se valora con indicadores en los instrumentos, no con un porcentaje aparte.",
-          "Informar no corrige que se pondere lo que no se debe ponderar.",
-          "Los criterios de calificación ponderan los RA en el módulo; las actividades deben ser coherentes con ellos.",
-          "La guía no fija porcentajes mínimos por tipo de actividad."
-        ],
-        "refs": [
-          {
-            "doc": "gui",
-            "pages": [
-              29
-            ]
-          }
-        ],
-        "topic": "Qué se pondera"
-      },
-      {
-        "id": "mp-dc-m03-13",
-        "type": "0",
-        "question": "Según la guía de Cantabria, ¿qué estructura tienen los resultados de aprendizaje?",
-        "answers": [
-          "Contenido + actividad + instrumento de evaluación.",
-          "Verbo en infinitivo + contenido + calificación.",
-          "Objeto + condición de realización + nivel numérico.",
-          "Logro (verbo) + objeto + acciones en contexto (gerundio)."
-        ],
-        "key": "1112",
-        "answerExplanations": [
-          "Actividades e instrumentos se deciden en la programación, no dentro del RA.",
-          "El logro aparece conjugado (Diagnostica, Fija…), y la calificación no forma parte del RA.",
-          "No es la estructura que describe la guía.",
-          "Logro y objeto expresan lo competencial y la acción en gerundio sitúa el ámbito educativo."
-        ],
-        "refs": [
-          {
-            "doc": "gui",
-            "pages": [
-              29
-            ]
-          }
-        ],
-        "topic": "Estructura de un RA"
-      },
-      {
-        "id": "mp-dc-m03-14",
-        "type": "0",
-        "question": "Un alumno obtiene 2,25 puntos sobre el 40 % de criterios trabajados en la 1.ª evaluación. ¿Qué calificación trimestral le asigna la guía?",
-        "answers": [
-          "5,625: se lleva a base 10 lo trabajado.",
-          "0,9: resulta de aplicar el 40 % a 2,25.",
-          "2,25: es la nota acumulada del curso.",
-          "4,5: es el doble de la nota parcial."
-        ],
-        "key": "2111",
-        "answerExplanations": [
-          "2,25 / 0,40 = 5,625: se traslada a base decimal la calificación sobre los criterios trabajados.",
-          "Multiplicar de nuevo por 0,40 aplica dos veces la proporción.",
-          "2,25 es la puntuación sobre el total del curso, no la nota del trimestre.",
-          "Doblar la nota no corresponde a ninguna regla de la guía."
-        ],
-        "refs": [
-          {
-            "doc": "gui",
-            "pages": [
-              32
-            ]
-          }
-        ],
-        "topic": "Calificación trimestral"
-      },
-      {
-        "id": "mp-dc-m03-15",
-        "type": "0",
-        "question": "¿Cómo se obtiene la calificación final del módulo según la guía?",
-        "answers": [
-          "Ponderando el logro final de cada RA, sin promediar trimestres.",
-          "Como media aritmética de las evaluaciones trimestrales.",
-          "Con la nota de la última evaluación trimestral.",
-          "Como media de trimestres corregida por la actitud."
-        ],
-        "key": "2111",
-        "answerExplanations": [
-          "Debe reflejar el grado final de logro de los RA a través de sus CE y valorar la mejora.",
-          "La guía rechaza expresamente la media de las evaluaciones trimestrales.",
-          "La última evaluación trimestral no equivale al logro final ponderado.",
-          "La actitud no es un factor de corrección; la referencia son los RA."
-        ],
-        "refs": [
-          {
-            "doc": "gui",
-            "pages": [
-              32
-            ]
-          }
-        ],
-        "topic": "Calificación final"
-      },
-      {
-        "id": "mp-dc-m03-16",
-        "type": "0",
-        "question": "Un alumno obtiene un 5,10 final, pero tiene suspenso el RA 3, considerado clave, y también el RA 4, que no lo es. ¿Qué ocurre?",
-        "answers": [
-          "Debe recuperar todos los RA en la 2.ª evaluación final.",
-          "Aprueba el módulo, porque la nota ponderada supera el 5.",
-          "No supera el módulo; en la 2.ª final recupera el RA 3.",
-          "Debe recuperar los RA 3 y 4, al estar ambos suspensos."
-        ],
-        "key": "1121",
-        "answerExplanations": [
-          "Solo se recupera lo que impide superar el módulo.",
-          "La nota global no basta si un RA clave está suspenso.",
-          "En el ejemplo, pese al 5,10 no supera el módulo por el RA 3, y solo debe recuperar ese RA.",
-          "El RA 4 no se considera clave, así que no impide aprobar."
-        ],
-        "refs": [
-          {
-            "doc": "gui",
-            "pages": [
-              33
-            ]
-          }
-        ],
-        "topic": "RA clave suspenso"
-      },
-      {
-        "id": "mp-dc-m03-17",
-        "type": "0",
-        "question": "¿Qué cambio introdujeron Anderson y Krathwohl en la taxonomía de Bloom?",
-        "answers": [
-          "Sustituyeron aplicar por crear en el nivel intermedio.",
-          "Evaluar en la cúspide y comprender en la base de la pirámide.",
-          "Situaron sintetizar por encima de evaluar como proceso superior.",
-          "Recordar en la base, crear en la cúspide y fuera la síntesis."
-        ],
-        "key": "1112",
-        "answerExplanations": [
-          "Aplicar se mantiene; el cambio afectó a la base y a la cúspide.",
-          "Describe la versión original de Bloom, no la revisada.",
-          "La revisión eliminó la síntesis.",
-          "Invirtieron los dos procesos básicos (recordar, luego comprender) y situaron crear sobre evaluar, eliminando sintetizar."
-        ],
-        "refs": [
-          {
-            "doc": "dis",
-            "pages": [
-              4,
-              5
-            ]
-          }
-        ],
-        "topic": "Bloom revisada"
-      },
-      {
-        "id": "mp-dc-m03-18",
-        "type": "0",
-        "question": "El alumnado publica reseñas de un libro en el blog del centro y recibe comentarios de cualquier visitante. ¿Qué nivel SAMR corresponde?",
-        "answers": [
-          "Sustitución.",
-          "Aumento.",
-          "Redefinición.",
-          "Modificación."
-        ],
-        "key": "1112",
-        "answerExplanations": [
-          "La sustitución solo cambia el soporte sin cambiar la tarea.",
-          "En el aumento hay mejora funcional, pero sin cambio metodológico.",
-          "En el ejemplo de la guía, la redefinición crea tareas multimedia nuevas, como un vídeo narrativo publicado.",
-          "Hay cambio metodológico basado en TIC: se crean y difunden contenidos con retroalimentación de muchas fuentes."
-        ],
-        "refs": [
-          {
-            "doc": "dis",
-            "pages": [
-              8,
-              9
-            ]
-          }
-        ],
-        "topic": "Modelo SAMR"
-      },
-      {
-        "id": "mp-dc-m03-19",
-        "type": "0",
-        "question": "¿En qué orden plantea la programación el diseño inverso de Wiggins y McTighe?",
-        "answers": [
-          "Evidencias, contenidos y actividades de refuerzo.",
-          "Aprendizajes deseados, evidencias y actividades.",
-          "Actividades, evidencias y aprendizajes logrados.",
-          "Contenidos, actividades y evaluación final."
-        ],
-        "key": "1211",
-        "answerExplanations": [
-          "No parte de los aprendizajes deseados.",
-          "Primero lo que se desea lograr, después las evidencias de que se logró y, al final, las actividades.",
-          "Invierte el método al empezar por las actividades.",
-          "Es el esquema tradicional que el diseño inverso replantea."
-        ],
-        "refs": [
-          {
-            "doc": "dis",
-            "pages": [
-              13
-            ]
-          }
-        ],
-        "topic": "Diseño inverso"
-      },
-      {
-        "id": "mp-dc-m03-20",
-        "type": "0",
-        "question": "En la ficha de análisis de la oferta de recepcionista, ¿dónde se sitúa la «templanza ante situaciones de quejas»?",
-        "answers": [
-          "Saber hacer, competencia personal y social.",
-          "Saber hacer, competencia profesional técnica del puesto.",
-          "Saber, competencia profesional del sector.",
-          "Saber ser/estar, competencia personal y social."
-        ],
-        "key": "1112",
-        "answerExplanations": [
-          "La ficha reserva saber hacer para habilidades y procedimientos, no para actitudes.",
-          "No es una destreza técnica del puesto, como manejar el PMS.",
-          "No es un conocimiento teórico, normativo ni técnico.",
-          "Es una actitud o forma de comportarse ligada a la persona y su relación con otros."
-        ],
-        "refs": [
-          {
-            "doc": "cas",
-            "pages": [
-              1,
-              5
-            ]
-          }
-        ],
-        "topic": "Análisis de una oferta de empleo"
-      }
-    ]
-  }
+  "tests": [
+    {
+      "id": "mp-dc-m03",
+      "mode": "eleccion",
+      "title": "M3 · Competencias, programación y diseño de aprendizaje · Nivel difícil",
+      "route": "diseno-curricular/dificil/m03",
+      "questions": [
+        {
+          "id": "mp-dc-m03-01",
+          "type": "0",
+          "question": "¿Qué describe una realización profesional en forma de consecuencias o resultados y constituye la parte menor de un estándar?",
+          "answers": [
+            "El contexto profesional.",
+            "El elemento de competencia.",
+            "La competencia profesional.",
+            "El estándar de competencia."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "El contexto profesional describe ámbito, sectores y medios con carácter orientativo.",
+            "El elemento de competencia describe el comportamiento esperado y es la parte menor de un estándar.",
+            "La competencia profesional es el conjunto de conocimientos y destrezas, no una realización concreta.",
+            "El estándar es el conjunto detallado de elementos, no su parte menor."
+          ],
+          "refs": [
+            {
+              "doc": "com",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "topic": "Elemento de competencia"
+        },
+        {
+          "id": "mp-dc-m03-02",
+          "type": "0",
+          "question": "Dentro de un estándar de competencias, ¿qué fija el nivel de ejecución exigido en el ámbito profesional?",
+          "answers": [
+            "El contexto profesional del estándar.",
+            "Los datos de identificación y el nivel asignado al estándar.",
+            "Los indicadores de calidad de cada elemento.",
+            "La competencia general del título."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "El contexto profesional es orientativo y describe ámbitos y medios, no niveles de ejecución.",
+            "El nivel de identificación clasifica el estándar, pero no detalla la ejecución de cada tarea.",
+            "Los IC establecen el nivel de ejecución exigido para una actividad o tarea.",
+            "La competencia general pertenece al título, no a la estructura interna del estándar."
+          ],
+          "refs": [
+            {
+              "doc": "com",
+              "pages": [
+                9
+              ]
+            }
+          ],
+          "topic": "Indicadores de calidad"
+        },
+        {
+          "id": "mp-dc-m03-03",
+          "type": "0",
+          "question": "Una empresa sostiene que, al figurar un estándar en el Catálogo Nacional, solo podrán ejercer esa ocupación quienes lo acrediten. ¿Qué responde el propio catálogo?",
+          "answers": [
+            "Solo es cierto para los estándares de nivel 3 del catálogo.",
+            "La inclusión no regula el ejercicio ni las relaciones laborales.",
+            "Es cierto: el estándar habilita en exclusiva para ejercer esa ocupación.",
+            "Es cierto cuando la comunidad autónoma lo homologa."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "La advertencia no distingue niveles.",
+            "El catálogo afirma que la inclusión no supone regulación del ejercicio profesional ni afecta a las relaciones laborales.",
+            "Los estándares no son títulos ni habilitaciones; son referencia para diseñar formación y acreditar.",
+            "No se menciona ninguna homologación autonómica que cambie ese alcance."
+          ],
+          "refs": [
+            {
+              "doc": "cat",
+              "pages": [
+                5
+              ]
+            }
+          ],
+          "topic": "Alcance del catálogo"
+        },
+        {
+          "id": "mp-dc-m03-04",
+          "type": "0",
+          "question": "En Hostelería y Turismo figura «ECP0706_1 Preparar y poner a punto habitaciones, zonas nobles y áreas comunes». ¿Qué indica «_1»?",
+          "answers": [
+            "El grado del sistema de FP al que pertenece.",
+            "La versión del catálogo en que se aprobó.",
+            "El nivel de competencia profesional del estándar.",
+            "El número de orden del estándar dentro de su familia profesional."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "Los grados A–E son de la oferta formativa, no del estándar.",
+            "El catálogo fechado en febrero de 2025 no codifica versiones con ese sufijo.",
+            "El código termina en el nivel: los estándares del catálogo se describen en niveles 1, 2 y 3.",
+            "La numeración del estándar es la parte 0706, no el sufijo."
+          ],
+          "refs": [
+            {
+              "doc": "cat",
+              "pages": [
+                6,
+                52
+              ]
+            }
+          ],
+          "topic": "Código de un estándar"
+        },
+        {
+          "id": "mp-dc-m03-05",
+          "type": "0",
+          "question": "Un profesional gestiona procesos aún no totalmente definidos, selecciona métodos para resolver problemas no rutinarios y puede supervisar escalas inferiores. ¿Qué nivel describe?",
+          "answers": [
+            "Grado E.",
+            "Nivel 2.",
+            "Nivel 3.",
+            "Nivel 1."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "Los grados son ofertas formativas, no niveles de competencia profesional.",
+            "El nivel 2 gestiona actividades con pocas variables y supervisa, en ciertos casos, trabajo rutinario.",
+            "Gestionar procesos pendientes de definición, problemas no rutinarios y supervisar escalas inferiores es propio del nivel 3.",
+            "El nivel 1 requiere supervisión directa y tiene un margen muy estrecho de alternativas."
+          ],
+          "refs": [
+            {
+              "doc": "cat",
+              "pages": [
+                6
+              ]
+            }
+          ],
+          "topic": "Descriptores de nivel"
+        },
+        {
+          "id": "mp-dc-m03-06",
+          "type": "0",
+          "question": "La guía de Cantabria llama primer nivel al real decreto del título más la orden autonómica, y segundo al proyecto curricular de ciclo (PCCF). ¿Qué se deduce al compararla con otros esquemas de niveles?",
+          "answers": [
+            "La orden autonómica queda fuera de la concreción.",
+            "El PCCF sustituye al Proyecto Educativo del Centro en la FP.",
+            "El PCCF es un currículo que aprueba la Consejería de Educación.",
+            "El número de cada nivel depende del marco que se adopte."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "La guía incluye la orden de currículo en el primer nivel junto con el real decreto.",
+            "El PCCF debe ser coherente con el PEC; no lo reemplaza.",
+            "El PCCF es un documento del centro, elaborado por el profesorado del ciclo.",
+            "La guía agrupa Estado y comunidad en un nivel; otros esquemas los separan. Lo relevante es la secuencia, no el número."
+          ],
+          "refs": [
+            {
+              "doc": "gui",
+              "pages": [
+                8
+              ]
+            }
+          ],
+          "topic": "Niveles de concreción en la guía"
+        },
+        {
+          "id": "mp-dc-m03-07",
+          "type": "0",
+          "question": "Según la guía, ¿quién participa necesariamente en la elaboración del PCCF?",
+          "answers": [
+            "Los departamentos de la familia profesional y de FOL.",
+            "El departamento de orientación y la dirección.",
+            "La Comisión de Coordinación Pedagógica, en exclusiva.",
+            "Solo el departamento de la familia profesional."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "La guía exige la participación del departamento de la familia profesional y del de FOL.",
+            "No es la composición que indica la guía.",
+            "La CCP marca directrices generales, pero no elabora en exclusiva el PCCF.",
+            "Deja fuera al departamento de FOL, cuya participación es necesaria."
+          ],
+          "refs": [
+            {
+              "doc": "gui",
+              "pages": [
+                9
+              ]
+            }
+          ],
+          "topic": "Elaboración del PCCF"
+        },
+        {
+          "id": "mp-dc-m03-08",
+          "type": "0",
+          "question": "Un centro situado en un municipio limítrofe con otra comunidad quiere adaptar el objetivo general sobre ofertas de empleo. ¿Qué permite el PCCF?",
+          "answers": [
+            "Concretarlo al contexto, sin añadir ni suprimir objetivos.",
+            "Suprimirlo si no encaja con el mercado local.",
+            "Añadir un objetivo general nuevo referido a la otra comunidad autónoma.",
+            "Sustituirlo por otro más ajustado a la comarca."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Se trata de adecuar y concretar más tras analizar el entorno, nunca de suprimir o añadir objetivos generales.",
+            "La guía descarta suprimir objetivos generales.",
+            "La guía descarta añadir objetivos generales nuevos.",
+            "Sustituir equivale a suprimir uno y añadir otro, lo que la guía excluye."
+          ],
+          "refs": [
+            {
+              "doc": "gui",
+              "pages": [
+                10
+              ]
+            }
+          ],
+          "topic": "Adecuar objetivos generales"
+        },
+        {
+          "id": "mp-dc-m03-09",
+          "type": "0",
+          "question": "Un departamento quiere añadir a un módulo un RA sobre comunicación en redes sociales. ¿Qué indica la guía?",
+          "answers": [
+            "Crearlo en la programación de aula, no en la didáctica.",
+            "No crear RA; valorarlo con indicadores de los instrumentos.",
+            "Crearlo si el departamento lo aprueba en acta.",
+            "Sustituir por él un RA de menor peso en el módulo."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Ningún nivel de programación puede crear RA ajenos a la norma.",
+            "En la programación no se crean ni eliminan RA ni CE; lo transversal se valora con indicadores de logro.",
+            "La votación en departamento sirve para reorganizar RA, no para crear nuevos.",
+            "Tampoco se pueden eliminar RA existentes."
+          ],
+          "refs": [
+            {
+              "doc": "gui",
+              "pages": [
+                18,
+                31
+              ]
+            }
+          ],
+          "topic": "RA que no figuran en la norma"
+        },
+        {
+          "id": "mp-dc-m03-10",
+          "type": "0",
+          "question": "En el ejemplo de FOL, el RA 1 es el único que contribuye a la competencia ñ). ¿Qué consecuencia tiene?",
+          "answers": [
+            "Puede compensarse con la nota de los RA 5, 6 y 7.",
+            "Debe aprobarse para superar módulo y ciclo.",
+            "Pesa más en la nota, pero puede compensarse con la media.",
+            "Solo se evalúa en la evaluación final."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "Los RA 5, 6 y 7 contribuyen a la competencia k), no a la ñ).",
+            "Si un RA es el único que contribuye a una competencia, su evaluación positiva es imperativa para el módulo y el ciclo.",
+            "Al ser el único RA de esa competencia, no admite compensación.",
+            "Nada en el ejemplo lo limita a la evaluación final."
+          ],
+          "refs": [
+            {
+              "doc": "gui",
+              "pages": [
+                27,
+                28
+              ]
+            }
+          ],
+          "topic": "RA imprescindible"
+        },
+        {
+          "id": "mp-dc-m03-11",
+          "type": "0",
+          "question": "La competencia k) se trabaja con los RA 5, 6 y 7. Un alumno obtiene un 4 en el RA 7 y aprueba los otros dos. ¿Qué dice la guía?",
+          "answers": [
+            "Puede compensarse si la programación lo prevé expresamente.",
+            "Debe recuperar los tres RA de esa competencia.",
+            "Suspende el módulo: todo RA debe aprobarse.",
+            "Aprueba siempre, porque el RA 7 es accesorio."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Al compartir competencia con otros RA, cabe compensar si los criterios de calificación lo determinan explícitamente.",
+            "No hay motivo para recuperar RA ya aprobados.",
+            "La guía aclara que no es necesario superar todos los RA.",
+            "La compensación no es automática: depende de lo que fije la programación."
+          ],
+          "refs": [
+            {
+              "doc": "gui",
+              "pages": [
+                28
+              ]
+            }
+          ],
+          "topic": "Compensación entre RA"
+        },
+        {
+          "id": "mp-dc-m03-12",
+          "type": "0",
+          "question": "Una programación asigna un 60 % a exámenes y un 40 % a prácticas. ¿Qué objeción plantea la guía?",
+          "answers": [
+            "Falta un porcentaje separado para valorar la actitud.",
+            "Es válida si se informa al alumnado a tiempo.",
+            "Se ponderan los RA, no actividades ni instrumentos.",
+            "Las prácticas de taller deben pesar como mínimo un 50 %."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "Lo transversal se valora con indicadores en los instrumentos, no con un porcentaje aparte.",
+            "Informar no corrige que se pondere lo que no se debe ponderar.",
+            "Los criterios de calificación ponderan los RA en el módulo; las actividades deben ser coherentes con ellos.",
+            "La guía no fija porcentajes mínimos por tipo de actividad."
+          ],
+          "refs": [
+            {
+              "doc": "gui",
+              "pages": [
+                29
+              ]
+            }
+          ],
+          "topic": "Qué se pondera"
+        },
+        {
+          "id": "mp-dc-m03-13",
+          "type": "0",
+          "question": "Según la guía de Cantabria, ¿qué estructura tienen los resultados de aprendizaje?",
+          "answers": [
+            "Contenido + actividad + instrumento de evaluación.",
+            "Verbo en infinitivo + contenido + calificación.",
+            "Objeto + condición de realización + nivel numérico.",
+            "Logro (verbo) + objeto + acciones en contexto (gerundio)."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "Actividades e instrumentos se deciden en la programación, no dentro del RA.",
+            "El logro aparece conjugado (Diagnostica, Fija…), y la calificación no forma parte del RA.",
+            "No es la estructura que describe la guía.",
+            "Logro y objeto expresan lo competencial y la acción en gerundio sitúa el ámbito educativo."
+          ],
+          "refs": [
+            {
+              "doc": "gui",
+              "pages": [
+                29
+              ]
+            }
+          ],
+          "topic": "Estructura de un RA"
+        },
+        {
+          "id": "mp-dc-m03-14",
+          "type": "0",
+          "question": "Un alumno obtiene 2,25 puntos sobre el 40 % de criterios trabajados en la 1.ª evaluación. ¿Qué calificación trimestral le asigna la guía?",
+          "answers": [
+            "5,625: se lleva a base 10 lo trabajado.",
+            "0,9: resulta de aplicar el 40 % a 2,25.",
+            "2,25: es la nota acumulada del curso.",
+            "4,5: es el doble de la nota parcial."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "2,25 / 0,40 = 5,625: se traslada a base decimal la calificación sobre los criterios trabajados.",
+            "Multiplicar de nuevo por 0,40 aplica dos veces la proporción.",
+            "2,25 es la puntuación sobre el total del curso, no la nota del trimestre.",
+            "Doblar la nota no corresponde a ninguna regla de la guía."
+          ],
+          "refs": [
+            {
+              "doc": "gui",
+              "pages": [
+                32
+              ]
+            }
+          ],
+          "topic": "Calificación trimestral"
+        },
+        {
+          "id": "mp-dc-m03-15",
+          "type": "0",
+          "question": "¿Cómo se obtiene la calificación final del módulo según la guía?",
+          "answers": [
+            "Ponderando el logro final de cada RA, sin promediar trimestres.",
+            "Como media aritmética de las evaluaciones trimestrales.",
+            "Con la nota de la última evaluación trimestral.",
+            "Como media de trimestres corregida por la actitud."
+          ],
+          "key": "2111",
+          "answerExplanations": [
+            "Debe reflejar el grado final de logro de los RA a través de sus CE y valorar la mejora.",
+            "La guía rechaza expresamente la media de las evaluaciones trimestrales.",
+            "La última evaluación trimestral no equivale al logro final ponderado.",
+            "La actitud no es un factor de corrección; la referencia son los RA."
+          ],
+          "refs": [
+            {
+              "doc": "gui",
+              "pages": [
+                32
+              ]
+            }
+          ],
+          "topic": "Calificación final"
+        },
+        {
+          "id": "mp-dc-m03-16",
+          "type": "0",
+          "question": "Un alumno obtiene un 5,10 final, pero tiene suspenso el RA 3, considerado clave, y también el RA 4, que no lo es. ¿Qué ocurre?",
+          "answers": [
+            "Debe recuperar todos los RA en la 2.ª evaluación final.",
+            "Aprueba el módulo, porque la nota ponderada supera el 5.",
+            "No supera el módulo; en la 2.ª final recupera el RA 3.",
+            "Debe recuperar los RA 3 y 4, al estar ambos suspensos."
+          ],
+          "key": "1121",
+          "answerExplanations": [
+            "Solo se recupera lo que impide superar el módulo.",
+            "La nota global no basta si un RA clave está suspenso.",
+            "En el ejemplo, pese al 5,10 no supera el módulo por el RA 3, y solo debe recuperar ese RA.",
+            "El RA 4 no se considera clave, así que no impide aprobar."
+          ],
+          "refs": [
+            {
+              "doc": "gui",
+              "pages": [
+                33
+              ]
+            }
+          ],
+          "topic": "RA clave suspenso"
+        },
+        {
+          "id": "mp-dc-m03-17",
+          "type": "0",
+          "question": "¿Qué cambio introdujeron Anderson y Krathwohl en la taxonomía de Bloom?",
+          "answers": [
+            "Sustituyeron aplicar por crear en el nivel intermedio.",
+            "Evaluar en la cúspide y comprender en la base de la pirámide.",
+            "Situaron sintetizar por encima de evaluar como proceso superior.",
+            "Recordar en la base, crear en la cúspide y fuera la síntesis."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "Aplicar se mantiene; el cambio afectó a la base y a la cúspide.",
+            "Describe la versión original de Bloom, no la revisada.",
+            "La revisión eliminó la síntesis.",
+            "Invirtieron los dos procesos básicos (recordar, luego comprender) y situaron crear sobre evaluar, eliminando sintetizar."
+          ],
+          "refs": [
+            {
+              "doc": "dis",
+              "pages": [
+                4,
+                5
+              ]
+            }
+          ],
+          "topic": "Bloom revisada"
+        },
+        {
+          "id": "mp-dc-m03-18",
+          "type": "0",
+          "question": "El alumnado publica reseñas de un libro en el blog del centro y recibe comentarios de cualquier visitante. ¿Qué nivel SAMR corresponde?",
+          "answers": [
+            "Sustitución.",
+            "Aumento.",
+            "Redefinición.",
+            "Modificación."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "La sustitución solo cambia el soporte sin cambiar la tarea.",
+            "En el aumento hay mejora funcional, pero sin cambio metodológico.",
+            "En el ejemplo de la guía, la redefinición crea tareas multimedia nuevas, como un vídeo narrativo publicado.",
+            "Hay cambio metodológico basado en TIC: se crean y difunden contenidos con retroalimentación de muchas fuentes."
+          ],
+          "refs": [
+            {
+              "doc": "dis",
+              "pages": [
+                8,
+                9
+              ]
+            }
+          ],
+          "topic": "Modelo SAMR"
+        },
+        {
+          "id": "mp-dc-m03-19",
+          "type": "0",
+          "question": "¿En qué orden plantea la programación el diseño inverso de Wiggins y McTighe?",
+          "answers": [
+            "Evidencias, contenidos y actividades de refuerzo.",
+            "Aprendizajes deseados, evidencias y actividades.",
+            "Actividades, evidencias y aprendizajes logrados.",
+            "Contenidos, actividades y evaluación final."
+          ],
+          "key": "1211",
+          "answerExplanations": [
+            "No parte de los aprendizajes deseados.",
+            "Primero lo que se desea lograr, después las evidencias de que se logró y, al final, las actividades.",
+            "Invierte el método al empezar por las actividades.",
+            "Es el esquema tradicional que el diseño inverso replantea."
+          ],
+          "refs": [
+            {
+              "doc": "dis",
+              "pages": [
+                13
+              ]
+            }
+          ],
+          "topic": "Diseño inverso"
+        },
+        {
+          "id": "mp-dc-m03-20",
+          "type": "0",
+          "question": "En la ficha de análisis de la oferta de recepcionista, ¿dónde se sitúa la «templanza ante situaciones de quejas»?",
+          "answers": [
+            "Saber hacer, competencia personal y social.",
+            "Saber hacer, competencia profesional técnica del puesto.",
+            "Saber, competencia profesional del sector.",
+            "Saber ser/estar, competencia personal y social."
+          ],
+          "key": "1112",
+          "answerExplanations": [
+            "La ficha reserva saber hacer para habilidades y procedimientos, no para actitudes.",
+            "No es una destreza técnica del puesto, como manejar el PMS.",
+            "No es un conocimiento teórico, normativo ni técnico.",
+            "Es una actitud o forma de comportarse ligada a la persona y su relación con otros."
+          ],
+          "refs": [
+            {
+              "doc": "cas",
+              "pages": [
+                1,
+                5
+              ]
+            }
+          ],
+          "topic": "Análisis de una oferta de empleo"
+        }
+      ]
+    },
+    {
+      "id": "mp-dcvf-m03",
+      "mode": "vf",
+      "title": "M3 · Competencias, programación y diseño de aprendizaje · Verdadero/Falso difícil",
+      "route": "diseno-curricular/verdadero-falso/m03",
+      "questions": [
+        {
+          "id": "mp-dcvf-m03-01",
+          "type": "0",
+          "question": "En la taxonomía revisada de Anderson y Krathwohl, evaluar es el proceso cognitivo más complejo.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "En la revisión, crear ocupa la cúspide; evaluar queda justo debajo.",
+            "Correcto: la cúspide es crear."
+          ],
+          "refs": [
+            {
+              "doc": "dis",
+              "pages": [
+                5
+              ]
+            }
+          ],
+          "topic": "Bloom revisada"
+        },
+        {
+          "id": "mp-dcvf-m03-02",
+          "type": "0",
+          "question": "En el nivel 2, en ciertos casos, se supervisa el trabajo rutinario de otras personas.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: así lo indica el descriptor de responsabilidad y autonomía del nivel 2.",
+            "El descriptor del nivel 2 lo menciona expresamente."
+          ],
+          "refs": [
+            {
+              "doc": "cat",
+              "pages": [
+                6
+              ]
+            }
+          ],
+          "topic": "Nivel 2"
+        },
+        {
+          "id": "mp-dcvf-m03-03",
+          "type": "0",
+          "question": "En el modelo SAMR, el aumento aporta mejoras funcionales sin producir un cambio metodológico.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: hay mejoras funcionales, pero sin diferencias significativas en el resultado.",
+            "La guía lo describe exactamente así."
+          ],
+          "refs": [
+            {
+              "doc": "dis",
+              "pages": [
+                8
+              ]
+            }
+          ],
+          "topic": "SAMR"
+        },
+        {
+          "id": "mp-dcvf-m03-04",
+          "type": "0",
+          "question": "El elemento de competencia se expresa como consecuencias o resultados de la actividad, no como una lista de conocimientos.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: describe el comportamiento esperado en forma de consecuencias o resultados.",
+            "La definición lo formula en términos de resultados de las actividades del desempeño."
+          ],
+          "refs": [
+            {
+              "doc": "com",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "topic": "Elemento de competencia"
+        },
+        {
+          "id": "mp-dcvf-m03-05",
+          "type": "0",
+          "question": "Un estándar de competencias es un plan de formación que los centros deben impartir.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "El catálogo aclara que los estándares no son títulos ni constituyen un plan de formación.",
+            "Correcto: son la referencia para diseñar ofertas, no la oferta misma."
+          ],
+          "refs": [
+            {
+              "doc": "cat",
+              "pages": [
+                5
+              ]
+            }
+          ],
+          "topic": "Estándar y plan de formación"
+        },
+        {
+          "id": "mp-dcvf-m03-06",
+          "type": "0",
+          "question": "El contexto profesional de un estándar es vinculante y fija los puestos que puede ocupar quien lo acredita.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "El contexto profesional tiene carácter orientativo.",
+            "Correcto: se incluye con carácter orientativo; no habilita ni restringe puestos."
+          ],
+          "refs": [
+            {
+              "doc": "com",
+              "pages": [
+                9
+              ]
+            }
+          ],
+          "topic": "Contexto profesional"
+        },
+        {
+          "id": "mp-dcvf-m03-07",
+          "type": "0",
+          "question": "En la 2.ª evaluación final, la recuperación puede limitarse a un examen, ya que solo se cambia la nota.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Las actividades deben ser coherentes con los criterios que se recuperan y no pueden limitarse a pruebas tipo examen.",
+            "Correcto: la guía lo prohíbe expresamente."
+          ],
+          "refs": [
+            {
+              "doc": "gui",
+              "pages": [
+                33
+              ]
+            }
+          ],
+          "topic": "2.ª evaluación final"
+        },
+        {
+          "id": "mp-dcvf-m03-08",
+          "type": "0",
+          "question": "La guía recomienda incluir en el PCCF una tabla de contribución de los módulos a las competencias del ciclo.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: facilita una evaluación coordinada cuando hay dudas sobre la adquisición de una competencia.",
+            "La guía lo recomienda en dos apartados distintos."
+          ],
+          "refs": [
+            {
+              "doc": "gui",
+              "pages": [
+                10,
+                24
+              ]
+            }
+          ],
+          "topic": "Tabla de contribuciones"
+        },
+        {
+          "id": "mp-dcvf-m03-09",
+          "type": "0",
+          "question": "La programación didáctica es un documento cerrado que no puede modificarse durante el curso.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Puede modificarse: se justifica en el departamento, se vota y se recoge en acta.",
+            "Correcto: la guía la presenta como un documento que puede cambiar durante el curso."
+          ],
+          "refs": [
+            {
+              "doc": "gui",
+              "pages": [
+                17
+              ]
+            }
+          ],
+          "topic": "Modificar la programación"
+        },
+        {
+          "id": "mp-dcvf-m03-10",
+          "type": "0",
+          "question": "Los estándares sirven tanto para diseñar formación como para acreditar competencias adquiridas por experiencia.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: son la unidad básica para ambas funciones.",
+            "El texto atribuye al estándar esas dos funciones."
+          ],
+          "refs": [
+            {
+              "doc": "com",
+              "pages": [
+                9
+              ]
+            }
+          ],
+          "topic": "Doble función del estándar"
+        },
+        {
+          "id": "mp-dcvf-m03-11",
+          "type": "0",
+          "question": "En el nivel 1, el profesional gestiona con cierta creatividad actividades con diferentes opciones.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Eso describe el nivel 2. El nivel 1 aplica técnicas definidas, con un margen muy estrecho de alternativas.",
+            "Correcto: el nivel 1 trabaja con pautas proporcionadas y bajo supervisión directa."
+          ],
+          "refs": [
+            {
+              "doc": "cat",
+              "pages": [
+                6
+              ]
+            }
+          ],
+          "topic": "Nivel 1"
+        },
+        {
+          "id": "mp-dcvf-m03-12",
+          "type": "0",
+          "question": "La programación de departamento puede prever actividades que cada profesor concrete de forma distinta en cada grupo.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: el ejemplo es un trabajo escrito en un grupo y una maqueta en otro.",
+            "La guía pone ese ejemplo para distinguir programación didáctica y de aula."
+          ],
+          "refs": [
+            {
+              "doc": "gui",
+              "pages": [
+                17
+              ]
+            }
+          ],
+          "topic": "Programación de departamento y de aula"
+        },
+        {
+          "id": "mp-dcvf-m03-13",
+          "type": "0",
+          "question": "Todo criterio necesita al menos una actividad de evaluación, y una misma actividad puede valorar varios criterios.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: es la relación que establece la guía.",
+            "La guía lo formula exactamente así."
+          ],
+          "refs": [
+            {
+              "doc": "gui",
+              "pages": [
+                30
+              ]
+            }
+          ],
+          "topic": "Criterios y actividades"
+        },
+        {
+          "id": "mp-dcvf-m03-14",
+          "type": "0",
+          "question": "En la encuesta del Cedefop citada en la guía, la comunicación fue la competencia transversal más valorada.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Lo más valorado fue la resolución de problemas (79 %), seguida del trabajo en equipo (78 %) y la comunicación (77 %).",
+            "Correcto: la comunicación quedó en tercer lugar."
+          ],
+          "refs": [
+            {
+              "doc": "dis",
+              "pages": [
+                10
+              ]
+            }
+          ],
+          "topic": "Competencias transversales"
+        },
+        {
+          "id": "mp-dcvf-m03-15",
+          "type": "0",
+          "question": "El plan de recuperación de un RA suspenso se entrega solo tras la evaluación final ordinaria.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "Se entrega en cada evaluación trimestral, para recuperar de forma continua.",
+            "Correcto: la guía insiste en no diferir la recuperación hasta la evaluación final."
+          ],
+          "refs": [
+            {
+              "doc": "gui",
+              "pages": [
+                31
+              ]
+            }
+          ],
+          "topic": "Plan de recuperación"
+        },
+        {
+          "id": "mp-dcvf-m03-16",
+          "type": "0",
+          "question": "El catálogo de febrero de 2025 incluye una familia profesional de Inteligencia Artificial y Data.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: figura entre las 28 familias (IAD).",
+            "La lista de 28 familias la incluye con la sigla IAD."
+          ],
+          "refs": [
+            {
+              "doc": "cat",
+              "pages": [
+                7
+              ]
+            }
+          ],
+          "topic": "Familias del catálogo"
+        },
+        {
+          "id": "mp-dcvf-m03-17",
+          "type": "0",
+          "question": "Si un ciclo se imparte en varios turnos o modalidades, cada uno necesita una programación didáctica distinta del módulo.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "La programación será única, salvo los apartados que recojan singularidades del alumnado o de la oferta.",
+            "Correcto: la guía establece una programación única por módulo."
+          ],
+          "refs": [
+            {
+              "doc": "gui",
+              "pages": [
+                18
+              ]
+            }
+          ],
+          "topic": "Programación única"
+        },
+        {
+          "id": "mp-dcvf-m03-18",
+          "type": "0",
+          "question": "Según la guía de Cantabria, el PCCF lo aprueba la Consejería y forma parte del primer nivel de concreción.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "12",
+          "answerExplanations": [
+            "El PCCF es un documento del centro y constituye el segundo nivel; el primero es el real decreto y la orden.",
+            "Correcto: ni lo aprueba la Consejería ni pertenece al primer nivel."
+          ],
+          "refs": [
+            {
+              "doc": "gui",
+              "pages": [
+                8
+              ]
+            }
+          ],
+          "topic": "PCCF"
+        },
+        {
+          "id": "mp-dcvf-m03-19",
+          "type": "0",
+          "question": "Las adaptaciones para alumnado con necesidades específicas no pueden usarse para rebajar su calificación.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: el Real Decreto 659/2023 lo establece así.",
+            "La guía cita esa garantía del Real Decreto 659/2023."
+          ],
+          "refs": [
+            {
+              "doc": "gui",
+              "pages": [
+                22
+              ]
+            }
+          ],
+          "topic": "Adaptaciones"
+        },
+        {
+          "id": "mp-dcvf-m03-20",
+          "type": "0",
+          "question": "La nota de la 2.ª evaluación refleja lo trabajado desde el inicio de curso, no solo lo del segundo trimestre.",
+          "answers": [
+            "Verdadero",
+            "Falso"
+          ],
+          "key": "21",
+          "answerExplanations": [
+            "Correcto: se calcula sobre el 70 % de criterios trabajados hasta la fecha.",
+            "El ejemplo lo explica expresamente."
+          ],
+          "refs": [
+            {
+              "doc": "gui",
+              "pages": [
+                32
+              ]
+            }
+          ],
+          "topic": "Calificación acumulada"
+        }
+      ]
+    }
+  ]
 }
